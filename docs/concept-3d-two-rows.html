@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIRA: два ряда карт</title>
+<style>
+:root{--paper:#eef1ee;--panel:#f8faf8;--ink:#17201b;--muted:#55625b;--rule:#c9d2cc;--accent:#b5721c;--stage-top:#f6f8f6;--stage-bottom:#dde4df;--font:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#121614;--panel:#181d1a;--ink:#e3e9e5;--muted:#9aa8a0;--rule:#2e3732;--accent:#e0a64f;--stage-top:#1c221f;--stage-bottom:#101311}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#121614;--panel:#181d1a;--ink:#e3e9e5;--muted:#9aa8a0;--rule:#2e3732;--accent:#e0a64f;--stage-top:#1c221f;--stage-bottom:#101311}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--font)}
+.wrap{max-width:1280px;margin:0 auto;padding:20px 16px 40px}
+.eyebrow{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:28px;line-height:1.15;margin:6px 0 8px}.lede{max-width:72ch;color:var(--muted);margin:0 0 16px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px}@media(max-width:900px){.main{grid-template-columns:1fr}}
+.stage{position:relative;min-height:520px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:linear-gradient(var(--stage-top),var(--stage-bottom))}
+canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+.labels{position:absolute;inset:0;pointer-events:none}.lbl{position:absolute;transform:translate(-50%,-100%);font:500 11px var(--mono);background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:2px 6px;white-space:nowrap;color:var(--ink)}
+.toolbar{position:absolute;left:10px;right:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px}
+.toolbar button{font:500 12px var(--font);padding:6px 10px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer}.toolbar button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.hint{position:absolute;top:10px;right:12px;font:12px var(--mono);color:var(--muted)}
+aside{display:grid;gap:12px;align-content:start}section{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px}
+h2{font-size:15px;margin:0 0 8px}table{width:100%;border-collapse:collapse;font-size:13px}td{padding:4px 0;border-bottom:1px solid var(--rule);vertical-align:top}td.v{text-align:right;font-family:var(--mono);white-space:nowrap;padding-left:8px}
+ul{margin:0;padding-left:18px;font-size:13px}li{margin:4px 0}.muted{color:var(--muted);font-size:12px}
+.fallback{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;color:var(--muted)}.fallback[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="eyebrow">MIRA · концепция компоновки · 22.11.2026</div>
+ <h1>Два ряда карт по обе стороны от кроссбара</h1>
+ <p class="lede">По две карты AFE слева и справа от сменной платы Crossbar, за ними карты питания и формовки. Вентиляторы на торце гонят воздух вдоль зазоров между картами. Zynq-модуль под сокетом. Размеры — оценка для решения ТЗ 2.2, 2.5, 2.9, а не чертёж.</p>
+ <div class="main">
+  <div class="stage" id="stage"><canvas id="view" aria-label="3D-модель компоновки MIRA в два ряда"></canvas><div class="labels" id="labels"></div>
+   <div class="hint">тяните — вращать · колесо — масштаб</div>
+   <div class="toolbar" role="toolbar" aria-label="Вид модели">
+    <button id="b-flow" aria-pressed="true">Поток воздуха</button><button id="b-shield" aria-pressed="true">Экран над сокетом</button><button id="b-labels" aria-pressed="true">Подписи</button>
+    <button id="b-iso">Изометрия</button><button id="b-top">Сверху</button><button id="b-front">С торца</button>
+   </div>
+   <div class="fallback" id="fallback" hidden>3D-вид не запустился. Размеры — в колонке справа.</div>
+  </div>
+  <aside>
+   <section><h2>Размеры (оценка)</h2><table>
+    <tr><td>Шаг слотов в ряду, под поток</td><td class="v">18 мм</td></tr>
+    <tr><td>Внутренние карты от центра</td><td class="v">±38,75 мм</td></tr>
+    <tr><td>Внешние карты от центра</td><td class="v">±56,75 мм</td></tr>
+    <tr><td>Место под плату Crossbar между внутренними слотами</td><td class="v">70 мм</td></tr>
+    <tr><td>Материнская плата</td><td class="v">182 × 166 мм</td></tr>
+    <tr><td>Путь от контакта карты до разъёма Crossbar, внутренние</td><td class="v">19–62 мм</td></tr>
+    <tr><td>То же, внешние</td><td class="v">37–70 мм</td></tr>
+   </table><p class="muted">Пути — прямая от контакта края карты до края разъёма Crossbar. В квадрате было бы от ≈ 67 до ≈ 90 мм.</p></section>
+   <section><h2>Что даёт</h2><ul>
+    <li>Воздух проходит по каждому зазору и обдувает обе стороны каждой карты.</li>
+    <li>Сокет открыт с двух сторон: крышку можно откинуть, не снимая карту.</li>
+    <li>Прямые ряды слотов вместо «вертушки».</li>
+    <li>Внутренние карты ближе к сокету, чем в квадрате.</li></ul></section>
+   <section><h2>Что проверить</h2><ul>
+    <li>Шаг слотов 15–20 мм хватает для потока — тепловая модель (7.5).</li>
+    <li>Поток над сокетом: нужен ли экран, чтобы кроссбар не «плавал» по температуре.</li>
+    <li>Длины линий внешних карт в бюджете ТЗ 3.8; разброс ёмкости — в калибровку.</li>
+    <li>Корпус слота DDR4 и вентиляторы 80 мм — типовые размеры, не по чертежу.</li></ul></section>
+  </aside>
+ </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const PARTS=[{"name": "Mainboard", "kind": "box", "size": [181.5, 166.0, 1.6], "centre": [0.0, 0.0, -0.8], "colour": "#1f5a3a", "opacity": 1.0, "note": "182 × 166 mm (estimate)"}, {"name": "Slot AFE L1", "kind": "box", "size": [7.5, 146.0, 9.0], "centre": [-38.75, 0.0, 4.5], "colour": "#1b1b1f", "opacity": 1.0, "note": "DDR4-288 slot, APPROX body"}, {"name": "AFE L1", "kind": "box", "size": [1.4, 133.35, 90.0], "centre": [-38.75, 0.0, 48.0], "colour": "#2f7d4f", "opacity": 1.0, "note": "AFE card 133.35 × 90 × 1.4 mm"}, {"name": "AFE L1 edge", "kind": "box", "size": [1.5999999999999999, 133.35, 6.0], "centre": [-38.75, 0.0, 6.0], "colour": "#c9a227", "opacity": 1.0, "note": "gold card edge"}, {"name": "Slot AFE L2", "kind": "box", "size": [7.5, 146.0, 9.0], "centre": [-56.75, 0.0, 4.5], "colour": "#1b1b1f", "opacity": 1.0, "note": "DDR4-288 slot, APPROX body"}, {"name": "AFE L2", "kind": "box", "size": [1.4, 133.35, 90.0], "centre": [-56.75, 0.0, 48.0], "colour": "#2f7d4f", "opacity": 1.0, "note": "AFE card 133.35 × 90 × 1.4 mm"}, {"name": "AFE L2 edge", "kind": "box", "size": [1.5999999999999999, 133.35, 6.0], "centre": [-56.75, 0.0, 6.0], "colour": "#c9a227", "opacity": 1.0, "note": "gold card edge"}, {"name": "Slot AFE R1", "kind": "box", "size": [7.5, 146.0, 9.0], "centre": [38.75, 0.0, 4.5], "colour": "#1b1b1f", "opacity": 1.0, "note": "DDR4-288 slot, APPROX body"}, {"name": "AFE R1", "kind": "box", "size": [1.4, 133.35, 90.0], "centre": [38.75, 0.0, 48.0], "colour": "#2f7d4f", "opacity": 1.0, "note": "AFE card 133.35 × 90 × 1.4 mm"}, {"name": "AFE R1 edge", "kind": "box", "size": [1.5999999999999999, 133.35, 6.0], "centre": [38.75, 0.0, 6.0], "colour": "#c9a227", "opacity": 1.0, "note": "gold card edge"}, {"name": "Slot AFE R2", "kind": "box", "size": [7.5, 146.0, 9.0], "centre": [56.75, 0.0, 4.5], "colour": "#1b1b1f", "opacity": 1.0, "note": "DDR4-288 slot, APPROX body"}, {"name": "AFE R2", "kind": "box", "size": [1.4, 133.35, 90.0], "centre": [56.75, 0.0, 48.0], "colour": "#2f7d4f", "opacity": 1.0, "note": "AFE card 133.35 × 90 × 1.4 mm"}, {"name": "AFE R2 edge", "kind": "box", "size": [1.5999999999999999, 133.35, 6.0], "centre": [56.75, 0.0, 6.0], "colour": "#c9a227", "opacity": 1.0, "note": "gold card edge"}, {"name": "Slot Power", "kind": "box", "size": [7.5, 120.0, 7.2], "centre": [78.75, 0.0, 3.6], "colour": "#1b1b1f", "opacity": 1.0, "note": ""}, {"name": "Power card", "kind": "box", "size": [1.4, 110.0, 70.0], "centre": [78.75, 0.0, 38.0], "colour": "#7a5a1f", "opacity": 1.0, "note": "Power card, APPROX outline"}, {"name": "Slot Forming", "kind": "box", "size": [7.5, 120.0, 7.2], "centre": [-78.75, 0.0, 3.6], "colour": "#1b1b1f", "opacity": 1.0, "note": ""}, {"name": "Forming card", "kind": "box", "size": [1.4, 110.0, 70.0], "centre": [-78.75, 0.0, 38.0], "colour": "#8a3a3a", "opacity": 1.0, "note": "Forming card, APPROX outline"}, {"name": "Crossbar connector", "kind": "box", "size": [40.0, 8.0, 8.0], "centre": [0.0, 0.0, 4.0], "colour": "#2a2a30", "opacity": 1.0, "note": "board-to-board connector, APPROX"}, {"name": "Crossbar board", "kind": "box", "size": [60.0, 60.0, 1.6], "centre": [0.0, 0.0, 8.8], "colour": "#2a4f8a", "opacity": 1.0, "note": "swappable, ≤ 60 × 60 mm (spec 8.4)"}, {"name": "Socket (reference)", "kind": "box", "size": [40.0, 50.0, 12.0], "centre": [0.0, 0.0, 15.6], "colour": "#d4a843", "opacity": 0.9, "note": "ICS-CQFP64 sizing reference only"}, {"name": "Socket shield (option)", "kind": "box", "size": [64.0, 64.0, 34.0], "centre": [0.0, 0.0, 26.6], "colour": "#9fc7ff", "opacity": 0.18, "note": "calm air over the crossbar, to check in thermal model 7.5"}, {"name": "Zynq module", "kind": "box", "size": [60.0, 60.0, 1.6], "centre": [0.0, 0.0, -10.6], "colour": "#3b3b46", "opacity": 1.0, "note": "under the socket, ≈ 60 × 60 mm (spec 2.3)"}, {"name": "Zynq connector", "kind": "box", "size": [40.0, 8.0, 7.0], "centre": [0.0, 0.0, -6.1], "colour": "#2a2a30", "opacity": 1.0, "note": ""}, {"name": "Fan 80 mm", "kind": "fan", "size": [80.0, 25.0, 80.0], "centre": [-42.0, -99.5, 47.0], "colour": "#3a3d44", "opacity": 1.0, "note": "80 × 80 × 25 mm, blowing +Y"}, {"name": "Fan 80 mm", "kind": "fan", "size": [80.0, 25.0, 80.0], "centre": [42.0, -99.5, 47.0], "colour": "#3a3d44", "opacity": 1.0, "note": "80 × 80 × 25 mm, blowing +Y"}];
+(function(){
+ const stage=document.getElementById('stage'),canvas=document.getElementById('view'),labels=document.getElementById('labels');
+ if(!window.THREE||!THREE.OrbitControls){document.getElementById('fallback').hidden=false;return;}
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(2,devicePixelRatio));
+ const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(35,1,1,5000);
+ scene.add(new THREE.HemisphereLight(0xffffff,0x445044,0.9));const sun=new THREE.DirectionalLight(0xffffff,0.7);sun.position.set(200,400,250);scene.add(sun);
+ const controls=new THREE.OrbitControls(camera,canvas);controls.enableDamping=true;controls.target.set(0,30,0);
+ const groups={shield:[],flow:[]},tags=[];
+ // model space: x across, y along slots, z up  →  three: x, z(up)=y, -y=z
+ for(const p of PARTS){
+  const [sx,sy,sz]=p.size,[cx,cy,cz]=p.centre;
+  const mat=new THREE.MeshStandardMaterial({color:p.colour,transparent:p.opacity<1,opacity:p.opacity,roughness:.7,metalness:p.name.includes('edge')||p.name.includes('Socket (')?.6:.05});
+  let mesh;
+  if(p.kind==='fan'){mesh=new THREE.Group();const ring=new THREE.Mesh(new THREE.TorusGeometry(sx*0.43,4,8,40),mat);mesh.add(ring);const frame=new THREE.Mesh(new THREE.BoxGeometry(sx,sz,4),new THREE.MeshStandardMaterial({color:p.colour,transparent:true,opacity:.35}));mesh.add(frame);const hub=new THREE.Mesh(new THREE.CylinderGeometry(sx*.16,sx*.16,sy*.6,24),mat);hub.rotation.x=Math.PI/2;mesh.add(hub);}
+  else mesh=new THREE.Mesh(new THREE.BoxGeometry(sx,sz,sy),mat);
+  mesh.position.set(cx,cz,-cy);scene.add(mesh);
+  if(p.name.startsWith('Socket shield'))groups.shield.push(mesh);
+  if(/^(AFE [LR]\d|Crossbar board|Zynq module|Power card|Forming card|Socket \(reference\)|Mainboard)$/.test(p.name)||(p.kind==='fan'&&!tags.some(t=>t.text.startsWith('Fan'))))tags.push({text:p.name==='Socket (reference)'?'Сокет (пример)':p.name.replace('Mainboard','Материнская').replace('Power card','Питание').replace('Forming card','Формовка').replace('Zynq module','Zynq').replace('Crossbar board','Crossbar').replace('Fan 80 mm','Вентиляторы 80 мм'),pos:new THREE.Vector3(cx,cz+sz/2+4,-cy)});
+ }
+ // airflow arrows along +Y through every gap
+ const xs=[-67.75,-47.75,0,47.75,67.75];
+ for(const x of xs)for(const z of [25,60]){const a=new THREE.ArrowHelper(new THREE.Vector3(0,0,-1),new THREE.Vector3(x,z,95),170,0x3b9fe0,14,7);a.line.material.transparent=true;a.line.material.opacity=.7;scene.add(a);groups.flow.push(a);}
+ const els=tags.map(t=>{const d=document.createElement('div');d.className='lbl';d.textContent=t.text;labels.appendChild(d);return d});
+ const views={iso:[240,190,250],top:[0,420,1],front:[0,90,360]};
+ function view(v){const [x,y,z]=views[v];camera.position.set(x,y,z);controls.target.set(0,30,0);controls.update();}
+ view('iso');
+ function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+ new ResizeObserver(size).observe(stage);size();
+ const toggle=(id,fn)=>{const b=document.getElementById(id);b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);fn(on)}};
+ toggle('b-flow',on=>groups.flow.forEach(m=>m.visible=on));toggle('b-shield',on=>groups.shield.forEach(m=>m.visible=on));toggle('b-labels',on=>labels.hidden=!on);
+ for(const v of ['iso','top','front'])document.getElementById('b-'+v).onclick=()=>view(v);
+ const tmp=new THREE.Vector3();
+ (function loop(){controls.update();renderer.render(scene,camera);const w=stage.clientWidth,h=stage.clientHeight;tags.forEach((t,i)=>{tmp.copy(t.pos).project(camera);const e=els[i];e.style.left=((tmp.x+1)/2*w)+'px';e.style.top=((1-tmp.y)/2*h)+'px';e.style.display=tmp.z<1?'':'none'});requestAnimationFrame(loop)})();
+})();
+</script>
+</body>
+</html>
