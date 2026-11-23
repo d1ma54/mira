@@ -34,10 +34,12 @@ Cs s 0 3.5p
 
 * MS9714 (Ruimeng) — behavioural 14-bit current DAC, static code.
 * FSADJ is held at 1.2 V, IOUTFS = 32 x I(RSET). IOUTA = IOUTFS x code / 16384, IOUTB = IOUTFS - IOUTA.
-.subckt DAC_MS9714 ioa iob fsadj refio params: code=8192
+* Optional step: the code changes to code2 at tstep with a 10 ns edge (one DAC update).
+.subckt DAC_MS9714 ioa iob fsadj refio params: code=8192 code2=-1 tstep=1
 Vref refio 0 1.2
 Vfs fsx 0 1.2
 Vsense fsx fsadj 0
-Ba 0 ioa I = 32 * i(Vsense) * {code} / 16384
-Bb 0 iob I = 32 * i(Vsense) * (16384 - {code}) / 16384
+Vc cv 0 PWL(0 {code} {tstep} {code} {tstep+10n} {code2 < 0 ? code : code2})
+Ba 0 ioa I = 32 * i(Vsense) * v(cv) / 16384
+Bb 0 iob I = 32 * i(Vsense) * (16384 - v(cv)) / 16384
 .ends

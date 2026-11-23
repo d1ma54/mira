@@ -19,7 +19,7 @@ def run(name, deck, timeout=1800):
         tmp.replace(init)
     cir = BUILD / f"{name}.cir"
     cir.write_text(deck)
-    p = subprocess.run(["ngspice", "-b", str(cir)], cwd=BUILD, capture_output=True, text=True, timeout=timeout)
+    p = subprocess.run(["ngspice", "-b", str(cir)], cwd=BUILD, capture_output=True, text=True, errors="replace", timeout=timeout)
     out = p.stdout + p.stderr
     (BUILD / f"{name}.log").write_text(out)
     res = {m[1]: float(m[2]) for m in re.finditer(r"^RESULT (\S+) ([-+0-9.eE]+)", out, re.M)}
