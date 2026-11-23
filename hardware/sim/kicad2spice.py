@@ -29,6 +29,7 @@ class Comp:
     part: str
     sheet: str
     pins: dict = field(default_factory=dict)   # pin number -> net name
+    dnp: bool = False                          # "do not populate": left out of the simulation
 
 
 def load(sch):
@@ -43,7 +44,8 @@ def load(sch):
     comps = {}
     for c in root.find("components"):
         comps[c.get("ref")] = Comp(c.get("ref"), c.findtext("value") or "", c.find("libsource").get("part"),
-                                   c.find("sheetpath").get("names"))
+                                   c.find("sheetpath").get("names"),
+                                   dnp=any(p.get("name") == "dnp" for p in c.findall("property")))
     for n in root.find("nets"):
         for nd in n.findall("node"):
             if nd.get("ref") in comps:
@@ -100,6 +102,9 @@ def fragment(comps, sheet=None, refs=None, vary=None, params=None, temp_rise=0.0
 
     for c in sorted(sel, key=lambda c: (c.ref[0], int(re.sub(r"\D", "", c.ref) or 0))):
         p = PARTS.get(c.part)
+        if c.dnp:
+            skipped.append(f"{c.ref} {c.value}: not populated (DNP)")
+            continue
         if not p:
             skipped.append(f"{c.ref} {c.value} ({c.part}): no model")
             continue

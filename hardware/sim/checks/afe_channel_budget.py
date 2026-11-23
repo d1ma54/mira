@@ -29,7 +29,7 @@ FS = {1: 5e-3, 2: 50e-6, 3: 500e-9, 4: 5e-9}
 def run():
     nl = k2s.load(ch.SCH)
     val = lambda ref: k2s.parse_value(nl[ref].value)[0]
-    R = {1: val("R708"), 2: val("R709"), 3: val("R710"), 4: val("R711")}
+    R = {1: val("R708"), 2: val("R709"), 3: val("R710"), 4: val("R711") + val("R719")}   # 5 nA: 2 x 100 MOhm in series
     C = {1: 0.0, 2: val("C705"), 3: val("C706") or 0.0, 4: 0.0}
     cf4 = val("C707")
     rows = []
