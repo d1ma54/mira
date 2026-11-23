@@ -23,8 +23,13 @@ FULL = {1: "5 мА", 2: "50 мкА", 3: "500 нА", 4: "5 нА"}
 SLOW = ()                 # with uic the 5 nA range takes ~1 s; keep the switch for future long cases
 
 
+def rset():
+    """FSADJ resistor of the channel DAC, read from the schematic."""
+    return k2s.parse_value(k2s.load(SCH)["R701"].value)[0]
+
+
 def code_for(v):
-    ifs = 32 * 1.2 / 19.1e3
+    ifs = 32 * 1.2 / rset()
     vd = v / 2.49                                   # TP2582 stage: VSET = 2.49 (V_IA - V_IB)
     return max(0, min(16383, round(16384 * (vd / (ifs * 499) + 1) / 2)))
 
