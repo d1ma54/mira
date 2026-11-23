@@ -1,0 +1,10 @@
+{
+  "_comment": "KiCad symbol (libsource part) -> SPICE model. source: vendor = manufacturer model, behavioural = written from the datasheet, simplified = ideal or reduced. Pins are KiCad pin numbers in the order of the model ports.",
+  "R": {"kind": "R", "default_tol": 0.01, "tc": 100e-6},
+  "C": {"kind": "C", "default_tol": 0.10},
+  "OPA197xDBV": {"kind": "X", "model": "OPAx197", "lib": "vendor/opa197/OPAx197.LIB", "units": [["3", "4", "5", "2", "1"]], "source": "vendor", "note": "TI SBOMA34D"},
+  "TP2582-SR": {"kind": "X", "model": "OPAMP_TP2582", "lib": "behavioural.lib", "units": [["3", "2", "8", "4", "1"], ["5", "6", "8", "4", "7"]], "source": "simplified", "note": "GBW 10 MHz, open-loop gain 120 dB, Vos 0.1 mV; no rails, no slew"},
+  "DG212B": {"kind": "X", "model": "SW_DG212B", "lib": "behavioural.lib", "units": [["1", "2", "3"], ["16", "15", "14"], ["9", "10", "11"], ["8", "7", "6"]], "source": "behavioural", "note": "Ron 50 ohm typ (100 max), off leakage 10 pA per side, logic high = on"},
+  "TMUX6112": {"kind": "X", "model": "SW_TMUX6112", "lib": "behavioural.lib", "units": [["1", "2", "3"], ["16", "15", "14"], ["9", "10", "11"], ["8", "7", "6"]], "source": "behavioural", "note": "Ron 120 ohm, off leakage 20 pA (25 C max), 4 pF, logic high = on"},
+  "MS9714": {"kind": "X", "model": "DAC_MS9714", "lib": "behavioural.lib", "units": [["22", "21", "18", "17"]], "params": ["code"], "source": "behavioural", "note": "14-bit current DAC, IOUTFS = 32 x 1.2 V / RSET, static code only"}
+}

@@ -1,0 +1,43 @@
+* MIRA behavioural and simplified models. Each model states its source and what it leaves out.
+
+* TP2582 (3PEAK) — simplified: GBW 10 MHz, A0 120 dB, Vos 0.1 mV typ. No rails, slew or noise.
+.subckt OPAMP_TP2582 inp inn vcc vee out params: vos=0.1m
+Rin inp inn 1e12
+Vos inp inp2 {vos}
+G1 0 n1 inp2 inn 1e-3
+R1 n1 0 1e9
+C1 n1 0 15.9p
+E2 out 0 n1 0 1
+.ends
+
+* DG212B (Vishay) — behavioural SPST, normally open, logic high = on.
+* Ron 50 ohm typ at +-15 V (100 ohm max), IS(off)/ID(off) 10 pA typ at 25 C, CS(off) 5 pF, CD(off) 5 pF.
+.subckt SW_DG212B in d s params: ron=50 leak=10p
+S1 d s in 0 SWDG
+.model SWDG sw vt=1.5 vh=0.2 ron={ron} roff=1e13
+Id 0 d {leak}
+Is 0 s {leak}
+Cd d 0 5p
+Cs s 0 5p
+.ends
+
+* TMUX6112 (TI) — behavioural SPST, normally open, logic high = on.
+* Ron 120 ohm, leakage 20 pA max at 25 C (5 pA typ), CS(off) 3.5 pF, CD(off) 4 pF.
+.subckt SW_TMUX6112 in d s params: ron=120 leak=20p
+S1 d s in 0 SWTM
+.model SWTM sw vt=1.5 vh=0.2 ron={ron} roff=1e13
+Id 0 d {leak}
+Is 0 s {leak}
+Cd d 0 4p
+Cs s 0 3.5p
+.ends
+
+* MS9714 (Ruimeng) — behavioural 14-bit current DAC, static code.
+* FSADJ is held at 1.2 V, IOUTFS = 32 x I(RSET). IOUTA = IOUTFS x code / 16384, IOUTB = IOUTFS - IOUTA.
+.subckt DAC_MS9714 ioa iob fsadj refio params: code=8192
+Vref refio 0 1.2
+Vfs fsx 0 1.2
+Vsense fsx fsadj 0
+Ba 0 ioa I = 32 * i(Vsense) * {code} / 16384
+Bb 0 iob I = 32 * i(Vsense) * (16384 - {code}) / 16384
+.ends
