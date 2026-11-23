@@ -2,7 +2,7 @@
 # rail: (part, qty, I_typ_mA, I_max_mA, note)
 AFE={
  '+15V':[('OPA197 (channel amp, F buffer, diff amp)',48,1.0,1.5,'Iq'),('OPA197 channel output load',16,0.3,5.0,'line current: typ VMM, max 5 mA all channels'),
-         ('TP2582 (DAC scaling)',16,1.0,1.6,'Iq, check supply range'),('TMUX6112',16,0.05,0.1,''),('DG212B',16,0.03,0.1,'')],
+         ('TP2582 (DAC scaling)',16,1.0,1.6,'Iq; supply 3-36 V OK'),('TMUX6112',16,0.05,0.1,''),('DG212B',16,0.03,0.1,'')],
  '-15V':[('OPA197',48,1.0,1.5,'Iq'),('OPA197 channel output load',16,0.3,5.0,'sink'),('TP2582',16,1.0,1.6,''),('TMUX6112',16,0.05,0.1,''),('DG212B',16,0.03,0.1,'')],
  '+3.3VA':[('MS9714 (fast DAC, 125 MSPS)',16,12.0,15.0,'≈ 0.7 W per card at 3.3 V')],
  '+2.8V':[('TPH2502 (scope drivers, VCM)',18,7.0,9.0,'2 amps × 3.5 mA')],
