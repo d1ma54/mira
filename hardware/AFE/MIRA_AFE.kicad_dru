@@ -1,0 +1,13 @@
+(version 1)
+
+# Low-current nodes of the channels (F, LINE, SENSE, 200M midpoint, bleed): 0.5 mm from any other net
+# for tracks, vias and zones. Pad to pad inside a footprint keeps the 0.2 mm board minimum (TSSOP 0.65 mm).
+# The guard around these nodes is GND (decided 24.11): draw it as a GND track or zone at this clearance.
+(rule "LowCurrent clearance"
+	(constraint clearance (min 0.5mm))
+	(condition "A.NetClass == 'LowCurrent' && B.NetClass != 'LowCurrent' && A.Type != 'Pad'"))
+
+# DAC data and clock buses: 0.3 mm between tracks of different nets against crosstalk at 80 MHz.
+(rule "DAC bus spacing"
+	(constraint clearance (min 0.3mm))
+	(condition "A.NetClass == 'DAC_Bus' && A.Type == 'Track' && B.Type == 'Track' && A.Net != B.Net"))
