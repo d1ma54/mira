@@ -11,3 +11,18 @@
 (rule "DAC bus spacing"
 	(constraint clearance (min 0.3mm))
 	(condition "A.NetClass == 'DAC_Bus' && A.Type == 'Track' && B.Type == 'Track' && A.Net != B.Net"))
+
+# Board-wide 0.2 mm track and clearance (fab limit for the standard foil). The board minimum is set to
+# 0.1 mm only for the FPGA: caBGA-256 at 0.8 mm pitch has 0.48 mm between balls, so its fanout needs
+# 0.1 mm tracks and gaps (thinner foil, decided 24.11). Later rules take priority.
+(rule "Track width 0.2"
+	(constraint track_width (min 0.2mm))
+	(condition "!A.intersectsCourtyard('U201')"))
+
+(rule "BGA U201 fanout: track"
+	(constraint track_width (min 0.1mm))
+	(condition "A.intersectsCourtyard('U201')"))
+
+(rule "BGA U201 fanout: clearance"
+	(constraint clearance (min 0.1mm))
+	(condition "A.intersectsCourtyard('U201') && B.intersectsCourtyard('U201')"))
