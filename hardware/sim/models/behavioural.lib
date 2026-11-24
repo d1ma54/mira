@@ -43,3 +43,29 @@ Vc cv 0 PWL(0 {code} {tstep} {code} {tstep+10n} {code2 < 0 ? code : code2})
 Ba 0 ioa I = 32 * i(Vsense) * v(cv) / 16384
 Bb 0 iob I = 32 * i(Vsense) * (16384 - v(cv)) / 16384
 .ends
+
+* OPA197 (TI) — simplified two-pole model for runs where the TI macro-model does not converge
+* (the 200 MOhm range). A0 120 dB, GBW 10 MHz (datasheet). Input capacitance from the TI model:
+* 6.4 pF each input to ground, 1.6 pF differential. Second pole fp2 and open-loop output resistance ro
+* are fitted so that the step response on ranges 1-3 matches the TI model (afe_opa197_fit).
+* Output clamped 0.1 V inside the rails. No noise, slew, Ib, Vos drift.
+.subckt OPAMP_OPA197S inp inn vcc vee out params: fp2=10e6 ro=100 vos=0
+Rd inp inn 1e13
+Cd inp inn 1.6p
+Ccp inp 0 6.4p
+Ccn inn 0 6.4p
+Vos inp inp2 {vos}
+G1 0 n1 inp2 inn 1e-3
+R1 n1 0 1e9
+C1 n1 0 15.92p
+D1 n1 cp DCLAMP
+D2 cn n1 DCLAMP
+Vcp cp 0 15
+Vcn cn 0 -15
+G2 0 n2 n1 0 1e-3
+R2 n2 0 1k
+C2 n2 0 {1/(6.2832 * 1k * fp2)}
+B3 n3 0 V = min(max(v(n2), v(vee) + 0.1), v(vcc) - 0.1)
+Ro n3 out {ro}
+.model DCLAMP d is=1e-14 n=1
+.ends

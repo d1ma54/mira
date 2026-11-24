@@ -28,14 +28,30 @@ def rset():
     return k2s.parse_value(k2s.load(SCH)["R701"].value)[0]
 
 
-def code_for(v):
+def vset_of(code):
+    """VSET for a DAC code: nodal solution of the TP2582 stage with the 10k inputs loading the 499 ohm."""
+    nl = k2s.load(SCH)
+    val = lambda ref: k2s.parse_value(nl[ref].value)[0]
+    rl_a, rl_b, ri_a, rg_a, ri_b, rf = (val(r) for r in ("R702", "R703", "R706", "R707", "R704", "R705"))
     ifs = 32 * 1.2 / rset()
-    vd = v / 2.49                                   # TP2582 stage: VSET = 2.49 (V_IA - V_IB)
-    return max(0, min(16383, round(16384 * (vd / (ifs * 499) + 1) / 2)))
+    ia, ib = ifs * code / 16384, ifs * (16384 - code) / 16384
+    vp = ia * (1 / (1 / rl_a + 1 / (ri_a + rg_a))) * rg_a / (ri_a + rg_a)   # non-inverting input
+    # IB node and inverting node (= vp): ib = vb/rl_b + (vb - vp)/ri_b, (vb - vp)/ri_b = (vp - vset)/rf
+    vb = (ib + vp / ri_b) / (1 / rl_b + 1 / ri_b)
+    return vp - (vb - vp) / ri_b * rf
 
 
-def deck(rng, rcell, vset, t, step):
-    f = k2s.fragment(k2s.load(SCH), sheet=SHEET, params={"U701": {"code": code_for(vset)}})
+def code_for(v):
+    lo, hi = 0, 16383
+    while lo < hi:                                  # VSET rises with the code
+        mid = (lo + hi) // 2
+        lo, hi = (mid + 1, hi) if vset_of(mid) < v else (lo, mid)
+    return lo
+
+
+def deck(rng, rcell, vset, t, step, vary=None, code=None):
+    code = code_for(vset) if code is None else code
+    f = k2s.fragment(k2s.load(SCH), sheet=SHEET, params={"U701": {"code": code}}, vary=vary)
     sw = [f"VR{k} RNG{k}_0 0 {5 if k == rng else 0}" for k in (1, 2, 3)]
     reff = R4 if rng == 4 else 1 / (1 / (CASES[rng][0] + RON_RANGE) + 1 / R4)
     return f, "\n".join([

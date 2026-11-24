@@ -14,17 +14,22 @@ import spice
 CLINE = (10e-12, 100e-12, 300e-12)
 V0, V1 = 1.0, 1.25
 # range: (cell resistance, window, time step) — cell draws about half of the range at 1 V
-RANGES = {1: (500.0, 40e-6, 10e-9), 2: (50e3, 200e-6, 50e-9), 3: (5e6, 20e-3, 2e-6)}
-# Range 4 (200 MOhm) is left out: with the TI model ngspice stops ("timestep too small") a few
-# hundred microseconds after the start. To be done with a simplified amplifier model (MIRA_08.02.00).
+RANGES = {1: (500.0, 40e-6, 10e-9), 2: (50e3, 200e-6, 50e-9), 3: (5e6, 20e-3, 2e-6), 4: (400e6, 0.4, 20e-6)}
+# Range 4 (200 MOhm): with the TI model ngspice stops ("timestep too small"), so the three OPA197 run
+# on the simplified two-pole model (models/behavioural.lib, OPAMP_OPA197S). The run also repeats
+# ranges 1-3 on that model and reports how far it is from the TI model there.
+SIMPLE = {"OPA197xDBV": "OPA197_SIMPLE"}
 T0 = 10e-6
 # Limits: overshoot of the line voltage and ringing at the end of the window, % of the step.
 MAX_OVERSHOOT, MAX_RING = 10.0, 0.5
 
 
-def deck(rng, rcell, cline, t, step, name):
-    f = k2s.fragment(k2s.load(ch.SCH), sheet=ch.SHEET,
-                     params={"U701": {"code": ch.code_for(V0), "code2": ch.code_for(V1), "tstep": f"{T0 + t / 4:.6g}"}})
+def deck(rng, rcell, cline, t, step, name, models=None, opa=None, vary=None):
+    params = {"U701": {"code": ch.code_for(V0), "code2": ch.code_for(V1), "tstep": f"{T0 + t / 4:.6g}"}}
+    for ref in ("U703", "U706", "U707"):
+        if opa and models:
+            params[ref] = opa
+    f = k2s.fragment(k2s.load(ch.SCH), sheet=ch.SHEET, models=models, params=params, vary=vary)
     sw = [f"VR{k} RNG{k}_0 0 {5 if k == rng else 0}" for k in (1, 2, 3)]
     out = k2s.BUILD / f"{name}.dat"
     return "\n".join([
@@ -55,10 +60,11 @@ def analyse(path, t_step, t_end):
 
 
 def one(args):
-    rng, cline = args
+    rng, cline, *rest = args
+    models, opa, tag = rest if rest else (None, None, "")
     rcell, t, step = RANGES[rng]
-    name = f"afe_step_{rng}_{cline * 1e12:g}p"
-    text, out = deck(rng, rcell, cline, t, step, name)
+    name = f"afe_step_{rng}_{cline * 1e12:g}p{tag}"
+    text, out = deck(rng, rcell, cline, t, step, name, models, opa)
     spice.run(name, text)
     return rng, cline, analyse(out, T0 + t / 4, T0 + t * 1.25)
 
@@ -68,16 +74,22 @@ def fmt_t(s):
 
 
 def run():
-    jobs = [(r, c) for r in RANGES for c in CLINE]
+    jobs = [(r, c) if r != 4 else (r, c, SIMPLE, None, "_s") for r in RANGES for c in CLINE]
+    fit = [(r, c, SIMPLE, None, "_s") for r in (1, 2, 3) for c in CLINE]
     with ThreadPoolExecutor(max_workers=8) as ex:
         res = list(ex.map(one, jobs))
+        res_s = list(ex.map(one, fit))
+    vendor = {(r, c): a for r, c, a in res}
+    d_over = max(abs(a[2] - vendor[(r, c)][2]) for r, c, a in res_s)
+    d_settle = max(abs(a[4] - vendor[(r, c)][4]) / max(vendor[(r, c)][4], 1e-9) for r, c, a in res_s)
     rows, ok = [], True
     for rng, cline, (v0, vf, over, ring, settle) in res:
         passed = over <= MAX_OVERSHOOT and ring <= MAX_RING
         ok &= passed
-        rows.append((f"Предел {ch.FULL[rng]}, линия {cline * 1e12:g} пФ",
+        rows.append((f"Предел {ch.FULL[rng]}{' (упрощ. модель ОУ)' if rng == 4 else ''}, линия {cline * 1e12:g} пФ",
                      f"выброс {over:+.1f} %, установление до 1 % за {fmt_t(settle)}",
                      f"звон в конце {ring:.2f} %" + ("" if passed else " — **не годится**")))
-    rows.append(("Предел 5 нА", "не считался", "ngspice не сходится с моделью TI; пересчитать с упрощённой моделью ОУ"))
+    rows.append(("Предел 5 нА считан на упрощённой модели OPA197", f"на пределах 1–3 она отличается от модели TI на {d_over:.1f} п.п. выброса",
+                 f"и до {d_settle * 100:.0f} % по времени установления; модель TI на 200 МОм не сходится"))
     return {"name": "Канал CH0 AFE: устойчивость при ёмкости линии 10–300 пФ", "passed": ok,
             "limit": f"выброс ≤ {MAX_OVERSHOOT:g} % шага, звона в конце окна ≤ {MAX_RING:g} %", "rows": rows}

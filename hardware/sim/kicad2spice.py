@@ -81,13 +81,14 @@ class Fragment:
     sources: dict      # ref -> vendor / behavioural / simplified
 
 
-def fragment(comps, sheet=None, refs=None, vary=None, params=None, temp_rise=0.0, suffix=""):
+def fragment(comps, sheet=None, refs=None, vary=None, params=None, temp_rise=0.0, suffix="", models=None):
     """SPICE lines for the selected parts.
 
     vary(ref, nominal, tol) -> value: Monte Carlo hook for R and C (default: nominal).
     params: {ref: {name: value}} passed to X models (e.g. the DAC code).
     temp_rise: resistors drift by tc x temp_rise (tc from vary when it returns a pair).
     suffix: appended to every internal net and ref, so several copies fit in one deck.
+    models: {symbol part: parts.json key} swaps a model, e.g. the simplified OPA197 where the vendor one fails.
     """
     params = params or {}
     sel = [c for c in comps.values() if (sheet is None or c.sheet == sheet) and (refs is None or c.ref in refs)]
@@ -101,7 +102,7 @@ def fragment(comps, sheet=None, refs=None, vary=None, params=None, temp_rise=0.0
         return s
 
     for c in sorted(sel, key=lambda c: (c.ref[0], int(re.sub(r"\D", "", c.ref) or 0))):
-        p = PARTS.get(c.part)
+        p = PARTS.get((models or {}).get(c.part, c.part))
         if c.dnp:
             skipped.append(f"{c.ref} {c.value}: not populated (DNP)")
             continue
