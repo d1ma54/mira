@@ -1,12 +1,14 @@
 (footprint "Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm"
 	(version 20260206)
-	(generator "kicad-footprint-generator")
+	(generator "pcbnew")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(descr "Abracon ASE, Miniature Crystal Clock Oscillator, 3.2x2.5mm package, SMD, http://www.abracon.com/Oscillators/ASEseries.pdf")
 	(tags "SMD SMT crystal oscillator")
 	(property "Reference" "REF**"
 		(at 0 -2.45 0)
 		(layer "F.SilkS")
+		(uuid "32c3f535-766a-468c-8857-d15a079f621d")
 		(effects
 			(font
 				(size 1 1)
@@ -17,6 +19,8 @@
 	(property "Value" "Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm"
 		(at 0 2.45 0)
 		(layer "F.Fab")
+		(hide yes)
+		(uuid "2a4e1a91-4600-476b-ad15-67630ab1d381")
 		(effects
 			(font
 				(size 1 1)
@@ -24,10 +28,33 @@
 			)
 		)
 	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "fed47400-6915-4657-81ac-1dce5fa0fbfa")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9383030f-be5f-4ce0-be33-1bf226640373")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
 	(property "KiLib_Generator" "crystal_resonator_oscillator"
 		(at 0 0 0)
 		(layer "F.SilkS")
 		(hide yes)
+		(uuid "264e07c6-9654-4824-9fe6-bb5d7e3de974")
 		(effects
 			(font
 				(size 1 1)
@@ -45,6 +72,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
+		(uuid "c7f0e1f3-c62b-4941-9635-20adb8a37468")
 	)
 	(fp_line
 		(start -1.96 1.635)
@@ -54,6 +82,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
+		(uuid "afb7fc21-4c32-4664-8754-73f18e87a62c")
 	)
 	(fp_circle
 		(center 0 0)
@@ -64,6 +93,7 @@
 		)
 		(fill yes)
 		(layer "F.Adhes")
+		(uuid "9f93ea75-1619-41b1-bede-c6cb20d40ef7")
 	)
 	(fp_rect
 		(start -2.1 -1.75)
@@ -74,14 +104,11 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
+		(uuid "c8a20ca5-7720-4eb9-92ee-5b87e98b1192")
 	)
 	(fp_poly
 		(pts
-			(xy 1.6 -1.25)
-			(xy 1.6 1.25)
-			(xy -0.975 1.25)
-			(xy -1.6 0.625)
-			(xy -1.6 -1.25)
+			(xy 1.6 -1.25) (xy 1.6 1.25) (xy -0.975 1.25) (xy -1.6 0.625) (xy -1.6 -1.25)
 		)
 		(stroke
 			(width 0.1)
@@ -89,14 +116,16 @@
 		)
 		(fill no)
 		(layer "F.Fab")
+		(uuid "e9df8aff-a79b-4887-963c-cab0c4d77ee4")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
 		(layer "F.Fab")
+		(uuid "5fd5b29a-2bd0-44b4-b827-d0ee0a7f5c07")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 0.68 0.68)
+				(thickness 0.102)
 			)
 		)
 	)
@@ -105,24 +134,28 @@
 		(size 1.3 1.1)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.227273)
+		(uuid "a824c1ce-e013-4a00-86b9-1b2d14b23fb9")
 	)
 	(pad "2" smd roundrect
 		(at 1.05 0.825)
 		(size 1.3 1.1)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.227273)
+		(uuid "57bc944b-254f-488f-842f-65468e34a831")
 	)
 	(pad "3" smd roundrect
 		(at 1.05 -0.825)
 		(size 1.3 1.1)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.227273)
+		(uuid "ca2e5a75-4934-48c2-a2e7-5b39dbd21b4b")
 	)
 	(pad "4" smd roundrect
 		(at -1.05 -0.825)
 		(size 1.3 1.1)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.227273)
+		(uuid "a1b7b766-8a52-4c3f-9238-1573c5b79840")
 	)
 	(embedded_fonts no)
 	(model "${KICAD10_3DMODEL_DIR}/Oscillator.3dshapes/Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm.step"
