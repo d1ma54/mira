@@ -1,12 +1,14 @@
 (footprint "C_0402_1005Metric"
 	(version 20260206)
-	(generator "kicad-footprint-generator")
+	(generator "pcbnew")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 	(tags "capacitor")
 	(property "Reference" "REF**"
 		(at 0 -1.16 0)
 		(layer "F.SilkS")
+		(uuid "fbc6993c-b08a-46e8-88ef-ed41a69b4594")
 		(effects
 			(font
 				(size 1 1)
@@ -17,6 +19,8 @@
 	(property "Value" "C_0402_1005Metric"
 		(at 0 1.16 0)
 		(layer "F.Fab")
+		(hide yes)
+		(uuid "6a21f572-f26b-4353-bd8f-92893df18615")
 		(effects
 			(font
 				(size 1 1)
@@ -24,10 +28,33 @@
 			)
 		)
 	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ac7843f7-2544-4996-a9bb-2d913e132886")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2398bd2f-b17d-4940-9aa3-2c60565acf02")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
 	(property "KiLib_Generator" "SMD_2terminal_chip_molded"
 		(at 0 0 0)
 		(layer "F.SilkS")
 		(hide yes)
+		(uuid "784cf6e6-c9e7-4c11-9eae-f8856779a673")
 		(effects
 			(font
 				(size 1 1)
@@ -45,6 +72,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
+		(uuid "f6cc33ea-038e-4916-a6f9-20d9f958a907")
 	)
 	(fp_line
 		(start -0.107836 0.36)
@@ -54,6 +82,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
+		(uuid "68958004-5b0b-4382-8069-7f1e962d45c5")
 	)
 	(fp_rect
 		(start -0.91 -0.46)
@@ -64,6 +93,27 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
+		(uuid "9f9babf7-c3f2-4dd2-ba9c-3ce0499d9d58")
+	)
+	(fp_line
+		(start -0.2 -0.25)
+		(end -0.2 0.25)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "2b6d8636-2c13-4d6d-85a5-9eec5b57d116")
+	)
+	(fp_line
+		(start 0.2 -0.25)
+		(end 0.2 0.25)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "2a5e0a07-5ad4-4296-b2b3-4b455255dd51")
 	)
 	(fp_rect
 		(start -0.5 -0.25)
@@ -74,14 +124,16 @@
 		)
 		(fill no)
 		(layer "F.Fab")
+		(uuid "3cbb6aaa-b017-40e5-8c43-7ddb703eb261")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
 		(layer "F.Fab")
+		(uuid "17867fcc-e67b-412c-adaa-5682c1a87082")
 		(effects
 			(font
-				(size 0.25 0.25)
-				(thickness 0.04)
+				(size 0.2125 0.2125)
+				(thickness 0.031875)
 			)
 		)
 	)
@@ -90,12 +142,14 @@
 		(size 0.56 0.62)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
+		(uuid "c860f273-b899-4d40-b6b4-4621172b1761")
 	)
 	(pad "2" smd roundrect
 		(at 0.48 0)
 		(size 0.56 0.62)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
+		(uuid "cef1df49-cb88-4c9f-a9bd-f169c75505fc")
 	)
 	(embedded_fonts no)
 	(model "${KIPRJMOD}/../libraries/3d/C_0402_1005Metric.step"
