@@ -1,12 +1,14 @@
 (footprint "PinHeader_1x06_P2.54mm_Vertical"
 	(version 20260206)
-	(generator "kicad-footprint-generator")
+	(generator "pcbnew")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(descr "Through hole straight pin header, 1x06, 2.54mm pitch, single row")
 	(tags "Through hole pin header THT 1x06 2.54mm single row")
 	(property "Reference" "REF**"
 		(at 0 -2.38 0)
 		(layer "F.SilkS")
+		(uuid "6bfd3cd4-df8b-4671-a636-a75630b20966")
 		(effects
 			(font
 				(size 1 1)
@@ -17,6 +19,8 @@
 	(property "Value" "PinHeader_1x06_P2.54mm_Vertical"
 		(at 0 15.08 0)
 		(layer "F.Fab")
+		(hide yes)
+		(uuid "e0d08f72-a020-42d5-9353-2c9a4976c7b4")
 		(effects
 			(font
 				(size 1 1)
@@ -24,10 +28,33 @@
 			)
 		)
 	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d05b54c0-54b9-4874-8036-67f2be2af88e")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "c3da930a-d530-4be9-ab32-18a0f11907c9")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
 	(property "KiLib_Generator" "connector/pin_header_socket"
 		(at 0 0 0)
 		(layer "F.SilkS")
 		(hide yes)
+		(uuid "54712d97-6604-475d-b1bb-51f1061305a0")
 		(effects
 			(font
 				(size 1 1)
@@ -45,6 +72,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
+		(uuid "3c2374b5-d593-4b4d-b25b-7fdfc12d1c66")
 	)
 	(fp_line
 		(start -1.38 0)
@@ -54,6 +82,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
+		(uuid "e31616a1-8453-465b-b419-0e8b74ec8f62")
 	)
 	(fp_line
 		(start -1.38 1.27)
@@ -63,6 +92,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
+		(uuid "802d8885-92d5-403e-aff9-64219350bb1e")
 	)
 	(fp_line
 		(start -1.38 1.27)
@@ -72,6 +102,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
+		(uuid "06ee56e9-5918-4ca6-a9ef-74daba134225")
 	)
 	(fp_line
 		(start -1.38 14.08)
@@ -81,6 +112,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
+		(uuid "f5faa8ea-e5d5-4453-9692-01b1c483f978")
 	)
 	(fp_line
 		(start 1.38 1.27)
@@ -90,6 +122,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
+		(uuid "a3b6ef86-024b-4218-9f46-2f72a07bffa3")
 	)
 	(fp_rect
 		(start -1.77 -1.77)
@@ -100,6 +133,7 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
+		(uuid "8109615d-f187-4902-ba85-6c4567f62b3b")
 	)
 	(fp_line
 		(start -1.27 -0.635)
@@ -109,6 +143,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
+		(uuid "5f1ca136-ffa5-4d52-9422-3f149627ec65")
 	)
 	(fp_line
 		(start -1.27 13.97)
@@ -118,6 +153,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
+		(uuid "aa08f125-d4c1-4ecd-9aa4-2f906f554631")
 	)
 	(fp_line
 		(start -0.635 -1.27)
@@ -127,6 +163,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
+		(uuid "a8684be3-092a-410d-a932-68bd098d24f6")
 	)
 	(fp_line
 		(start 1.27 -1.27)
@@ -136,6 +173,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
+		(uuid "bb3ac398-c651-4a85-950c-ac5add4b4dbe")
 	)
 	(fp_line
 		(start 1.27 13.97)
@@ -145,14 +183,16 @@
 			(type solid)
 		)
 		(layer "F.Fab")
+		(uuid "6c0b6e8c-fb86-4853-aecd-d7a5f7010d5d")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 6.35 90)
 		(layer "F.Fab")
+		(uuid "405ff9e7-9b09-4857-aeef-1c2b5a6edb23")
 		(effects
 			(font
-				(size 1 1)
-				(thickness 0.15)
+				(size 1.5 1.5)
+				(thickness 0.225)
 			)
 		)
 	)
@@ -162,6 +202,7 @@
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
+		(uuid "58d0be36-c78f-454e-be7f-96fa04778aa1")
 	)
 	(pad "2" thru_hole circle
 		(at 0 2.54)
@@ -169,6 +210,7 @@
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
+		(uuid "d7b245bc-8eff-41dd-9309-98bb13c9b132")
 	)
 	(pad "3" thru_hole circle
 		(at 0 5.08)
@@ -176,6 +218,7 @@
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
+		(uuid "87099a46-d3dc-4747-b5d3-7b10991146cc")
 	)
 	(pad "4" thru_hole circle
 		(at 0 7.62)
@@ -183,6 +226,7 @@
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
+		(uuid "2ce16e74-7653-4601-892b-1ec633520f75")
 	)
 	(pad "5" thru_hole circle
 		(at 0 10.16)
@@ -190,6 +234,7 @@
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
+		(uuid "03441c47-da28-46b4-9ee8-b05acf518849")
 	)
 	(pad "6" thru_hole circle
 		(at 0 12.7)
@@ -197,6 +242,7 @@
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
+		(uuid "bf1030e4-105b-4c20-8475-a0d5ce3771c9")
 	)
 	(embedded_fonts no)
 	(model "${KIPRJMOD}/../libraries/3d/PinHeader_1x06_P2.54mm_Vertical.step"

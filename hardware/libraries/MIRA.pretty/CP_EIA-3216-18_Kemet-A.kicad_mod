@@ -1,12 +1,14 @@
 (footprint "CP_EIA-3216-18_Kemet-A"
 	(version 20260206)
-	(generator "kicad-footprint-generator")
+	(generator "pcbnew")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(descr "Tantalum Capacitor SMD Kemet-A (3216-18 Metric), IPC-7352 nominal, (Body size from: http://www.kemet.com/Lists/ProductCatalog/Attachments/253/KEM_TC101_STD.pdf)")
 	(tags "capacitor tantalum")
 	(property "Reference" "REF**"
 		(at 0 -1.75 0)
 		(layer "F.SilkS")
+		(uuid "c2a876ea-831b-4466-846b-e6b1e9008fd2")
 		(effects
 			(font
 				(size 1 1)
@@ -17,6 +19,8 @@
 	(property "Value" "CP_EIA-3216-18_Kemet-A"
 		(at 0 1.75 0)
 		(layer "F.Fab")
+		(hide yes)
+		(uuid "740f8224-e325-4e2c-bb43-94e657b7c24c")
 		(effects
 			(font
 				(size 1 1)
@@ -24,10 +28,33 @@
 			)
 		)
 	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5342eada-1eac-4f2f-b06a-bacd8c8c1fd0")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ba57968b-58e0-46d2-9816-507219ef0092")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
 	(property "KiLib_Generator" "SMD_2terminal_chip_molded"
 		(at 0 0 0)
 		(layer "F.SilkS")
 		(hide yes)
+		(uuid "3879c4b4-095a-4826-b26e-e8050d03c7d4")
 		(effects
 			(font
 				(size 1 1)
@@ -45,6 +72,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
+		(uuid "0168a02a-075e-430a-ab90-5da3e0176274")
 	)
 	(fp_line
 		(start -2.32 0.955)
@@ -54,6 +82,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
+		(uuid "2a0f07d5-f605-4e35-bfaf-3d71bfe7b985")
 	)
 	(fp_line
 		(start 1.6 -0.955)
@@ -63,6 +92,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
+		(uuid "a909e86c-8b24-46ad-83e1-6c64bf076664")
 	)
 	(fp_rect
 		(start -2.31 -1.05)
@@ -73,6 +103,7 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
+		(uuid "c44050f7-f25e-4cec-b5ce-4c3f32dc8a3c")
 	)
 	(fp_line
 		(start -1.6 -0.4)
@@ -82,6 +113,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
+		(uuid "1bfb26e2-3f38-42ea-8c18-746921619ee1")
 	)
 	(fp_line
 		(start -1.6 0.8)
@@ -91,6 +123,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
+		(uuid "b7479d5d-f726-427c-828e-8c90784b2ac2")
 	)
 	(fp_line
 		(start -1.2 -0.8)
@@ -100,6 +133,27 @@
 			(type solid)
 		)
 		(layer "F.Fab")
+		(uuid "a4ef7a6e-0704-4289-85f6-c81023a6023c")
+	)
+	(fp_line
+		(start -0.645 -0.8)
+		(end -0.645 0.8)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "baa7a28a-906d-4473-be85-fb472cce90dd")
+	)
+	(fp_line
+		(start 0.645 -0.8)
+		(end 0.645 0.8)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "4779c78b-bdd4-45fc-b4ea-ff2c58a4d3dd")
 	)
 	(fp_line
 		(start 1.6 -0.8)
@@ -109,6 +163,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
+		(uuid "95ba1d65-dca3-49fa-a4e5-dbcba184970d")
 	)
 	(fp_line
 		(start 1.6 0.8)
@@ -118,14 +173,16 @@
 			(type solid)
 		)
 		(layer "F.Fab")
+		(uuid "bdf66a9e-0305-43e8-b256-ec4801bc90f6")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
 		(layer "F.Fab")
+		(uuid "c56777cd-fbd0-4320-8e12-d351e544195b")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 0.68 0.68)
+				(thickness 0.102)
 			)
 		)
 	)
@@ -134,12 +191,14 @@
 		(size 1.415 1.39)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.179856)
+		(uuid "5abe29d8-f5b9-463d-8b12-51fa68834720")
 	)
 	(pad "2" smd roundrect
 		(at 1.3525 0)
 		(size 1.415 1.39)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.179856)
+		(uuid "6c5a9969-a01d-45c3-a2fe-04a0fb2755c6")
 	)
 	(embedded_fonts no)
 	(model "${KIPRJMOD}/../libraries/3d/CP_EIA-3216-18_Kemet-A.step"
