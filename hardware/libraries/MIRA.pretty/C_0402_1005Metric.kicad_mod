@@ -6,7 +6,7 @@
 	(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 	(tags "capacitor")
 	(property "Reference" "REF**"
-		(at 0 -1.16 0)
+		(at 0 -1.17 0)
 		(layer "F.SilkS")
 		(uuid "fbc6993c-b08a-46e8-88ef-ed41a69b4594")
 		(effects
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "C_0402_1005Metric"
-		(at 0 1.16 0)
+		(at 0 1.17 0)
 		(layer "F.Fab")
 		(hide yes)
 		(uuid "6a21f572-f26b-4353-bd8f-92893df18615")
@@ -65,8 +65,8 @@
 	(attr smd)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
-		(start -0.107836 -0.36)
-		(end 0.107836 -0.36)
+		(start -0.153641 -0.38)
+		(end 0.153641 -0.38)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -75,8 +75,8 @@
 		(uuid "f6cc33ea-038e-4916-a6f9-20d9f958a907")
 	)
 	(fp_line
-		(start -0.107836 0.36)
-		(end 0.107836 0.36)
+		(start -0.153641 0.38)
+		(end 0.153641 0.38)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -85,8 +85,8 @@
 		(uuid "68958004-5b0b-4382-8069-7f1e962d45c5")
 	)
 	(fp_rect
-		(start -0.91 -0.46)
-		(end 0.91 0.46)
+		(start -0.93 -0.47)
+		(end 0.93 0.47)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -138,15 +138,15 @@
 		)
 	)
 	(pad "1" smd roundrect
-		(at -0.48 0)
-		(size 0.56 0.62)
+		(at -0.51 0)
+		(size 0.54 0.64)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "c860f273-b899-4d40-b6b4-4621172b1761")
 	)
 	(pad "2" smd roundrect
-		(at 0.48 0)
-		(size 0.56 0.62)
+		(at 0.51 0)
+		(size 0.54 0.64)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "cef1df49-cb88-4c9f-a9bd-f169c75505fc")
