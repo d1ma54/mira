@@ -44,3 +44,9 @@
 (rule "Via to track and via 0.35"
 	(constraint clearance (min 0.35mm))
 	(condition "A.Type == 'Via' && (B.Type == 'Track' || B.Type == 'Via') && !A.intersectsCourtyard('U201')"))
+
+# Card-edge fingers sit at 0.85 mm pitch (0.25 mm gaps). A LowCurrent line entering its finger passes the
+# guard GND fingers closer than 0.5 mm; inside the J101 courtyard use 0.2 mm (decided 25.11).
+(rule "LowCurrent into J101 fingers"
+	(constraint clearance (min 0.2mm))
+	(condition "A.NetClass == 'LowCurrent' && B.NetClass != 'LowCurrent' && A.Type != 'Pad' && A.intersectsCourtyard('J101')"))
