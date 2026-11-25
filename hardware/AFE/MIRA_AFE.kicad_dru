@@ -33,3 +33,14 @@
 (rule "LowCurrent fanout TMUX6112"
 	(constraint clearance (min 0.2mm))
 	(condition "A.NetClass == 'LowCurrent' && B.NetClass != 'LowCurrent' && A.Type != 'Pad' && A.intersectsCourtyard('MIRA:TSSOP-16_4.4x5mm_P0.65mm')"))
+
+# Vias: never on or touching a pad (via-in-pad makes the board expensive), and at least 0.35 mm from
+# pads (any net), tracks and other vias (decided 25.11). The FPGA BGA fanout is exempt: at 0.8 mm pitch
+# its vias sit between the balls.
+(rule "Via to pad 0.35"
+	(constraint physical_clearance (min 0.35mm))
+	(condition "A.Type == 'Via' && B.Type == 'Pad' && !A.intersectsCourtyard('U201')"))
+
+(rule "Via to track and via 0.35"
+	(constraint clearance (min 0.35mm))
+	(condition "A.Type == 'Via' && (B.Type == 'Track' || B.Type == 'Via') && !A.intersectsCourtyard('U201')"))
