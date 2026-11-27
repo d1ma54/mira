@@ -50,9 +50,3 @@
 (rule "LowCurrent into J101 fingers"
 	(constraint clearance (min 0.2mm))
 	(condition "A.NetClass == 'LowCurrent' && B.NetClass != 'LowCurrent' && A.Type != 'Pad' && A.intersectsCourtyard('J101')"))
-
-# OPA2197 (VSSOP-8, 0.65 mm pitch): the buffer input F (pin 3) sits between V- and FB; a track entering it
-# passes the neighbouring pads closer than 0.5 mm. Inside the courtyard use 0.2 mm, as for TMUX6112 (decided 25.11).
-(rule "LowCurrent fanout OPA2197"
-	(constraint clearance (min 0.2mm))
-	(condition "A.NetClass == 'LowCurrent' && B.NetClass != 'LowCurrent' && A.Type != 'Pad' && A.intersectsCourtyard('MIRA:VSSOP-8_3x3mm_P0.65mm')"))
