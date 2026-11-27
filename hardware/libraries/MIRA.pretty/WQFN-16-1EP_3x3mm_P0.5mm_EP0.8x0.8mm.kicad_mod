@@ -1,8 +1,8 @@
-(footprint "WQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm"
+(footprint "WQFN-16-1EP_3x3mm_P0.5mm_EP0.8x0.8mm"
 	(version 20260206)
 	(generator "kicad-footprint-generator")
 	(layer "F.Cu")
-	(descr "WQFN, 16 Pin (Texas RTE0016C, https://www.ti.com/lit/ml/qfnd525b/qfnd525b.pdf, https://www.ti.com/lit/ds/symlink/tlv9064.pdf#page=49)")
+	(descr "WQFN-16 3x3 mm, 0.5 mm pitch (TI RTE0016C), exposed-pad land reduced to 0.8x0.8 mm (package pad 1.68x1.68) to leave room for one track around it; EP = VSS")
 	(tags "WQFN NoLead Texas_RTE0016C")
 	(property "Reference" "REF**"
 		(at 0 -2.83 0)
@@ -14,7 +14,7 @@
 			)
 		)
 	)
-	(property "Value" "WQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm"
+	(property "Value" "WQFN-16-1EP_3x3mm_P0.5mm_EP0.8x0.8mm"
 		(at 0 2.83 0)
 		(layer "F.Fab")
 		(effects
@@ -327,30 +327,6 @@
 			)
 		)
 	)
-	(pad "" smd roundrect
-		(at -0.42 -0.42)
-		(size 0.68 0.68)
-		(layers "F.Paste")
-		(roundrect_rratio 0.25)
-	)
-	(pad "" smd roundrect
-		(at -0.42 0.42)
-		(size 0.68 0.68)
-		(layers "F.Paste")
-		(roundrect_rratio 0.25)
-	)
-	(pad "" smd roundrect
-		(at 0.42 -0.42)
-		(size 0.68 0.68)
-		(layers "F.Paste")
-		(roundrect_rratio 0.25)
-	)
-	(pad "" smd roundrect
-		(at 0.42 0.42)
-		(size 0.68 0.68)
-		(layers "F.Paste")
-		(roundrect_rratio 0.25)
-	)
 	(pad "1" smd roundrect
 		(at -1.4575 -0.75)
 		(size 0.835 0.25)
@@ -447,9 +423,15 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 	)
+	(pad "" smd roundrect
+		(at 0 0)
+		(size 0.6 0.6)
+		(layers "F.Paste")
+		(roundrect_rratio 0.25)
+	)
 	(pad "17" smd rect
 		(at 0 0)
-		(size 1.68 1.68)
+		(size 0.8 0.8)
 		(property pad_prop_heatsink)
 		(layers "F.Cu" "F.Mask")
 		(zone_connect 2)
