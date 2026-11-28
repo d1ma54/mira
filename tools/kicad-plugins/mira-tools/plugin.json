@@ -1,0 +1,32 @@
+{
+  "$schema": "https://go.kicad.org/api/schemas/v1",
+  "identifier": "org.mira.tools",
+  "name": "MIRA tools",
+  "description": "MIRA board helpers: mirror a channel onto its twin on the other side, mirror parts about an IC centre",
+  "runtime": {
+    "type": "python",
+    "min_version": "3.10"
+  },
+  "actions": [
+    {
+      "identifier": "mirror-twin",
+      "name": "MIRA: mirror to twin channel",
+      "description": "Place the twin channel (refs ±800) on the other side, mirrored about the cell axis, with tracks and vias",
+      "show-button": true,
+      "scopes": ["pcb"],
+      "entrypoint": "mirror_twin.py",
+      "icons-light": ["icons/twin-light.png"],
+      "icons-dark": ["icons/twin-dark.png"]
+    },
+    {
+      "identifier": "mirror-local",
+      "name": "MIRA: mirror about IC centre",
+      "description": "Place parts mirror-symmetric about the centre of the selected IC, on the same side, with tracks and vias",
+      "show-button": true,
+      "scopes": ["pcb"],
+      "entrypoint": "mirror_local.py",
+      "icons-light": ["icons/local-light.png"],
+      "icons-dark": ["icons/local-dark.png"]
+    }
+  ]
+}

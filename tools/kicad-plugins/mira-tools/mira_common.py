@@ -1,0 +1,297 @@
+"""Shared helpers for the MIRA KiCad IPC plugins.
+
+Board conventions (see docs/ТЗ.md and hardware/AFE/CHANGELOG.md):
+- AFE channel N has references on page (N + 7) * 100: CH0 -> 7xx, CH8 -> 15xx.
+- Channels 0..7 sit on side B, channels 8..15 on side F, stacked in pairs
+  (CHk with CHk+8) and mirrored about the cell axis. The twin of a reference
+  is therefore +800 or -800.
+- Cell boundaries are rectangles on Cmts.User; the cell axis is the rectangle's
+  vertical centre line.
+"""
+
+from __future__ import annotations
+
+import datetime
+import os
+import re
+import shutil
+import subprocess
+import traceback
+
+from kipy import KiCad
+from kipy.board_types import (
+    ArcTrack,
+    BoardRectangle,
+    BoardSegment,
+    FootprintInstance,
+    Track,
+    Via,
+)
+from kipy.geometry import Angle, Vector2
+from kipy.proto.board.board_types_pb2 import BoardLayer
+
+TWIN_OFFSET = 800          # CHk <-> CHk+8
+FIRST_PAGE, LAST_PAGE = 7, 22  # channel pages 7xx .. 22xx
+TOL_NM = 5_000             # 5 µm: "same point"
+
+LOG = os.path.join(os.path.expanduser("~"), ".cache", "mira-kicad-tools.log")
+
+
+# ---------------------------------------------------------------- messages
+
+def log(msg: str):
+    os.makedirs(os.path.dirname(LOG), exist_ok=True)
+    with open(LOG, "a", encoding="utf-8") as f:
+        f.write(f"{datetime.datetime.now():%Y-%m-%d %H:%M:%S} {msg}\n")
+
+
+def show(title: str, text: str, error: bool = False):
+    """Shows a message box (zenity), falls back to a desktop notification."""
+    log(f"{title}: {text}")
+    if shutil.which("zenity"):
+        subprocess.run(
+            ["zenity", "--error" if error else "--info", "--no-wrap",
+             f"--title={title}", f"--text={text}"],
+            check=False,
+        )
+    elif shutil.which("notify-send"):
+        subprocess.run(["notify-send", title, text], check=False)
+
+
+def run(title: str, fn):
+    """Runs fn(board) and reports the result or the exception."""
+    try:
+        board = KiCad().get_board()
+        text = fn(board)
+        if text:
+            show(title, text)
+    except UserError as e:
+        show(title, str(e), error=True)
+    except Exception:  # noqa: BLE001 - report everything to the user
+        tb = traceback.format_exc()
+        log(tb)
+        show(title, "Ошибка в плагине, подробности в\n" + LOG + "\n\n" + tb[-1500:], error=True)
+
+
+class UserError(Exception):
+    pass
+
+
+# ---------------------------------------------------------------- geometry
+
+def mirror_x(p: Vector2, axis_nm: int) -> Vector2:
+    return Vector2.from_xy(2 * axis_nm - p.x, p.y)
+
+
+def same_point(a: Vector2, b: Vector2, tol: int = TOL_NM) -> bool:
+    return abs(a.x - b.x) <= tol and abs(a.y - b.y) <= tol
+
+
+def other_side(layer):
+    return BoardLayer.BL_B_Cu if layer == BoardLayer.BL_F_Cu else BoardLayer.BL_F_Cu
+
+
+def mm(nm: int) -> str:
+    return f"{nm / 1e6:.3f}"
+
+
+# ---------------------------------------------------------------- references
+
+def ref_of(fp: FootprintInstance) -> str:
+    return fp.reference_field.text.value
+
+
+def twin_ref(ref: str) -> str | None:
+    m = re.fullmatch(r"([A-Z]+)(\d+)", ref)
+    if not m:
+        return None
+    num = int(m.group(2))
+    page = num // 100
+    if FIRST_PAGE <= page < FIRST_PAGE + 8:
+        return f"{m.group(1)}{num + TWIN_OFFSET}"
+    if FIRST_PAGE + 8 <= page <= LAST_PAGE:
+        return f"{m.group(1)}{num - TWIN_OFFSET}"
+    return None
+
+
+# ---------------------------------------------------------------- selection
+
+def split_selection(board):
+    sel = board.get_selection()
+    out = {"fp": [], "track": [], "arc": [], "via": [], "segment": [], "other": []}
+    for it in sel:
+        if isinstance(it, FootprintInstance):
+            out["fp"].append(it)
+        elif isinstance(it, ArcTrack):
+            out["arc"].append(it)
+        elif isinstance(it, Track):
+            out["track"].append(it)
+        elif isinstance(it, Via):
+            out["via"].append(it)
+        elif isinstance(it, BoardSegment):
+            out["segment"].append(it)
+        else:
+            out["other"].append(it)
+    return out
+
+
+def axis_from_segments(segments) -> int | None:
+    """A selected vertical graphic line defines the mirror axis."""
+    for s in segments:
+        if abs(s.start.x - s.end.x) <= TOL_NM and abs(s.start.y - s.end.y) > TOL_NM:
+            return (s.start.x + s.end.x) // 2
+    return None
+
+
+def cell_axis(board, point: Vector2) -> int | None:
+    """Centre line of the Cmts.User rectangle that contains the point."""
+    best = None
+    for s in board.get_shapes():
+        if not isinstance(s, BoardRectangle) or s.layer != BoardLayer.BL_Cmts_User:
+            continue
+        x0, x1 = sorted((s.top_left.x, s.bottom_right.x))
+        y0, y1 = sorted((s.top_left.y, s.bottom_right.y))
+        if x0 <= point.x <= x1 and y0 <= point.y <= y1:
+            area = (x1 - x0) * (y1 - y0)
+            if best is None or area < best[0]:
+                best = (area, (x0 + x1) // 2)
+    return best[1] if best else None
+
+
+def centroid(items) -> Vector2:
+    xs = [i.position.x for i in items]
+    ys = [i.position.y for i in items]
+    return Vector2.from_xy(sum(xs) // len(xs), sum(ys) // len(ys))
+
+
+# ---------------------------------------------------------------- footprints
+
+def pads_by_number(fp: FootprintInstance) -> dict:
+    out = {}
+    for p in fp.definition.pads:
+        out.setdefault(p.number, []).append(p)
+    return out
+
+
+def refetch(board, item):
+    return board.get_items_by_id([item.id])[0]
+
+
+def place_mirrored(board, src: FootprintInstance, dst: FootprintInstance, axis: int,
+                   flip_side: bool) -> str | None:
+    """Puts dst at the mirror image of src.  flip_side: dst goes to the other
+    copper side (twin channel); otherwise it stays on src's side.
+    Returns an error text or None."""
+    want_layer = other_side(src.layer) if flip_side else src.layer
+    if dst.layer != want_layer:
+        try:
+            board.flip_items([dst])
+        except Exception as e:  # noqa: BLE001
+            return (f"{ref_of(dst)}: KiCad не смог перевернуть корпус ({e}). "
+                    "Переворот через API есть начиная с KiCad 10.0.6.")
+        dst = refetch(board, dst)
+
+    target = {}
+    for num, pads in pads_by_number(src).items():
+        target[num] = [mirror_x(p.position, axis) for p in pads]
+
+    def matches(fp):
+        got = pads_by_number(fp)
+        for num, pts in target.items():
+            have = [p.position for p in got.get(num, [])]
+            if len(have) != len(pts):
+                return False
+            for t in pts:
+                if not any(same_point(t, h, 20_000) for h in have):
+                    return False
+        return True
+
+    a = src.orientation.degrees
+    for cand in (180 - a, a, -a, a + 180):
+        dst.position = mirror_x(src.position, axis)
+        dst.orientation = Angle.from_degrees(cand)
+        board.update_items([dst])
+        dst = refetch(board, dst)
+        if matches(dst):
+            return None
+    return f"{ref_of(dst)}: не удалось подобрать поворот, пады не совпали с зеркалом {ref_of(src)}"
+
+
+# ---------------------------------------------------------------- copper
+
+def mirror_copper(board, tracks, arcs, vias, axis: int, net_for, flip_side: bool):
+    """Creates mirrored copies of copper items.  net_for(net_name) -> net name
+    for the copy.  Returns (created_items, report_lines)."""
+    nets = {n.name: n for n in board.get_nets()}
+    existing_vias = list(board.get_vias())
+    existing_tracks = list(board.get_tracks())
+    new, notes = [], []
+    shared = 0
+
+    def net_obj(name):
+        n = nets.get(name)
+        if n is None:
+            notes.append(f"цепи {name} нет на плате, элемент пропущен")
+        return n
+
+    def layer_for(layer):
+        if layer in (BoardLayer.BL_F_Cu, BoardLayer.BL_B_Cu):
+            return other_side(layer) if flip_side else layer
+        return None
+
+    def dup_track(layer, net, a, b):
+        for t in existing_tracks:
+            if t.layer == layer and t.net.name == net and (
+                    (same_point(t.start, a) and same_point(t.end, b)) or
+                    (same_point(t.start, b) and same_point(t.end, a))):
+                return True
+        return False
+
+    skipped_inner = 0
+    for t in tracks + arcs:
+        lay = layer_for(t.layer)
+        if lay is None:
+            skipped_inner += 1
+            continue
+        name = net_for(t.net.name)
+        n = net_obj(name)
+        if n is None:
+            continue
+        a, b = mirror_x(t.start, axis), mirror_x(t.end, axis)
+        if dup_track(lay, name, a, b):
+            continue
+        c = ArcTrack() if isinstance(t, ArcTrack) else Track()
+        c.start, c.end = a, b
+        if isinstance(t, ArcTrack):
+            c.mid = mirror_x(t.mid, axis)
+        c.width = t.width
+        c.layer = lay
+        c.net = n
+        new.append(c)
+    if skipped_inner:
+        notes.append(f"дорожек на внутренних слоях пропущено: {skipped_inner}")
+
+    for v in vias:
+        p = mirror_x(v.position, axis)
+        name = net_for(v.net.name)
+        hit = [e for e in existing_vias if same_point(e.position, p, 20_000)]
+        if hit:
+            if hit[0].net.name == name:
+                shared += 1
+            else:
+                notes.append(f"на месте зеркального отверстия ({mm(p.x)}; {mm(p.y)}) "
+                             f"уже стоит {hit[0].net.name}, а нужно {name}")
+            continue
+        n = net_obj(name)
+        if n is None:
+            continue
+        c = Via(proto=v.proto)
+        c.proto.ClearField("id")
+        c.position = p
+        c.net = n
+        new.append(c)
+
+    created = board.create_items(new) if new else []
+    if shared:
+        notes.append(f"общих отверстий (уже на месте): {shared}")
+    return created, notes
