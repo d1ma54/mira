@@ -61,7 +61,12 @@ def show(title: str, text: str, error: bool = False):
 def run(title: str, fn):
     """Runs fn(board) and reports the result or the exception."""
     try:
-        board = KiCad().get_board()
+        kicad = KiCad()
+        v = kicad.get_version()
+        if (v.major, v.minor, v.patch) < (10, 0, 6):
+            raise UserError(f"Открыт KiCad {v.major}.{v.minor}.{v.patch}. Плагину нужен 10.0.6 или новее "
+                            "(переворот деталей через API). Запусти системный KiCad: /usr/bin/kicad")
+        board = kicad.get_board()
         text = fn(board)
         if text:
             show(title, text)
