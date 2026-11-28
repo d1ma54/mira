@@ -17,6 +17,7 @@ import re
 from mira_common import (
     UserError,
     axis_from_segments,
+    check_mirrored,
     cell_axis,
     centroid,
     mirror_copper,
@@ -106,9 +107,10 @@ def main(board):
     except Exception:
         board.drop_commit(commit)
         raise
+    errors += check_mirrored(board, pairs, axis)
 
     lines = [f"Ось x = {mm(axis)} мм.",
-             f"Деталей поставлено: {len(pairs) - len(errors)} из {len(sel['fp'])}.",
+             f"Деталей поставлено: {len(pairs)} из {len(sel['fp'])}.",
              f"Создано дорожек и отверстий: {len(created)}."]
     lines += notes + cnotes + errors
     if kept_channel_nets:

@@ -177,44 +177,65 @@ def refetch(board, item):
     return board.get_items_by_id([item.id])[0]
 
 
+def norm_deg(a: float) -> float:
+    a = (a + 180.0) % 360.0 - 180.0
+    return 180.0 if a == -180.0 else a
+
+
 def place_mirrored(board, src: FootprintInstance, dst: FootprintInstance, axis: int,
                    flip_side: bool) -> str | None:
     """Puts dst at the mirror image of src.  flip_side: dst goes to the other
     copper side (twin channel); otherwise it stays on src's side.
-    Returns an error text or None."""
+
+    Mirroring about a vertical axis maps orientation a to 180 - a, on the same
+    side and across sides alike (checked against hand-placed CH1/CH9, CH2/CH10).
+    Inside a commit KiCad returns the old state on reads, so the result is
+    checked afterwards with check_mirrored().  Returns an error text or None."""
     want_layer = other_side(src.layer) if flip_side else src.layer
     if dst.layer != want_layer:
         try:
-            board.flip_items([dst])
+            board.flip_items([dst])   # updates dst.proto in place
         except Exception as e:  # noqa: BLE001
             return (f"{ref_of(dst)}: KiCad не смог перевернуть корпус ({e}). "
                     "Переворот через API есть начиная с KiCad 10.0.6.")
-        dst = refetch(board, dst)
+        # kipy caches the footprint children when the wrapper is built; rebuild
+        # it from the flipped proto, or the stale pads would be written back
+        dst = FootprintInstance(proto=dst.proto)
+    dst.position = mirror_x(src.position, axis)
+    dst.orientation = Angle.from_degrees(norm_deg(180.0 - src.orientation.degrees))
+    board.update_items([dst])
+    return None
 
-    target = {}
-    for num, pads in pads_by_number(src).items():
-        target[num] = [mirror_x(p.position, axis) for p in pads]
 
-    def matches(fp):
-        got = pads_by_number(fp)
-        for num, pts in target.items():
+def check_mirrored(board, pairs, axis: int) -> list[str]:
+    """After the commit: every pad of dst must sit on the mirror image of the
+    same-numbered pad of src."""
+    import time
+    for _ in range(20):          # KiCad applies a pushed commit asynchronously
+        bad = _check_once(board, pairs, axis)
+        if not bad:
+            return []
+        time.sleep(0.1)
+    return bad
+
+
+def _check_once(board, pairs, axis: int) -> list[str]:
+    bad = []
+    for src, dst in pairs:
+        s = refetch(board, src)
+        d = refetch(board, dst)
+        got = pads_by_number(d)
+        ok = True
+        for num, pads in pads_by_number(s).items():
             have = [p.position for p in got.get(num, [])]
-            if len(have) != len(pts):
-                return False
-            for t in pts:
-                if not any(same_point(t, h, 20_000) for h in have):
-                    return False
-        return True
-
-    a = src.orientation.degrees
-    for cand in (180 - a, a, -a, a + 180):
-        dst.position = mirror_x(src.position, axis)
-        dst.orientation = Angle.from_degrees(cand)
-        board.update_items([dst])
-        dst = refetch(board, dst)
-        if matches(dst):
-            return None
-    return f"{ref_of(dst)}: не удалось подобрать поворот, пады не совпали с зеркалом {ref_of(src)}"
+            want = [mirror_x(p.position, axis) for p in pads]
+            if len(have) != len(want) or not all(
+                    any(same_point(w, h, 20_000) for h in have) for w in want):
+                ok = False
+                break
+        if not ok:
+            bad.append(f"{ref_of(d)}: пады не совпали с зеркалом {ref_of(s)}, проверь поворот вручную")
+    return bad
 
 
 # ---------------------------------------------------------------- copper

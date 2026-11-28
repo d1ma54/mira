@@ -44,3 +44,15 @@
 ## Если что-то пошло не так
 
 Сообщения показываются через zenity. Подробный журнал лежит в `~/.cache/mira-kicad-tools.log`.
+
+Если кнопок нет, значит KiCad не смог подготовить окружение плагина. Обычно мешает `pip install --only-binary :all: --isolated`, которым KiCad ставит зависимости. Что делать:
+
+1. Поставить зависимости вручную:
+   ```bash
+   ~/.cache/kicad/10.0/python-environments/org.mira.tools/bin/python -m pip install -r ~/.local/share/kicad/10.0/plugins/mira-tools/requirements.txt
+   ```
+2. Перезапустить KiCad.
+3. Если кнопки так и не появились, запустить редактор с журналом и искать в выводе строку `marking org.mira.tools as ready`:
+   ```bash
+   KICAD_ENABLE_WXTRACE=1 WXTRACE=KICAD_API pcbnew
+   ```

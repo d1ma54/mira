@@ -19,6 +19,7 @@ import subprocess
 from mira_common import (
     UserError,
     axis_from_segments,
+    check_mirrored,
     mirror_copper,
     mm,
     pads_by_number,
@@ -87,8 +88,9 @@ def main(board):
     except Exception:
         board.drop_commit(commit)
         raise
+    errors += check_mirrored(board, pairs, axis)
     lines = [f"Ось x = {mm(axis)} мм" + (f" (центр {ref_of(ic)})." if ic else "."),
-             f"Деталей поставлено: {len(pairs) - len(errors)} из {len(pairs)}.",
+             f"Деталей поставлено: {len(pairs)}.",
              f"Создано дорожек и отверстий: {len(created)}."] + notes + errors
     lines.append("Отменить всё: Ctrl+Z.")
     return "\n".join(lines)
