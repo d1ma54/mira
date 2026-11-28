@@ -11,7 +11,7 @@
    ln -s ~/Projects/mira/tools/kicad-plugins/mira-tools ~/.local/share/kicad/10.0/plugins/mira-tools
    ```
 2. В KiCad: Preferences → Preferences → Plugins → включить «Enable KiCad API». Интерпретатор Python: `/usr/bin/python3`.
-3. Перезапустить KiCad. При первом запуске KiCad сам создаст для плагина окружение и поставит `kicad-python`, на это нужен интернет.
+3. Перезапустить KiCad. Окружение Python плагин создаст сам при первом нажатии кнопки, на это нужен интернет.
 4. Если кнопок нет: в редакторе платы Preferences → Toolbars (или правый клик по панели) и включить кнопки MIRA.
 
 ## Действия
@@ -45,14 +45,8 @@
 
 Сообщения показываются через zenity. Подробный журнал лежит в `~/.cache/mira-kicad-tools.log`.
 
-Если кнопок нет, значит KiCad не смог подготовить окружение плагина. Обычно мешает `pip install --only-binary :all: --isolated`, которым KiCad ставит зависимости. Что делать:
-
-1. Поставить зависимости вручную:
-   ```bash
-   ~/.cache/kicad/10.0/python-environments/org.mira.tools/bin/python -m pip install -r ~/.local/share/kicad/10.0/plugins/mira-tools/requirements.txt
-   ```
-2. Перезапустить KiCad.
-3. Если кнопки так и не появились, запустить редактор с журналом и искать в выводе строку `marking org.mira.tools as ready`:
-   ```bash
-   KICAD_ENABLE_WXTRACE=1 WXTRACE=KICAD_API pcbnew
-   ```
+Если кнопок нет, включи API (шаг 2) и в Preferences → PCB Editor → Plugins нажми ↻. Журнал загрузки плагинов KiCad покажет так:
+```bash
+KICAD_ENABLE_WXTRACE=1 WXTRACE=KICAD_API pcbnew
+```
+Если не удалось подготовить окружение Python, причина будет в `~/.cache/mira-kicad-tools/venv.log`.

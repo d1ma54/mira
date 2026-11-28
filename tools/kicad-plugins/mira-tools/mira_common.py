@@ -61,12 +61,7 @@ def show(title: str, text: str, error: bool = False):
 def run(title: str, fn):
     """Runs fn(board) and reports the result or the exception."""
     try:
-        kicad = KiCad()
-        v = kicad.get_version()
-        if (v.major, v.minor, v.patch) < (10, 0, 6):
-            raise UserError(f"Открыт KiCad {v.major}.{v.minor}.{v.patch}. Плагину нужен 10.0.6 или новее "
-                            "(переворот деталей через API). Запусти системный KiCad: /usr/bin/kicad")
-        board = kicad.get_board()
+        board = KiCad().get_board()
         text = fn(board)
         if text:
             show(title, text)
@@ -201,8 +196,8 @@ def place_mirrored(board, src: FootprintInstance, dst: FootprintInstance, axis: 
         try:
             board.flip_items([dst])   # updates dst.proto in place
         except Exception as e:  # noqa: BLE001
-            return (f"{ref_of(dst)}: KiCad не смог перевернуть корпус ({e}). "
-                    "Переворот через API есть начиная с KiCad 10.0.6.")
+            return (f"{ref_of(dst)}: этот KiCad не умеет переворачивать детали через API "
+                    "(нужен 10.0.6+). Переверни её вручную (F) и запусти ещё раз.")
         # kipy caches the footprint children when the wrapper is built; rebuild
         # it from the flipped proto, or the stale pads would be written back
         dst = FootprintInstance(proto=dst.proto)

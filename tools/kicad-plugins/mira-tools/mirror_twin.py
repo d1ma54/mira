@@ -96,21 +96,23 @@ def main(board):
 
     commit = board.begin_commit()
     try:
-        errors = []
+        errors, placed = [], []
         for src, dst in pairs:
             e = place_mirrored(board, src, dst, axis, flip_side=True)
             if e:
                 errors.append(e)
+            else:
+                placed.append((src, dst))
         created, cnotes = mirror_copper(board, sel["track"], sel["arc"], sel["via"], axis,
                                         net_for, flip_side=True)
         board.push_commit(commit, "MIRA: зеркально на обратную сторону")
     except Exception:
         board.drop_commit(commit)
         raise
-    errors += check_mirrored(board, pairs, axis)
+    errors += check_mirrored(board, placed, axis)
 
     lines = [f"Ось x = {mm(axis)} мм.",
-             f"Деталей поставлено: {len(pairs)} из {len(sel['fp'])}.",
+             f"Деталей поставлено: {len(placed)} из {len(sel['fp'])}.",
              f"Создано дорожек и отверстий: {len(created)}."]
     lines += notes + cnotes + errors
     if kept_channel_nets:
