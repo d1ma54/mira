@@ -64,68 +64,6 @@
 	)
 	(attr smd)
 	(duplicate_pad_numbers_are_jumpers no)
-	(fp_line
-		(start -0.153641 -0.38)
-		(end 0.153641 -0.38)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "652ab191-47b4-4b43-a6f8-c237106e336a")
-	)
-	(fp_line
-		(start -0.153641 0.38)
-		(end 0.153641 0.38)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "db6a6231-a9fd-4938-a4be-818c84087198")
-	)
-	(fp_rect
-		(start -0.93 -0.47)
-		(end 0.93 0.47)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(fill no)
-		(layer "F.CrtYd")
-		(uuid "fe16562c-5106-418c-bf2b-216026524d40")
-	)
-	(fp_line
-		(start -0.24 -0.27)
-		(end -0.24 0.27)
-		(stroke
-			(width 0.05)
-			(type default)
-		)
-		(layer "F.Fab")
-		(uuid "3ae09a67-cc94-499f-9b32-51204981d43f")
-	)
-	(fp_line
-		(start 0.24 -0.27)
-		(end 0.24 0.27)
-		(stroke
-			(width 0.05)
-			(type default)
-		)
-		(layer "F.Fab")
-		(uuid "d80faa74-e678-40aa-8ebb-e85044c832c7")
-	)
-	(fp_rect
-		(start -0.525 -0.27)
-		(end 0.525 0.27)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(fill no)
-		(layer "F.Fab")
-		(uuid "51768ecf-159e-4242-91cb-3c1b6d00a613")
-	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
 		(layer "F.Fab")
@@ -136,6 +74,59 @@
 				(thickness 0.033468)
 			)
 		)
+	)
+	(fp_rect
+		(start -0.93 -0.42)
+		(end 0.93 0.42)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "a537ad05-2d3b-416f-9d17-66315648ecc1")
+	)
+	(fp_rect
+		(start -0.93 -0.42)
+		(end 0.93 0.42)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "4991b94a-691e-428b-a196-20f583ad2980")
+	)
+	(fp_rect
+		(start -0.78 -0.27)
+		(end 0.78 0.27)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "9ed40386-e804-4bca-8bb6-d27e7987068e")
+	)
+	(fp_line
+		(start -0.24 -0.27)
+		(end -0.24 0.27)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "f4649d7e-e782-416d-a9ea-0788f3a77abc")
+	)
+	(fp_line
+		(start 0.24 -0.27)
+		(end 0.24 0.27)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "82bcce01-aa7d-46c0-91e2-0bbddeef5320")
 	)
 	(pad "1" smd roundrect
 		(at -0.51 0)
