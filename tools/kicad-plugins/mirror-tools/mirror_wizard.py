@@ -38,6 +38,7 @@ from kipy.proto.common.types.enums_pb2 import KOT_PCB_FOOTPRINT  # noqa: E402
 
 from mirror_common import (  # noqa: E402
     LOG,
+    copper_nets,
     log,
     mirror_copper,
     mm,
@@ -116,7 +117,9 @@ class Wizard:
         self.b_undo.connect("clicked", lambda *_: self._on_undo())
         self.b_done = Gtk.Button(label="Готово")
         self.b_done.connect("clicked", lambda *_: self._on_done())
-        for b in (self.b_take, self.b_next, self.b_skip, self.b_undo, self.b_done):
+        self.b_close = Gtk.Button(label="Закрыть")
+        self.b_close.connect("clicked", lambda *_: self.win.destroy())
+        for b in (self.b_take, self.b_next, self.b_skip, self.b_undo, self.b_done, self.b_close):
             btns.pack_start(b, False, False, 0)
         for x in (self.head, self.entry, self.opts, self.info, sw, btns):
             box.pack_start(x, x is sw, x is sw, 0)
@@ -127,10 +130,13 @@ class Wizard:
     def _show_step(self):
         s = self.step
         self.opts.set_visible(s == "axis")
-        self.b_take.set_visible(s in ("src", "axis"))
+        self.b_take.set_visible(s in ("src", "axis", "assign"))
+        self.b_take.set_label("Поставить" if s == "assign" else "Взять")
         self.b_next.set_visible(s in ("src", "axis"))
         for b in (self.b_skip, self.b_undo, self.b_done):
             b.set_visible(s == "assign")
+        self.b_close.set_visible(s == "done")
+        self.entry.set_visible(s != "done")
         self.entry.set_text("")
         if s == "src":
             self.head.set_markup("<b>1. Образец.</b> Выдели на плате уже расставленные детали "
@@ -146,8 +152,10 @@ class Wizard:
             self.head.set_markup("<b>3. Расстановка.</b> На плате рамки с номерами — зеркальные места. "
                                  "Для места со стрелкой ▶ кликни деталь на плате или впиши её номер "
                                  "и Enter. Деталь встанет сразу.")
-            self.entry.set_placeholder_text("номер детали для места ▶")
+            self.entry.set_placeholder_text("номер детали для места ▶, Enter")
             self._refresh_list()
+        elif s == "done":
+            self.head.set_markup("<b>Готово.</b>")
 
     def _say(self, text: str):
         self.info.set_text(text)
@@ -403,31 +411,28 @@ class Wizard:
             self.step = "done"
             self._clear_marks()
             pairs = [(s["src"], s["dst"]) for s in self.slots if s["dst"] is not None]
-            netmap = {}
-            for src, dst in pairs:
-                dp = pads_by_number(self.board.get_items_by_id([dst.id])[0])
-                for num, pads in pads_by_number(src).items():
-                    if num in dp:
-                        netmap.setdefault(pads[0].net.name, dp[num][0].net.name)
-            tracks = [c for c in self.src_copper if isinstance(c, Track) and not isinstance(c, ArcTrack)]
-            arcs = [c for c in self.src_copper if isinstance(c, ArcTrack)]
-            vias = [c for c in self.src_copper if isinstance(c, Via)]
+            item_net, skipped = copper_nets(self.board, self.src_copper, pairs)
+            copper = [c for c in self.src_copper if c.id.value in item_net]
+            tracks = [c for c in copper if isinstance(c, Track)]
+            arcs = [c for c in copper if isinstance(c, ArcTrack)]
+            vias = [c for c in copper if isinstance(c, Via)]
             created, notes = [], []
-            if self.src_copper:
-                created, notes = mirror_copper(self.board, tracks, arcs, vias, self.M,
-                                               lambda n: netmap.get(n, n), self.flip)
+            if skipped:
+                notes.append("Не отражена медь цепей: " + ", ".join(skipped))
+            if copper:
+                created, cnotes = mirror_copper(self.board, tracks, arcs, vias, self.M,
+                                                None, self.flip, item_net=item_net)
+                notes += cnotes
             msg = (f"Поставлено деталей: {len(pairs)} из {len(self.slots)}. "
                    f"Дорожек и переходных создано: {len(created)}.")
             if notes:
                 msg += "\n" + "\n".join(notes)
             log(msg)
-            dlg = Gtk.MessageDialog(transient_for=self.win, message_type=Gtk.MessageType.INFO,
-                                    buttons=Gtk.ButtonsType.OK, text=msg)
-            dlg.run()
-            dlg.destroy()
+            self._show_step()
+            self._refresh_list()
+            self._say(msg + "\nОтменить в KiCad: Ctrl+Z по одной детали.")
         except Exception:  # noqa: BLE001
             self._error()
-        self.win.destroy()
 
     def _on_close(self, *_):
         if self.step != "done":

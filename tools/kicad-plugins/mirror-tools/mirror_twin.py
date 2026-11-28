@@ -92,6 +92,7 @@ def main(board):
                 return c
         if "/Channels/" in name or name.startswith("Net-("):
             kept_channel_nets.add(name)
+            return None          # channel signal without a twin: do not copy
         return name
 
     commit = board.begin_commit()
@@ -116,7 +117,7 @@ def main(board):
              f"Создано дорожек и отверстий: {len(created)}."]
     lines += notes + cnotes + errors
     if kept_channel_nets:
-        lines.append("Цепи без пары, скопированы как есть: " + ", ".join(sorted(kept_channel_nets)))
+        lines.append("Не отражены (у цепи нет пары в парном канале): " + ", ".join(sorted(kept_channel_nets)))
     lines.append("Отменить всё: Ctrl+Z.")
     return "\n".join(lines)
 

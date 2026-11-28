@@ -240,7 +240,7 @@ def _check_once(board, pairs, axis: int) -> list[str]:
 
 # ---------------------------------------------------------------- copper
 
-def mirror_copper(board, tracks, arcs, vias, axis, net_for, flip_side: bool):
+def mirror_copper(board, tracks, arcs, vias, axis, net_for, flip_side: bool, item_net=None):
     """axis: x of a vertical mirror axis in nm, or a function point -> mirrored point."""
     """Creates mirrored copies of copper items.  net_for(net_name) -> net name
     for the copy.  Returns (created_items, report_lines)."""
@@ -276,7 +276,9 @@ def mirror_copper(board, tracks, arcs, vias, axis, net_for, flip_side: bool):
         if lay is None:
             skipped_inner += 1
             continue
-        name = net_for(t.net.name)
+        name = item_net[t.id.value] if item_net is not None else net_for(t.net.name)
+        if name is None:
+            continue
         n = net_obj(name)
         if n is None:
             continue
@@ -296,7 +298,9 @@ def mirror_copper(board, tracks, arcs, vias, axis, net_for, flip_side: bool):
 
     for v in vias:
         p = M(v.position)
-        name = net_for(v.net.name)
+        name = item_net[v.id.value] if item_net is not None else net_for(v.net.name)
+        if name is None:
+            continue
         hit = [e for e in existing_vias if same_point(e.position, p, 20_000)]
         if hit:
             if hit[0].net.name == name:
@@ -318,3 +322,64 @@ def mirror_copper(board, tracks, arcs, vias, axis, net_for, flip_side: bool):
     if shared:
         notes.append(f"общих отверстий (уже на месте): {shared}")
     return created, notes
+
+
+# ---------------------------------------------------------------- copper nets
+
+def _ends(item):
+    if isinstance(item, Via):
+        return [item.position]
+    return [item.start, item.end]
+
+
+def copper_nets(board, copper, pairs) -> tuple[dict, list]:
+    """Target net for every copper item, decided per connected group.
+
+    Copper items that touch each other (same net, common end point or via) form
+    a group.  The group takes the net of the target pad that mirrors a source
+    pad it touches; this handles cases like GND near one capacitor mirroring to
+    +3.3VA near its partner.  Groups that touch no paired pad, or touch pads of
+    different target nets, are left out.  Returns ({item id: net}, notes)."""
+    pad_target = []   # (source pad position, half size, target net)
+    for src, dst in pairs:
+        dst = refetch(board, dst)
+        dp = pads_by_number(dst)
+        for num, pads in pads_by_number(src).items():
+            if num in dp:
+                for p in pads:
+                    pad_target.append((p.position, 300_000, dp[num][0].net.name))
+    n = len(copper)
+    parent = list(range(n))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    ends = [_ends(c) for c in copper]
+    for i in range(n):
+        for j in range(i + 1, n):
+            if copper[i].net.name != copper[j].net.name:
+                continue
+            if any(same_point(a, b) for a in ends[i] for b in ends[j]):
+                parent[find(i)] = find(j)
+    groups: dict[int, list[int]] = {}
+    for i in range(n):
+        groups.setdefault(find(i), []).append(i)
+    out, skipped = {}, []
+    for members in groups.values():
+        nets = set()
+        for i in members:
+            for e in ends[i]:
+                for pos, tol, net in pad_target:
+                    if same_point(e, pos, tol):
+                        nets.add(net)
+        if len(nets) == 1:
+            net = nets.pop()
+            for i in members:
+                out[copper[i].id.value] = net
+        else:
+            skipped.append(copper[members[0]].net.name +
+                           (" (не подходит к падам пар)" if not nets else " (подходит к разным цепям)"))
+    return out, sorted(set(skipped))
