@@ -40,8 +40,8 @@
         "other_text_upright": false,
         "pads": {
           "drill": 0.0,
-          "height": 0.4,
-          "width": 1.475
+          "height": 0.64,
+          "width": 0.54
         },
         "silk_line_width": 0.1,
         "silk_text_italic": false,
@@ -785,7 +785,7 @@
   },
   "sheets": [],
   "text_variables": {
-    "VERSION": "0.4.45"
+    "VERSION": "0.4.46"
   },
   "tuning_profiles": {
     "meta": {
