@@ -174,7 +174,7 @@
 			(outputdirectory "")
 		)
 	)
-	(property "VERSION" "0.4.40")
+	(property "VERSION" "0.4.41")
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "0019f438-f6e5-4a8b-9429-ac6bd0d4ee5c")
@@ -2207,7 +2207,7 @@
 	(footprint "MIRA:SOT-23-5"
 		(layer "F.Cu")
 		(uuid "0745a8f8-b0a1-4811-a1da-dfe51cd83965")
-		(at 57.7375 83.7)
+		(at -3.1725 82.24)
 		(descr "SOT, 5 Pin (JEDEC MO-178 Var AA https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U903"
@@ -3676,7 +3676,7 @@
 	(footprint "MIRA:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "09c831b5-7bd9-4d23-9ddc-a7658895e613")
-		(at 64.720994 66.675)
+		(at 3.810994 65.215)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1719"
@@ -7419,7 +7419,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "0f7239d7-baeb-406b-aef1-ca5462defa97")
-		(at 64.0375 94.05)
+		(at 3.1275 92.59)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R910"
@@ -16446,7 +16446,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "21ff5189-f11b-4b5a-85db-057419c0ebf0")
-		(at 64.0375 88.6)
+		(at 3.1275 87.14)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R909"
@@ -19060,7 +19060,7 @@
 	(footprint "MIRA:SOT-23-5"
 		(layer "F.Cu")
 		(uuid "26c25377-9766-4f41-b217-308c4e29b074")
-		(at 14.125 101.775)
+		(at 44.2725 -17.33)
 		(descr "SOT, 5 Pin (JEDEC MO-178 Var AA https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U1507"
@@ -23064,7 +23064,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "2fe35749-237b-4f7f-8e0c-28fe7eb673fa")
-		(at -16.7625 93.025)
+		(at 32.745001 -36.16)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1610"
@@ -23232,7 +23232,7 @@
 	(footprint "MIRA:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "30057c25-73af-4a8a-927d-320e1a53e20d")
-		(at 61.4375 60.5)
+		(at 0.5275 59.04)
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1709"
@@ -25246,7 +25246,7 @@
 	(footprint "MIRA:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "368a21bb-4a5c-4023-89db-ab0ff2bb047e")
-		(at 64.0375 92.3)
+		(at 3.1275 90.84)
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C907"
@@ -27905,7 +27905,7 @@
 	(footprint "MIRA:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "3e5a6668-e59e-4ff0-b395-bfbe2746fde3")
-		(at 61.4375 84.5)
+		(at 0.5275 83.04)
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C909"
@@ -28642,7 +28642,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "40a7c08a-57f4-4ff6-9ffa-da7c8b88ed89")
-		(at 64.0375 63.3)
+		(at 3.1275 61.84)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1705"
@@ -32270,7 +32270,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "46f7f565-0ef0-4831-84cb-c5df1175edcb")
-		(at -13.462501 96.975)
+		(at 36.045 -32.21)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1612"
@@ -32918,7 +32918,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "48189510-a936-4e69-8042-088dfa7ac140")
-		(at -16.7625 87.575)
+		(at 32.745001 -41.61)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1609"
@@ -34421,7 +34421,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "4c29a3ca-1fb5-4f8a-9f8c-190d9b2267d2")
-		(at 64.0375 95.6)
+		(at 3.1275 94.14)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C906"
@@ -36578,7 +36578,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "50fd5b61-e0b5-4ae7-8eba-291b776bac61")
-		(at -23.0625 85.225)
+		(at 26.445001 -43.96)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1608"
@@ -39392,7 +39392,7 @@
 	(footprint "MIRA:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "55b2a813-a1e4-4efd-ad78-9e6485e9cae5")
-		(at -13.462501 101.275 180)
+		(at 36.045 -27.91 180)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1613"
@@ -40427,7 +40427,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "5a17cfe3-b96a-41b1-aa9c-f2824e6f78e2")
-		(at 64.0375 87.3)
+		(at 3.1275 85.84)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C905"
@@ -41719,7 +41719,7 @@
 	(footprint "MIRA:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "5dbf0882-7b4d-4daa-8635-d5a4ac8e1a7b")
-		(at 64.720994 90.675)
+		(at 3.810994 89.215)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R919"
@@ -42863,7 +42863,7 @@
 	(footprint "MIRA:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "5ffc6660-f1ae-4c19-9409-ebe7d3abab3b")
-		(at -13.462501 125.275 180)
+		(at 36.045 -3.91 180)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R813"
@@ -44091,7 +44091,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "621f1038-59c5-41fc-b5fa-2787b70abc1f")
-		(at 67.3375 74)
+		(at 6.4275 72.54)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1712"
@@ -44764,7 +44764,7 @@
 	(footprint "MIRA:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "644175d0-d3e0-4c3e-b72a-8c20a9dc247c")
-		(at 54.660336 86.314805)
+		(at -6.249664 84.854805)
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C910"
@@ -55516,7 +55516,7 @@
 	(footprint "MIRA:TSSOP-16_4.4x5mm_P0.65mm"
 		(layer "F.Cu")
 		(uuid "7d6f43a5-dc29-4b2e-b30c-0f9ca6fae74d")
-		(at 61.7375 100.9)
+		(at 0.8275 99.44)
 		(descr "TSSOP, 16 Pin (https://www.jedec.org/document_search?search_api_views_fulltext=MO-153)")
 		(tags "TSSOP SO JEDEC-MO-153-AB Texas_PW0016A Microchip-ST Toshiba-TSSOP16-P-0044-0.65A NXP-SOT403-1 Infineon-P-TSSOP-16-800")
 		(property "Reference" "U905"
@@ -57459,7 +57459,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "81600335-f943-45f4-b1c8-d6c83639f426")
-		(at 17.725 102.375)
+		(at 47.8725 -16.73)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1520"
@@ -61047,7 +61047,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "893a1d2c-37e3-41e1-960d-6415b36d03b7")
-		(at 17.725 101.175)
+		(at 47.8725 -17.93)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1519"
@@ -61385,7 +61385,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "8a73658f-dee9-4ab8-985b-08e6b3a9dee7")
-		(at -19.923242 84.966161)
+		(at 29.584259 -44.218839)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1624"
@@ -63142,7 +63142,7 @@
 	(footprint "MIRA:SOT-23-5"
 		(layer "F.Cu")
 		(uuid "8c6d8fc0-6692-4572-9a39-3009d9e0c003")
-		(at 57.7375 59.7)
+		(at -3.1725 58.24)
 		(descr "SOT, 5 Pin (JEDEC MO-178 Var AA https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U1703"
@@ -64127,7 +64127,7 @@
 	(footprint "MIRA:TSSOP-16_4.4x5mm_P0.65mm"
 		(layer "F.Cu")
 		(uuid "8edb096a-36a6-4867-8f47-6a3baf5ffe8a")
-		(at 61.7375 76.9)
+		(at 0.8275 75.44)
 		(descr "TSSOP, 16 Pin (https://www.jedec.org/document_search?search_api_views_fulltext=MO-153)")
 		(tags "TSSOP SO JEDEC-MO-153-AB Texas_PW0016A Microchip-ST Toshiba-TSSOP16-P-0044-0.65A NXP-SOT403-1 Infineon-P-TSSOP-16-800")
 		(property "Reference" "U1705"
@@ -68761,7 +68761,7 @@
 	(footprint "MIRA:WQFN-16-1EP_3x3mm_P0.5mm_EP0.8x0.8mm"
 		(layer "F.Cu")
 		(uuid "946a49d5-fad9-4082-888d-f86c6f6276c9")
-		(at 57.7375 92.35)
+		(at -3.1725 90.89)
 		(descr "WQFN-16 3x3 mm, 0.5 mm pitch (TI RTE0016C), exposed-pad land reduced to 0.8x0.8 mm (package pad 1.68x1.68) to leave room for one track around it; EP = VSS")
 		(tags "WQFN NoLead Texas_RTE0016C")
 		(property "Reference" "U904"
@@ -69330,7 +69330,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "949a5873-47c1-478f-ad6d-ec147675ab97")
-		(at -16.7625 86.275)
+		(at 32.745001 -42.91)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1605"
@@ -74387,7 +74387,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "a0df7b05-eb9f-4e90-925e-843a601ddbd9")
-		(at 57.7375 62.25)
+		(at -3.1725 60.79)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1708"
@@ -76418,7 +76418,7 @@
 	(footprint "MIRA:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "a1d3af3d-270e-43d3-a8f5-cb12a5be7112")
-		(at -16.079006 89.65)
+		(at 33.428495 -39.535)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1619"
@@ -76800,7 +76800,7 @@
 	(footprint "MIRA:WQFN-16-1EP_3x3mm_P0.5mm_EP0.8x0.8mm"
 		(layer "F.Cu")
 		(uuid "a28184a4-8775-4268-a884-5f3120be9e73")
-		(at -23.0625 91.325)
+		(at 26.445001 -37.86)
 		(descr "WQFN-16 3x3 mm, 0.5 mm pitch (TI RTE0016C), exposed-pad land reduced to 0.8x0.8 mm (package pad 1.68x1.68) to leave room for one track around it; EP = VSS")
 		(tags "WQFN NoLead Texas_RTE0016C")
 		(property "Reference" "U1604"
@@ -79205,7 +79205,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "a65f4c1d-36eb-4deb-a8ff-2657bc75f6d6")
-		(at 60.876758 61.991161)
+		(at -0.033242 60.531161)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1724"
@@ -79537,7 +79537,7 @@
 	(footprint "MIRA:WQFN-16-1EP_3x3mm_P0.5mm_EP0.8x0.8mm"
 		(layer "F.Cu")
 		(uuid "a7682b00-ce88-4483-ad77-aef5138260f7")
-		(at 57.7375 68.35)
+		(at -3.1725 66.89)
 		(descr "WQFN-16 3x3 mm, 0.5 mm pitch (TI RTE0016C), exposed-pad land reduced to 0.8x0.8 mm (package pad 1.68x1.68) to leave room for one track around it; EP = VSS")
 		(tags "WQFN NoLead Texas_RTE0016C")
 		(property "Reference" "U1704"
@@ -83055,7 +83055,7 @@
 	(footprint "MIRA:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "b0eb1cac-7eb4-4737-ab76-b339689f44ce")
-		(at 67.25112 64.425)
+		(at 6.34112 62.965)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1711"
@@ -89018,7 +89018,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "bcd9e214-5c8e-43f0-9463-868e0222bed8")
-		(at -16.7625 94.575)
+		(at 32.745001 -34.61)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1606"
@@ -90742,7 +90742,7 @@
 	(footprint "MIRA:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "bec906d5-5e43-4a43-9183-bac05985b285")
-		(at 64.0375 68.3)
+		(at 3.1275 66.84)
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1707"
@@ -91353,7 +91353,7 @@
 	(footprint "MIRA:TSSOP-16_4.4x5mm_P0.65mm"
 		(layer "F.Cu")
 		(uuid "bf7a4cf5-45db-4c3d-93e1-b6388b18b647")
-		(at -19.0625 99.875)
+		(at 30.445001 -29.31)
 		(descr "TSSOP, 16 Pin (https://www.jedec.org/document_search?search_api_views_fulltext=MO-153)")
 		(tags "TSSOP SO JEDEC-MO-153-AB Texas_PW0016A Microchip-ST Toshiba-TSSOP16-P-0044-0.65A NXP-SOT403-1 Infineon-P-TSSOP-16-800")
 		(property "Reference" "U1605"
@@ -92463,7 +92463,7 @@
 	(footprint "MIRA:SOT-23-5"
 		(layer "F.Cu")
 		(uuid "c0353d82-885b-40f0-b261-3da871121553")
-		(at 14.125 113.775)
+		(at 44.2725 -5.33)
 		(descr "SOT, 5 Pin (JEDEC MO-178 Var AA https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U1607"
@@ -93111,7 +93111,7 @@
 	(footprint "MIRA:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "c0f6c081-398e-4826-942d-a61c2aee9445")
-		(at 67.3375 102.3 180)
+		(at 6.4275 100.84 180)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R913"
@@ -93280,7 +93280,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "c139c60b-73cf-4590-b319-5366a36bbfae")
-		(at 67.3375 98)
+		(at 6.4275 96.54)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R912"
@@ -93616,7 +93616,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "c1e21baf-72cd-40fb-ac5e-fb2c491737ab")
-		(at 17.725 114.375)
+		(at 47.8725 -4.73)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1620"
@@ -95439,7 +95439,7 @@
 	(footprint "MIRA:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "ca7145f2-19d6-46d1-b9ad-39fa6a76d463")
-		(at 67.25112 88.425)
+		(at 6.34112 86.965)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R911"
@@ -97887,7 +97887,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "ce9313b8-5452-4efa-a15c-12298805accb")
-		(at 64.0375 64.6)
+		(at 3.1275 63.14)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1709"
@@ -103848,7 +103848,7 @@
 	(footprint "MIRA:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "d81553bf-820e-4c72-8e71-57963c56a5c5")
-		(at -13.54888 87.4)
+		(at 35.958621 -41.785)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1611"
@@ -108358,7 +108358,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "e689826a-c643-4e8d-b6ae-152a788f5578")
-		(at 64.0375 70.05)
+		(at 3.1275 68.59)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1710"
@@ -108526,7 +108526,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "e6cb524c-6f38-4c90-8d8b-6480dd53894f")
-		(at 60.876758 85.991161)
+		(at -0.033242 84.531161)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C924"
@@ -109195,7 +109195,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "e9242a37-fd71-4152-ad5f-2ab1646b6ba9")
-		(at 64.0375 71.6)
+		(at 3.1275 70.14)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1706"
@@ -112200,7 +112200,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "f0899938-5add-4016-8238-0c9206037dac")
-		(at 17.725 113.175)
+		(at 47.8725 -5.93)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1619"
@@ -113175,7 +113175,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "f1689e29-6c2d-4e41-b210-154eb8332357")
-		(at 57.7375 86.25)
+		(at -3.1725 84.79)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R908"
@@ -115519,7 +115519,7 @@
 	(footprint "MIRA:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "f7644a5b-ded8-4f51-951c-707bd96b3d1d")
-		(at 67.3375 78.3 180)
+		(at 6.4275 76.84 180)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1713"
@@ -126957,7 +126957,7 @@
 	(footprint "MIRA:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "fe74ef93-d7c4-4b2e-9a77-1908459395d9")
-		(at 54.660336 62.314805)
+		(at -6.249664 60.854805)
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1710"
@@ -132590,7 +132590,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "0ac5f0c0-da37-4f74-8c26-499225bc08b9")
-		(at 50.79 76.32 90)
+		(at 50.81 77 90)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R809"
@@ -132764,7 +132764,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "0ae250ab-b9e1-4650-9fd3-c405f5845c5e")
-		(at 55.7375 99.4)
+		(at -5.1725 97.94)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R915"
@@ -132938,7 +132938,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "0b0a9d60-0e00-4b1e-b0c8-7afd05398335")
-		(at -21.8625 99.875)
+		(at 27.645001 -29.31)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1608"
@@ -133800,7 +133800,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "0d505ddf-1ac0-4d5f-a6b6-5fa5892e0495")
-		(at 62.1375 97.3 180)
+		(at 1.2275 95.84 180)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C904"
@@ -134945,7 +134945,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "0f6cd262-7d41-47a9-874a-3571d2a2edfb")
-		(at 55.7375 73.9)
+		(at -5.1725 72.44)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1714"
@@ -137038,7 +137038,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "11f43fb9-4ccb-4a68-848d-7cec6e3e65b1")
-		(at 17.725 96.375)
+		(at 47.8725 -22.73)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C720"
@@ -138858,7 +138858,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "13fa1c02-5644-4ee0-84b3-2aff16b8f41d")
-		(at 39.1 81.09 90)
+		(at 40.62 83.65 -90)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R817"
@@ -138927,16 +138927,6 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -0.153641 -0.38)
-			(end 0.153641 -0.38)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "b8b0186c-9045-49e3-9ee7-2c1b081a8022")
-		)
-		(fp_line
 			(start -0.153641 0.38)
 			(end 0.153641 0.38)
 			(stroke
@@ -138945,6 +138935,16 @@
 			)
 			(layer "B.SilkS")
 			(uuid "c86a6981-ec07-4b8a-a3c4-3b12e0010d8a")
+		)
+		(fp_line
+			(start -0.153641 -0.38)
+			(end 0.153641 -0.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "b8b0186c-9045-49e3-9ee7-2c1b081a8022")
 		)
 		(fp_rect
 			(start -0.93 0.47)
@@ -138958,16 +138958,6 @@
 			(uuid "8c3c654d-ae16-45c2-a502-5cefc1950022")
 		)
 		(fp_line
-			(start 0.24 0.27)
-			(end 0.24 -0.27)
-			(stroke
-				(width 0.05)
-				(type default)
-			)
-			(layer "B.Fab")
-			(uuid "ba63c4bd-6ed3-4ce3-92a9-a17ad3f0b8ac")
-		)
-		(fp_line
 			(start -0.24 0.27)
 			(end -0.24 -0.27)
 			(stroke
@@ -138976,6 +138966,16 @@
 			)
 			(layer "B.Fab")
 			(uuid "c905a33d-aad7-4aed-99d3-35447798d70c")
+		)
+		(fp_line
+			(start 0.24 0.27)
+			(end 0.24 -0.27)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "B.Fab")
+			(uuid "ba63c4bd-6ed3-4ce3-92a9-a17ad3f0b8ac")
 		)
 		(fp_rect
 			(start -0.525 0.27)
@@ -139001,7 +139001,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.51 0 90)
+			(at -0.51 0 270)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -139009,7 +139009,7 @@
 			(uuid "9c03371d-401a-438f-9f67-e1acc759410c")
 		)
 		(pad "2" smd roundrect
-			(at 0.51 0 90)
+			(at 0.51 0 270)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -139207,7 +139207,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "1494b128-0989-4633-97cd-14bc00a86495")
-		(at 62.1375 95.9 180)
+		(at 1.2275 94.44 180)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R905"
@@ -140009,7 +140009,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "16ad481c-c029-4772-866e-93abcd94a1f8")
-		(at 63.187499 92.5)
+		(at 2.277499 91.04)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R903"
@@ -144553,7 +144553,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "1d195965-6c7b-4a02-8ce6-dd72a49e561b")
-		(at 47.5 86.79 90)
+		(at 44.14 79.41 -90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C817"
@@ -144622,16 +144622,6 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -0.153641 -0.38)
-			(end 0.153641 -0.38)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "593b15a9-fe1b-4fa1-8a0b-ec9e5f279ec6")
-		)
-		(fp_line
 			(start -0.153641 0.38)
 			(end 0.153641 0.38)
 			(stroke
@@ -144640,6 +144630,16 @@
 			)
 			(layer "B.SilkS")
 			(uuid "d1ab0a85-f350-4d19-87b1-8f5cf69058f8")
+		)
+		(fp_line
+			(start -0.153641 -0.38)
+			(end 0.153641 -0.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "593b15a9-fe1b-4fa1-8a0b-ec9e5f279ec6")
 		)
 		(fp_rect
 			(start -0.93 -0.47)
@@ -144653,16 +144653,6 @@
 			(uuid "07a59271-c256-453f-9e66-593d9be1d3fd")
 		)
 		(fp_line
-			(start 0.2 0.25)
-			(end 0.2 -0.25)
-			(stroke
-				(width 0.05)
-				(type default)
-			)
-			(layer "B.Fab")
-			(uuid "89104fd6-eaf9-4b04-939d-4acd5a5b51a7")
-		)
-		(fp_line
 			(start -0.2 0.25)
 			(end -0.2 -0.25)
 			(stroke
@@ -144671,6 +144661,16 @@
 			)
 			(layer "B.Fab")
 			(uuid "24feff41-124f-4462-94ab-03f31c7673f9")
+		)
+		(fp_line
+			(start 0.2 0.25)
+			(end 0.2 -0.25)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "B.Fab")
+			(uuid "89104fd6-eaf9-4b04-939d-4acd5a5b51a7")
 		)
 		(fp_poly
 			(pts
@@ -144697,7 +144697,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.51 0 90)
+			(at -0.51 0 270)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -144705,7 +144705,7 @@
 			(uuid "e5b7aedc-120f-47fd-8740-3625fd69faf5")
 		)
 		(pad "2" smd roundrect
-			(at 0.51 0 90)
+			(at 0.51 0 270)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -145949,7 +145949,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "1ed92b4a-e679-477c-98ed-a7760e34f474")
-		(at 58.9375 97.9)
+		(at -1.9725 96.44)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R916"
@@ -149401,7 +149401,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "2303d3a9-772f-48d5-8da6-6157806f2b16")
-		(at 46.74 76.33 90)
+		(at 46.4 77.01 90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C806"
@@ -149745,7 +149745,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "234db958-8810-434f-a61b-23e6f485fa26")
-		(at 62.1375 71.9 180)
+		(at 1.2275 70.44 180)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1705"
@@ -149919,7 +149919,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "236f7fc6-26fc-4c83-acd6-49fe8b62b468")
-		(at 58.9375 75.4)
+		(at -1.9725 73.94)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1717"
@@ -155008,7 +155008,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "2a6705a1-3052-479f-8b84-542e17d58f9b")
-		(at 47.5 88.8 -90)
+		(at 39.1 79.4625 -90)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R815"
@@ -157874,7 +157874,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "2f02dae5-2cb5-4650-bfd0-bf694ad0ad18")
-		(at 66.6375 92.5)
+		(at 5.7275 91.04)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R901"
@@ -158048,7 +158048,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "2f0c80c9-fe10-441e-85a5-898dfa10fce0")
-		(at -25.5625 103.375)
+		(at 23.945001 -25.81)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1618"
@@ -161173,7 +161173,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "3522d755-b0bc-4cf0-9f21-796ca9e24568")
-		(at 62.1375 74.7 180)
+		(at 1.2275 73.24 180)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1707"
@@ -162121,7 +162121,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "36a4d10f-5f06-4496-83c0-7f5045b23ec5")
-		(at 40.6 83.91 90)
+		(at 44.16 81.4275 -90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C818"
@@ -162190,16 +162190,6 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -0.153641 -0.38)
-			(end 0.153641 -0.38)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "b0723feb-ed49-41ef-86d4-f75e330ea4a4")
-		)
-		(fp_line
 			(start -0.153641 0.38)
 			(end 0.153641 0.38)
 			(stroke
@@ -162208,6 +162198,16 @@
 			)
 			(layer "B.SilkS")
 			(uuid "9d470e9a-f461-4a82-852d-e15e99fe8993")
+		)
+		(fp_line
+			(start -0.153641 -0.38)
+			(end 0.153641 -0.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "b0723feb-ed49-41ef-86d4-f75e330ea4a4")
 		)
 		(fp_rect
 			(start -0.93 -0.47)
@@ -162221,16 +162221,6 @@
 			(uuid "5e58a5c0-8592-46af-99e1-dc6a7745502d")
 		)
 		(fp_line
-			(start 0.2 0.25)
-			(end 0.2 -0.25)
-			(stroke
-				(width 0.05)
-				(type default)
-			)
-			(layer "B.Fab")
-			(uuid "725b0a07-1cd8-47f3-8ce2-9d9a917db2d8")
-		)
-		(fp_line
 			(start -0.2 0.25)
 			(end -0.2 -0.25)
 			(stroke
@@ -162239,6 +162229,16 @@
 			)
 			(layer "B.Fab")
 			(uuid "0c4bbf2e-299a-41c8-996b-0de7227a3144")
+		)
+		(fp_line
+			(start 0.2 0.25)
+			(end 0.2 -0.25)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "B.Fab")
+			(uuid "725b0a07-1cd8-47f3-8ce2-9d9a917db2d8")
 		)
 		(fp_poly
 			(pts
@@ -162265,7 +162265,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.51 0 90)
+			(at -0.51 0 270)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -162273,7 +162273,7 @@
 			(uuid "e0b61fb2-07d1-4a1e-a179-8cd9bb52cdc4")
 		)
 		(pad "2" smd roundrect
-			(at 0.51 0 90)
+			(at 0.51 0 270)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -163170,7 +163170,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "3991717a-b4b2-4b98-9dac-46fac7cdf197")
-		(at 61.037499 93.9)
+		(at 0.127499 92.44)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C903"
@@ -163542,7 +163542,7 @@
 	(footprint "MIRA:TSSOP-28_4.4x9.7mm_P0.65mm"
 		(layer "B.Cu")
 		(uuid "3a731f1c-efe0-4c0d-9404-786edfe11c3a")
-		(at 62.0375 86.899999 -90)
+		(at 62 63 -90)
 		(descr "TSSOP, 28 Pin (JEDEC MO-153 Var AE https://www.jedec.org/document_search?search_api_views_fulltext=MO-153)")
 		(tags "TSSOP SO")
 		(property "Reference" "U901"
@@ -164441,7 +164441,7 @@
 	(footprint "MIRA:SOT-23-5"
 		(layer "B.Cu")
 		(uuid "3a965c9f-8a87-4c38-902b-56850b978557")
-		(at 66.5375 98.7 180)
+		(at 5.6275 97.24 180)
 		(descr "SOT, 5 Pin (JEDEC MO-178 Var AA https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U902"
@@ -164985,7 +164985,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "3accce48-6ed5-4f8b-9695-7735718f3801")
-		(at -25.0625 99.875)
+		(at 24.445001 -29.31)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1618"
@@ -165334,7 +165334,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "3b23773b-cd29-43a5-bc4f-ced1b0ed213c")
-		(at 48.75 76.33 90)
+		(at 48.57 76.99 90)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R808"
@@ -166671,7 +166671,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "3c4f103c-09ed-43f6-ab62-f69e396d5e14")
-		(at 69.0375 92.5)
+		(at 8.1275 91.04)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C902"
@@ -170697,11 +170697,11 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "42195528-b268-4c93-8978-8287bb17b3ab")
-		(at 39.1 83.11 90)
+		(at 42.17 84.1 180)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R816"
-			(at 0 1.17 90)
+			(at 0 1.17 0)
 			(layer "B.SilkS")
 			(uuid "10e17565-0ac8-4164-a4e4-0dda999d0860")
 			(effects
@@ -170713,7 +170713,7 @@
 			)
 		)
 		(property "Value" "10k 0.1%"
-			(at 0 -1.17 90)
+			(at 0 -1.17 0)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "4ce18eef-16c9-47b2-87ee-1e85d736de4f")
@@ -170726,7 +170726,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "3ed692a1-60be-4fb1-ab6a-bfcfa7c1df3b")
@@ -170738,7 +170738,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "583e4daf-f271-4008-b9f1-0c583acaec7a")
@@ -170750,7 +170750,7 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
 			(uuid "ea012c12-14bd-48af-97d6-a5a681e51f82")
@@ -170766,16 +170766,6 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -0.153641 -0.38)
-			(end 0.153641 -0.38)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "11e0354d-b5f7-48ec-957e-e2c6e976c2f0")
-		)
-		(fp_line
 			(start -0.153641 0.38)
 			(end 0.153641 0.38)
 			(stroke
@@ -170784,6 +170774,16 @@
 			)
 			(layer "B.SilkS")
 			(uuid "4441d9bc-8dae-4e25-a10e-25e555199d0e")
+		)
+		(fp_line
+			(start -0.153641 -0.38)
+			(end 0.153641 -0.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "11e0354d-b5f7-48ec-957e-e2c6e976c2f0")
 		)
 		(fp_rect
 			(start -0.93 0.47)
@@ -170828,7 +170828,7 @@
 			(uuid "d69346eb-7626-4407-8288-bfa32e95835b")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "B.Fab")
 			(uuid "9c840f03-38ae-430b-b723-27ef06378933")
 			(effects
@@ -170840,7 +170840,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.51 0 90)
+			(at -0.51 0 180)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -170848,7 +170848,7 @@
 			(uuid "b2d7531f-e4d5-4be7-9873-453de1374433")
 		)
 		(pad "2" smd roundrect
-			(at 0.51 0 90)
+			(at 0.51 0 180)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -179651,7 +179651,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "50fdd99f-8f7b-4500-8698-9effdfbc89bc")
-		(at -25.0625 96.875)
+		(at 24.445001 -32.31)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1614"
@@ -180907,7 +180907,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "52f0dbc5-633a-4f3e-9471-5406d6410f35")
-		(at 60.037499 68.5 180)
+		(at -0.872501 67.04 180)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1702"
@@ -181775,7 +181775,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "556252e1-7505-4c0f-a465-336fb4927d45")
-		(at 67.3375 94.2)
+		(at 6.4275 92.74)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R906"
@@ -184815,7 +184815,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "59155357-07ad-4ef8-b368-a3b5d95e7d1f")
-		(at 62.1375 73.3 180)
+		(at 1.2275 71.84 180)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1704"
@@ -187284,7 +187284,7 @@
 	(footprint "MIRA:SOT-23-5"
 		(layer "B.Cu")
 		(uuid "5ca422ab-f5ab-4ffe-a93e-5f6d21d27346")
-		(at 14.125 95.775)
+		(at 44.2725 -23.33)
 		(descr "SOT, 5 Pin (JEDEC MO-178 Var AA https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U707"
@@ -187948,7 +187948,7 @@
 	(footprint "MIRA:C_0603_1608Metric"
 		(layer "B.Cu")
 		(uuid "5d4c5e95-ab36-4e54-978e-1d6f3f9606ed")
-		(at 57.5375 103 90)
+		(at -3.3725 101.54 90)
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C912"
@@ -188833,7 +188833,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "5e5a3277-38e7-4526-a97c-bd0f0b14b909")
-		(at -12.3625 101.975)
+		(at 37.145001 -27.21)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1617"
@@ -189357,7 +189357,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "5f174b47-44ca-4709-8b15-6888abd9d263")
-		(at 67.3375 70.2)
+		(at 6.4275 68.74)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1706"
@@ -193528,7 +193528,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "673e0a2e-3fbb-4598-a5e9-edbcb527058a")
-		(at 55.7375 75.4)
+		(at -5.1725 73.94)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1715"
@@ -197491,7 +197491,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "6b5aabda-fe70-4656-9d92-1d57f92ed243")
-		(at 55.7375 100.9)
+		(at -5.1725 99.44)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R918"
@@ -198027,7 +198027,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "6c0792e8-9a27-4f44-a12e-2fdebdd4bb4a")
-		(at 61.8375 103)
+		(at 0.9275 101.54)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C914"
@@ -200443,7 +200443,7 @@
 	(footprint "MIRA:C_0603_1608Metric"
 		(layer "B.Cu")
 		(uuid "6f2aa3b2-58c6-4737-a3eb-9398ac2048f5")
-		(at 57.5375 79 90)
+		(at -3.3725 77.54 90)
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1712"
@@ -202368,7 +202368,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "72401846-53d2-4656-937d-0488d8174cef")
-		(at 63.7375 94.2)
+		(at 2.8275 92.74)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R904"
@@ -203509,7 +203509,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "733c1f2f-0c51-49c0-803b-e027f131785c")
-		(at 66.2375 103)
+		(at 5.3275 101.54)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C916"
@@ -207555,7 +207555,7 @@
 	(footprint "MIRA:SOT-23-5"
 		(layer "B.Cu")
 		(uuid "7833b5e3-6b1d-4a32-82c8-bb64cdb14ca3")
-		(at 66.5375 74.7 180)
+		(at 5.6275 73.24 180)
 		(descr "SOT, 5 Pin (JEDEC MO-178 Var AA https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U1702"
@@ -208548,7 +208548,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "78718eb0-3345-4992-84c6-e037f5508c8a")
-		(at 66.6375 68.5)
+		(at 5.7275 67.04)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1701"
@@ -208722,7 +208722,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "78ba9efd-2175-4e18-ab50-8acf228ee537")
-		(at 55.7375 97.9)
+		(at -5.1725 96.44)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R914"
@@ -209587,7 +209587,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "79cde50c-1034-4ebe-a821-266acee38b6a")
-		(at 64.0375 79)
+		(at 3.1275 77.54)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1715"
@@ -213879,7 +213879,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "83408e69-d5de-4138-848c-bbccebccaadb")
-		(at 69.0375 67.1)
+		(at 8.1275 65.64)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1701"
@@ -214747,7 +214747,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "84b6602b-4594-4f61-9336-b04871475974")
-		(at 69.0375 91.1)
+		(at 8.1275 89.64)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C901"
@@ -216140,7 +216140,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "879644c2-5df6-4195-9296-a99c24cd3f5a")
-		(at 60.037499 92.5 180)
+		(at -0.872501 91.04 180)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R902"
@@ -218678,7 +218678,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "8ce084ac-641d-46e6-993a-7c9c5a808e72")
-		(at 61.037499 69.9)
+		(at 0.127499 68.44)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1703"
@@ -221595,7 +221595,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "93ec5a33-014a-4b56-b274-99591e8affc0")
-		(at 62.1375 98.7 180)
+		(at 1.2275 97.24 180)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R907"
@@ -222461,7 +222461,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "9529d49b-4139-4cd0-892c-ee2ce6dd7641")
-		(at 42.7 83.9 -90)
+		(at 39.11 83.66 -90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C808"
@@ -223313,7 +223313,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "95a001a0-2b5e-4f7f-a54d-3c4504ac9f87")
-		(at -18.962501 101.975)
+		(at 30.545 -27.21)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1614"
@@ -227526,7 +227526,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "9b340fb2-97b9-42fb-afcb-557856b5d65d")
-		(at 68.437499 103)
+		(at 7.527499 101.54)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C917"
@@ -230579,7 +230579,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "9ee86810-61bb-470f-bb13-a4910cafccc8")
-		(at 59.6375 103)
+		(at -1.2725 101.54)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C913"
@@ -230754,7 +230754,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "9ef7444e-9844-480d-9f5a-4366b4ef6222")
-		(at 66.2375 80.4)
+		(at 5.3275 78.94)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1723"
@@ -232523,7 +232523,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "a03f34ae-d66f-453c-b6a3-02a57f52d825")
-		(at 44 77.4 -90)
+		(at 44.1 77 -90)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R814"
@@ -234196,7 +234196,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "a2d1f11f-68c8-46e8-b34e-b2d1f1eccc4a")
-		(at 63.187499 68.5)
+		(at 2.277499 67.04)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1703"
@@ -235163,7 +235163,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "a54928f5-7740-479c-b705-8b7be06aefd7")
-		(at 47.5 90.79 -90)
+		(at 39.1 81.4625 -90)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R818"
@@ -236956,7 +236956,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "a6a29ddd-1195-4c62-a355-ab672eb346f1")
-		(at 55.2375 104.4)
+		(at -5.6725 102.94)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C918"
@@ -237300,7 +237300,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "a743565b-bbf4-4a69-8183-b26e3c071009")
-		(at 49.78 76.32 90)
+		(at 49.8 77 90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C805"
@@ -238787,7 +238787,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "a946ef89-f030-4772-9dd2-f23fbf4877c3")
-		(at 64.0375 80.4)
+		(at 3.1275 78.94)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1722"
@@ -241931,7 +241931,7 @@
 	(footprint "MIRA:SOT-23-5"
 		(layer "B.Cu")
 		(uuid "ae2822f2-28be-4c54-a321-0a61bec6f943")
-		(at 41.63 80.8375 -90)
+		(at 41.65 80.5625 90)
 		(descr "SOT, 5 Pin (JEDEC MO-178 Var AA https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U807"
@@ -242039,54 +242039,14 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -0.91 1.56)
-			(end 0.91 1.56)
+			(start 0.91 -1.56)
+			(end -0.91 -1.56)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "B.SilkS")
-			(uuid "13bd7b98-06b8-42a8-913a-695a8d2c320f")
-		)
-		(fp_line
-			(start 0.91 1.56)
-			(end 0.91 1.51)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "cd394f5a-c3e7-405b-a5fd-b56799921dfc")
-		)
-		(fp_line
-			(start -0.91 1.51)
-			(end -0.91 1.56)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "566a2871-f107-483e-b9a3-1cc313473e79")
-		)
-		(fp_line
-			(start 0.91 0.39)
-			(end 0.91 -0.39)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "aa0c58c6-b731-4e69-97fe-902fab5d2664")
-		)
-		(fp_line
-			(start 0.91 -1.51)
-			(end 0.91 -1.56)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "a2123fd5-d57f-4aa9-b6f9-cfdad3002f5b")
+			(uuid "bf9e692b-035c-48ed-ba71-c6f86e33792f")
 		)
 		(fp_line
 			(start -0.91 -1.56)
@@ -242099,14 +242059,54 @@
 			(uuid "abb6d046-d989-4fcf-a5f4-b49bfd57effb")
 		)
 		(fp_line
-			(start 0.91 -1.56)
-			(end -0.91 -1.56)
+			(start 0.91 -1.51)
+			(end 0.91 -1.56)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "B.SilkS")
-			(uuid "bf9e692b-035c-48ed-ba71-c6f86e33792f")
+			(uuid "a2123fd5-d57f-4aa9-b6f9-cfdad3002f5b")
+		)
+		(fp_line
+			(start 0.91 0.39)
+			(end 0.91 -0.39)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "aa0c58c6-b731-4e69-97fe-902fab5d2664")
+		)
+		(fp_line
+			(start -0.91 1.51)
+			(end -0.91 1.56)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "566a2871-f107-483e-b9a3-1cc313473e79")
+		)
+		(fp_line
+			(start 0.91 1.56)
+			(end 0.91 1.51)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "cd394f5a-c3e7-405b-a5fd-b56799921dfc")
+		)
+		(fp_line
+			(start -0.91 1.56)
+			(end 0.91 1.56)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "13bd7b98-06b8-42a8-913a-695a8d2c320f")
 		)
 		(fp_poly
 			(pts
@@ -242121,144 +242121,14 @@
 			(uuid "c846aeb5-1c26-4ec9-9cd9-a8ab40658467")
 		)
 		(fp_line
-			(start -1.05 1.7)
-			(end 1.05 1.7)
+			(start 1.05 -1.7)
+			(end -1.05 -1.7)
 			(stroke
 				(width 0.05)
 				(type solid)
 			)
 			(layer "B.CrtYd")
-			(uuid "7d252d9b-3e27-42dd-bae1-67cc8fff564a")
-		)
-		(fp_line
-			(start 1.05 1.7)
-			(end 1.05 1.5)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "f21e0fdc-f577-4a6d-8b96-687851d42c6e")
-		)
-		(fp_line
-			(start -2.05 1.5)
-			(end -1.05 1.5)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "7fabb13c-9395-4842-914c-5bada24bfaae")
-		)
-		(fp_line
-			(start -1.05 1.5)
-			(end -1.05 1.7)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "739cef92-b04d-4c7b-a594-108793dd10c1")
-		)
-		(fp_line
-			(start 1.05 1.5)
-			(end 2.05 1.5)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "b7e4ab27-3dbe-4087-976f-776974bf66d7")
-		)
-		(fp_line
-			(start 2.05 1.5)
-			(end 2.05 0.39)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "2cecdcdd-53c9-4401-b906-53439c0317a1")
-		)
-		(fp_line
-			(start 1.05 0.39)
-			(end 1.05 -0.39)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "4558a07f-cfe0-4447-ae36-4f79b98c8e50")
-		)
-		(fp_line
-			(start 2.05 0.39)
-			(end 1.05 0.39)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "607afa4d-5bdb-4391-a950-d5d8b904f19b")
-		)
-		(fp_line
-			(start 1.05 -0.39)
-			(end 2.05 -0.39)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "307b1593-ca97-4304-a347-c3ab47f5d626")
-		)
-		(fp_line
-			(start 2.05 -0.39)
-			(end 2.05 -1.5)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "630ac470-609a-4462-bee4-4be6a2df7f15")
-		)
-		(fp_line
-			(start -2.05 -1.5)
-			(end -2.05 1.5)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "33868b86-bdc7-4315-8174-064997634942")
-		)
-		(fp_line
-			(start -1.05 -1.5)
-			(end -2.05 -1.5)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "88178c28-3d4a-4b37-a16a-693c3b5cec34")
-		)
-		(fp_line
-			(start 1.05 -1.5)
-			(end 1.05 -1.7)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "6011a093-e47f-47d4-9753-5058c29f04ca")
-		)
-		(fp_line
-			(start 2.05 -1.5)
-			(end 1.05 -1.5)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "d3538c50-d862-477f-b672-ebfff4aaaf99")
+			(uuid "8716b729-a2aa-4b5f-9cd1-fcdd89a018e8")
 		)
 		(fp_line
 			(start -1.05 -1.7)
@@ -242271,18 +242141,148 @@
 			(uuid "0f21d994-7ee6-4444-a6e8-39fd99edbb4d")
 		)
 		(fp_line
-			(start 1.05 -1.7)
-			(end -1.05 -1.7)
+			(start 2.05 -1.5)
+			(end 1.05 -1.5)
 			(stroke
 				(width 0.05)
 				(type solid)
 			)
 			(layer "B.CrtYd")
-			(uuid "8716b729-a2aa-4b5f-9cd1-fcdd89a018e8")
+			(uuid "d3538c50-d862-477f-b672-ebfff4aaaf99")
+		)
+		(fp_line
+			(start 1.05 -1.5)
+			(end 1.05 -1.7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "6011a093-e47f-47d4-9753-5058c29f04ca")
+		)
+		(fp_line
+			(start -1.05 -1.5)
+			(end -2.05 -1.5)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "88178c28-3d4a-4b37-a16a-693c3b5cec34")
+		)
+		(fp_line
+			(start -2.05 -1.5)
+			(end -2.05 1.5)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "33868b86-bdc7-4315-8174-064997634942")
+		)
+		(fp_line
+			(start 2.05 -0.39)
+			(end 2.05 -1.5)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "630ac470-609a-4462-bee4-4be6a2df7f15")
+		)
+		(fp_line
+			(start 1.05 -0.39)
+			(end 2.05 -0.39)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "307b1593-ca97-4304-a347-c3ab47f5d626")
+		)
+		(fp_line
+			(start 2.05 0.39)
+			(end 1.05 0.39)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "607afa4d-5bdb-4391-a950-d5d8b904f19b")
+		)
+		(fp_line
+			(start 1.05 0.39)
+			(end 1.05 -0.39)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "4558a07f-cfe0-4447-ae36-4f79b98c8e50")
+		)
+		(fp_line
+			(start 2.05 1.5)
+			(end 2.05 0.39)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "2cecdcdd-53c9-4401-b906-53439c0317a1")
+		)
+		(fp_line
+			(start 1.05 1.5)
+			(end 2.05 1.5)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "b7e4ab27-3dbe-4087-976f-776974bf66d7")
+		)
+		(fp_line
+			(start -1.05 1.5)
+			(end -1.05 1.7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "739cef92-b04d-4c7b-a594-108793dd10c1")
+		)
+		(fp_line
+			(start -2.05 1.5)
+			(end -1.05 1.5)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "7fabb13c-9395-4842-914c-5bada24bfaae")
+		)
+		(fp_line
+			(start 1.05 1.7)
+			(end 1.05 1.5)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "f21e0fdc-f577-4a6d-8b96-687851d42c6e")
+		)
+		(fp_line
+			(start -1.05 1.7)
+			(end 1.05 1.7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "7d252d9b-3e27-42dd-bae1-67cc8fff564a")
 		)
 		(fp_poly
 			(pts
-				(xy -1.7 1.145) (xy -0.8 1.145) (xy -0.8 0.755) (xy -1.7 0.755)
+				(xy 0.8 -0.755) (xy 1.7 -0.755) (xy 1.7 -1.145) (xy 0.8 -1.145)
 			)
 			(stroke
 				(width 0.05)
@@ -242290,31 +242290,7 @@
 			)
 			(fill no)
 			(layer "B.Fab")
-			(uuid "fe22818c-44ee-4823-9c3b-9156aa3ee3d4")
-		)
-		(fp_poly
-			(pts
-				(xy 0.8 1.145) (xy 1.7 1.145) (xy 1.7 0.755) (xy 0.8 0.755)
-			)
-			(stroke
-				(width 0.05)
-				(type default)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "e0a69b5e-4ab5-45a6-bde2-522a0789f35e")
-		)
-		(fp_poly
-			(pts
-				(xy -1.7 0.195) (xy -0.8 0.195) (xy -0.8 -0.195) (xy -1.7 -0.195)
-			)
-			(stroke
-				(width 0.05)
-				(type default)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "70cc2b87-f61a-4161-8913-00d7602cb1f3")
+			(uuid "678738fc-c87a-4118-906f-2c6b1ae6e9d2")
 		)
 		(fp_poly
 			(pts
@@ -242330,7 +242306,7 @@
 		)
 		(fp_poly
 			(pts
-				(xy 0.8 -0.755) (xy 1.7 -0.755) (xy 1.7 -1.145) (xy 0.8 -1.145)
+				(xy -1.7 0.195) (xy -0.8 0.195) (xy -0.8 -0.195) (xy -1.7 -0.195)
 			)
 			(stroke
 				(width 0.05)
@@ -242338,7 +242314,31 @@
 			)
 			(fill no)
 			(layer "B.Fab")
-			(uuid "678738fc-c87a-4118-906f-2c6b1ae6e9d2")
+			(uuid "70cc2b87-f61a-4161-8913-00d7602cb1f3")
+		)
+		(fp_poly
+			(pts
+				(xy 0.8 1.145) (xy 1.7 1.145) (xy 1.7 0.755) (xy 0.8 0.755)
+			)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "e0a69b5e-4ab5-45a6-bde2-522a0789f35e")
+		)
+		(fp_poly
+			(pts
+				(xy -1.7 1.145) (xy -0.8 1.145) (xy -0.8 0.755) (xy -1.7 0.755)
+			)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "fe22818c-44ee-4823-9c3b-9156aa3ee3d4")
 		)
 		(fp_poly
 			(pts
@@ -242365,7 +242365,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -1.1375 0.95 270)
+			(at -1.1375 0.95 90)
 			(size 1.325 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -242373,7 +242373,7 @@
 			(uuid "18c74252-0519-4f5a-9136-37d55c285bff")
 		)
 		(pad "2" smd roundrect
-			(at -1.1375 0 270)
+			(at -1.1375 0 90)
 			(size 1.325 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -242381,7 +242381,7 @@
 			(uuid "d6ba5572-c1b2-4908-8b6b-29982fbcff3f")
 		)
 		(pad "3" smd roundrect
-			(at -1.1375 -0.95 270)
+			(at -1.1375 -0.95 90)
 			(size 1.325 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -242389,7 +242389,7 @@
 			(uuid "e827f0d0-6544-497e-ae96-cb7636578e20")
 		)
 		(pad "4" smd roundrect
-			(at 1.1375 -0.95 270)
+			(at 1.1375 -0.95 90)
 			(size 1.325 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -242397,7 +242397,7 @@
 			(uuid "696fc33f-762d-4e57-b930-019d1139ffca")
 		)
 		(pad "5" smd roundrect
-			(at 1.1375 0.95 270)
+			(at 1.1375 0.95 90)
 			(size 1.325 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -244220,7 +244220,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "b191b18c-434b-4b38-babe-61f1f84111d1")
-		(at 58.9375 76.9)
+		(at -1.9725 75.44)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1708"
@@ -245431,7 +245431,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "b36e3ebf-012c-449e-8fc4-9e079735643a")
-		(at 66.2375 104.4)
+		(at 5.3275 102.94)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C923"
@@ -246299,7 +246299,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "b50e23e2-885b-48e2-b24d-442d4243a5e3")
-		(at -21.1625 101.975)
+		(at 28.345001 -27.21)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1613"
@@ -248117,7 +248117,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "b9249f2f-ecfc-4114-8e6f-ca8fe5a06576")
-		(at 58.9375 100.9)
+		(at -1.9725 99.44)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C908"
@@ -248635,7 +248635,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "b9a9423c-f35a-40ae-9dd5-22cb6601b913")
-		(at 47.78 76.33 90)
+		(at 47.6 76.99 90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C824"
@@ -251226,7 +251226,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "c1033e7c-22b5-4c59-a7ab-1c2fb58efd25")
-		(at 55.7375 76.9)
+		(at -5.1725 75.44)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1718"
@@ -252269,7 +252269,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "c30ac055-6403-44ca-b91d-404905d0e7ea")
-		(at 55.2375 80.4)
+		(at -5.6725 78.94)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1718"
@@ -254057,11 +254057,11 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "c745fd0b-3082-41e2-9f11-7a7f6b8fde4f")
-		(at 51.2 81.2 90)
+		(at 50.23 80.82 180)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C814"
-			(at 0 1.16 270)
+			(at 0 1.16 0)
 			(layer "B.SilkS")
 			(uuid "4117506a-984c-4e52-a020-8081bab4efe1")
 			(effects
@@ -254073,7 +254073,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 0 -1.16 270)
+			(at 0 -1.16 0)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "4b5f98a4-622b-4650-ae24-80f2216e016d")
@@ -254086,7 +254086,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 270)
+			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "e7e231e3-a5e2-42bc-8fba-4a37c7a9414c")
@@ -254098,7 +254098,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 270)
+			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "6273a41d-c5e7-44a3-8afc-c8aaea11e7fb")
@@ -254110,7 +254110,7 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 270)
+			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
 			(uuid "3f42145c-1dae-4c9a-a74b-83e2f719d47c")
@@ -254126,16 +254126,6 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -0.153641 -0.38)
-			(end 0.153641 -0.38)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "d57a28fb-4b4a-4699-bc8e-e3391197b86c")
-		)
-		(fp_line
 			(start -0.153641 0.38)
 			(end 0.153641 0.38)
 			(stroke
@@ -254144,6 +254134,16 @@
 			)
 			(layer "B.SilkS")
 			(uuid "cda2d620-9cfc-49f6-bcd4-46116f4dd5ef")
+		)
+		(fp_line
+			(start -0.153641 -0.38)
+			(end 0.153641 -0.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "d57a28fb-4b4a-4699-bc8e-e3391197b86c")
 		)
 		(fp_rect
 			(start -0.93 -0.47)
@@ -254189,7 +254189,7 @@
 			(uuid "3be79e6d-de42-447a-a465-37629a67de48")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 270)
+			(at 0 0 0)
 			(layer "B.Fab")
 			(uuid "4eb95578-2710-421a-be03-f402209b65df")
 			(effects
@@ -254201,7 +254201,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.51 0 90)
+			(at -0.51 0 180)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -254209,7 +254209,7 @@
 			(uuid "03105ce9-7a5d-48ec-a96e-d5e5074ed1ea")
 		)
 		(pad "2" smd roundrect
-			(at 0.51 0 90)
+			(at 0.51 0 180)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -257947,7 +257947,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "cab7bc1c-43cb-4497-85ae-963402735acb")
-		(at 68.437499 79)
+		(at 7.527499 77.54)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1717"
@@ -258470,7 +258470,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "cbc3b218-2b3d-4770-b5ba-f44946b76755")
-		(at -16.7625 125.975)
+		(at 32.745001 -3.21)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C815"
@@ -260718,7 +260718,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "cf4c629b-152b-4244-a62b-34f7527d0896")
-		(at -16.7625 101.975)
+		(at 32.745001 -27.21)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1615"
@@ -260893,7 +260893,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "cfb42878-604d-4a92-bff7-8e128c702aaa")
-		(at -14.5625 101.975)
+		(at 34.945001 -27.21)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1616"
@@ -261237,7 +261237,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "cfeed4bb-83af-4c11-adb2-67c227000eec")
-		(at 58.9375 99.4)
+		(at -1.9725 97.94)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R917"
@@ -267875,11 +267875,11 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "da34ccbf-4dd3-4856-9214-d3fe3e13740f")
-		(at 64.0375 104.4)
+		(at 56.1 65.89 -90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C922"
-			(at 0 1.16 180)
+			(at 0 1.16 90)
 			(layer "B.SilkS")
 			(uuid "98ef3308-cb08-4d0b-a4c0-3021ebbfb5da")
 			(effects
@@ -267891,7 +267891,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 0 -1.16 180)
+			(at 0 -1.16 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "93969b3a-b13d-465b-9588-2e05a4658452")
@@ -267904,7 +267904,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 180)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "66a5b3fc-23bf-4673-b181-0052a00c6c5a")
@@ -267916,7 +267916,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 180)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "304e7065-a71a-4025-8dee-6420a0120cc3")
@@ -267928,7 +267928,7 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 180)
+			(at 0 0 90)
 			(layer "B.SilkS")
 			(hide yes)
 			(uuid "8dc9b0b4-1e28-4f32-9ce8-56bf41d29696")
@@ -267944,16 +267944,6 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -0.153641 -0.38)
-			(end 0.153641 -0.38)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "20914dc0-67e8-4b2b-b957-822d41dd2dda")
-		)
-		(fp_line
 			(start -0.153641 0.38)
 			(end 0.153641 0.38)
 			(stroke
@@ -267962,6 +267952,16 @@
 			)
 			(layer "B.SilkS")
 			(uuid "9baf2e58-2dec-4b83-8eee-c7144d32b98b")
+		)
+		(fp_line
+			(start -0.153641 -0.38)
+			(end 0.153641 -0.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "20914dc0-67e8-4b2b-b957-822d41dd2dda")
 		)
 		(fp_rect
 			(start -0.93 -0.47)
@@ -268007,7 +268007,7 @@
 			(uuid "37b9061f-6e10-4813-9780-1a4e63e6bd7c")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(uuid "a2aa1058-5404-4639-9725-aa9c9c91c8f5")
 			(effects
@@ -268019,7 +268019,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.51 0)
+			(at -0.51 0 270)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -268027,7 +268027,7 @@
 			(uuid "4a0e2414-9a2c-4588-a2f5-cefd7c83701a")
 		)
 		(pad "2" smd roundrect
-			(at 0.51 0)
+			(at 0.51 0 270)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -270630,7 +270630,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "dead8432-0898-45c0-b1c9-1b4a0420fa4f")
-		(at 17.725 95.175)
+		(at 47.8725 -23.93)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C719"
@@ -272374,7 +272374,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "e25fe976-0c4d-4c00-aab2-654dc8a431a6")
-		(at -21.8625 96.875)
+		(at 27.645001 -32.31)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1616"
@@ -272722,7 +272722,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "e2adb517-48e0-49ef-9303-5b6f21ff21ce")
-		(at 55.2375 79)
+		(at -5.6725 77.54)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1711"
@@ -273934,7 +273934,7 @@
 	(footprint "MIRA:TSSOP-28_4.4x9.7mm_P0.65mm"
 		(layer "B.Cu")
 		(uuid "e50d586c-238e-418e-bc0c-3c029eab6fc1")
-		(at 62.0375 62.9 -90)
+		(at 1.1275 61.44 -90)
 		(descr "TSSOP, 28 Pin (JEDEC MO-153 Var AE https://www.jedec.org/document_search?search_api_views_fulltext=MO-153)")
 		(tags "TSSOP SO")
 		(property "Reference" "U1701"
@@ -274833,7 +274833,7 @@
 	(footprint "MIRA:WQFN-16-1EP_3x3mm_P0.5mm_EP0.8x0.8mm"
 		(layer "B.Cu")
 		(uuid "e54e2250-9835-4e0f-a9c9-0d9a9fded37b")
-		(at 48.45 81.0575 180)
+		(at 47.05 81.0875 180)
 		(descr "WQFN-16 3x3 mm, 0.5 mm pitch (TI RTE0016C), exposed-pad land reduced to 0.8x0.8 mm (package pad 1.68x1.68) to leave room for one track around it; EP = VSS")
 		(tags "WQFN NoLead Texas_RTE0016C")
 		(property "Reference" "U804"
@@ -275411,7 +275411,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "e5557d8e-67a5-4688-93ab-ab68b1aa88c9")
-		(at 66.2375 79)
+		(at 5.3275 77.54)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1716"
@@ -277187,7 +277187,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "e6d0227a-49f5-48b6-8f2b-584d7b4e5847")
-		(at -25.0625 98.375)
+		(at 24.445001 -30.81)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1615"
@@ -277535,7 +277535,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "e7c5f66e-56f7-4f5d-a22a-f03ea738e02e")
-		(at 61.8375 79)
+		(at 0.9275 77.54)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1714"
@@ -278402,7 +278402,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "ea3f07a1-b110-4b78-b4fd-47af53921c44")
-		(at -21.8625 98.375)
+		(at 27.645001 -30.81)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1617"
@@ -279374,7 +279374,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "ea9c1ea9-788d-442e-80dd-fe3e732ce068")
-		(at 54.76 83.31 -90)
+		(at -6.15 81.85 -90)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R812"
@@ -280093,7 +280093,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "ec93c365-f382-4339-adc7-ff535cc79a21")
-		(at 58.9375 73.9)
+		(at -1.9725 72.44)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1716"
@@ -281312,7 +281312,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "ed7d6044-a031-425e-8acd-db88770b18d3")
-		(at 55.2375 103)
+		(at -5.6725 101.54)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C911"
@@ -282000,7 +282000,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "efc4c623-3a76-4622-ada2-b87507d1d70e")
-		(at 64.0375 103)
+		(at 3.1275 101.54)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C915"
@@ -282175,7 +282175,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "efdbae2c-3908-4c56-ba85-b8aa76c42583")
-		(at 45.4 76.87 90)
+		(at 45.36 77.01 90)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R810"
@@ -287527,7 +287527,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "f7711e7f-a2dc-47dc-9ed3-966cd4940a4e")
-		(at 59.6375 79)
+		(at -1.2725 77.54)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1713"
@@ -290068,7 +290068,7 @@
 	(footprint "MIRA:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "fb16a7c8-439f-4693-8e01-af7f643a0f62")
-		(at 63.7375 70.2)
+		(at 2.8275 68.74)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1704"
@@ -293239,7 +293239,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "fd5d058f-d896-4bea-b600-e966a0ffcf88")
-		(at 69.0375 68.5)
+		(at 8.1275 67.04)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1702"
@@ -294949,7 +294949,7 @@
 	(footprint "MIRA:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "fff62f0d-6459-41ab-9d9e-5410fdcd61d1")
-		(at -14.5625 125.975)
+		(at 34.945001 -3.21)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C816"
@@ -295121,6 +295121,174 @@
 			)
 		)
 	)
+	(gr_rect
+		(start 20.54625 55.575)
+		(end 36.79875 106.975)
+		(stroke
+			(width 0.1)
+			(type dash)
+		)
+		(fill no)
+		(layer "Cmts.User")
+		(uuid "b3757338-90b9-4e9b-9b59-89d8c923f2c0")
+	)
+	(gr_line
+		(start 28.6725 55.575)
+		(end 28.6725 106.975)
+		(stroke
+			(width 0.05)
+			(type dash_dot)
+		)
+		(layer "Cmts.User")
+		(uuid "e5c93bb8-71b3-4a0d-83f0-54412c48c383")
+	)
+	(gr_rect
+		(start 36.79875 55.575)
+		(end 53.05125 106.975)
+		(stroke
+			(width 0.1)
+			(type dash)
+		)
+		(fill no)
+		(layer "Cmts.User")
+		(uuid "31a2d398-fd1b-415f-ac2e-8761ec39910a")
+	)
+	(gr_line
+		(start 44.925 55.575)
+		(end 44.925 106.975)
+		(stroke
+			(width 0.05)
+			(type dash_dot)
+		)
+		(layer "Cmts.User")
+		(uuid "28e64c24-bbcb-4e58-8c2c-ddde7d0454d9")
+	)
+	(gr_rect
+		(start 53.05125 55.575)
+		(end 69.30375 106.975)
+		(stroke
+			(width 0.1)
+			(type dash)
+		)
+		(fill no)
+		(layer "Cmts.User")
+		(uuid "6d5f070a-c2e3-4d8c-9b81-848bedd15e84")
+	)
+	(gr_line
+		(start 61.1775 55.575)
+		(end 61.1775 106.975)
+		(stroke
+			(width 0.05)
+			(type dash_dot)
+		)
+		(layer "Cmts.User")
+		(uuid "b71eb0c0-51a7-4b57-9519-baaf840d295f")
+	)
+	(gr_rect
+		(start 69.30375 55.575)
+		(end 85.55625 106.975)
+		(stroke
+			(width 0.1)
+			(type dash)
+		)
+		(fill no)
+		(layer "Cmts.User")
+		(uuid "cf1a018e-fd3d-409c-90fa-6efdb5a950d4")
+	)
+	(gr_line
+		(start 77.43 55.575)
+		(end 77.43 106.975)
+		(stroke
+			(width 0.05)
+			(type dash_dot)
+		)
+		(layer "Cmts.User")
+		(uuid "ce115eda-92ad-42b6-bad4-007d36f0bf56")
+	)
+	(gr_rect
+		(start 85.55625 55.575)
+		(end 101.80875 106.975)
+		(stroke
+			(width 0.1)
+			(type dash)
+		)
+		(fill no)
+		(layer "Cmts.User")
+		(uuid "2595e186-0fdd-4431-aeb0-c046087a9c7a")
+	)
+	(gr_line
+		(start 93.6825 55.575)
+		(end 93.6825 106.975)
+		(stroke
+			(width 0.05)
+			(type dash_dot)
+		)
+		(layer "Cmts.User")
+		(uuid "3eff8575-2ed1-4956-8f08-df0eb646d77e")
+	)
+	(gr_rect
+		(start 101.80875 55.575)
+		(end 118.06125 106.975)
+		(stroke
+			(width 0.1)
+			(type dash)
+		)
+		(fill no)
+		(layer "Cmts.User")
+		(uuid "d708886d-bd8e-4bea-8a34-3cf8f21318f5")
+	)
+	(gr_line
+		(start 109.935 55.575)
+		(end 109.935 106.975)
+		(stroke
+			(width 0.05)
+			(type dash_dot)
+		)
+		(layer "Cmts.User")
+		(uuid "93624823-7de2-4658-bdb2-af557e8c1f54")
+	)
+	(gr_rect
+		(start 118.06125 55.575)
+		(end 134.31375 106.975)
+		(stroke
+			(width 0.1)
+			(type dash)
+		)
+		(fill no)
+		(layer "Cmts.User")
+		(uuid "f5bf8850-75c6-4483-9aef-598e5d840e6b")
+	)
+	(gr_line
+		(start 126.1875 55.575)
+		(end 126.1875 106.975)
+		(stroke
+			(width 0.05)
+			(type dash_dot)
+		)
+		(layer "Cmts.User")
+		(uuid "dd1c7d77-cef5-48d8-ac57-43b47b077a9b")
+	)
+	(gr_rect
+		(start 134.31375 55.575)
+		(end 150.56625 106.975)
+		(stroke
+			(width 0.1)
+			(type dash)
+		)
+		(fill no)
+		(layer "Cmts.User")
+		(uuid "dbf11b6d-e7ea-4c87-993d-e654358e0b5b")
+	)
+	(gr_line
+		(start 142.44 55.575)
+		(end 142.44 106.975)
+		(stroke
+			(width 0.05)
+			(type dash_dot)
+		)
+		(layer "Cmts.User")
+		(uuid "f86af82e-584e-4d70-97ea-fd071825c402")
+	)
 	(gr_line
 		(start 20.15 21.8)
 		(end 153.5 21.8)
@@ -295201,6 +295369,102 @@
 		)
 		(layer "Edge.Cuts")
 		(uuid "75991a23-c496-4725-9c55-a9d16d0adcaf")
+	)
+	(gr_text "CH0 (B) / CH8 (F)"
+		(at 20.84625 56.375 0)
+		(layer "Cmts.User")
+		(uuid "cd8db639-392e-4ae3-980d-533274358ed1")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+			(justify left)
+		)
+	)
+	(gr_text "CH1 (B) / CH9 (F)"
+		(at 37.09875 56.375 0)
+		(layer "Cmts.User")
+		(uuid "cbfc1d34-209d-42ff-bd7f-8e53a423c8e2")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+			(justify left)
+		)
+	)
+	(gr_text "CH2 (B) / CH10 (F)"
+		(at 53.35125 56.375 0)
+		(layer "Cmts.User")
+		(uuid "bab5e61c-9f3d-46b3-bd80-62c5a5a94492")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+			(justify left)
+		)
+	)
+	(gr_text "CH3 (B) / CH11 (F)"
+		(at 69.60375 56.375 0)
+		(layer "Cmts.User")
+		(uuid "5f3fb31f-7eb9-4e88-ac52-78840e5b7308")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+			(justify left)
+		)
+	)
+	(gr_text "CH4 (B) / CH12 (F)"
+		(at 85.85625 56.375 0)
+		(layer "Cmts.User")
+		(uuid "1bf6948e-b6e3-4632-a211-6ae7a79a9b2c")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+			(justify left)
+		)
+	)
+	(gr_text "CH5 (B) / CH13 (F)"
+		(at 102.10875 56.375 0)
+		(layer "Cmts.User")
+		(uuid "e55453b8-6d65-45c8-8fa8-10a0e444363e")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+			(justify left)
+		)
+	)
+	(gr_text "CH6 (B) / CH14 (F)"
+		(at 118.36125 56.375 0)
+		(layer "Cmts.User")
+		(uuid "3e2b9d3d-defc-4f48-8d78-e0930e400a12")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+			(justify left)
+		)
+	)
+	(gr_text "CH7 (B) / CH15 (F)"
+		(at 134.61375 56.375 0)
+		(layer "Cmts.User")
+		(uuid "67671838-c4f6-4545-9236-fc9585f41084")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+			(justify left)
+		)
 	)
 	(segment
 		(start 30.975 79.42)
@@ -295381,6 +295645,22 @@
 		(uuid "11702eeb-9af7-4e78-a411-543f2aeb9301")
 	)
 	(segment
+		(start 44.62 78.9)
+		(end 44.14 78.9)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "+15V")
+		(uuid "1f449917-eb3b-426b-b4b3-197f3eaffb03")
+	)
+	(segment
+		(start 45.5925 80.8375)
+		(end 44.8975 80.8375)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "+15V")
+		(uuid "2793cd1e-1d4a-477d-9134-747f8d3606e9")
+	)
+	(segment
 		(start 28.9725 97.85)
 		(end 28.6725 97.85)
 		(width 0.3)
@@ -295403,6 +295683,30 @@
 		(layer "B.Cu")
 		(net "+15V")
 		(uuid "322a932e-4a4d-4101-aa34-053f67ff178b")
+	)
+	(segment
+		(start 48.5 68.7)
+		(end 49.265 68.7)
+		(width 0.3)
+		(layer "B.Cu")
+		(net "+15V")
+		(uuid "3fc6ee88-00a3-4e83-8c2e-59499a776bec")
+	)
+	(segment
+		(start 44.79 79.07)
+		(end 44.62 78.9)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "+15V")
+		(uuid "48dcc2a0-6f88-4251-9f20-2a19a5dd0ad7")
+	)
+	(segment
+		(start 43.125 78.9)
+		(end 42.6 79.425)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "+15V")
+		(uuid "5fe30ed1-1cb7-4754-9b77-66a9315e07d5")
 	)
 	(segment
 		(start 50.78 70.64)
@@ -295461,6 +295765,14 @@
 		(uuid "929c4289-4c19-46d7-b09a-b343ce7f1fef")
 	)
 	(segment
+		(start 44.14 78.9)
+		(end 43.125 78.9)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "+15V")
+		(uuid "a367c6bf-f612-4a7a-b8d7-cff442d98d7b")
+	)
+	(segment
 		(start 39.1 77.55)
 		(end 40.155 77.55)
 		(width 0.4)
@@ -295501,12 +295813,12 @@
 		(uuid "d119b8e7-34b5-48ec-8c66-bf33347b8b37")
 	)
 	(segment
-		(start 48.5 68.7)
-		(end 49.265 68.7)
-		(width 0.3)
+		(start 44.8975 80.8375)
+		(end 44.79 80.73)
+		(width 0.2)
 		(layer "B.Cu")
 		(net "+15V")
-		(uuid "d29d6a97-06b4-4150-b2d3-27a8ba6ba1a4")
+		(uuid "debfd464-8285-4fc4-be08-8adf02b954d3")
 	)
 	(segment
 		(start 40.155 77.55)
@@ -295532,6 +295844,23 @@
 		(net "+15V")
 		(uuid "ed13750c-246a-42f3-852e-90df0bf7dabc")
 	)
+	(segment
+		(start 44.79 80.73)
+		(end 44.79 79.07)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "+15V")
+		(uuid "f88dd50b-5f9f-4b1c-b414-8c0e87f0b64f")
+	)
+	(arc
+		(start 49.265 68.7)
+		(mid 49.395815 68.754185)
+		(end 49.45 68.885)
+		(width 0.3)
+		(layer "B.Cu")
+		(net "+15V")
+		(uuid "127ee126-6ce3-465e-be7c-35e4121142d6")
+	)
 	(arc
 		(start 49.81 69.93)
 		(mid 49.569584 69.830416)
@@ -295549,15 +295878,6 @@
 		(layer "B.Cu")
 		(net "+15V")
 		(uuid "626837d6-ece7-4a77-a7e2-273fbe6e416b")
-	)
-	(arc
-		(start 49.265 68.7)
-		(mid 49.395815 68.754185)
-		(end 49.45 68.885)
-		(width 0.3)
-		(layer "B.Cu")
-		(net "+15V")
-		(uuid "9771d124-4a34-45b2-849e-08c8469b35d6")
 	)
 	(arc
 		(start 49.47 68.905)
@@ -296457,6 +296777,14 @@
 		(uuid "1ddfcc30-2fd0-4a95-8e29-8c2ecac8f301")
 	)
 	(segment
+		(start 44.14 80.8975)
+		(end 44.16 80.9175)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "GND")
+		(uuid "1e501208-7a0f-49c9-9662-f6dd2aff216b")
+	)
+	(segment
 		(start 25.81 102.125)
 		(end 23.75 102.125)
 		(width 0.3)
@@ -296519,6 +296847,14 @@
 		(layer "B.Cu")
 		(net "GND")
 		(uuid "3c31bb4f-dbed-43b9-b87a-1c9483ed22ac")
+	)
+	(segment
+		(start 44.14 79.92)
+		(end 44.14 80.8975)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "GND")
+		(uuid "3e695e7a-cef9-405a-8873-9d13d436474c")
 	)
 	(segment
 		(start 34.75 101.79)
@@ -298173,6 +298509,14 @@
 		(uuid "f84b7bad-6cec-4d30-b69d-16dacdcc3bd0")
 	)
 	(segment
+		(start 48.5 71.16)
+		(end 48.5 72.52)
+		(width 0.4)
+		(layer "B.Cu")
+		(net "-15V")
+		(uuid "17683b68-6629-4ffa-a626-1a6b54d8ee44")
+	)
+	(segment
 		(start 22.745 74.15)
 		(end 22.745 75.57)
 		(width 0.3)
@@ -298237,12 +298581,20 @@
 		(uuid "71f005d4-496e-4bad-b4b5-94699747aacf")
 	)
 	(segment
-		(start 49.9075 80.8075)
-		(end 48.7 80.8075)
+		(start 48.5075 80.8375)
+		(end 47.3 80.8375)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "-15V")
 		(uuid "75abf362-55f6-46eb-9a4b-edf23ea1428c")
+	)
+	(segment
+		(start 41.65 82.74)
+		(end 41.65 81.7)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "-15V")
+		(uuid "83690dbb-ce49-41f0-b8f1-96afa8099e85")
 	)
 	(segment
 		(start 28.6725 94.295)
@@ -298251,6 +298603,14 @@
 		(layer "B.Cu")
 		(net "-15V")
 		(uuid "8448ba9a-8729-48f3-9943-58eb411aa038")
+	)
+	(segment
+		(start 41.82 82.91)
+		(end 41.65 82.74)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "-15V")
+		(uuid "a58c155b-94e1-469c-ab0e-de6c17e8a999")
 	)
 	(segment
 		(start 34.6 76.475)
@@ -298277,6 +298637,22 @@
 		(uuid "b71bd53a-8d96-4a1e-9cda-2bff8f8a82d7")
 	)
 	(segment
+		(start 44.16 82.75)
+		(end 44 82.91)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "-15V")
+		(uuid "ba27fa9c-651d-47c0-8e86-f84e15513d5c")
+	)
+	(segment
+		(start 44 82.91)
+		(end 41.82 82.91)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "-15V")
+		(uuid "c128b377-8a60-4c37-93dc-a3a85700b82c")
+	)
+	(segment
 		(start 34.6 74.15)
 		(end 34.6 76.475)
 		(width 0.3)
@@ -298293,6 +298669,22 @@
 		(uuid "c6350478-0ad8-439d-8de6-4b4c3fbdc561")
 	)
 	(segment
+		(start 44.16 81.9375)
+		(end 44.16 82.75)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "-15V")
+		(uuid "dbf382e2-280f-40b8-bbf8-6abde2d40abb")
+	)
+	(segment
+		(start 48.5 72.52)
+		(end 48.95 72.97)
+		(width 0.4)
+		(layer "B.Cu")
+		(net "-15V")
+		(uuid "dcec3938-c8f9-4622-99fe-5d4061fb1dc5")
+	)
+	(segment
 		(start 41.63 73.71)
 		(end 41.63 74.75)
 		(width 0.4)
@@ -298301,8 +298693,8 @@
 		(uuid "f0d747f1-ad4c-4119-a298-802998e372f3")
 	)
 	(segment
-		(start 48.7 80.8075)
-		(end 48.45 81.0575)
+		(start 47.3 80.8375)
+		(end 47.05 81.0875)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "-15V")
@@ -298991,6 +299383,22 @@
 		(uuid "9a6b93ec-709c-4d68-aaa4-566b0bcbe6e7")
 	)
 	(segment
+		(start 47.3 83.48)
+		(end 47.28 83.5)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/Channels/RNG2_1")
+		(uuid "4f3a822a-9ff5-4717-a195-321aa7f3b9f0")
+	)
+	(segment
+		(start 47.3 82.545)
+		(end 47.3 83.48)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/Channels/RNG2_1")
+		(uuid "baed99be-7b5b-4aef-a44a-877d8b11258e")
+	)
+	(segment
 		(start 27.05 65)
 		(end 27.05 66.7)
 		(width 0.2)
@@ -299457,6 +299865,14 @@
 		(uuid "df3cc390-eb31-4289-8a2d-47567da82bda")
 	)
 	(segment
+		(start 39.1 81.9725)
+		(end 39.1 82.93)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/Channels/I_SLOW1")
+		(uuid "0c829944-a1a7-444f-bf55-338593e64e43")
+	)
+	(segment
 		(start 44.6 65)
 		(end 44.6 66.42)
 		(width 0.2)
@@ -299489,20 +299905,76 @@
 		(uuid "e9747ae4-d398-476f-947b-e421f37e5a7f")
 	)
 	(segment
-		(start 44.4 75.9)
-		(end 44.415 75.885)
+		(start 51.55 78.11)
+		(end 50.95 77.51)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(U804D-D4)")
+		(uuid "141559a0-fdd3-4381-b16e-53f010132591")
+	)
+	(segment
+		(start 51.55 82.3)
+		(end 51.55 78.11)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(U804D-D4)")
+		(uuid "2b8fcb40-6090-4fc7-a168-d65b9c36cf63")
+	)
+	(segment
+		(start 50.95 77.51)
+		(end 50.81 77.51)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(U804D-D4)")
+		(uuid "6e5bae1e-0eb9-4200-bca6-348aab4f77ea")
+	)
+	(segment
+		(start 51.305 82.545)
+		(end 51.55 82.3)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(U804D-D4)")
+		(uuid "6ebaa352-d6f3-4c95-8a14-c8bc5414e1e5")
+	)
+	(segment
+		(start 47.8 82.545)
+		(end 51.305 82.545)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(U804D-D4)")
+		(uuid "9f03e3e9-8762-4d07-a932-49528e3f4bea")
+	)
+	(segment
+		(start 45.36 76.5)
+		(end 45.36 75.74)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/Channels/CH1/F")
-		(uuid "26d0de68-8319-4f24-a50c-23da1b786c77")
+		(uuid "1ebcc8d1-08c8-4fc4-b399-e1f5226728f8")
 	)
 	(segment
-		(start 48.76 75.81)
-		(end 48.75 75.82)
+		(start 48.58 76.47)
+		(end 48.57 76.48)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/Channels/CH1/F")
 		(uuid "39b25932-89d2-40ed-80b1-c3c841017e72")
+	)
+	(segment
+		(start 48.58 76.49)
+		(end 48.57 76.48)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/Channels/CH1/F")
+		(uuid "3b90ca3a-472c-4173-b740-9989b424104e")
+	)
+	(segment
+		(start 45.8 75.6)
+		(end 45.88 75.52)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/Channels/CH1/F")
+		(uuid "4f21a63a-f3cc-4f50-b59e-ae9fb0a1d610")
 	)
 	(segment
 		(start 44.45 74.51)
@@ -299513,14 +299985,6 @@
 		(uuid "5194ec31-98c5-4291-888d-1416e5c2a09f")
 	)
 	(segment
-		(start 44.415 75.885)
-		(end 44.415 74.545)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "/Channels/CH1/F")
-		(uuid "62d82aaf-ee34-424b-9cfa-72dcb288d0ef")
-	)
-	(segment
 		(start 42.785 74.545)
 		(end 42.58 74.75)
 		(width 0.2)
@@ -299529,20 +299993,28 @@
 		(uuid "74c7bab2-124f-4bea-b303-8bffe6e33e95")
 	)
 	(segment
-		(start 45.4 76.36)
-		(end 44.545 76.045)
+		(start 45.36 75.74)
+		(end 45.5 75.6)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/Channels/CH1/F")
-		(uuid "7f439543-916f-4ba8-8134-75d0a0165943")
+		(uuid "78b4a541-c385-420f-99b9-5737163241c8")
 	)
 	(segment
-		(start 50.79 75.81)
-		(end 49.78 75.81)
+		(start 50.81 76.49)
+		(end 49.8 76.49)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/Channels/CH1/F")
 		(uuid "883c8bac-8e55-4427-bda3-421105a6659b")
+	)
+	(segment
+		(start 45.88 75.52)
+		(end 45.88 74.51)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/Channels/CH1/F")
+		(uuid "8c74ba5c-030c-4822-bc01-52948f1f2e22")
 	)
 	(segment
 		(start 45.88 74.51)
@@ -299553,28 +300025,12 @@
 		(uuid "9e547c63-43fa-4a79-b142-2ee8a4a5c568")
 	)
 	(segment
-		(start 46.75 75.83)
-		(end 46.74 75.82)
+		(start 46.41 76.51)
+		(end 46.4 76.5)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/Channels/CH1/F")
 		(uuid "9f839914-ed3a-4780-97c3-39543bd7456e")
-	)
-	(segment
-		(start 46.74 75.82)
-		(end 45.625 75.82)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "/Channels/CH1/F")
-		(uuid "bfe82437-e7de-4f51-8557-3c5aedc93fa3")
-	)
-	(segment
-		(start 45.795 74.595)
-		(end 45.88 74.51)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "/Channels/CH1/F")
-		(uuid "c168a68f-be03-4056-86e7-f19a797f48fb")
 	)
 	(segment
 		(start 44.415 74.545)
@@ -299585,44 +300041,60 @@
 		(uuid "c3b915d1-2f36-4a38-9244-92a9c02078ad")
 	)
 	(segment
-		(start 49.78 75.81)
-		(end 48.76 75.81)
+		(start 45.5 75.6)
+		(end 45.8 75.6)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/Channels/CH1/F")
-		(uuid "c6c16ce8-e561-4c33-9a5a-6165bdd6f7cf")
+		(uuid "c441e41b-efe9-467b-8ab5-fd35de2dd784")
 	)
 	(segment
-		(start 44.545 76.045)
-		(end 44.4 75.9)
+		(start 46.4 76.5)
+		(end 45.36 76.5)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/Channels/CH1/F")
-		(uuid "e5d46dc3-ae10-49c8-b3d7-518854b6760a")
+		(uuid "c4fa95c9-992a-479c-afd4-5b88ffad8083")
 	)
 	(segment
-		(start 48.75 75.82)
-		(end 47.78 75.82)
+		(start 49.8 76.49)
+		(end 48.58 76.49)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/Channels/CH1/F")
+		(uuid "cc3b52e4-e4e4-408c-af15-9f9b8ca5a537")
+	)
+	(segment
+		(start 45.7 74.69)
+		(end 45.88 74.51)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/Channels/CH1/F")
+		(uuid "d9d8c1c6-d255-436b-b5fe-0d5e2eb665dc")
+	)
+	(segment
+		(start 46.42 76.48)
+		(end 46.4 76.5)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/Channels/CH1/F")
+		(uuid "deaea909-50d0-4992-9972-0b9fec7f5d0e")
+	)
+	(segment
+		(start 48.57 76.48)
+		(end 47.6 76.48)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/Channels/CH1/F")
 		(uuid "e825a489-98eb-475f-9619-e1fb4413207a")
 	)
 	(segment
-		(start 45.625 75.82)
-		(end 45.4 76.36)
+		(start 47.6 76.48)
+		(end 46.42 76.48)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/Channels/CH1/F")
-		(uuid "f6a97438-a3a6-4de3-8d02-d9b6d580de39")
-	)
-	(segment
-		(start 47.78 75.82)
-		(end 46.74 75.82)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "/Channels/CH1/F")
-		(uuid "fbbe88e7-99fb-4618-a574-36007b2faac3")
+		(uuid "f44d931d-427a-4886-839a-4c808a1b508f")
 	)
 	(segment
 		(start 32.65 101.475)
@@ -299753,6 +300225,62 @@
 		(uuid "97f8f604-4809-4f8b-a8db-c0035dd391df")
 	)
 	(segment
+		(start 41.66 83.42)
+		(end 41.66 84.1)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(U807-+)")
+		(uuid "25dcc532-5c22-4961-b3dc-79bf7873628d")
+	)
+	(segment
+		(start 40.62 81.78)
+		(end 40.7 81.7)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(U807-+)")
+		(uuid "3e3866dc-e4ea-4720-b9a9-ed2b8f3918a4")
+	)
+	(segment
+		(start 40.62 83.14)
+		(end 41.38 83.14)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(U807-+)")
+		(uuid "579d61dc-9619-4fb2-82de-efb29b31ae48")
+	)
+	(segment
+		(start 40.7 83.06)
+		(end 40.62 83.14)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(U807-+)")
+		(uuid "bfef1268-34bf-424a-8322-c3fca72cac6b")
+	)
+	(segment
+		(start 41.38 83.14)
+		(end 41.66 83.42)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(U807-+)")
+		(uuid "ded7d3ad-30c6-4893-8fe4-e2ca5a67192d")
+	)
+	(segment
+		(start 40.7 81.7)
+		(end 40.7 83.06)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(U807-+)")
+		(uuid "f2da719a-9faf-4536-89d6-1f5115b8e505")
+	)
+	(segment
+		(start 45.16 84.1)
+		(end 45.5925 83.6675)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/Channels/CH1/OUT")
+		(uuid "0309b630-0ef6-473c-afdf-2986c77911ac")
+	)
+	(segment
 		(start 49.78 71.49)
 		(end 49.78 74.37)
 		(width 0.2)
@@ -299761,8 +300289,8 @@
 		(uuid "29fb259c-f021-470a-8668-feec443beb96")
 	)
 	(segment
-		(start 46.9925 81.8075)
-		(end 47.0025 81.7975)
+		(start 45.5925 81.8375)
+		(end 45.6025 81.8275)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/Channels/CH1/OUT")
@@ -299777,8 +300305,8 @@
 		(uuid "5776e782-d6cb-4f58-8986-24325d4175bb")
 	)
 	(segment
-		(start 49.8975 81.7975)
-		(end 49.9075 81.8075)
+		(start 48.4975 81.8275)
+		(end 48.5075 81.8375)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/Channels/CH1/OUT")
@@ -299801,24 +300329,32 @@
 		(uuid "7f026ca6-62cd-4556-a481-3b1b216c7d3d")
 	)
 	(segment
-		(start 49.8975 80.3175)
-		(end 49.9075 80.3075)
+		(start 42.68 84.1)
+		(end 45.16 84.1)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/Channels/CH1/OUT")
+		(uuid "8211c765-9a6e-4fac-acfc-1256d09ea182")
+	)
+	(segment
+		(start 48.4975 80.3475)
+		(end 48.5075 80.3375)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/Channels/CH1/OUT")
 		(uuid "8bf60d34-f592-4b43-941c-785ebd5f858c")
 	)
 	(segment
-		(start 47.0025 81.7975)
-		(end 49.8975 81.7975)
+		(start 45.6025 81.8275)
+		(end 48.4975 81.8275)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/Channels/CH1/OUT")
 		(uuid "96f7db49-9982-4937-ac1f-654ad229347f")
 	)
 	(segment
-		(start 47.0025 80.3175)
-		(end 49.8975 80.3175)
+		(start 45.6025 80.3475)
+		(end 48.4975 80.3475)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/Channels/CH1/OUT")
@@ -299849,92 +300385,100 @@
 		(uuid "c7eca18b-e352-42e5-8b58-9a6761af1e80")
 	)
 	(segment
-		(start 46.9925 80.3075)
-		(end 47.0025 80.3175)
+		(start 45.5925 83.6675)
+		(end 45.5925 81.8375)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/Channels/CH1/OUT")
+		(uuid "e8a09c05-7a40-4ce3-8efc-9d6736a22e63")
+	)
+	(segment
+		(start 45.5925 80.3375)
+		(end 45.6025 80.3475)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/Channels/CH1/OUT")
 		(uuid "fa8334af-c0dc-49c4-bea8-f4fdca4c72f4")
 	)
 	(segment
-		(start 46.74 77.46)
-		(end 46.74 76.84)
+		(start 45.36 77.52)
+		(end 46.4 77.52)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "Net-(U804B-D2)")
-		(uuid "34cb3798-3404-48c0-b510-5c601c554274")
+		(uuid "2ab45084-d925-4254-a462-1e5e08dc309d")
 	)
 	(segment
-		(start 46.505 77.695)
-		(end 46.74 77.46)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "Net-(U804B-D2)")
-		(uuid "5cd0a7d9-701c-463b-bbf1-9eddba9be834")
-	)
-	(segment
-		(start 46.74 79.34)
-		(end 47 79.6)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "Net-(U804B-D2)")
-		(uuid "a6fb027c-acc6-4a5e-b3d3-2aa7c793b9b8")
-	)
-	(segment
-		(start 46.74 77.46)
-		(end 46.74 79.34)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "Net-(U804B-D2)")
-		(uuid "c0267e25-be53-4e02-a044-a668c1cb4eed")
-	)
-	(segment
-		(start 45.4 77.38)
-		(end 46.505 77.695)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "Net-(U804B-D2)")
-		(uuid "df4134c3-9441-4b55-860a-ea91fd13f17b")
-	)
-	(segment
-		(start 47 79.6)
-		(end 47.7 79.6)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "Net-(U804B-D2)")
-		(uuid "eec78517-25b0-4842-8810-98c62c9a14a4")
-	)
-	(segment
-		(start 44 77.91)
-		(end 44 81.6)
+		(start 40.7 78.4)
+		(end 40.9 78.2)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "Net-(U807--)")
-		(uuid "2ee5bccc-65eb-4065-90a9-31d75af21331")
+		(uuid "343e73e9-9831-4540-8a0d-5bc065ee089f")
 	)
 	(segment
-		(start 43.575 81.975)
-		(end 42.58 81.975)
+		(start 40.7 79.425)
+		(end 40.7 78.4)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "Net-(U807--)")
-		(uuid "2f2fd1df-128c-4524-a20d-8e88126bbddf")
+		(uuid "50559bec-5336-44ab-945f-a31c10976523")
 	)
 	(segment
-		(start 44 81.6)
-		(end 43.6 82)
+		(start 44.1 78)
+		(end 44.1 77.51)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "Net-(U807--)")
-		(uuid "9fb13040-e4f5-44b3-8dde-71782792b939")
+		(uuid "593eb946-7fa4-4f64-b251-03406ddd2bc1")
 	)
 	(segment
-		(start 43.6 82)
-		(end 43.575 81.975)
+		(start 40.9 78.2)
+		(end 43.9 78.2)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "Net-(U807--)")
-		(uuid "ce36e11c-6ba3-43d9-b84d-224dfaacd90f")
+		(uuid "8bf8f91f-1de1-42f7-9bf5-17db25277e85")
+	)
+	(segment
+		(start 43.9 78.2)
+		(end 44.1 78)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(U807--)")
+		(uuid "e1914c67-9680-46ee-943b-386df46d1ce6")
+	)
+	(segment
+		(start 42.4 80.5)
+		(end 39.1 80.5)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/I_FAST1")
+		(uuid "2dfdc544-c530-489b-8eea-bd9af4c59e1b")
+	)
+	(segment
+		(start 42.6 80.7)
+		(end 42.4 80.5)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/I_FAST1")
+		(uuid "406fa61b-51e1-4b90-9a09-b5df2450e19a")
+	)
+	(segment
+		(start 39.1 80.9525)
+		(end 39.1 79.9725)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/I_FAST1")
+		(uuid "4affbf21-bdd3-4225-b62f-8cc8a9420aed")
+	)
+	(segment
+		(start 42.6 81.7)
+		(end 42.6 80.7)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/I_FAST1")
+		(uuid "a8bd1531-81bf-42ef-818f-7c61d1f7304c")
 	)
 	(segment
 		(start 31.845 66.15)
@@ -300426,36 +300970,36 @@
 		(uuid "d5e92d67-e52c-4df0-a03e-292877670f77")
 	)
 	(segment
-		(start 48.75 76.84)
-		(end 47.78 76.84)
+		(start 48.57 77.5)
+		(end 47.6 77.5)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "Net-(U804A-D1)")
 		(uuid "4c53d97e-ff4b-4506-b3e5-cbdaa96874dc")
 	)
 	(segment
-		(start 49.2 79.6)
-		(end 49.2 78.2)
+		(start 47.6 78.35)
+		(end 47.6 77.5)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "Net-(U804A-D1)")
-		(uuid "541e619c-66c1-426b-933c-a5d5865f7fa4")
+		(uuid "7986a0a0-d922-4b05-a7be-6afb7d54facc")
 	)
 	(segment
-		(start 49.2 78.2)
-		(end 48.75 77.75)
+		(start 47.8 79.63)
+		(end 47.8 78.55)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "Net-(U804A-D1)")
-		(uuid "736e3bb9-c34b-44c7-8bef-8449dbf82c5e")
+		(uuid "d3b894a1-a5ac-43c6-85f5-58515c250d02")
 	)
 	(segment
-		(start 48.75 77.75)
-		(end 48.75 76.84)
+		(start 47.8 78.55)
+		(end 47.6 78.35)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "Net-(U804A-D1)")
-		(uuid "d06cb744-be4a-4d59-93b2-160c9f0b17c0")
+		(uuid "f50cda6d-0450-4e81-8bf2-a3a925e533a9")
 	)
 	(segment
 		(start 26.3025 69.36)
@@ -300951,20 +301495,36 @@
 		(uuid "8818b48d-3d41-46fa-bae6-06b9fb216284")
 	)
 	(segment
+		(start 43.115 76.49)
+		(end 42.58 77.025)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/Channels/CH1/FB")
+		(uuid "0182cab8-c9a1-4291-9324-f6c92f2af390")
+	)
+	(segment
+		(start 42.58 77.025)
+		(end 42.58 75.92)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/Channels/CH1/FB")
+		(uuid "02910837-92d8-49c9-b93b-cfa77cd767c6")
+	)
+	(segment
+		(start 42.58 75.92)
+		(end 42.6 75.9)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/Channels/CH1/FB")
+		(uuid "0620f0d3-cc57-4e4f-996c-d30f5d1fcfbd")
+	)
+	(segment
 		(start 40.9 75.9)
 		(end 42.2 75.9)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/Channels/CH1/FB")
 		(uuid "0cfad95f-ecd7-43df-bb20-482374023598")
-	)
-	(segment
-		(start 42.2 75.9)
-		(end 42.58 76.28)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "/Channels/CH1/FB")
-		(uuid "3c60e5df-cf68-492a-a5f0-2fd4c52f0b33")
 	)
 	(segment
 		(start 40.68 74.75)
@@ -300975,28 +301535,20 @@
 		(uuid "5d8cb7fe-c013-482d-9a40-b7458fb2d69a")
 	)
 	(segment
-		(start 44 76.89)
-		(end 42.715 76.89)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "/Channels/CH1/FB")
-		(uuid "6b4a9d39-c0e6-430c-bb14-3f96614d0d35")
-	)
-	(segment
-		(start 42.58 76.28)
+		(start 42.71 77.155)
 		(end 42.58 77.025)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/Channels/CH1/FB")
-		(uuid "84849756-8c00-4728-8da8-7cd3a473f2ed")
+		(uuid "b013b0eb-b569-428c-81db-45ead1f97dc4")
 	)
 	(segment
-		(start 42.715 76.89)
-		(end 42.58 77.025)
+		(start 42.2 75.9)
+		(end 42.6 75.9)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/Channels/CH1/FB")
-		(uuid "bca96c72-b929-4bb3-ac76-bb089caac465")
+		(uuid "b37d8eee-e7da-4aa9-98d7-7c7040963bea")
 	)
 	(segment
 		(start 40.68 75.68)
@@ -301005,6 +301557,14 @@
 		(layer "B.Cu")
 		(net "/Channels/CH1/FB")
 		(uuid "c07ba715-f658-47f8-959c-3bde677ff688")
+	)
+	(segment
+		(start 44.1 76.49)
+		(end 43.115 76.49)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/Channels/CH1/FB")
+		(uuid "d188e3e5-1170-4cb0-b1ae-0212d837eaf7")
 	)
 	(segment
 		(start 50.775 62.8)
@@ -301148,24 +301708,22 @@
 		)
 		(polygon
 			(pts
-				(xy 44.515 75.345) (xy 44.520061 75.290062) (xy 44.535489 75.234009) (xy 44.60074 75.114741) (xy 44.726211 74.975071)
-				(xy 44.815 74.897393) (xy 44.415 74.544) (xy 44.015 74.897393) (xy 44.116101 74.986794) (xy 44.195496 75.071361)
-				(xy 44.247317 75.141166) (xy 44.284117 75.2084) (xy 44.30485 75.267084) (xy 44.314288 75.324431)
-				(xy 44.315 75.345)
+				(xy 43.54 74.645) (xy 43.624224 74.663245) (xy 43.724959 74.723354) (xy 43.767221 74.754047) (xy 43.894775 74.842407)
+				(xy 44.063463 74.929776) (xy 44.416 74.545) (xy 44.063463 74.160224) (xy 43.895074 74.247406) (xy 43.767221 74.335953)
+				(xy 43.651575 74.413571) (xy 43.59683 74.436622) (xy 43.54 74.445)
 			)
 		)
 		(filled_polygon
 			(layer "B.Cu")
 			(pts
-				(xy 44.515 75.345) (xy 44.520061 75.290062) (xy 44.535489 75.234009) (xy 44.60074 75.114741) (xy 44.726211 74.975071)
-				(xy 44.815 74.897393) (xy 44.415 74.544) (xy 44.015 74.897393) (xy 44.116101 74.986794) (xy 44.195496 75.071361)
-				(xy 44.247317 75.141166) (xy 44.284117 75.2084) (xy 44.30485 75.267084) (xy 44.314288 75.324431)
-				(xy 44.315 75.345)
+				(xy 43.54 74.645) (xy 43.624224 74.663245) (xy 43.724959 74.723354) (xy 43.767221 74.754047) (xy 43.894775 74.842407)
+				(xy 44.063463 74.929776) (xy 44.416 74.545) (xy 44.063463 74.160224) (xy 43.895074 74.247406) (xy 43.767221 74.335953)
+				(xy 43.651575 74.413571) (xy 43.59683 74.436622) (xy 43.54 74.445)
 			)
 		)
 	)
 	(zone
-		(net "/Channels/CH1/F")
+		(net "Net-(U802-+)")
 		(layer "B.Cu")
 		(hatch none 0.1)
 		(priority 30000)
@@ -301183,22 +301741,24 @@
 		)
 		(polygon
 			(pts
-				(xy 43.54 74.645) (xy 43.624224 74.663245) (xy 43.724959 74.723354) (xy 43.767221 74.754047) (xy 43.894775 74.842407)
-				(xy 44.063463 74.929776) (xy 44.416 74.545) (xy 44.063463 74.160224) (xy 43.895074 74.247406) (xy 43.767221 74.335953)
-				(xy 43.651575 74.413571) (xy 43.59683 74.436622) (xy 43.54 74.445)
+				(xy 39.804636 70.75) (xy 39.869327 70.74784) (xy 39.920245 70.76402) (xy 39.97612 70.793334) (xy 40.023643 70.830516)
+				(xy 40.063685 70.878392) (xy 40.086154 70.922921) (xy 40.098445 70.974046) (xy 40.1 71.000994) (xy 40.482336 70.775155)
+				(xy 40.25 70.4975) (xy 40.192449 70.543439) (xy 40.105112 70.566672) (xy 39.984651 70.564494) (xy 39.910673 70.55216)
+				(xy 39.89 70.55) (xy 39.804636 70.55)
 			)
 		)
 		(filled_polygon
 			(layer "B.Cu")
 			(pts
-				(xy 43.54 74.645) (xy 43.624224 74.663245) (xy 43.724959 74.723354) (xy 43.767221 74.754047) (xy 43.894775 74.842407)
-				(xy 44.063463 74.929776) (xy 44.416 74.545) (xy 44.063463 74.160224) (xy 43.895074 74.247406) (xy 43.767221 74.335953)
-				(xy 43.651575 74.413571) (xy 43.59683 74.436622) (xy 43.54 74.445)
+				(xy 39.804636 70.75) (xy 39.869327 70.74784) (xy 39.920245 70.76402) (xy 39.97612 70.793334) (xy 40.023643 70.830516)
+				(xy 40.063685 70.878392) (xy 40.086154 70.922921) (xy 40.098445 70.974046) (xy 40.1 71.000994) (xy 40.482336 70.775155)
+				(xy 40.25 70.4975) (xy 40.192449 70.543439) (xy 40.105112 70.566672) (xy 39.984651 70.564494) (xy 39.910673 70.55216)
+				(xy 39.89 70.55) (xy 39.804636 70.55)
 			)
 		)
 	)
 	(zone
-		(net "/Channels/CH1/VSET")
+		(net "-15V")
 		(layer "B.Cu")
 		(hatch none 0.1)
 		(priority 30000)
@@ -301216,19 +301776,52 @@
 		)
 		(polygon
 			(pts
-				(xy 42.9 71.06) (xy 42.840663 71.054696) (xy 42.769416 71.037566) (xy 42.70669 71.011401) (xy 42.652153 70.97353)
-				(xy 42.623265 70.939527) (xy 42.605049 70.898813) (xy 42.6 70.86) (xy 42.299 71.16) (xy 42.6 71.46)
-				(xy 42.618134 71.389042) (xy 42.670381 71.331375) (xy 42.759911 71.285623) (xy 42.877333 71.260902)
-				(xy 42.9 71.26)
+				(xy 41.55 72.1225) (xy 41.557944 72.001531) (xy 41.59355 71.851456) (xy 41.638582 71.729903) (xy 41.35 71.159)
+				(xy 41.061418 71.729903) (xy 41.10573 71.849215) (xy 41.132409 71.947694) (xy 41.149889 72.106018)
+				(xy 41.15 72.1225)
 			)
 		)
 		(filled_polygon
 			(layer "B.Cu")
 			(pts
-				(xy 42.9 71.06) (xy 42.840663 71.054696) (xy 42.769416 71.037566) (xy 42.70669 71.011401) (xy 42.652153 70.97353)
-				(xy 42.623265 70.939527) (xy 42.605049 70.898813) (xy 42.6 70.86) (xy 42.299 71.16) (xy 42.6 71.46)
-				(xy 42.618134 71.389042) (xy 42.670381 71.331375) (xy 42.759911 71.285623) (xy 42.877333 71.260902)
-				(xy 42.9 71.26)
+				(xy 41.55 72.1225) (xy 41.557944 72.001531) (xy 41.59355 71.851456) (xy 41.638582 71.729903) (xy 41.35 71.159)
+				(xy 41.061418 71.729903) (xy 41.10573 71.849215) (xy 41.132409 71.947694) (xy 41.149889 72.106018)
+				(xy 41.15 72.1225)
+			)
+		)
+	)
+	(zone
+		(net "+15V")
+		(layer "B.Cu")
+		(hatch none 0.1)
+		(priority 30001)
+		(attr
+			(teardrop
+				(type padvia)
+			)
+		)
+		(connect_pads yes
+			(clearance 0)
+		)
+		(min_thickness 0.0254)
+		(fill yes
+			(island_removal_mode 1)
+		)
+		(polygon
+			(pts
+				(xy 42.9 68.7) (xy 42.847904 68.703212) (xy 42.768244 68.707943) (xy 42.687574 68.701137) (xy 42.65286 68.689274)
+				(xy 42.625093 68.669566) (xy 42.606673 68.640359) (xy 42.6 68.6) (xy 42.299 68.9) (xy 42.6 69.2)
+				(xy 42.604762 69.165278) (xy 42.618098 69.138626) (xy 42.664879 69.105564) (xy 42.746784 69.092177)
+				(xy 42.847904 69.096788) (xy 42.9 69.1)
+			)
+		)
+		(filled_polygon
+			(layer "B.Cu")
+			(pts
+				(xy 42.9 68.7) (xy 42.847904 68.703212) (xy 42.768244 68.707943) (xy 42.687574 68.701137) (xy 42.65286 68.689274)
+				(xy 42.625093 68.669566) (xy 42.606673 68.640359) (xy 42.6 68.6) (xy 42.299 68.9) (xy 42.6 69.2)
+				(xy 42.604762 69.165278) (xy 42.618098 69.138626) (xy 42.664879 69.105564) (xy 42.746784 69.092177)
+				(xy 42.847904 69.096788) (xy 42.9 69.1)
 			)
 		)
 	)
@@ -301334,108 +301927,42 @@
 		)
 	)
 	(zone
+		(net "/Channels/CH1/VSET")
+		(layer "B.Cu")
+		(hatch none 0.1)
+		(priority 30000)
+		(attr
+			(teardrop
+				(type padvia)
+			)
+		)
+		(connect_pads yes
+			(clearance 0)
+		)
+		(min_thickness 0.0254)
+		(fill yes
+			(island_removal_mode 1)
+		)
+		(polygon
+			(pts
+				(xy 42.9 71.06) (xy 42.840663 71.054696) (xy 42.769416 71.037566) (xy 42.70669 71.011401) (xy 42.652153 70.97353)
+				(xy 42.623265 70.939527) (xy 42.605049 70.898813) (xy 42.6 70.86) (xy 42.299 71.16) (xy 42.6 71.46)
+				(xy 42.618134 71.389042) (xy 42.670381 71.331375) (xy 42.759911 71.285623) (xy 42.877333 71.260902)
+				(xy 42.9 71.26)
+			)
+		)
+		(filled_polygon
+			(layer "B.Cu")
+			(pts
+				(xy 42.9 71.06) (xy 42.840663 71.054696) (xy 42.769416 71.037566) (xy 42.70669 71.011401) (xy 42.652153 70.97353)
+				(xy 42.623265 70.939527) (xy 42.605049 70.898813) (xy 42.6 70.86) (xy 42.299 71.16) (xy 42.6 71.46)
+				(xy 42.618134 71.389042) (xy 42.670381 71.331375) (xy 42.759911 71.285623) (xy 42.877333 71.260902)
+				(xy 42.9 71.26)
+			)
+		)
+	)
+	(zone
 		(net "/Channels/CH1/F")
-		(layer "B.Cu")
-		(hatch none 0.1)
-		(priority 30000)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 45.29 74.41) (xy 45.197611 74.391754) (xy 45.080512 74.330486) (xy 45.044642 74.308378) (xy 44.922254 74.235567)
-				(xy 44.766537 74.160224) (xy 44.414 74.51) (xy 44.796133 74.91) (xy 45.009088 74.755733) (xy 45.155425 74.650912)
-				(xy 45.221945 74.620788) (xy 45.29 74.61)
-			)
-		)
-		(filled_polygon
-			(layer "B.Cu")
-			(pts
-				(xy 45.29 74.41) (xy 45.197611 74.391754) (xy 45.080512 74.330486) (xy 45.044642 74.308378) (xy 44.922254 74.235567)
-				(xy 44.766537 74.160224) (xy 44.414 74.51) (xy 44.796133 74.91) (xy 45.009088 74.755733) (xy 45.155425 74.650912)
-				(xy 45.221945 74.620788) (xy 45.29 74.61)
-			)
-		)
-	)
-	(zone
-		(net "Net-(U802-+)")
-		(layer "B.Cu")
-		(hatch none 0.1)
-		(priority 30000)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 39.804636 70.75) (xy 39.869327 70.74784) (xy 39.920245 70.76402) (xy 39.97612 70.793334) (xy 40.023643 70.830516)
-				(xy 40.063685 70.878392) (xy 40.086154 70.922921) (xy 40.098445 70.974046) (xy 40.1 71.000994) (xy 40.482336 70.775155)
-				(xy 40.25 70.4975) (xy 40.192449 70.543439) (xy 40.105112 70.566672) (xy 39.984651 70.564494) (xy 39.910673 70.55216)
-				(xy 39.89 70.55) (xy 39.804636 70.55)
-			)
-		)
-		(filled_polygon
-			(layer "B.Cu")
-			(pts
-				(xy 39.804636 70.75) (xy 39.869327 70.74784) (xy 39.920245 70.76402) (xy 39.97612 70.793334) (xy 40.023643 70.830516)
-				(xy 40.063685 70.878392) (xy 40.086154 70.922921) (xy 40.098445 70.974046) (xy 40.1 71.000994) (xy 40.482336 70.775155)
-				(xy 40.25 70.4975) (xy 40.192449 70.543439) (xy 40.105112 70.566672) (xy 39.984651 70.564494) (xy 39.910673 70.55216)
-				(xy 39.89 70.55) (xy 39.804636 70.55)
-			)
-		)
-	)
-	(zone
-		(net "-15V")
-		(layer "B.Cu")
-		(hatch none 0.1)
-		(priority 30000)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 41.55 72.1225) (xy 41.557944 72.001531) (xy 41.59355 71.851456) (xy 41.638582 71.729903) (xy 41.35 71.159)
-				(xy 41.061418 71.729903) (xy 41.10573 71.849215) (xy 41.132409 71.947694) (xy 41.149889 72.106018)
-				(xy 41.15 72.1225)
-			)
-		)
-		(filled_polygon
-			(layer "B.Cu")
-			(pts
-				(xy 41.55 72.1225) (xy 41.557944 72.001531) (xy 41.59355 71.851456) (xy 41.638582 71.729903) (xy 41.35 71.159)
-				(xy 41.061418 71.729903) (xy 41.10573 71.849215) (xy 41.132409 71.947694) (xy 41.149889 72.106018)
-				(xy 41.15 72.1225)
-			)
-		)
-	)
-	(zone
-		(net "+15V")
 		(layer "B.Cu")
 		(hatch none 0.1)
 		(priority 30001)
@@ -301453,19 +301980,17 @@
 		)
 		(polygon
 			(pts
-				(xy 42.9 68.7) (xy 42.847904 68.703212) (xy 42.768244 68.707943) (xy 42.687574 68.701137) (xy 42.65286 68.689274)
-				(xy 42.625093 68.669566) (xy 42.606673 68.640359) (xy 42.6 68.6) (xy 42.299 68.9) (xy 42.6 69.2)
-				(xy 42.604762 69.165278) (xy 42.618098 69.138626) (xy 42.664879 69.105564) (xy 42.746784 69.092177)
-				(xy 42.847904 69.096788) (xy 42.9 69.1)
+				(xy 45.29 74.41) (xy 45.197611 74.391754) (xy 45.080512 74.330486) (xy 45.044642 74.308378) (xy 44.922254 74.235567)
+				(xy 44.766537 74.160224) (xy 44.414 74.51) (xy 44.796133 74.91) (xy 45.009088 74.755733) (xy 45.155425 74.650912)
+				(xy 45.221945 74.620788) (xy 45.29 74.61)
 			)
 		)
 		(filled_polygon
 			(layer "B.Cu")
 			(pts
-				(xy 42.9 68.7) (xy 42.847904 68.703212) (xy 42.768244 68.707943) (xy 42.687574 68.701137) (xy 42.65286 68.689274)
-				(xy 42.625093 68.669566) (xy 42.606673 68.640359) (xy 42.6 68.6) (xy 42.299 68.9) (xy 42.6 69.2)
-				(xy 42.604762 69.165278) (xy 42.618098 69.138626) (xy 42.664879 69.105564) (xy 42.746784 69.092177)
-				(xy 42.847904 69.096788) (xy 42.9 69.1)
+				(xy 45.29 74.41) (xy 45.197611 74.391754) (xy 45.080512 74.330486) (xy 45.044642 74.308378) (xy 44.922254 74.235567)
+				(xy 44.766537 74.160224) (xy 44.414 74.51) (xy 44.796133 74.91) (xy 45.009088 74.755733) (xy 45.155425 74.650912)
+				(xy 45.221945 74.620788) (xy 45.29 74.61)
 			)
 		)
 	)
