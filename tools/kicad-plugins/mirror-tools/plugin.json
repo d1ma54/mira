@@ -1,8 +1,8 @@
 {
   "$schema": "https://go.kicad.org/api/schemas/v1",
   "identifier": "org.local.mirrortools",
-  "name": "Mirror tools",
-  "description": "Mirror placement helpers: twin channel on the other side, step-by-step mirror about a centre",
+  "name": "Placement tools",
+  "description": "Placement helpers: twin channel on the other side, step-by-step mirror, placement suggestions",
   "runtime": {
     "type": "exec"
   },
@@ -12,20 +12,48 @@
       "name": "Зеркально на обратную сторону",
       "description": "Парные детали (номер ±800) ставятся на другую сторону зеркально относительно оси ячейки, с дорожками и переходными",
       "show-button": true,
-      "scopes": ["pcb"],
+      "scopes": [
+        "pcb"
+      ],
       "entrypoint": "mirror_twin.sh",
-      "icons-light": ["icons/twin-light.png"],
-      "icons-dark": ["icons/twin-dark.png"]
+      "icons-light": [
+        "icons/twin-light.png"
+      ],
+      "icons-dark": [
+        "icons/twin-dark.png"
+      ]
     },
     {
       "identifier": "mirror-wizard",
       "name": "Зеркально относительно центра",
       "description": "Пошагово: образец, центр, затем кликаешь детали для зеркальных мест",
       "show-button": true,
-      "scopes": ["pcb"],
+      "scopes": [
+        "pcb"
+      ],
       "entrypoint": "mirror_wizard.sh",
-      "icons-light": ["icons/local-light.png"],
-      "icons-dark": ["icons/local-dark.png"]
+      "icons-light": [
+        "icons/local-light.png"
+      ],
+      "icons-dark": [
+        "icons/local-dark.png"
+      ]
+    },
+    {
+      "identifier": "suggest",
+      "name": "Подсказать расстановку",
+      "description": "Подсказывает места для выделенных деталей: как в готовой ячейке и развязка у выводов питания",
+      "show-button": true,
+      "scopes": [
+        "pcb"
+      ],
+      "entrypoint": "suggest.sh",
+      "icons-light": [
+        "icons/suggest-light.png"
+      ],
+      "icons-dark": [
+        "icons/suggest-dark.png"
+      ]
     }
   ]
 }
