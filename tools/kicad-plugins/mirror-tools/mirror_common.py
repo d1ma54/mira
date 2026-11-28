@@ -1,4 +1,4 @@
-"""Shared helpers for the MIRA KiCad IPC plugins.
+"""Shared helpers for the mirror-tools KiCad IPC plugin.
 
 Board conventions (see docs/ТЗ.md and hardware/AFE/CHANGELOG.md):
 - AFE channel N has references on page (N + 7) * 100: CH0 -> 7xx, CH8 -> 15xx.
@@ -34,7 +34,7 @@ TWIN_OFFSET = 800          # CHk <-> CHk+8
 FIRST_PAGE, LAST_PAGE = 7, 22  # channel pages 7xx .. 22xx
 TOL_NM = 5_000             # 5 µm: "same point"
 
-LOG = os.path.join(os.path.expanduser("~"), ".cache", "mira-kicad-tools.log")
+LOG = os.path.join(os.path.expanduser("~"), ".cache", "kicad-mirror-tools.log")
 
 
 # ---------------------------------------------------------------- messages
@@ -240,9 +240,11 @@ def _check_once(board, pairs, axis: int) -> list[str]:
 
 # ---------------------------------------------------------------- copper
 
-def mirror_copper(board, tracks, arcs, vias, axis: int, net_for, flip_side: bool):
+def mirror_copper(board, tracks, arcs, vias, axis, net_for, flip_side: bool):
+    """axis: x of a vertical mirror axis in nm, or a function point -> mirrored point."""
     """Creates mirrored copies of copper items.  net_for(net_name) -> net name
     for the copy.  Returns (created_items, report_lines)."""
+    M = axis if callable(axis) else (lambda p: mirror_x(p, axis))
     nets = {n.name: n for n in board.get_nets()}
     existing_vias = list(board.get_vias())
     existing_tracks = list(board.get_tracks())
@@ -278,13 +280,13 @@ def mirror_copper(board, tracks, arcs, vias, axis: int, net_for, flip_side: bool
         n = net_obj(name)
         if n is None:
             continue
-        a, b = mirror_x(t.start, axis), mirror_x(t.end, axis)
+        a, b = M(t.start), M(t.end)
         if dup_track(lay, name, a, b):
             continue
         c = ArcTrack() if isinstance(t, ArcTrack) else Track()
         c.start, c.end = a, b
         if isinstance(t, ArcTrack):
-            c.mid = mirror_x(t.mid, axis)
+            c.mid = M(t.mid)
         c.width = t.width
         c.layer = lay
         c.net = n
@@ -293,7 +295,7 @@ def mirror_copper(board, tracks, arcs, vias, axis: int, net_for, flip_side: bool
         notes.append(f"дорожек на внутренних слоях пропущено: {skipped_inner}")
 
     for v in vias:
-        p = mirror_x(v.position, axis)
+        p = M(v.position)
         name = net_for(v.net.name)
         hit = [e for e in existing_vias if same_point(e.position, p, 20_000)]
         if hit:

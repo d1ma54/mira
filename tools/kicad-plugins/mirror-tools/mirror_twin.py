@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import re
 
-from mira_common import (
+from mirror_common import (
     UserError,
     axis_from_segments,
     check_mirrored,
@@ -30,7 +30,7 @@ from mira_common import (
     twin_ref,
 )
 
-TITLE = "MIRA: зеркально на обратную сторону"
+TITLE = "Зеркально на обратную сторону"
 
 
 def channel_of(ref: str) -> int | None:
@@ -105,7 +105,7 @@ def main(board):
                 placed.append((src, dst))
         created, cnotes = mirror_copper(board, sel["track"], sel["arc"], sel["via"], axis,
                                         net_for, flip_side=True)
-        board.push_commit(commit, "MIRA: зеркально на обратную сторону")
+        board.push_commit(commit, "Зеркально на обратную сторону")
     except Exception:
         board.drop_commit(commit)
         raise
