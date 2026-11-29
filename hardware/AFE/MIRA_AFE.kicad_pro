@@ -171,8 +171,7 @@
       "teardrop_parameters": [
         {
           "td_allow_use_two_tracks": true,
-          "td_curve_segcount": 1,
-          "td_enabled": false,
+          "td_curve_segcount": 5,
           "td_height_ratio": 0.8,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -183,8 +182,7 @@
         },
         {
           "td_allow_use_two_tracks": true,
-          "td_curve_segcount": 1,
-          "td_enabled": false,
+          "td_curve_segcount": 5,
           "td_height_ratio": 0.8,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -195,8 +193,7 @@
         },
         {
           "td_allow_use_two_tracks": true,
-          "td_curve_segcount": 1,
-          "td_enabled": false,
+          "td_curve_segcount": 5,
           "td_height_ratio": 0.8,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -789,7 +786,7 @@
   },
   "sheets": [],
   "text_variables": {
-    "VERSION": "0.4.51"
+    "VERSION": "0.4.52"
   },
   "tuning_profiles": {
     "meta": {

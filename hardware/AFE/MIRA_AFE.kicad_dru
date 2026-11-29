@@ -27,12 +27,12 @@
 	(constraint clearance (min 0.1mm))
 	(condition "A.intersectsCourtyard('U201') && B.intersectsCourtyard('U201')"))
 
-# TMUX6112 (TSSOP-16, 0.65 mm pitch): a track leaving a LowCurrent pin passes 0.35 mm from the
-# neighbouring pad, so the 0.5 mm rule above makes the pins unroutable. Inside its courtyard use
-# 0.2 mm, the same as pin-to-pin of the IC itself (decided 24.11). Outside the courtyard 0.5 mm applies.
+# TMUX6112 line switch U#05 (WQFN-16 3x3, 0.5 mm pitch since AFE 0.4.51; was TSSOP-16): a track leaving a
+# LowCurrent pin passes close to the neighbouring pad, so the 0.5 mm rule above makes the pins unroutable.
+# Inside its courtyard use 0.2 mm, the same as pin-to-pin of the IC itself (decided 24.11). Outside 0.5 mm applies.
 (rule "LowCurrent fanout TMUX6112"
 	(constraint clearance (min 0.2mm))
-	(condition "A.NetClass == 'LowCurrent' && B.NetClass != 'LowCurrent' && A.Type != 'Pad' && A.intersectsCourtyard('MIRA:TSSOP-16_4.4x5mm_P0.65mm')"))
+	(condition "A.NetClass == 'LowCurrent' && B.NetClass != 'LowCurrent' && A.Type != 'Pad' && A.intersectsCourtyard('U*05')"))
 
 # Vias: never on or touching a pad (via-in-pad makes the board expensive), and at least 0.35 mm from
 # pads (any net), tracks and other vias (decided 25.11). The FPGA BGA fanout is exempt: at 0.8 mm pitch
