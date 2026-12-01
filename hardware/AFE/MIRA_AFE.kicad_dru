@@ -7,6 +7,14 @@
 	(constraint clearance (min 0.5mm))
 	(condition "A.NetClass == 'LowCurrent' && B.NetClass != 'LowCurrent' && A.Type != 'Pad'"))
 
+# Inner layers only (decided 02.12): a LowCurrent track or via may come to 0.2 mm from supply rails, GND and the
+# channel amplifier output OUT. There is no surface leakage path inside the board and these neighbours do not switch;
+# estimated bulk leakage over the few millimetres involved is a few pA at worst. Signal nets keep 0.5 mm.
+(rule "LowCurrent inner layers: supplies, GND and OUT"
+	(layer inner)
+	(constraint clearance (min 0.2mm))
+	(condition "A.NetClass == 'LowCurrent' && A.Type != 'Pad' && (B.NetClass == 'Power' || B.NetName == 'GND' || B.NetName == '/Channels/CH*/OUT')"))
+
 # DAC data and clock buses: 0.3 mm between tracks of different nets against crosstalk at 80 MHz.
 (rule "DAC bus spacing"
 	(constraint clearance (min 0.3mm))
