@@ -12,16 +12,13 @@
 	(constraint clearance (min 0.3mm))
 	(condition "A.NetClass == 'DAC_Bus' && A.Type == 'Track' && B.Type == 'Track' && A.Net != B.Net"))
 
-# Board-wide 0.2 mm track and clearance (fab limit for the standard foil). The board minimum is set to
-# 0.1 mm only for the FPGA: caBGA-256 at 0.8 mm pitch has 0.48 mm between balls, so its fanout needs
-# 0.1 mm tracks and gaps (thinner foil, decided 24.11). Later rules take priority.
-(rule "Track width 0.2"
-	(constraint track_width (min 0.2mm))
-	(condition "!A.intersectsCourtyard('U201')"))
-
-(rule "BGA U201 fanout: track"
-	(constraint track_width (min 0.1mm))
-	(condition "A.intersectsCourtyard('U201')"))
+# Track width: the fab minimum without surcharge, everywhere (decided 01.12). JLCPCB 1st-order HDI
+# builds 3/3 mil as standard (2.7 mil costs extra). Routing style still uses 0.3 mm signals and wider
+# power where the pads allow; this rule only sets the floor. Clearance stays 0.2 mm board-wide via the
+# netclasses; the FPGA keeps 0.1 mm between its own items: caBGA-256 at 0.8 mm pitch has 0.48 mm
+# between balls (decided 24.11). Later rules take priority.
+(rule "Track width 3 mil"
+	(constraint track_width (min 0.0762mm)))
 
 (rule "BGA U201 fanout: clearance"
 	(constraint clearance (min 0.1mm))
@@ -49,6 +46,13 @@
 
 # Laser microvias (JLCPCB HDI, 1st order): hole 0.10 mm (fab range 0.075-0.125), pad = hole + 0.15 mm,
 # annular ring 3 mil, one layer deep (F-In1, B-In4). Other clearances follow the board 0.2 mm minimum.
+# Through vias: smallest size JLCPCB makes without surcharge (decided 01.12). The quote charges extra when
+# the hole is < 0.3 mm and the pad <= 0.4 mm at the same time, so 0.3/0.4 is the free minimum.
+(rule "Through via 0.3/0.4"
+	(constraint hole_size (min 0.3mm))
+	(constraint via_diameter (min 0.4mm))
+	(condition "A.Via_Type == 'Through'"))
+
 (rule "Microvia 0.10/0.25"
 	(constraint hole_size (min 0.1mm) (max 0.125mm))
 	(constraint via_diameter (min 0.25mm))
