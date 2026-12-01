@@ -31,14 +31,14 @@
 	(constraint clearance (min 0.2mm))
 	(condition "A.NetClass == 'LowCurrent' && B.NetClass != 'LowCurrent' && A.Type != 'Pad' && A.intersectsCourtyard('U*05')"))
 
-# Through vias: never on or touching a pad (in the channels a through via would land in the mirrored
-# channel on the other side), and at least 0.35 mm from pads (any net), tracks and other vias (decided
-# 25.11). The FPGA BGA fanout is exempt: at 0.8 mm pitch its vias sit between the balls.
+# Through vias: at least 0.35 mm from pads of other nets, tracks and other vias (decided 25.11). A through
+# via inside a pad of its own net is allowed since 01.12 (JLCPCB fills and caps vias on 6+ layers for free),
+# but in the channels only where the mirrored pad on the other side is on the same net, in mirrored pairs. The FPGA BGA fanout is exempt: at 0.8 mm pitch its vias sit between the balls.
 # Since 01.12 the board is 1st-order HDI (JLCPCB): laser microvias F-In1 and B-In4 are allowed in pads
 # (copper filled and planarized by the fab), so these two rules apply to through vias only.
 (rule "Via to pad 0.35"
 	(constraint physical_clearance (min 0.35mm))
-	(condition "A.Type == 'Via' && A.Via_Type == 'Through' && B.Type == 'Pad' && !A.intersectsCourtyard('U201')"))
+	(condition "A.Type == 'Via' && A.Via_Type == 'Through' && B.Type == 'Pad' && A.Net != B.Net && !A.intersectsCourtyard('U201')"))
 
 (rule "Via to track and via 0.35"
 	(constraint clearance (min 0.35mm))
