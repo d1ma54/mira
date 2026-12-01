@@ -512,7 +512,7 @@
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.3,
         "tuning_profile": "",
-        "via_diameter": 0.4,
+        "via_diameter": 0.5,
         "via_drill": 0.3,
         "wire_width": 6
       },
@@ -530,7 +530,7 @@
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.2,
         "tuning_profile": "",
-        "via_diameter": 0.4,
+        "via_diameter": 0.5,
         "via_drill": 0.3,
         "wire_width": 6
       },
@@ -548,7 +548,7 @@
         "schematic_color": "rgb(220, 40, 40)",
         "track_width": 0.2,
         "tuning_profile": "",
-        "via_diameter": 0.4,
+        "via_diameter": 0.5,
         "via_drill": 0.3,
         "wire_width": 6
       },
@@ -789,7 +789,7 @@
   },
   "sheets": [],
   "text_variables": {
-    "VERSION": "0.4.73"
+    "VERSION": "0.4.74"
   },
   "tuning_profiles": {
     "meta": {
