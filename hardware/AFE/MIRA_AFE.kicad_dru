@@ -34,16 +34,26 @@
 	(constraint clearance (min 0.2mm))
 	(condition "A.NetClass == 'LowCurrent' && B.NetClass != 'LowCurrent' && A.Type != 'Pad' && A.intersectsCourtyard('U*05')"))
 
-# Vias: never on or touching a pad (via-in-pad makes the board expensive), and at least 0.35 mm from
-# pads (any net), tracks and other vias (decided 25.11). The FPGA BGA fanout is exempt: at 0.8 mm pitch
-# its vias sit between the balls.
+# Through vias: never on or touching a pad (in the channels a through via would land in the mirrored
+# channel on the other side), and at least 0.35 mm from pads (any net), tracks and other vias (decided
+# 25.11). The FPGA BGA fanout is exempt: at 0.8 mm pitch its vias sit between the balls.
+# Since 01.12 the board is 1st-order HDI (JLCPCB): laser microvias F-In1 and B-In4 are allowed in pads
+# (copper filled and planarized by the fab), so these two rules apply to through vias only.
 (rule "Via to pad 0.35"
 	(constraint physical_clearance (min 0.35mm))
-	(condition "A.Type == 'Via' && B.Type == 'Pad' && !A.intersectsCourtyard('U201')"))
+	(condition "A.Type == 'Via' && A.Via_Type == 'Through' && B.Type == 'Pad' && !A.intersectsCourtyard('U201')"))
 
 (rule "Via to track and via 0.35"
 	(constraint clearance (min 0.35mm))
-	(condition "A.Type == 'Via' && (B.Type == 'Track' || B.Type == 'Via') && !A.intersectsCourtyard('U201')"))
+	(condition "A.Type == 'Via' && A.Via_Type == 'Through' && (B.Type == 'Track' || B.Type == 'Via') && !A.intersectsCourtyard('U201')"))
+
+# Laser microvias (JLCPCB HDI, 1st order): hole 0.10 mm (fab range 0.075-0.125), pad = hole + 0.15 mm,
+# annular ring 3 mil, one layer deep (F-In1, B-In4). Other clearances follow the board 0.2 mm minimum.
+(rule "Microvia 0.10/0.25"
+	(constraint hole_size (min 0.1mm) (max 0.125mm))
+	(constraint via_diameter (min 0.25mm))
+	(constraint annular_width (min 0.075mm))
+	(condition "A.Via_Type == 'Micro'"))
 
 # Card-edge fingers sit at 0.85 mm pitch (0.25 mm gaps). A LowCurrent line entering its finger passes the
 # guard GND fingers closer than 0.5 mm; inside the J101 courtyard use 0.2 mm (decided 25.11).
