@@ -444,13 +444,24 @@ $('#bWait').onclick = () => append('wait 100ns');
 $('#bRun').onclick = () => run();
 $('#bClear').onclick = () => { $('#prog').value = ''; run(); };
 $('#assume').innerHTML = M.ASSUMED.map(s => `<li>${s}</li>`).join('');
+
+// ---------- NOVA live-simulation bridge: report the setup, accept it back after a re-render ----------
+const inFrame = window.parent !== window;
+function setupState() { const s = {prog: $('#prog').value, conn: $('#preset2').value, example: $('#preset').value, staged}; for (const f of [...fields, 'reflo', 'grade', 'seed']) s[f] = $('#' + f).value; s.noise = $('#noise').checked; return s; }
+function applySetup(s) { if (!s || typeof s !== 'object') return; if (typeof s.prog === 'string') $('#prog').value = s.prog;
+  for (const f of [...fields, 'reflo', 'grade', 'seed']) if (s[f] !== undefined) $('#' + f).value = s[f];
+  if (s.conn) $('#preset2').value = s.conn; if (s.example !== undefined) $('#preset').value = s.example;
+  if (Number.isInteger(s.staged)) { staged = s.staged; showStaged(); } $('#noise').checked = !!s.noise; run(); }
+let restoring = false;
+window.addEventListener('message', e => { const m = e.data; if (e.source === window.parent && m && m.type === 'nova-sim-restore') { restoring = true; applySetup(m.state); restoring = false; } });
+function report() { if (inFrame && !restoring) window.parent.postMessage({type: 'nova-sim-state', state: setupState()}, '*'); }
 // ---------- simulation ----------
 let R = null, P = null, view = null, cursor = null;
 function run() {
   const c = cfg(); $('#perr').textContent = '';
   try { P = M.compile($('#prog').value || 'wait 50ns', c); } catch (e) { $('#perr').textContent = e.message; return; }
   R = M.simulate(c, P, {noise: $('#noise').checked}); R.cfg = c;
-  view = [0, R.t[R.t.length - 1]]; cursor = null; panel(); drawScope(); drawChip(); drawStat();
+  view = [0, R.t[R.t.length - 1]]; cursor = null; panel(); drawScope(); drawChip(); drawStat(); report();
 }
 function panel() {
   const o = R.op, s = R.supply, a = R.awake[R.awake.length - 1];
