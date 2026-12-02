@@ -30,7 +30,7 @@ def deck(rng, rcell, cline, t, step, name, models=None, opa=None, vary=None):
         if opa and models:
             params[ref] = opa
     f = k2s.fragment(k2s.load(ch.SCH), sheet=ch.SHEET, models=models, params=params, vary=vary)
-    sw = [f"VR{k} RNG{k}_0 0 {5 if k == rng else 0}" for k in (1, 2, 3)]
+    sw = [f"VR{k} RNG{k}_0 0 {0 if k == rng else 3.3}" for k in (1, 2, 3)]   # TMUX6111: ON with logic 0; range 4 = all open
     out = k2s.BUILD / f"{name}.dat"
     return "\n".join([
         f"* AFE CH0 step, range {rng}, line {cline * 1e12:g} pF", k2s.includes(f.libs),

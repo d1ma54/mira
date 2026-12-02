@@ -22,6 +22,12 @@ def run(name, deck, timeout=1800):
     p = subprocess.run(["ngspice", "-b", str(cir)], cwd=BUILD, capture_output=True, text=True, errors="replace", timeout=timeout)
     out = p.stdout + p.stderr
     (BUILD / f"{name}.log").write_text(out)
+    if "simulation(s) aborted" in out:
+        # a numerical failure (e.g. "timestep too small" in a vendor model) is not a result: retry once with
+        # Gear integration, which damps the stiff switching edges; fail loudly if that does not help either
+        if "method=gear" not in deck and ".options" in deck:
+            return run(name, deck.replace(".options", ".options method=gear", 1), timeout)
+        raise RuntimeError(f"{name}: simulation aborted, see {BUILD / (name + '.log')}")
     res = {m[1]: float(m[2]) for m in re.finditer(r"^RESULT (\S+) ([-+0-9.eE]+)", out, re.M)}
     if not res:
         raise RuntimeError(f"{name}: no results, see {BUILD / (name + '.log')}")

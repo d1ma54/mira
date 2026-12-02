@@ -32,16 +32,28 @@ Cd d 0 4p
 Cs s 0 3.5p
 .ends
 
+* TMUX6111 (TI) — quad SPST, every switch is ON with logic 0 on SELx (TMUX6112 is ON with logic 1).
+* Ron 125 ohm typ, off leakage 10 pA typ per side, 4 pF. Threshold between 0.8 and 2.0 V logic levels.
+.subckt SW_TMUX6111 in d s params: ron=125 leak=10p
+S1 d s 0 in SWTM1
+.model SWTM1 sw vt=-1.4 vh=0.2 ron={ron} roff=1e13
+Id 0 d {leak}
+Is 0 s {leak}
+Cd d 0 4p
+Cs s 0 3.5p
+.ends
+
 * MS9714 (Ruimeng) — behavioural 14-bit current DAC, static code.
 * FSADJ is held at 1.2 V, IOUTFS = 32 x I(RSET). IOUTA = IOUTFS x code / 16384, IOUTB = IOUTFS - IOUTA.
 * Optional step: the code changes to code2 at tstep with a 10 ns edge (one DAC update).
-.subckt DAC_MS9714 ioa iob fsadj refio params: code=8192 code2=-1 tstep=1
+.subckt DAC_MS9714 ioa iob fsadj refio avdd params: code=8192 code2=-1 tstep=1
+* The output currents are drawn from AVDD (pin 24), as in the part: AVDD -> switch array -> IOUTA/IOUTB -> load.
 Vref refio 0 1.2
 Vfs fsx 0 1.2
 Vsense fsx fsadj 0
 Vc cv 0 PWL(0 {code} {tstep} {code} {tstep+10n} {code2 < 0 ? code : code2})
-Ba 0 ioa I = 32 * i(Vsense) * v(cv) / 16384
-Bb 0 iob I = 32 * i(Vsense) * (16384 - v(cv)) / 16384
+Ba avdd ioa I = 32 * i(Vsense) * v(cv) / 16384
+Bb avdd iob I = 32 * i(Vsense) * (16384 - v(cv)) / 16384
 .ends
 
 * OPA197 (TI) — simplified two-pole model for runs where the TI macro-model does not converge

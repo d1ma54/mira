@@ -261,6 +261,7 @@ def build():
 <div class="legend"><span class="lg"><i class="s-done"></i>решено</span><span class="lg"><i class="s-pre"></i>предварительно</span><span class="lg"><i class="s-open"></i>открыто</span></div>
 <div class="scroll">{fig_spec(secs, items)}</div><h3>Открытые пункты</h3>{spec_open}''', None),
         ("channel", "Канал и измерение", f'''<p class="lead">Один канал AFE: ЦАП задаёт напряжение линии, усилитель держит его через резистор предела, ток читает разностный усилитель. Номиналы взяты из схемы.</p>
+<p class="lead"><a href="channel.html">Канал в движении →</a> диаграмма, схема KiCad и плата ячейки CH0, по которым бегут токи из моделирования: что входит в каждый блок и что выходит, на каждом проводе и дорожке.</p>
 <div class="scroll">{fig_channel(cv)}</div>
 <h3>Моделирование канала CH0</h3><p class="note">Отчёт {e(sim["date"])}, коммит <code>{e(sim["commit"])}</code>, ngspice по схеме KiCad.</p>
 {sim_sum}<h3>Ступенька 1,00 → 1,25 В, линия 300 пФ</h3>{sim_st}<h3>Монте-Карло всех R и C канала</h3>{sim_mc}''', "8.3 · 30.11–03.12"),

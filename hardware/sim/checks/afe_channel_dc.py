@@ -1,6 +1,6 @@
 """AFE: DC accuracy of channel CH0 on each current range, the whole channel sheet from the schematic.
 
-DAC code -> TP2582 scaling -> VSET -> OPA197 channel amplifier -> range resistor on DG212B -> F ->
+DAC code -> TP2582 scaling -> VSET -> OPA197 channel amplifier -> range resistor on TMUX6111 -> F ->
 TMUX6112 -> line -> cell resistor. The current is read the way the card reads it: the difference
 amplifier output I_FAST0 = V(OUT) - V(FB) divided by the range resistance (R + Ron) || 200 MOhm.
 Switch Ron is taken as known (it is calibrated). Leakage of the switches is included.
@@ -10,7 +10,7 @@ import spice
 
 SCH = "hardware/AFE/MIRA_AFE.kicad_sch"
 SHEET = "/Channels/CH0/"
-RON_RANGE = 50.0          # SW_DG212B model
+RON_RANGE = 125.0         # SW_TMUX6111 model (range switch since AFE 0.4.33)
 R4 = 200e6
 # range: (resistor, cell, target V, sim time, step, error limit)
 CASES = {
@@ -52,7 +52,7 @@ def code_for(v):
 def deck(rng, rcell, vset, t, step, vary=None, code=None):
     code = code_for(vset) if code is None else code
     f = k2s.fragment(k2s.load(SCH), sheet=SHEET, params={"U701": {"code": code}}, vary=vary)
-    sw = [f"VR{k} RNG{k}_0 0 {5 if k == rng else 0}" for k in (1, 2, 3)]
+    sw = [f"VR{k} RNG{k}_0 0 {0 if k == rng else 3.3}" for k in (1, 2, 3)]   # TMUX6111: ON with logic 0; range 4 = all open
     reff = R4 if rng == 4 else 1 / (1 / (CASES[rng][0] + RON_RANGE) + 1 / R4)
     return f, "\n".join([
         f"* AFE CH0 DC, range {rng} (generated from the schematic)", k2s.includes(f.libs),
