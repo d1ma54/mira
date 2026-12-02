@@ -344811,6 +344811,15 @@
 		(uuid "d4a70f4b-2faa-4d5a-81c1-e003a7c09ab5")
 	)
 	(arc
+		(start 48.290697 62.833059)
+		(mid 48.499999 62.878974)
+		(end 48.709302 62.833059)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "+3.3VA")
+		(uuid "e94185c3-6d85-4820-be13-a26b412241c5")
+	)
+	(arc
 		(start 48.5 63.16)
 		(mid 48.605442 62.905442)
 		(end 48.86 62.8)
@@ -345585,6 +345594,15 @@
 		(layer "B.Cu")
 		(net "+3.3VA")
 		(uuid "6ec78638-e286-441c-bed7-ee3d0ac63b79")
+	)
+	(arc
+		(start 41.234312 62.803977)
+		(mid 41.349669 62.817234)
+		(end 41.465114 62.804113)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "+3.3VA")
+		(uuid "71fc0080-0ede-4592-9b95-25dae3b4bb53")
 	)
 	(arc
 		(start 41.35 62.935)
@@ -349196,14 +349214,6 @@
 	(segment
 		(start 94.0075 63.9905)
 		(end 94.0075 65.3)
-		(width 0.1)
-		(layer "F.Cu")
-		(net "/Channels/CH12/IA")
-		(uuid "20b47f6b-9092-4241-b27e-a9f2cf31f23c")
-	)
-	(segment
-		(start 94.0075 63.9905)
-		(end 94.0075 65.3)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "/Channels/CH12/IA")
@@ -349275,6 +349285,15 @@
 		(layer "F.Cu")
 		(net "/Channels/CH12/IA")
 		(uuid "df66ec89-25f3-4bd3-99ce-2ec158d5ee3c")
+	)
+	(arc
+		(start 94.0075 65.866)
+		(mid 94.092015 65.70271)
+		(end 94.274232 65.677146)
+		(width 0.1)
+		(layer "F.Cu")
+		(net "/Channels/CH12/IA")
+		(uuid "fb7042d8-aa34-48cf-92b5-efe00250fa91")
 	)
 	(segment
 		(start 98.3325 67.15)
@@ -349427,14 +349446,6 @@
 	(segment
 		(start 93.3575 63.9905)
 		(end 93.3575 65.5)
-		(width 0.1)
-		(layer "F.Cu")
-		(net "/Channels/CH12/IB")
-		(uuid "55f73feb-513f-4f77-ada6-5527724ee79b")
-	)
-	(segment
-		(start 93.3575 63.9905)
-		(end 93.3575 65.5)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "/Channels/CH12/IB")
@@ -349473,6 +349484,15 @@
 		(layer "F.Cu")
 		(net "/Channels/CH12/IB")
 		(uuid "3fcdd5a1-7c05-4288-b373-bf9a9cd8a067")
+	)
+	(arc
+		(start 93.3575 66.066)
+		(mid 93.272984 65.90271)
+		(end 93.090767 65.877146)
+		(width 0.1)
+		(layer "F.Cu")
+		(net "/Channels/CH12/IB")
+		(uuid "561152a4-2a9e-4ab1-9353-71afeac21bc6")
 	)
 	(segment
 		(start 92.9475 74.97)
@@ -352767,6 +352787,15 @@
 		(net "/Channels/DAC_CLK11")
 		(uuid "4e37791b-06af-4a1a-a732-9fdb20c8d523")
 	)
+	(arc
+		(start 81.66829 65.078217)
+		(mid 81.701763 65.288082)
+		(end 81.675312 65.498991)
+		(width 0.3)
+		(layer "F.Cu")
+		(net "/Channels/DAC_CLK11")
+		(uuid "9f3bc8a5-92e2-4309-9733-017bb62486c2")
+	)
 	(via micro
 		(at 95.14 75.95)
 		(size 0.25)
@@ -353405,6 +353434,15 @@
 		(net "/Channels/DAC_CLK10")
 		(uuid "694c1af8-13e9-46fe-82d3-b6bb2c802d5b")
 	)
+	(arc
+		(start 65.417558 65.499553)
+		(mid 65.443869 65.288738)
+		(end 65.410852 65.078741)
+		(width 0.3)
+		(layer "F.Cu")
+		(net "/Channels/DAC_CLK10")
+		(uuid "85d80ce8-30bb-4c4a-b080-585c54726dc7")
+	)
 	(via
 		(at 24.45 63.45)
 		(size 0.6)
@@ -353486,6 +353524,15 @@
 		(net "/Channels/DAC_CLK2")
 		(uuid "50881812-c26e-4b87-be8f-06fca785c537")
 	)
+	(arc
+		(start 56.927234 65.499526)
+		(mid 56.900902 65.288708)
+		(end 56.933954 65.078718)
+		(width 0.3)
+		(layer "B.Cu")
+		(net "/Channels/DAC_CLK2")
+		(uuid "c627097e-0a38-4e24-9206-e5d39372623c")
+	)
 	(via
 		(at 71.505 65.287727)
 		(size 0.6)
@@ -353513,6 +353560,15 @@
 		(layer "B.Cu")
 		(net "/Channels/DAC_CLK3")
 		(uuid "ccde175d-198b-4640-902e-bea03f7fb5ed")
+	)
+	(arc
+		(start 73.184837 65.49954)
+		(mid 73.158516 65.288723)
+		(end 73.19155 65.078729)
+		(width 0.3)
+		(layer "B.Cu")
+		(net "/Channels/DAC_CLK3")
+		(uuid "17bad3cc-f0ca-4119-a616-423c55445d44")
 	)
 	(arc
 		(start 72.9075 65.287727)
@@ -357166,13 +357222,14 @@
 		(net "/Channels/CH4/IA")
 		(uuid "933a965e-4594-496e-8afe-87a0986b9463")
 	)
-	(segment
-		(start 93.3575 63.9905)
-		(end 93.3575 65.3)
+	(arc
+		(start 93.3575 65.866)
+		(mid 93.272984 65.70271)
+		(end 93.090767 65.677146)
 		(width 0.1)
 		(layer "B.Cu")
 		(net "/Channels/CH4/IA")
-		(uuid "cb07d885-6dee-4910-a226-594924cb639e")
+		(uuid "10a449aa-34cc-4d1e-b853-4a33cffb57a6")
 	)
 	(arc
 		(start 88.2325 65.3)
@@ -360515,14 +360572,6 @@
 		(uuid "ab65cef4-8a7d-4045-bc90-e7ce1395b2a8")
 	)
 	(segment
-		(start 94.0075 63.9905)
-		(end 94.0075 65.5)
-		(width 0.1)
-		(layer "B.Cu")
-		(net "/Channels/CH4/IB")
-		(uuid "beca7b0f-0360-45ba-905d-6dc6eecdf846")
-	)
-	(segment
 		(start 94.4075 65.9)
 		(end 99.5525 65.9)
 		(width 0.1)
@@ -360538,6 +360587,15 @@
 		(layer "B.Cu")
 		(net "/Channels/CH4/IB")
 		(uuid "393a75ec-39d8-4526-aa38-f43fe64a86ca")
+	)
+	(arc
+		(start 94.0075 66.066)
+		(mid 94.092015 65.90271)
+		(end 94.274232 65.877146)
+		(width 0.1)
+		(layer "B.Cu")
+		(net "/Channels/CH4/IB")
+		(uuid "7f66f7d6-4182-4668-b438-8dbece0eedd8")
 	)
 	(arc
 		(start 94.4075 65.9)
@@ -361448,7 +361506,7 @@
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30355)
+		(priority 30353)
 		(attr
 			(teardrop
 				(type padvia)
@@ -361625,7 +361683,7 @@
 		(net "Net-(U1507-+)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30384)
+		(priority 30382)
 		(attr
 			(teardrop
 				(type padvia)
@@ -361665,7 +361723,7 @@
 		(net "Net-(U1901-FSADJ)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30297)
+		(priority 30295)
 		(attr
 			(teardrop
 				(type padvia)
@@ -361706,7 +361764,7 @@
 		(net "+3.3VA")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30404)
+		(priority 30402)
 		(attr
 			(teardrop
 				(type padvia)
@@ -361746,7 +361804,7 @@
 		(net "Net-(U1601-FSADJ)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30308)
+		(priority 30306)
 		(attr
 			(teardrop
 				(type padvia)
@@ -361835,7 +361893,7 @@
 		(net "/Channels/CH8/F")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30385)
+		(priority 30383)
 		(attr
 			(teardrop
 				(type padvia)
@@ -362077,7 +362135,7 @@
 		(net "Net-(U1902-+)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30303)
+		(priority 30301)
 		(attr
 			(teardrop
 				(type padvia)
@@ -362156,7 +362214,7 @@
 		(net "/Channels/CH8/F")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30378)
+		(priority 30376)
 		(attr
 			(teardrop
 				(type padvia)
@@ -362231,7 +362289,7 @@
 		(net "/Channels/CH8/IA")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30339)
+		(priority 30337)
 		(attr
 			(teardrop
 				(type padvia)
@@ -362359,7 +362417,7 @@
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30386)
+		(priority 30384)
 		(attr
 			(teardrop
 				(type padvia)
@@ -362399,7 +362457,7 @@
 		(net "-15V")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30371)
+		(priority 30369)
 		(attr
 			(teardrop
 				(type padvia)
@@ -362527,7 +362585,7 @@
 		(net "/Channels/CH8/VSET")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30340)
+		(priority 30338)
 		(attr
 			(teardrop
 				(type padvia)
@@ -362779,7 +362837,7 @@
 		(net "+3.3VA")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30383)
+		(priority 30381)
 		(attr
 			(teardrop
 				(type padvia)
@@ -362900,7 +362958,7 @@
 		(net "Net-(U1907-+)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30368)
+		(priority 30366)
 		(attr
 			(teardrop
 				(type padvia)
@@ -362939,7 +362997,7 @@
 		(net "/Channels/CH8/F")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30296)
+		(priority 30294)
 		(attr
 			(teardrop
 				(type padvia)
@@ -363068,7 +363126,7 @@
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30372)
+		(priority 30370)
 		(attr
 			(teardrop
 				(type padvia)
@@ -363107,7 +363165,7 @@
 		(net "Net-(U1801-FSADJ)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30374)
+		(priority 30372)
 		(attr
 			(teardrop
 				(type padvia)
@@ -363487,7 +363545,7 @@
 		(net "Net-(U1902--)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30387)
+		(priority 30385)
 		(attr
 			(teardrop
 				(type padvia)
@@ -363579,7 +363637,7 @@
 		(net "Net-(U1504B-D2)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30309)
+		(priority 30307)
 		(attr
 			(teardrop
 				(type padvia)
@@ -363665,7 +363723,7 @@
 		(net "/Channels/CH11/VSET")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30301)
+		(priority 30299)
 		(attr
 			(teardrop
 				(type padvia)
@@ -363755,7 +363813,7 @@
 		(net "Net-(U1901-COMP2)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30426)
+		(priority 30424)
 		(attr
 			(teardrop
 				(type padvia)
@@ -363838,7 +363896,7 @@
 		(net "/Channels/I_SLOW12")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30388)
+		(priority 30386)
 		(attr
 			(teardrop
 				(type padvia)
@@ -363878,7 +363936,7 @@
 		(net "/Channels/CH8/SENSE")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30288)
+		(priority 30286)
 		(attr
 			(teardrop
 				(type padvia)
@@ -363997,7 +364055,7 @@
 		(net "+3.3VA")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30389)
+		(priority 30387)
 		(attr
 			(teardrop
 				(type padvia)
@@ -364079,7 +364137,7 @@
 		(net "/Channels/BLEED8")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30377)
+		(priority 30375)
 		(attr
 			(teardrop
 				(type padvia)
@@ -364158,51 +364216,10 @@
 		)
 	)
 	(zone
-		(net "/Channels/CH12/IA")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30277)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 94.0575 64.928) (xy 94.066443 64.850334) (xy 94.082059 64.807468) (xy 94.109047 64.763575) (xy 94.1675 64.705867)
-				(xy 94.0075 63.9895) (xy 93.8475 64.705867) (xy 93.889818 64.744372) (xy 93.919762 64.783484) (xy 93.952075 64.865846)
-				(xy 93.9575 64.928)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 94.014416 64.034825) (xy 94.014489 64.034876) (xy 94.019207 64.041917) (xy 94.16558 64.697274)
-				(xy 94.165686 64.701839) (xy 94.165101 64.705185) (xy 94.161796 64.711496) (xy 94.109049 64.763571)
-				(xy 94.109048 64.763571) (xy 94.109047 64.763574) (xy 94.082057 64.80747) (xy 94.066446 64.85032)
-				(xy 94.066441 64.850335) (xy 94.066441 64.850338) (xy 94.058959 64.915324) (xy 94.057562 64.91967)
-				(xy 94.056507 64.921568) (xy 94.050139 64.92693) (xy 94.049729 64.927073) (xy 94.048944 64.927346)
-				(xy 94.04509 64.928) (xy 93.970551 64.928) (xy 93.966073 64.927109) (xy 93.964154 64.926314) (xy 93.958029 64.920451)
-				(xy 93.957438 64.919185) (xy 93.956388 64.915263) (xy 93.952075 64.865845) (xy 93.919868 64.783755)
-				(xy 93.919787 64.783533) (xy 93.919763 64.783487) (xy 93.919762 64.783484) (xy 93.889818 64.744372)
-				(xy 93.854244 64.712003) (xy 93.851533 64.708332) (xy 93.850127 64.705345) (xy 93.849297 64.697818)
-				(xy 93.849419 64.697274) (xy 93.995575 64.04289) (xy 93.997417 64.038723) (xy 93.998144 64.037688)
-				(xy 94.005702 64.03289)
-			)
-		)
-	)
-	(zone
 		(net "/Channels/CH12/IB")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30436)
+		(priority 30434)
 		(attr
 			(teardrop
 				(type padvia)
@@ -364239,7 +364256,7 @@
 		(net "-15V")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30412)
+		(priority 30410)
 		(attr
 			(teardrop
 				(type padvia)
@@ -364330,7 +364347,7 @@
 		(net "/Channels/CH12/IB")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30416)
+		(priority 30414)
 		(attr
 			(teardrop
 				(type padvia)
@@ -364408,7 +364425,7 @@
 		(net "Net-(U1502--)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30341)
+		(priority 30339)
 		(attr
 			(teardrop
 				(type padvia)
@@ -364658,7 +364675,7 @@
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30444)
+		(priority 30442)
 		(attr
 			(teardrop
 				(type padvia)
@@ -364733,7 +364750,7 @@
 		(net "/Channels/DAC_CLK11")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30435)
+		(priority 30433)
 		(attr
 			(teardrop
 				(type padvia)
@@ -364774,7 +364791,7 @@
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30390)
+		(priority 30388)
 		(attr
 			(teardrop
 				(type padvia)
@@ -364897,7 +364914,7 @@
 		(net "/Channels/DAC_CLK10")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30434)
+		(priority 30432)
 		(attr
 			(teardrop
 				(type padvia)
@@ -364937,7 +364954,7 @@
 		(net "/Channels/CH12/IA")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30415)
+		(priority 30413)
 		(attr
 			(teardrop
 				(type padvia)
@@ -365013,7 +365030,7 @@
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30382)
+		(priority 30380)
 		(attr
 			(teardrop
 				(type padvia)
@@ -365131,7 +365148,7 @@
 		(net "Net-(U1901-REFIO)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30427)
+		(priority 30425)
 		(attr
 			(teardrop
 				(type padvia)
@@ -365175,7 +365192,7 @@
 		(net "Net-(U1502-+)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30391)
+		(priority 30389)
 		(attr
 			(teardrop
 				(type padvia)
@@ -365457,47 +365474,6 @@
 		)
 	)
 	(zone
-		(net "/Channels/CH12/IB")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30278)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 93.4075 64.928) (xy 93.416443 64.850334) (xy 93.432059 64.807468) (xy 93.459047 64.763575) (xy 93.5175 64.705867)
-				(xy 93.3575 63.9895) (xy 93.1975 64.705867) (xy 93.239818 64.744372) (xy 93.269762 64.783484) (xy 93.302075 64.865846)
-				(xy 93.3075 64.928)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 93.364416 64.034825) (xy 93.364489 64.034876) (xy 93.369207 64.041917) (xy 93.51558 64.697274)
-				(xy 93.515686 64.701839) (xy 93.515101 64.705185) (xy 93.511796 64.711496) (xy 93.459049 64.763571)
-				(xy 93.459048 64.763571) (xy 93.459047 64.763574) (xy 93.432057 64.80747) (xy 93.416446 64.85032)
-				(xy 93.416441 64.850335) (xy 93.416441 64.850338) (xy 93.408959 64.915324) (xy 93.407562 64.91967)
-				(xy 93.406507 64.921568) (xy 93.400139 64.92693) (xy 93.399729 64.927073) (xy 93.398944 64.927346)
-				(xy 93.39509 64.928) (xy 93.320551 64.928) (xy 93.316073 64.927109) (xy 93.314154 64.926314) (xy 93.308029 64.920451)
-				(xy 93.307438 64.919185) (xy 93.306388 64.915263) (xy 93.302075 64.865845) (xy 93.269868 64.783755)
-				(xy 93.269787 64.783533) (xy 93.269763 64.783487) (xy 93.269762 64.783484) (xy 93.239818 64.744372)
-				(xy 93.204244 64.712003) (xy 93.201533 64.708332) (xy 93.200127 64.705345) (xy 93.199297 64.697818)
-				(xy 93.199419 64.697274) (xy 93.345575 64.04289) (xy 93.347417 64.038723) (xy 93.348144 64.037688)
-				(xy 93.355702 64.03289)
-			)
-		)
-	)
-	(zone
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
@@ -365624,7 +365600,7 @@
 		(net "/Channels/DAC_CLK9")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30364)
+		(priority 30362)
 		(attr
 			(teardrop
 				(type padvia)
@@ -365662,7 +365638,7 @@
 		(net "Net-(U1904A-D1)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30432)
+		(priority 30430)
 		(attr
 			(teardrop
 				(type padvia)
@@ -365701,7 +365677,7 @@
 		(net "/Channels/CH8/F")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30392)
+		(priority 30390)
 		(attr
 			(teardrop
 				(type padvia)
@@ -365906,7 +365882,7 @@
 		(net "Net-(U1901-COMP1)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30279)
+		(priority 30277)
 		(attr
 			(teardrop
 				(type padvia)
@@ -366031,7 +366007,7 @@
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30437)
+		(priority 30435)
 		(attr
 			(teardrop
 				(type padvia)
@@ -366068,7 +366044,7 @@
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30393)
+		(priority 30391)
 		(attr
 			(teardrop
 				(type padvia)
@@ -366109,7 +366085,7 @@
 		(net "Net-(U1502--)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30394)
+		(priority 30392)
 		(attr
 			(teardrop
 				(type padvia)
@@ -366156,7 +366132,7 @@
 		(net "/Channels/CH9/IB")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30310)
+		(priority 30308)
 		(attr
 			(teardrop
 				(type padvia)
@@ -366345,7 +366321,7 @@
 		(net "Net-(U1907--)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30311)
+		(priority 30309)
 		(attr
 			(teardrop
 				(type padvia)
@@ -366463,7 +366439,7 @@
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30405)
+		(priority 30403)
 		(attr
 			(teardrop
 				(type padvia)
@@ -366503,7 +366479,7 @@
 		(net "/Channels/CH8/OUT")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30289)
+		(priority 30287)
 		(attr
 			(teardrop
 				(type padvia)
@@ -366586,7 +366562,7 @@
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30395)
+		(priority 30393)
 		(attr
 			(teardrop
 				(type padvia)
@@ -366673,7 +366649,7 @@
 		(net "/Channels/CH11/VSET")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30299)
+		(priority 30297)
 		(attr
 			(teardrop
 				(type padvia)
@@ -366791,7 +366767,7 @@
 		(net "Net-(U1904D-D4)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30411)
+		(priority 30409)
 		(attr
 			(teardrop
 				(type padvia)
@@ -367003,7 +366979,7 @@
 		(net "/Channels/CH8/F")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30349)
+		(priority 30347)
 		(attr
 			(teardrop
 				(type padvia)
@@ -367039,7 +367015,7 @@
 		(net "Net-(U1902--)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30396)
+		(priority 30394)
 		(attr
 			(teardrop
 				(type padvia)
@@ -367199,7 +367175,7 @@
 		(net "Net-(U1501-COMP2)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30406)
+		(priority 30404)
 		(attr
 			(teardrop
 				(type padvia)
@@ -367368,7 +367344,7 @@
 		(net "Net-(U1601-REFIO)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30312)
+		(priority 30310)
 		(attr
 			(teardrop
 				(type padvia)
@@ -367581,7 +367557,7 @@
 		(net "+15V")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30351)
+		(priority 30349)
 		(attr
 			(teardrop
 				(type padvia)
@@ -367786,7 +367762,7 @@
 		(net "/Channels/CH11/VSET")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30294)
+		(priority 30292)
 		(attr
 			(teardrop
 				(type padvia)
@@ -367827,7 +367803,7 @@
 		(net "/Channels/CH8/IB")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30342)
+		(priority 30340)
 		(attr
 			(teardrop
 				(type padvia)
@@ -367914,7 +367890,7 @@
 		(net "Net-(U1502--)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30397)
+		(priority 30395)
 		(attr
 			(teardrop
 				(type padvia)
@@ -368078,7 +368054,7 @@
 		(net "/Channels/CH9/IA")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30376)
+		(priority 30374)
 		(attr
 			(teardrop
 				(type padvia)
@@ -368212,7 +368188,7 @@
 		(net "Net-(U1901-COMP2)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30280)
+		(priority 30278)
 		(attr
 			(teardrop
 				(type padvia)
@@ -368331,7 +368307,7 @@
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30398)
+		(priority 30396)
 		(attr
 			(teardrop
 				(type padvia)
@@ -368534,7 +368510,7 @@
 		(net "/Channels/CH8/OUT")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30298)
+		(priority 30296)
 		(attr
 			(teardrop
 				(type padvia)
@@ -368621,7 +368597,7 @@
 		(net "/Channels/CH12/VSET")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30366)
+		(priority 30364)
 		(attr
 			(teardrop
 				(type padvia)
@@ -368739,7 +368715,7 @@
 		(net "Net-(U1501-REFIO)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30424)
+		(priority 30422)
 		(attr
 			(teardrop
 				(type padvia)
@@ -368867,7 +368843,7 @@
 		(net "Net-(U1907-+)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30313)
+		(priority 30311)
 		(attr
 			(teardrop
 				(type padvia)
@@ -368913,7 +368889,7 @@
 		(net "Net-(U1601-COMP1)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30347)
+		(priority 30345)
 		(attr
 			(teardrop
 				(type padvia)
@@ -369001,7 +368977,7 @@
 		(net "/I_FAST12")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30293)
+		(priority 30291)
 		(attr
 			(teardrop
 				(type padvia)
@@ -369080,7 +369056,7 @@
 		(net "+15V")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30429)
+		(priority 30427)
 		(attr
 			(teardrop
 				(type padvia)
@@ -369117,7 +369093,7 @@
 		(net "/Channels/CH11/IA")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30283)
+		(priority 30281)
 		(attr
 			(teardrop
 				(type padvia)
@@ -369156,7 +369132,7 @@
 		(net "-15V")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30414)
+		(priority 30412)
 		(attr
 			(teardrop
 				(type padvia)
@@ -369202,7 +369178,7 @@
 		(net "+15V")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30354)
+		(priority 30352)
 		(attr
 			(teardrop
 				(type padvia)
@@ -369288,7 +369264,7 @@
 		(net "/Channels/CH8/IB")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30314)
+		(priority 30312)
 		(attr
 			(teardrop
 				(type padvia)
@@ -369366,7 +369342,7 @@
 		(net "/Channels/CH11/IB")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30356)
+		(priority 30354)
 		(attr
 			(teardrop
 				(type padvia)
@@ -369451,7 +369427,7 @@
 		(net "/Channels/DAC_CLK11")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30439)
+		(priority 30437)
 		(attr
 			(teardrop
 				(type padvia)
@@ -369491,7 +369467,7 @@
 		(net "+3.3VA")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30399)
+		(priority 30397)
 		(attr
 			(teardrop
 				(type padvia)
@@ -369731,7 +369707,7 @@
 		(net "/Channels/DAC_CLK10")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30440)
+		(priority 30438)
 		(attr
 			(teardrop
 				(type padvia)
@@ -369893,7 +369869,7 @@
 		(net "+3.3VA")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30307)
+		(priority 30305)
 		(attr
 			(teardrop
 				(type padvia)
@@ -370023,7 +369999,7 @@
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30352)
+		(priority 30350)
 		(attr
 			(teardrop
 				(type padvia)
@@ -370193,7 +370169,7 @@
 		(net "/Channels/CH12/F")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30315)
+		(priority 30313)
 		(attr
 			(teardrop
 				(type padvia)
@@ -370274,7 +370250,7 @@
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30316)
+		(priority 30314)
 		(attr
 			(teardrop
 				(type padvia)
@@ -370320,7 +370296,7 @@
 		(net "/Channels/CH11/F")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30317)
+		(priority 30315)
 		(attr
 			(teardrop
 				(type padvia)
@@ -370398,7 +370374,7 @@
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30318)
+		(priority 30316)
 		(attr
 			(teardrop
 				(type padvia)
@@ -370437,7 +370413,7 @@
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30441)
+		(priority 30439)
 		(attr
 			(teardrop
 				(type padvia)
@@ -370521,7 +370497,7 @@
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30353)
+		(priority 30351)
 		(attr
 			(teardrop
 				(type padvia)
@@ -370654,7 +370630,7 @@
 		(net "Net-(U1902-+)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30423)
+		(priority 30421)
 		(attr
 			(teardrop
 				(type padvia)
@@ -370818,7 +370794,7 @@
 		(net "Net-(U1901-REFIO)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30449)
+		(priority 30447)
 		(attr
 			(teardrop
 				(type padvia)
@@ -370855,7 +370831,7 @@
 		(net "/Channels/CH8/VSET")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30319)
+		(priority 30317)
 		(attr
 			(teardrop
 				(type padvia)
@@ -370896,7 +370872,7 @@
 		(net "/Channels/CH12/IA")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30433)
+		(priority 30431)
 		(attr
 			(teardrop
 				(type padvia)
@@ -371016,7 +370992,7 @@
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30438)
+		(priority 30436)
 		(attr
 			(teardrop
 				(type padvia)
@@ -371137,7 +371113,7 @@
 		(net "Net-(U1502--)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30320)
+		(priority 30318)
 		(attr
 			(teardrop
 				(type padvia)
@@ -371222,7 +371198,7 @@
 		(net "/I_FAST12")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30367)
+		(priority 30365)
 		(attr
 			(teardrop
 				(type padvia)
@@ -371302,7 +371278,7 @@
 		(net "/Channels/CH9/IA")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30418)
+		(priority 30416)
 		(attr
 			(teardrop
 				(type padvia)
@@ -371381,7 +371357,7 @@
 		(net "Net-(U1902-+)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30302)
+		(priority 30300)
 		(attr
 			(teardrop
 				(type padvia)
@@ -371420,7 +371396,7 @@
 		(net "Net-(U1501-FSADJ)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30407)
+		(priority 30405)
 		(attr
 			(teardrop
 				(type padvia)
@@ -371500,7 +371476,7 @@
 		(net "Net-(U1907-+)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30321)
+		(priority 30319)
 		(attr
 			(teardrop
 				(type padvia)
@@ -371541,7 +371517,7 @@
 		(net "+15V")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30380)
+		(priority 30378)
 		(attr
 			(teardrop
 				(type padvia)
@@ -371581,7 +371557,7 @@
 		(net "-15V")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30304)
+		(priority 30302)
 		(attr
 			(teardrop
 				(type padvia)
@@ -371790,7 +371766,7 @@
 		(net "Net-(U1907--)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30322)
+		(priority 30320)
 		(attr
 			(teardrop
 				(type padvia)
@@ -371920,7 +371896,7 @@
 		(net "-15V")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30357)
+		(priority 30355)
 		(attr
 			(teardrop
 				(type padvia)
@@ -371966,7 +371942,7 @@
 		(net "/Channels/CH8/F")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30343)
+		(priority 30341)
 		(attr
 			(teardrop
 				(type padvia)
@@ -372005,7 +371981,7 @@
 		(net "/Channels/CH12/F")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30323)
+		(priority 30321)
 		(attr
 			(teardrop
 				(type padvia)
@@ -372044,7 +372020,7 @@
 		(net "/Channels/CH8/F")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30344)
+		(priority 30342)
 		(attr
 			(teardrop
 				(type padvia)
@@ -372131,7 +372107,7 @@
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30445)
+		(priority 30443)
 		(attr
 			(teardrop
 				(type padvia)
@@ -372214,7 +372190,7 @@
 		(net "/Channels/CH9/IB")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30375)
+		(priority 30373)
 		(attr
 			(teardrop
 				(type padvia)
@@ -372258,7 +372234,7 @@
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30446)
+		(priority 30444)
 		(attr
 			(teardrop
 				(type padvia)
@@ -372388,7 +372364,7 @@
 		(net "Net-(U1902-+)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30290)
+		(priority 30288)
 		(attr
 			(teardrop
 				(type padvia)
@@ -372426,7 +372402,7 @@
 		(net "Net-(U1504D-D4)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30284)
+		(priority 30282)
 		(attr
 			(teardrop
 				(type padvia)
@@ -372504,7 +372480,7 @@
 		(net "/Channels/I_SLOW12")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30408)
+		(priority 30406)
 		(attr
 			(teardrop
 				(type padvia)
@@ -372588,7 +372564,7 @@
 		(net "/Channels/CH9/IA")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30324)
+		(priority 30322)
 		(attr
 			(teardrop
 				(type padvia)
@@ -372715,7 +372691,7 @@
 		(net "+3.3VA")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30443)
+		(priority 30441)
 		(attr
 			(teardrop
 				(type padvia)
@@ -372837,7 +372813,7 @@
 		(net "/Channels/CH9/IB")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30421)
+		(priority 30419)
 		(attr
 			(teardrop
 				(type padvia)
@@ -372920,7 +372896,7 @@
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30325)
+		(priority 30323)
 		(attr
 			(teardrop
 				(type padvia)
@@ -372966,7 +372942,7 @@
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30417)
+		(priority 30415)
 		(attr
 			(teardrop
 				(type padvia)
@@ -373083,7 +373059,7 @@
 		(net "+3.3VA")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30425)
+		(priority 30423)
 		(attr
 			(teardrop
 				(type padvia)
@@ -373161,7 +373137,7 @@
 		(net "Net-(U1507-+)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30400)
+		(priority 30398)
 		(attr
 			(teardrop
 				(type padvia)
@@ -373370,7 +373346,7 @@
 		(net "Net-(U1502-+)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30401)
+		(priority 30399)
 		(attr
 			(teardrop
 				(type padvia)
@@ -373411,7 +373387,7 @@
 		(net "+15V")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30291)
+		(priority 30289)
 		(attr
 			(teardrop
 				(type padvia)
@@ -373492,7 +373468,7 @@
 		(net "Net-(U1701-FSADJ)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30373)
+		(priority 30371)
 		(attr
 			(teardrop
 				(type padvia)
@@ -373580,7 +373556,7 @@
 		(net "+3.3VA")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30358)
+		(priority 30356)
 		(attr
 			(teardrop
 				(type padvia)
@@ -373876,7 +373852,7 @@
 		(net "Net-(U1901-COMP1)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30431)
+		(priority 30429)
 		(attr
 			(teardrop
 				(type padvia)
@@ -374203,7 +374179,7 @@
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30326)
+		(priority 30324)
 		(attr
 			(teardrop
 				(type padvia)
@@ -374244,7 +374220,7 @@
 		(net "Net-(U1901-FSADJ)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30428)
+		(priority 30426)
 		(attr
 			(teardrop
 				(type padvia)
@@ -374288,7 +374264,7 @@
 		(net "+3.3VA")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30327)
+		(priority 30325)
 		(attr
 			(teardrop
 				(type padvia)
@@ -374325,7 +374301,7 @@
 		(net "+3.3VA")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30359)
+		(priority 30357)
 		(attr
 			(teardrop
 				(type padvia)
@@ -374404,7 +374380,7 @@
 		(net "-15V")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30295)
+		(priority 30293)
 		(attr
 			(teardrop
 				(type padvia)
@@ -374564,7 +374540,7 @@
 		(net "+3.3VA")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30409)
+		(priority 30407)
 		(attr
 			(teardrop
 				(type padvia)
@@ -374773,7 +374749,7 @@
 		(net "-15V")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30360)
+		(priority 30358)
 		(attr
 			(teardrop
 				(type padvia)
@@ -374852,7 +374828,7 @@
 		(net "/Channels/CH8/VSET")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30328)
+		(priority 30326)
 		(attr
 			(teardrop
 				(type padvia)
@@ -374893,7 +374869,7 @@
 		(net "/Channels/CH12/F")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30329)
+		(priority 30327)
 		(attr
 			(teardrop
 				(type padvia)
@@ -374970,7 +374946,7 @@
 		(net "+15V")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30330)
+		(priority 30328)
 		(attr
 			(teardrop
 				(type padvia)
@@ -375009,7 +374985,7 @@
 		(net "/Channels/CH11/VSET")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30305)
+		(priority 30303)
 		(attr
 			(teardrop
 				(type padvia)
@@ -375136,7 +375112,7 @@
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30350)
+		(priority 30348)
 		(attr
 			(teardrop
 				(type padvia)
@@ -375226,7 +375202,7 @@
 		(net "/Channels/CH8/F")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30379)
+		(priority 30377)
 		(attr
 			(teardrop
 				(type padvia)
@@ -375306,7 +375282,7 @@
 		(net "Net-(U1504B-D2)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30345)
+		(priority 30343)
 		(attr
 			(teardrop
 				(type padvia)
@@ -375730,7 +375706,7 @@
 		(net "Net-(U1504A-D1)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30287)
+		(priority 30285)
 		(attr
 			(teardrop
 				(type padvia)
@@ -375771,7 +375747,7 @@
 		(net "Net-(U1501-COMP1)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30410)
+		(priority 30408)
 		(attr
 			(teardrop
 				(type padvia)
@@ -375811,7 +375787,7 @@
 		(net "+15V")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30420)
+		(priority 30418)
 		(attr
 			(teardrop
 				(type padvia)
@@ -375849,7 +375825,7 @@
 		(net "Net-(U1601-COMP2)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30331)
+		(priority 30329)
 		(attr
 			(teardrop
 				(type padvia)
@@ -375922,7 +375898,7 @@
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30442)
+		(priority 30440)
 		(attr
 			(teardrop
 				(type padvia)
@@ -375960,7 +375936,7 @@
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30419)
+		(priority 30417)
 		(attr
 			(teardrop
 				(type padvia)
@@ -375998,7 +375974,7 @@
 		(net "/Channels/CH12/OUT")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30365)
+		(priority 30363)
 		(attr
 			(teardrop
 				(type padvia)
@@ -376295,7 +376271,7 @@
 		(net "+15V")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30300)
+		(priority 30298)
 		(attr
 			(teardrop
 				(type padvia)
@@ -376333,7 +376309,7 @@
 		(net "/I_FAST12")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30332)
+		(priority 30330)
 		(attr
 			(teardrop
 				(type padvia)
@@ -376374,7 +376350,7 @@
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30413)
+		(priority 30411)
 		(attr
 			(teardrop
 				(type padvia)
@@ -376451,7 +376427,7 @@
 		(net "/Channels/CH8/IA")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30369)
+		(priority 30367)
 		(attr
 			(teardrop
 				(type padvia)
@@ -376620,7 +376596,7 @@
 		(net "/Channels/CH11/IA")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30361)
+		(priority 30359)
 		(attr
 			(teardrop
 				(type padvia)
@@ -376661,7 +376637,7 @@
 		(net "/Channels/CH8/F")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30333)
+		(priority 30331)
 		(attr
 			(teardrop
 				(type padvia)
@@ -376793,7 +376769,7 @@
 		(net "Net-(U1902-+)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30422)
+		(priority 30420)
 		(attr
 			(teardrop
 				(type padvia)
@@ -377374,7 +377350,7 @@
 		(net "/Channels/CH12/F")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30292)
+		(priority 30290)
 		(attr
 			(teardrop
 				(type padvia)
@@ -377413,7 +377389,7 @@
 		(net "+15V")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30334)
+		(priority 30332)
 		(attr
 			(teardrop
 				(type padvia)
@@ -377450,7 +377426,7 @@
 		(net "Net-(U1504D-D4)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30285)
+		(priority 30283)
 		(attr
 			(teardrop
 				(type padvia)
@@ -377491,7 +377467,7 @@
 		(net "/Channels/CH8/SENSE")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30346)
+		(priority 30344)
 		(attr
 			(teardrop
 				(type padvia)
@@ -377772,7 +377748,7 @@
 		(net "Net-(U1802-+)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30363)
+		(priority 30361)
 		(attr
 			(teardrop
 				(type padvia)
@@ -377987,7 +377963,7 @@
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30447)
+		(priority 30445)
 		(attr
 			(teardrop
 				(type padvia)
@@ -378146,7 +378122,7 @@
 		(net "/I_FAST8")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30335)
+		(priority 30333)
 		(attr
 			(teardrop
 				(type padvia)
@@ -378264,7 +378240,7 @@
 		(net "/Channels/CH8/F")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30402)
+		(priority 30400)
 		(attr
 			(teardrop
 				(type padvia)
@@ -378385,7 +378361,7 @@
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30381)
+		(priority 30379)
 		(attr
 			(teardrop
 				(type padvia)
@@ -378503,7 +378479,7 @@
 		(net "/Channels/CH8/IB")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30370)
+		(priority 30368)
 		(attr
 			(teardrop
 				(type padvia)
@@ -378587,7 +378563,7 @@
 		(net "/Channels/CH8/SENSE")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30336)
+		(priority 30334)
 		(attr
 			(teardrop
 				(type padvia)
@@ -378628,7 +378604,7 @@
 		(net "/Channels/CH11/IB")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30282)
+		(priority 30280)
 		(attr
 			(teardrop
 				(type padvia)
@@ -378712,7 +378688,7 @@
 		(net "+15V")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30430)
+		(priority 30428)
 		(attr
 			(teardrop
 				(type padvia)
@@ -378749,7 +378725,7 @@
 		(net "/Channels/CH11/SENSE")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30337)
+		(priority 30335)
 		(attr
 			(teardrop
 				(type padvia)
@@ -378902,7 +378878,7 @@
 		(net "/Channels/CH11/F")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30281)
+		(priority 30279)
 		(attr
 			(teardrop
 				(type padvia)
@@ -379017,7 +378993,7 @@
 		(net "+3.3VA")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30362)
+		(priority 30360)
 		(attr
 			(teardrop
 				(type padvia)
@@ -379174,7 +379150,7 @@
 		(net "/Channels/CH8/IA")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30338)
+		(priority 30336)
 		(attr
 			(teardrop
 				(type padvia)
@@ -379467,7 +379443,7 @@
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30348)
+		(priority 30346)
 		(attr
 			(teardrop
 				(type padvia)
@@ -379587,7 +379563,7 @@
 		(net "/Channels/CH8/F")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30403)
+		(priority 30401)
 		(attr
 			(teardrop
 				(type padvia)
@@ -379672,7 +379648,7 @@
 		(net "Net-(U1904A-D1)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30450)
+		(priority 30448)
 		(attr
 			(teardrop
 				(type padvia)
@@ -379708,7 +379684,7 @@
 		(net "/Channels/CH11/FB")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30306)
+		(priority 30304)
 		(attr
 			(teardrop
 				(type padvia)
@@ -379751,7 +379727,7 @@
 		(net "Net-(U1504A-D1)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30286)
+		(priority 30284)
 		(attr
 			(teardrop
 				(type padvia)
@@ -379834,7 +379810,7 @@
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30448)
+		(priority 30446)
 		(attr
 			(teardrop
 				(type padvia)
@@ -380030,7 +380006,7 @@
 		(net "/Channels/DAC_CLK2")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30647)
+		(priority 30645)
 		(attr
 			(teardrop
 				(type padvia)
@@ -380070,7 +380046,7 @@
 		(net "+3.3VA")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30621)
+		(priority 30619)
 		(attr
 			(teardrop
 				(type padvia)
@@ -380183,7 +380159,7 @@
 		(net "Net-(U701-FSADJ)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30591)
+		(priority 30589)
 		(attr
 			(teardrop
 				(type padvia)
@@ -380227,7 +380203,7 @@
 		(net "/Channels/CH1/FB")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30428)
+		(priority 30426)
 		(attr
 			(teardrop
 				(type padvia)
@@ -380305,7 +380281,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30553)
+		(priority 30551)
 		(attr
 			(teardrop
 				(type padvia)
@@ -380436,7 +380412,7 @@
 		(net "Net-(U1004C-D3)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30592)
+		(priority 30590)
 		(attr
 			(teardrop
 				(type padvia)
@@ -380476,7 +380452,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30562)
+		(priority 30560)
 		(attr
 			(teardrop
 				(type padvia)
@@ -380565,7 +380541,7 @@
 		(net "Net-(U707-+)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30563)
+		(priority 30561)
 		(attr
 			(teardrop
 				(type padvia)
@@ -380605,7 +380581,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30654)
+		(priority 30652)
 		(attr
 			(teardrop
 				(type padvia)
@@ -380644,7 +380620,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30655)
+		(priority 30653)
 		(attr
 			(teardrop
 				(type padvia)
@@ -380888,7 +380864,7 @@
 		(net "-15V")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30556)
+		(priority 30554)
 		(attr
 			(teardrop
 				(type padvia)
@@ -380932,7 +380908,7 @@
 		(net "/Channels/CH0/F")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30564)
+		(priority 30562)
 		(attr
 			(teardrop
 				(type padvia)
@@ -380973,7 +380949,7 @@
 		(net "/Channels/CH3/VSET")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30412)
+		(priority 30410)
 		(attr
 			(teardrop
 				(type padvia)
@@ -381014,7 +380990,7 @@
 		(net "Net-(U1104A-D1)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30634)
+		(priority 30632)
 		(attr
 			(teardrop
 				(type padvia)
@@ -381139,7 +381115,7 @@
 		(net "Net-(U801-COMP2)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30429)
+		(priority 30427)
 		(attr
 			(teardrop
 				(type padvia)
@@ -381436,7 +381412,7 @@
 		(net "/I_FAST2")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30500)
+		(priority 30498)
 		(attr
 			(teardrop
 				(type padvia)
@@ -381476,7 +381452,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30642)
+		(priority 30640)
 		(attr
 			(teardrop
 				(type padvia)
@@ -381592,7 +381568,7 @@
 		(net "/Channels/CH0/SENSE")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30395)
+		(priority 30393)
 		(attr
 			(teardrop
 				(type padvia)
@@ -381710,7 +381686,7 @@
 		(net "+3.3VA")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30430)
+		(priority 30428)
 		(attr
 			(teardrop
 				(type padvia)
@@ -381749,7 +381725,7 @@
 		(net "Net-(U1107-+)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30533)
+		(priority 30531)
 		(attr
 			(teardrop
 				(type padvia)
@@ -381789,7 +381765,7 @@
 		(net "+3.3VA")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30509)
+		(priority 30507)
 		(attr
 			(teardrop
 				(type padvia)
@@ -381829,7 +381805,7 @@
 		(net "Net-(U907-+)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30431)
+		(priority 30429)
 		(attr
 			(teardrop
 				(type padvia)
@@ -381868,7 +381844,7 @@
 		(net "/Channels/CH0/VSET")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30432)
+		(priority 30430)
 		(attr
 			(teardrop
 				(type padvia)
@@ -382119,7 +382095,7 @@
 		(net "/Channels/CH0/VSET")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30485)
+		(priority 30483)
 		(attr
 			(teardrop
 				(type padvia)
@@ -382203,7 +382179,7 @@
 		(net "Net-(U807--)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30552)
+		(priority 30550)
 		(attr
 			(teardrop
 				(type padvia)
@@ -382249,7 +382225,7 @@
 		(net "Net-(U704D-D4)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30394)
+		(priority 30392)
 		(attr
 			(teardrop
 				(type padvia)
@@ -382327,7 +382303,7 @@
 		(net "Net-(U707-+)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30565)
+		(priority 30563)
 		(attr
 			(teardrop
 				(type padvia)
@@ -382368,7 +382344,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30545)
+		(priority 30543)
 		(attr
 			(teardrop
 				(type padvia)
@@ -382406,7 +382382,7 @@
 		(net "/Channels/CH4/VSET")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30532)
+		(priority 30530)
 		(attr
 			(teardrop
 				(type padvia)
@@ -382490,7 +382466,7 @@
 		(net "+3.3VA")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30560)
+		(priority 30558)
 		(attr
 			(teardrop
 				(type padvia)
@@ -382529,7 +382505,7 @@
 		(net "-15V")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30433)
+		(priority 30431)
 		(attr
 			(teardrop
 				(type padvia)
@@ -382575,7 +382551,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30501)
+		(priority 30499)
 		(attr
 			(teardrop
 				(type padvia)
@@ -382664,7 +382640,7 @@
 		(net "/Channels/CH1/F")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30434)
+		(priority 30432)
 		(attr
 			(teardrop
 				(type padvia)
@@ -382796,7 +382772,7 @@
 		(net "-15V")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30609)
+		(priority 30607)
 		(attr
 			(teardrop
 				(type padvia)
@@ -382835,7 +382811,7 @@
 		(net "Net-(U804A-D1)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30435)
+		(priority 30433)
 		(attr
 			(teardrop
 				(type padvia)
@@ -383079,7 +383055,7 @@
 		(net "Net-(U907-+)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30566)
+		(priority 30564)
 		(attr
 			(teardrop
 				(type padvia)
@@ -383119,7 +383095,7 @@
 		(net "Net-(U802-+)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30567)
+		(priority 30565)
 		(attr
 			(teardrop
 				(type padvia)
@@ -383200,7 +383176,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30540)
+		(priority 30538)
 		(attr
 			(teardrop
 				(type padvia)
@@ -383480,7 +383456,7 @@
 		(net "/Channels/CH1/F")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30436)
+		(priority 30434)
 		(attr
 			(teardrop
 				(type padvia)
@@ -383565,7 +383541,7 @@
 		(net "Net-(U704B-D2)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30437)
+		(priority 30435)
 		(attr
 			(teardrop
 				(type padvia)
@@ -383606,7 +383582,7 @@
 		(net "Net-(U801-FSADJ)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30438)
+		(priority 30436)
 		(attr
 			(teardrop
 				(type padvia)
@@ -383688,7 +383664,7 @@
 		(net "Net-(U1004B-D2)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30625)
+		(priority 30623)
 		(attr
 			(teardrop
 				(type padvia)
@@ -383728,7 +383704,7 @@
 		(net "Net-(U1101-FSADJ)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30408)
+		(priority 30406)
 		(attr
 			(teardrop
 				(type padvia)
@@ -383769,7 +383745,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30538)
+		(priority 30536)
 		(attr
 			(teardrop
 				(type padvia)
@@ -383860,7 +383836,7 @@
 		(net "+3.3VA")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30638)
+		(priority 30636)
 		(attr
 			(teardrop
 				(type padvia)
@@ -383933,7 +383909,7 @@
 		(net "/Channels/CH0/F")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30439)
+		(priority 30437)
 		(attr
 			(teardrop
 				(type padvia)
@@ -384009,7 +383985,7 @@
 		(net "/I_FAST4")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30403)
+		(priority 30401)
 		(attr
 			(teardrop
 				(type padvia)
@@ -384169,7 +384145,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30656)
+		(priority 30654)
 		(attr
 			(teardrop
 				(type padvia)
@@ -384208,7 +384184,7 @@
 		(net "Net-(U1104A-D1)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30661)
+		(priority 30659)
 		(attr
 			(teardrop
 				(type padvia)
@@ -384244,7 +384220,7 @@
 		(net "Net-(U704D-D4)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30393)
+		(priority 30391)
 		(attr
 			(teardrop
 				(type padvia)
@@ -384282,7 +384258,7 @@
 		(net "-15V")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30406)
+		(priority 30404)
 		(attr
 			(teardrop
 				(type padvia)
@@ -384364,7 +384340,7 @@
 		(net "+15V")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30510)
+		(priority 30508)
 		(attr
 			(teardrop
 				(type padvia)
@@ -384404,7 +384380,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30561)
+		(priority 30559)
 		(attr
 			(teardrop
 				(type padvia)
@@ -384485,7 +384461,7 @@
 		(net "Net-(U1101-COMP1)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30632)
+		(priority 30630)
 		(attr
 			(teardrop
 				(type padvia)
@@ -384524,7 +384500,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30646)
+		(priority 30644)
 		(attr
 			(teardrop
 				(type padvia)
@@ -384561,7 +384537,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30657)
+		(priority 30655)
 		(attr
 			(teardrop
 				(type padvia)
@@ -384727,7 +384703,7 @@
 		(net "/Channels/CH0/OUT")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30396)
+		(priority 30394)
 		(attr
 			(teardrop
 				(type padvia)
@@ -384804,7 +384780,7 @@
 		(net "/Channels/CH1/VSET")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30397)
+		(priority 30395)
 		(attr
 			(teardrop
 				(type padvia)
@@ -384887,7 +384863,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30658)
+		(priority 30656)
 		(attr
 			(teardrop
 				(type padvia)
@@ -385013,7 +384989,7 @@
 		(net "Net-(U702--)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30486)
+		(priority 30484)
 		(attr
 			(teardrop
 				(type padvia)
@@ -385057,7 +385033,7 @@
 		(net "Net-(U804B-D2)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30440)
+		(priority 30438)
 		(attr
 			(teardrop
 				(type padvia)
@@ -385103,7 +385079,7 @@
 		(net "Net-(U907-+)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30659)
+		(priority 30657)
 		(attr
 			(teardrop
 				(type padvia)
@@ -385139,7 +385115,7 @@
 		(net "Net-(U907-+)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30426)
+		(priority 30424)
 		(attr
 			(teardrop
 				(type padvia)
@@ -385260,7 +385236,7 @@
 		(net "/Channels/CH3/OUT")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30568)
+		(priority 30566)
 		(attr
 			(teardrop
 				(type padvia)
@@ -385340,7 +385316,7 @@
 		(net "/Channels/CH1/OUT")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30569)
+		(priority 30567)
 		(attr
 			(teardrop
 				(type padvia)
@@ -385425,7 +385401,7 @@
 		(net "Net-(U1102-+)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30415)
+		(priority 30413)
 		(attr
 			(teardrop
 				(type padvia)
@@ -385536,7 +385512,7 @@
 		(net "-15V")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30511)
+		(priority 30509)
 		(attr
 			(teardrop
 				(type padvia)
@@ -385663,7 +385639,7 @@
 		(net "/Channels/CH3/FB")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30423)
+		(priority 30421)
 		(attr
 			(teardrop
 				(type padvia)
@@ -385956,7 +385932,7 @@
 		(net "/Channels/CH3/IB")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30512)
+		(priority 30510)
 		(attr
 			(teardrop
 				(type padvia)
@@ -386171,7 +386147,7 @@
 		(net "+3.3VA")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30570)
+		(priority 30568)
 		(attr
 			(teardrop
 				(type padvia)
@@ -386211,7 +386187,7 @@
 		(net "+15V")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30548)
+		(priority 30546)
 		(attr
 			(teardrop
 				(type padvia)
@@ -386250,7 +386226,7 @@
 		(net "+15V")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30630)
+		(priority 30628)
 		(attr
 			(teardrop
 				(type padvia)
@@ -386563,7 +386539,7 @@
 		(net "/I_FAST3")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30499)
+		(priority 30497)
 		(attr
 			(teardrop
 				(type padvia)
@@ -386608,7 +386584,7 @@
 		(net "/Channels/CH1/F")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30425)
+		(priority 30423)
 		(attr
 			(teardrop
 				(type padvia)
@@ -386867,7 +386843,7 @@
 		(net "Net-(U807-+)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30487)
+		(priority 30485)
 		(attr
 			(teardrop
 				(type padvia)
@@ -386911,7 +386887,7 @@
 		(net "Net-(U804A-D1)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30593)
+		(priority 30591)
 		(attr
 			(teardrop
 				(type padvia)
@@ -386996,7 +386972,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30608)
+		(priority 30606)
 		(attr
 			(teardrop
 				(type padvia)
@@ -387086,7 +387062,7 @@
 		(net "-15V")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30513)
+		(priority 30511)
 		(attr
 			(teardrop
 				(type padvia)
@@ -387259,7 +387235,7 @@
 		(net "+15V")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30617)
+		(priority 30615)
 		(attr
 			(teardrop
 				(type padvia)
@@ -387337,7 +387313,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30649)
+		(priority 30647)
 		(attr
 			(teardrop
 				(type padvia)
@@ -387499,7 +387475,7 @@
 		(net "+15V")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30441)
+		(priority 30439)
 		(attr
 			(teardrop
 				(type padvia)
@@ -387540,7 +387516,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30424)
+		(priority 30422)
 		(attr
 			(teardrop
 				(type padvia)
@@ -387621,7 +387597,7 @@
 		(net "Net-(U702-+)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30571)
+		(priority 30569)
 		(attr
 			(teardrop
 				(type padvia)
@@ -387700,7 +387676,7 @@
 		(net "/Channels/CH0/IA")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30442)
+		(priority 30440)
 		(attr
 			(teardrop
 				(type padvia)
@@ -387741,7 +387717,7 @@
 		(net "/I_FAST3")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30502)
+		(priority 30500)
 		(attr
 			(teardrop
 				(type padvia)
@@ -387781,7 +387757,7 @@
 		(net "/Channels/I_SLOW4")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30572)
+		(priority 30570)
 		(attr
 			(teardrop
 				(type padvia)
@@ -387821,7 +387797,7 @@
 		(net "Net-(U1102-+)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30619)
+		(priority 30617)
 		(attr
 			(teardrop
 				(type padvia)
@@ -388030,7 +388006,7 @@
 		(net "/Channels/CH0/IB")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30536)
+		(priority 30534)
 		(attr
 			(teardrop
 				(type padvia)
@@ -388074,7 +388050,7 @@
 		(net "/Channels/CH3/F")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30443)
+		(priority 30441)
 		(attr
 			(teardrop
 				(type padvia)
@@ -388158,7 +388134,7 @@
 		(net "/Channels/CH0/F")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30547)
+		(priority 30545)
 		(attr
 			(teardrop
 				(type padvia)
@@ -388235,7 +388211,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30444)
+		(priority 30442)
 		(attr
 			(teardrop
 				(type padvia)
@@ -388351,7 +388327,7 @@
 		(net "/Channels/DAC_CLK2")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30637)
+		(priority 30635)
 		(attr
 			(teardrop
 				(type padvia)
@@ -388476,7 +388452,7 @@
 		(net "/Channels/CH4/F")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30404)
+		(priority 30402)
 		(attr
 			(teardrop
 				(type padvia)
@@ -388588,7 +388564,7 @@
 		(net "Net-(U802-+)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30445)
+		(priority 30443)
 		(attr
 			(teardrop
 				(type padvia)
@@ -388627,7 +388603,7 @@
 		(net "/I_FAST4")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30534)
+		(priority 30532)
 		(attr
 			(teardrop
 				(type padvia)
@@ -388711,7 +388687,7 @@
 		(net "/Channels/CH4/F")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30446)
+		(priority 30444)
 		(attr
 			(teardrop
 				(type padvia)
@@ -388783,7 +388759,7 @@
 		(net "/Channels/CH1/IA")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30614)
+		(priority 30612)
 		(attr
 			(teardrop
 				(type padvia)
@@ -388826,7 +388802,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30447)
+		(priority 30445)
 		(attr
 			(teardrop
 				(type padvia)
@@ -388907,7 +388883,7 @@
 		(net "Net-(U1107-+)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30448)
+		(priority 30446)
 		(attr
 			(teardrop
 				(type padvia)
@@ -388953,7 +388929,7 @@
 		(net "Net-(U704B-D2)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30488)
+		(priority 30486)
 		(attr
 			(teardrop
 				(type padvia)
@@ -389042,7 +389018,7 @@
 		(net "+15V")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30527)
+		(priority 30525)
 		(attr
 			(teardrop
 				(type padvia)
@@ -389082,7 +389058,7 @@
 		(net "/Channels/CH1/F")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30449)
+		(priority 30447)
 		(attr
 			(teardrop
 				(type padvia)
@@ -389161,7 +389137,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30643)
+		(priority 30641)
 		(attr
 			(teardrop
 				(type padvia)
@@ -389413,7 +389389,7 @@
 		(net "+15V")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30514)
+		(priority 30512)
 		(attr
 			(teardrop
 				(type padvia)
@@ -389453,7 +389429,7 @@
 		(net "+3.3VA")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30493)
+		(priority 30491)
 		(attr
 			(teardrop
 				(type padvia)
@@ -389492,7 +389468,7 @@
 		(net "/Channels/CH1/VSET")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30450)
+		(priority 30448)
 		(attr
 			(teardrop
 				(type padvia)
@@ -389533,7 +389509,7 @@
 		(net "/Channels/CH3/F")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30594)
+		(priority 30592)
 		(attr
 			(teardrop
 				(type padvia)
@@ -389618,7 +389594,7 @@
 		(net "+15V")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30526)
+		(priority 30524)
 		(attr
 			(teardrop
 				(type padvia)
@@ -389697,7 +389673,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30451)
+		(priority 30449)
 		(attr
 			(teardrop
 				(type padvia)
@@ -389829,7 +389805,7 @@
 		(net "Net-(U1007--)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30503)
+		(priority 30501)
 		(attr
 			(teardrop
 				(type padvia)
@@ -389957,7 +389933,7 @@
 		(net "Net-(U802--)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30497)
+		(priority 30495)
 		(attr
 			(teardrop
 				(type padvia)
@@ -389996,7 +389972,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30616)
+		(priority 30614)
 		(attr
 			(teardrop
 				(type padvia)
@@ -390238,7 +390214,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30515)
+		(priority 30513)
 		(attr
 			(teardrop
 				(type padvia)
@@ -390284,7 +390260,7 @@
 		(net "Net-(U1004D-D4)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30555)
+		(priority 30553)
 		(attr
 			(teardrop
 				(type padvia)
@@ -390369,7 +390345,7 @@
 		(net "/Channels/CH1/SENSE")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30573)
+		(priority 30571)
 		(attr
 			(teardrop
 				(type padvia)
@@ -390455,7 +390431,7 @@
 		(net "/Channels/CH3/SENSE")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30452)
+		(priority 30450)
 		(attr
 			(teardrop
 				(type padvia)
@@ -390666,7 +390642,7 @@
 		(net "Net-(U1102-+)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30620)
+		(priority 30618)
 		(attr
 			(teardrop
 				(type padvia)
@@ -390784,7 +390760,7 @@
 		(net "Net-(U1007-+)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30516)
+		(priority 30514)
 		(attr
 			(teardrop
 				(type padvia)
@@ -390830,7 +390806,7 @@
 		(net "/Channels/CH1/F")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30574)
+		(priority 30572)
 		(attr
 			(teardrop
 				(type padvia)
@@ -390914,7 +390890,7 @@
 		(net "/Channels/CH1/IA")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30542)
+		(priority 30540)
 		(attr
 			(teardrop
 				(type padvia)
@@ -390958,7 +390934,7 @@
 		(net "/Channels/CH1/F")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30453)
+		(priority 30451)
 		(attr
 			(teardrop
 				(type padvia)
@@ -391078,7 +391054,7 @@
 		(net "Net-(U1102--)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30575)
+		(priority 30573)
 		(attr
 			(teardrop
 				(type padvia)
@@ -391160,7 +391136,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30504)
+		(priority 30502)
 		(attr
 			(teardrop
 				(type padvia)
@@ -391290,7 +391266,7 @@
 		(net "/Channels/CH3/IA")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30389)
+		(priority 30387)
 		(attr
 			(teardrop
 				(type padvia)
@@ -391414,7 +391390,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30650)
+		(priority 30648)
 		(attr
 			(teardrop
 				(type padvia)
@@ -391453,7 +391429,7 @@
 		(net "/Channels/DAC_CLK3")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30636)
+		(priority 30634)
 		(attr
 			(teardrop
 				(type padvia)
@@ -391576,7 +391552,7 @@
 		(net "/Channels/CH0/OUT")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30411)
+		(priority 30409)
 		(attr
 			(teardrop
 				(type padvia)
@@ -391617,7 +391593,7 @@
 		(net "/Channels/CH2/IA")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30576)
+		(priority 30574)
 		(attr
 			(teardrop
 				(type padvia)
@@ -391740,7 +391716,7 @@
 		(net "/Channels/DAC_CLK3")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30648)
+		(priority 30646)
 		(attr
 			(teardrop
 				(type padvia)
@@ -391781,7 +391757,7 @@
 		(net "/Channels/CH3/VSET")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30420)
+		(priority 30418)
 		(attr
 			(teardrop
 				(type padvia)
@@ -391863,7 +391839,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30651)
+		(priority 30649)
 		(attr
 			(teardrop
 				(type padvia)
@@ -391941,7 +391917,7 @@
 		(net "-15V")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30624)
+		(priority 30622)
 		(attr
 			(teardrop
 				(type padvia)
@@ -391982,7 +391958,7 @@
 		(net "Net-(U901-FSADJ)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30639)
+		(priority 30637)
 		(attr
 			(teardrop
 				(type padvia)
@@ -392019,7 +391995,7 @@
 		(net "Net-(U807-+)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30537)
+		(priority 30535)
 		(attr
 			(teardrop
 				(type padvia)
@@ -392097,7 +392073,7 @@
 		(net "Net-(U701-REFIO)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30622)
+		(priority 30620)
 		(attr
 			(teardrop
 				(type padvia)
@@ -392135,7 +392111,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30505)
+		(priority 30503)
 		(attr
 			(teardrop
 				(type padvia)
@@ -392314,7 +392290,7 @@
 		(net "Net-(U1102-+)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30398)
+		(priority 30396)
 		(attr
 			(teardrop
 				(type padvia)
@@ -392543,7 +392519,7 @@
 		(net "/Channels/I_SLOW4")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30595)
+		(priority 30593)
 		(attr
 			(teardrop
 				(type padvia)
@@ -392583,7 +392559,7 @@
 		(net "/Channels/I_SLOW3")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30506)
+		(priority 30504)
 		(attr
 			(teardrop
 				(type padvia)
@@ -392623,7 +392599,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30507)
+		(priority 30505)
 		(attr
 			(teardrop
 				(type padvia)
@@ -392712,7 +392688,7 @@
 		(net "/Channels/CH4/F")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30454)
+		(priority 30452)
 		(attr
 			(teardrop
 				(type padvia)
@@ -392751,7 +392727,7 @@
 		(net "/Channels/CH1/F")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30455)
+		(priority 30453)
 		(attr
 			(teardrop
 				(type padvia)
@@ -392830,7 +392806,7 @@
 		(net "/Channels/CH1/F")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30399)
+		(priority 30397)
 		(attr
 			(teardrop
 				(type padvia)
@@ -392994,7 +392970,7 @@
 		(net "-15V")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30611)
+		(priority 30609)
 		(attr
 			(teardrop
 				(type padvia)
@@ -393036,51 +393012,10 @@
 		)
 	)
 	(zone
-		(net "/Channels/CH4/IA")
-		(layer "B.Cu")
-		(hatch none 0.1)
-		(priority 30386)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 93.4075 64.928) (xy 93.416443 64.850334) (xy 93.432059 64.807468) (xy 93.459047 64.763575) (xy 93.5175 64.705867)
-				(xy 93.3575 63.9895) (xy 93.1975 64.705867) (xy 93.239818 64.744372) (xy 93.269762 64.783484) (xy 93.302075 64.865846)
-				(xy 93.3075 64.928)
-			)
-		)
-		(filled_polygon
-			(layer "B.Cu")
-			(pts
-				(xy 93.364416 64.034825) (xy 93.364489 64.034876) (xy 93.369207 64.041917) (xy 93.51558 64.697274)
-				(xy 93.515686 64.701839) (xy 93.515101 64.705185) (xy 93.511796 64.711496) (xy 93.459049 64.763571)
-				(xy 93.459048 64.763571) (xy 93.459047 64.763574) (xy 93.432057 64.80747) (xy 93.416446 64.85032)
-				(xy 93.416441 64.850335) (xy 93.416441 64.850338) (xy 93.408959 64.915324) (xy 93.407562 64.91967)
-				(xy 93.406507 64.921568) (xy 93.400139 64.92693) (xy 93.399729 64.927073) (xy 93.398944 64.927346)
-				(xy 93.39509 64.928) (xy 93.320551 64.928) (xy 93.316073 64.927109) (xy 93.314154 64.926314) (xy 93.308029 64.920451)
-				(xy 93.307438 64.919185) (xy 93.306388 64.915263) (xy 93.302075 64.865845) (xy 93.269868 64.783755)
-				(xy 93.269787 64.783533) (xy 93.269763 64.783487) (xy 93.269762 64.783484) (xy 93.239818 64.744372)
-				(xy 93.204244 64.712003) (xy 93.201533 64.708332) (xy 93.200127 64.705345) (xy 93.199297 64.697818)
-				(xy 93.199419 64.697274) (xy 93.345575 64.04289) (xy 93.347417 64.038723) (xy 93.348144 64.037688)
-				(xy 93.355702 64.03289)
-			)
-		)
-	)
-	(zone
 		(net "Net-(U1101-FSADJ)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30626)
+		(priority 30624)
 		(attr
 			(teardrop
 				(type padvia)
@@ -393162,7 +393097,7 @@
 		(net "Net-(U1001-FSADJ)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30541)
+		(priority 30539)
 		(attr
 			(teardrop
 				(type padvia)
@@ -393248,7 +393183,7 @@
 		(net "Net-(U704A-D1)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30391)
+		(priority 30389)
 		(attr
 			(teardrop
 				(type padvia)
@@ -393420,7 +393355,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30577)
+		(priority 30575)
 		(attr
 			(teardrop
 				(type padvia)
@@ -393512,7 +393447,7 @@
 		(net "Net-(U1107-+)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30456)
+		(priority 30454)
 		(attr
 			(teardrop
 				(type padvia)
@@ -393553,7 +393488,7 @@
 		(net "/Channels/CH0/IA")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30535)
+		(priority 30533)
 		(attr
 			(teardrop
 				(type padvia)
@@ -393715,7 +393650,7 @@
 		(net "Net-(U801-COMP1)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30427)
+		(priority 30425)
 		(attr
 			(teardrop
 				(type padvia)
@@ -393759,7 +393694,7 @@
 		(net "/Channels/CH3/VSET")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30414)
+		(priority 30412)
 		(attr
 			(teardrop
 				(type padvia)
@@ -393843,7 +393778,7 @@
 		(net "Net-(U802--)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30550)
+		(priority 30548)
 		(attr
 			(teardrop
 				(type padvia)
@@ -394010,47 +393945,6 @@
 		)
 	)
 	(zone
-		(net "/Channels/CH4/IB")
-		(layer "B.Cu")
-		(hatch none 0.1)
-		(priority 30387)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 94.0575 64.928) (xy 94.066443 64.850334) (xy 94.082059 64.807468) (xy 94.109047 64.763575) (xy 94.1675 64.705867)
-				(xy 94.0075 63.9895) (xy 93.8475 64.705867) (xy 93.889818 64.744372) (xy 93.919762 64.783484) (xy 93.952075 64.865846)
-				(xy 93.9575 64.928)
-			)
-		)
-		(filled_polygon
-			(layer "B.Cu")
-			(pts
-				(xy 94.014416 64.034825) (xy 94.014489 64.034876) (xy 94.019207 64.041917) (xy 94.16558 64.697274)
-				(xy 94.165686 64.701839) (xy 94.165101 64.705185) (xy 94.161796 64.711496) (xy 94.109049 64.763571)
-				(xy 94.109048 64.763571) (xy 94.109047 64.763574) (xy 94.082057 64.80747) (xy 94.066446 64.85032)
-				(xy 94.066441 64.850335) (xy 94.066441 64.850338) (xy 94.058959 64.915324) (xy 94.057562 64.91967)
-				(xy 94.056507 64.921568) (xy 94.050139 64.92693) (xy 94.049729 64.927073) (xy 94.048944 64.927346)
-				(xy 94.04509 64.928) (xy 93.970551 64.928) (xy 93.966073 64.927109) (xy 93.964154 64.926314) (xy 93.958029 64.920451)
-				(xy 93.957438 64.919185) (xy 93.956388 64.915263) (xy 93.952075 64.865845) (xy 93.919868 64.783755)
-				(xy 93.919787 64.783533) (xy 93.919763 64.783487) (xy 93.919762 64.783484) (xy 93.889818 64.744372)
-				(xy 93.854244 64.712003) (xy 93.851533 64.708332) (xy 93.850127 64.705345) (xy 93.849297 64.697818)
-				(xy 93.849419 64.697274) (xy 93.995575 64.04289) (xy 93.997417 64.038723) (xy 93.998144 64.037688)
-				(xy 94.005702 64.03289)
-			)
-		)
-	)
-	(zone
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
@@ -394095,7 +393989,7 @@
 		(net "/Channels/CH3/IB")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30390)
+		(priority 30388)
 		(attr
 			(teardrop
 				(type padvia)
@@ -394134,7 +394028,7 @@
 		(net "-15V")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30419)
+		(priority 30417)
 		(attr
 			(teardrop
 				(type padvia)
@@ -394178,7 +394072,7 @@
 		(net "/I_FAST3")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30409)
+		(priority 30407)
 		(attr
 			(teardrop
 				(type padvia)
@@ -394217,7 +394111,7 @@
 		(net "Net-(U1107--)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30457)
+		(priority 30455)
 		(attr
 			(teardrop
 				(type padvia)
@@ -394484,7 +394378,7 @@
 		(net "/Channels/CH2/IB")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30517)
+		(priority 30515)
 		(attr
 			(teardrop
 				(type padvia)
@@ -394562,7 +394456,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30518)
+		(priority 30516)
 		(attr
 			(teardrop
 				(type padvia)
@@ -394644,7 +394538,7 @@
 		(net "Net-(U1101-COMP2)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30627)
+		(priority 30625)
 		(attr
 			(teardrop
 				(type padvia)
@@ -395174,7 +395068,7 @@
 		(net "Net-(U701-COMP1)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30596)
+		(priority 30594)
 		(attr
 			(teardrop
 				(type padvia)
@@ -395254,7 +395148,7 @@
 		(net "/Channels/CH1/OUT")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30633)
+		(priority 30631)
 		(attr
 			(teardrop
 				(type padvia)
@@ -395464,7 +395358,7 @@
 		(net "Net-(U1102-+)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30416)
+		(priority 30414)
 		(attr
 			(teardrop
 				(type padvia)
@@ -395503,7 +395397,7 @@
 		(net "/Channels/CH1/IB")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30458)
+		(priority 30456)
 		(attr
 			(teardrop
 				(type padvia)
@@ -395715,7 +395609,7 @@
 		(net "+3.3VA")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30519)
+		(priority 30517)
 		(attr
 			(teardrop
 				(type padvia)
@@ -395841,7 +395735,7 @@
 		(net "/Channels/CH1/VSET")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30459)
+		(priority 30457)
 		(attr
 			(teardrop
 				(type padvia)
@@ -396003,7 +395897,7 @@
 		(net "/Channels/CH0/IB")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30489)
+		(priority 30487)
 		(attr
 			(teardrop
 				(type padvia)
@@ -396093,7 +395987,7 @@
 		(net "-15V")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30597)
+		(priority 30595)
 		(attr
 			(teardrop
 				(type padvia)
@@ -396218,7 +396112,7 @@
 		(net "Net-(U702--)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30578)
+		(priority 30576)
 		(attr
 			(teardrop
 				(type padvia)
@@ -396342,7 +396236,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30579)
+		(priority 30577)
 		(attr
 			(teardrop
 				(type padvia)
@@ -396431,7 +396325,7 @@
 		(net "Net-(U804B-D2)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30598)
+		(priority 30596)
 		(attr
 			(teardrop
 				(type padvia)
@@ -396590,7 +396484,7 @@
 		(net "+3.3VA")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30599)
+		(priority 30597)
 		(attr
 			(teardrop
 				(type padvia)
@@ -396828,7 +396722,7 @@
 		(net "/Channels/CH0/IB")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30460)
+		(priority 30458)
 		(attr
 			(teardrop
 				(type padvia)
@@ -396869,7 +396763,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30600)
+		(priority 30598)
 		(attr
 			(teardrop
 				(type padvia)
@@ -396987,7 +396881,7 @@
 		(net "Net-(U902-+)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30520)
+		(priority 30518)
 		(attr
 			(teardrop
 				(type padvia)
@@ -397109,7 +397003,7 @@
 		(net "/Channels/CH2/IA")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30461)
+		(priority 30459)
 		(attr
 			(teardrop
 				(type padvia)
@@ -397300,7 +397194,7 @@
 		(net "Net-(U702--)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30580)
+		(priority 30578)
 		(attr
 			(teardrop
 				(type padvia)
@@ -397438,7 +397332,7 @@
 		(net "/Channels/CH0/F")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30407)
+		(priority 30405)
 		(attr
 			(teardrop
 				(type padvia)
@@ -397482,7 +397376,7 @@
 		(net "/Channels/CH1/IB")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30615)
+		(priority 30613)
 		(attr
 			(teardrop
 				(type padvia)
@@ -397600,7 +397494,7 @@
 		(net "+15V")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30462)
+		(priority 30460)
 		(attr
 			(teardrop
 				(type padvia)
@@ -397639,7 +397533,7 @@
 		(net "/I_FAST1")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30641)
+		(priority 30639)
 		(attr
 			(teardrop
 				(type padvia)
@@ -397676,7 +397570,7 @@
 		(net "+15V")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30605)
+		(priority 30603)
 		(attr
 			(teardrop
 				(type padvia)
@@ -397800,7 +397694,7 @@
 		(net "+3.3VA")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30644)
+		(priority 30642)
 		(attr
 			(teardrop
 				(type padvia)
@@ -397838,7 +397732,7 @@
 		(net "/Channels/I_SLOW3")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30521)
+		(priority 30519)
 		(attr
 			(teardrop
 				(type padvia)
@@ -397968,7 +397862,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30463)
+		(priority 30461)
 		(attr
 			(teardrop
 				(type padvia)
@@ -398009,7 +397903,7 @@
 		(net "/Channels/CH4/OUT")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30529)
+		(priority 30527)
 		(attr
 			(teardrop
 				(type padvia)
@@ -398052,7 +397946,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30549)
+		(priority 30547)
 		(attr
 			(teardrop
 				(type padvia)
@@ -398093,7 +397987,7 @@
 		(net "Net-(U802--)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30551)
+		(priority 30549)
 		(attr
 			(teardrop
 				(type padvia)
@@ -398225,7 +398119,7 @@
 		(net "+15V")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30413)
+		(priority 30411)
 		(attr
 			(teardrop
 				(type padvia)
@@ -398460,7 +398354,7 @@
 		(net "+3.3VA")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30581)
+		(priority 30579)
 		(attr
 			(teardrop
 				(type padvia)
@@ -398824,7 +398718,7 @@
 		(net "Net-(U1007-+)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30522)
+		(priority 30520)
 		(attr
 			(teardrop
 				(type padvia)
@@ -399159,7 +399053,7 @@
 		(net "/Channels/CH4/IA")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30612)
+		(priority 30610)
 		(attr
 			(teardrop
 				(type padvia)
@@ -399201,7 +399095,7 @@
 		(net "/Channels/DAC_CLK1")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30498)
+		(priority 30496)
 		(attr
 			(teardrop
 				(type padvia)
@@ -399239,7 +399133,7 @@
 		(net "Net-(U1101-REFIO)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30628)
+		(priority 30626)
 		(attr
 			(teardrop
 				(type padvia)
@@ -399316,7 +399210,7 @@
 		(net "/I_FAST0")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30464)
+		(priority 30462)
 		(attr
 			(teardrop
 				(type padvia)
@@ -399396,7 +399290,7 @@
 		(net "/I_FAST2")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30508)
+		(priority 30506)
 		(attr
 			(teardrop
 				(type padvia)
@@ -399475,7 +399369,7 @@
 		(net "Net-(U1104D-D4)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30606)
+		(priority 30604)
 		(attr
 			(teardrop
 				(type padvia)
@@ -399512,7 +399406,7 @@
 		(net "/Channels/CH1/IA")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30465)
+		(priority 30463)
 		(attr
 			(teardrop
 				(type padvia)
@@ -399594,7 +399488,7 @@
 		(net "/Channels/CH0/F")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30546)
+		(priority 30544)
 		(attr
 			(teardrop
 				(type padvia)
@@ -399711,7 +399605,7 @@
 		(net "+3.3VA")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30653)
+		(priority 30651)
 		(attr
 			(teardrop
 				(type padvia)
@@ -399998,7 +399892,7 @@
 		(net "/Channels/CH1/F")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30466)
+		(priority 30464)
 		(attr
 			(teardrop
 				(type padvia)
@@ -400044,7 +399938,7 @@
 		(net "/I_FAST2")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30528)
+		(priority 30526)
 		(attr
 			(teardrop
 				(type padvia)
@@ -400118,7 +400012,7 @@
 		(net "/Channels/CH0/F")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30582)
+		(priority 30580)
 		(attr
 			(teardrop
 				(type padvia)
@@ -400251,7 +400145,7 @@
 		(net "+3.3VA")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30645)
+		(priority 30643)
 		(attr
 			(teardrop
 				(type padvia)
@@ -400366,7 +400260,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30601)
+		(priority 30599)
 		(attr
 			(teardrop
 				(type padvia)
@@ -400533,7 +400427,7 @@
 		(net "Net-(U801-REFIO)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30467)
+		(priority 30465)
 		(attr
 			(teardrop
 				(type padvia)
@@ -400895,7 +400789,7 @@
 		(net "/Channels/CH0/F")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30490)
+		(priority 30488)
 		(attr
 			(teardrop
 				(type padvia)
@@ -400971,7 +400865,7 @@
 		(net "/I_FAST4")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30468)
+		(priority 30466)
 		(attr
 			(teardrop
 				(type padvia)
@@ -401139,7 +401033,7 @@
 		(net "/Channels/CH0/F")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30469)
+		(priority 30467)
 		(attr
 			(teardrop
 				(type padvia)
@@ -401504,7 +401398,7 @@
 		(net "/Channels/CH3/IA")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30523)
+		(priority 30521)
 		(attr
 			(teardrop
 				(type padvia)
@@ -401626,7 +401520,7 @@
 		(net "/Channels/CH1/F")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30470)
+		(priority 30468)
 		(attr
 			(teardrop
 				(type padvia)
@@ -401745,7 +401639,7 @@
 		(net "-15V")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30471)
+		(priority 30469)
 		(attr
 			(teardrop
 				(type padvia)
@@ -401822,7 +401716,7 @@
 		(net "/I_FAST3")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30531)
+		(priority 30529)
 		(attr
 			(teardrop
 				(type padvia)
@@ -401944,7 +401838,7 @@
 		(net "Net-(U807-+)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30472)
+		(priority 30470)
 		(attr
 			(teardrop
 				(type padvia)
@@ -402023,7 +401917,7 @@
 		(net "/Channels/CH4/IB")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30610)
+		(priority 30608)
 		(attr
 			(teardrop
 				(type padvia)
@@ -402144,7 +402038,7 @@
 		(net "Net-(U1101-REFIO)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30660)
+		(priority 30658)
 		(attr
 			(teardrop
 				(type padvia)
@@ -402262,7 +402156,7 @@
 		(net "/Channels/CH1/IB")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30543)
+		(priority 30541)
 		(attr
 			(teardrop
 				(type padvia)
@@ -402388,7 +402282,7 @@
 		(net "/I_FAST1")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30623)
+		(priority 30621)
 		(attr
 			(teardrop
 				(type padvia)
@@ -402464,7 +402358,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30583)
+		(priority 30581)
 		(attr
 			(teardrop
 				(type padvia)
@@ -402505,7 +402399,7 @@
 		(net "/Channels/CH4/IA")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30635)
+		(priority 30633)
 		(attr
 			(teardrop
 				(type padvia)
@@ -402668,7 +402562,7 @@
 		(net "+3.3VA")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30602)
+		(priority 30600)
 		(attr
 			(teardrop
 				(type padvia)
@@ -402792,7 +402686,7 @@
 		(net "Net-(U804B-D2)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30473)
+		(priority 30471)
 		(attr
 			(teardrop
 				(type padvia)
@@ -403002,7 +402896,7 @@
 		(net "Net-(U1102--)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30584)
+		(priority 30582)
 		(attr
 			(teardrop
 				(type padvia)
@@ -403246,7 +403140,7 @@
 		(net "Net-(U1101-COMP1)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30388)
+		(priority 30386)
 		(attr
 			(teardrop
 				(type padvia)
@@ -403287,7 +403181,7 @@
 		(net "+15V")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30401)
+		(priority 30399)
 		(attr
 			(teardrop
 				(type padvia)
@@ -403406,7 +403300,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30524)
+		(priority 30522)
 		(attr
 			(teardrop
 				(type padvia)
@@ -403533,7 +403427,7 @@
 		(net "/I_FAST3")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30410)
+		(priority 30408)
 		(attr
 			(teardrop
 				(type padvia)
@@ -403695,7 +403589,7 @@
 		(net "/Channels/CH1/F")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30474)
+		(priority 30472)
 		(attr
 			(teardrop
 				(type padvia)
@@ -403741,7 +403635,7 @@
 		(net "/Channels/I_SLOW1")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30603)
+		(priority 30601)
 		(attr
 			(teardrop
 				(type padvia)
@@ -403877,7 +403771,7 @@
 		(net "+3.3VA")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30585)
+		(priority 30583)
 		(attr
 			(teardrop
 				(type padvia)
@@ -403920,7 +403814,7 @@
 		(net "/Channels/CH0/F")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30586)
+		(priority 30584)
 		(attr
 			(teardrop
 				(type padvia)
@@ -403961,7 +403855,7 @@
 		(net "+15V")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30631)
+		(priority 30629)
 		(attr
 			(teardrop
 				(type padvia)
@@ -404038,7 +403932,7 @@
 		(net "/I_FAST1")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30629)
+		(priority 30627)
 		(attr
 			(teardrop
 				(type padvia)
@@ -404119,7 +404013,7 @@
 		(net "Net-(U802-+)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30475)
+		(priority 30473)
 		(attr
 			(teardrop
 				(type padvia)
@@ -404198,7 +404092,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30613)
+		(priority 30611)
 		(attr
 			(teardrop
 				(type padvia)
@@ -404236,7 +404130,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30421)
+		(priority 30419)
 		(attr
 			(teardrop
 				(type padvia)
@@ -404278,7 +404172,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30557)
+		(priority 30555)
 		(attr
 			(teardrop
 				(type padvia)
@@ -404325,7 +404219,7 @@
 		(net "/Channels/CH1/F")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30476)
+		(priority 30474)
 		(attr
 			(teardrop
 				(type padvia)
@@ -404406,7 +404300,7 @@
 		(net "+15V")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30618)
+		(priority 30616)
 		(attr
 			(teardrop
 				(type padvia)
@@ -404444,7 +404338,7 @@
 		(net "Net-(U702--)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30477)
+		(priority 30475)
 		(attr
 			(teardrop
 				(type padvia)
@@ -404485,7 +404379,7 @@
 		(net "/I_FAST2")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30496)
+		(priority 30494)
 		(attr
 			(teardrop
 				(type padvia)
@@ -404522,7 +404416,7 @@
 		(net "/I_FAST1")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30607)
+		(priority 30605)
 		(attr
 			(teardrop
 				(type padvia)
@@ -404562,7 +404456,7 @@
 		(net "/Channels/CH4/F")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30478)
+		(priority 30476)
 		(attr
 			(teardrop
 				(type padvia)
@@ -404752,7 +404646,7 @@
 		(net "/Channels/CH0/F")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30587)
+		(priority 30585)
 		(attr
 			(teardrop
 				(type padvia)
@@ -404838,7 +404732,7 @@
 		(net "+15V")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30554)
+		(priority 30552)
 		(attr
 			(teardrop
 				(type padvia)
@@ -404913,7 +404807,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30652)
+		(priority 30650)
 		(attr
 			(teardrop
 				(type padvia)
@@ -404992,7 +404886,7 @@
 		(net "-15V")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30539)
+		(priority 30537)
 		(attr
 			(teardrop
 				(type padvia)
@@ -405036,7 +404930,7 @@
 		(net "+15V")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30479)
+		(priority 30477)
 		(attr
 			(teardrop
 				(type padvia)
@@ -405073,7 +404967,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30494)
+		(priority 30492)
 		(attr
 			(teardrop
 				(type padvia)
@@ -405113,7 +405007,7 @@
 		(net "Net-(U804A-D1)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30480)
+		(priority 30478)
 		(attr
 			(teardrop
 				(type padvia)
@@ -405316,7 +405210,7 @@
 		(net "/Channels/BLEED0")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30544)
+		(priority 30542)
 		(attr
 			(teardrop
 				(type padvia)
@@ -405398,7 +405292,7 @@
 		(net "Net-(U701-COMP2)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30604)
+		(priority 30602)
 		(attr
 			(teardrop
 				(type padvia)
@@ -405478,7 +405372,7 @@
 		(net "-15V")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30481)
+		(priority 30479)
 		(attr
 			(teardrop
 				(type padvia)
@@ -405524,7 +405418,7 @@
 		(net "Net-(U804D-D4)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30402)
+		(priority 30400)
 		(attr
 			(teardrop
 				(type padvia)
@@ -405646,7 +405540,7 @@
 		(net "/Channels/CH1/F")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30422)
+		(priority 30420)
 		(attr
 			(teardrop
 				(type padvia)
@@ -405688,7 +405582,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30588)
+		(priority 30586)
 		(attr
 			(teardrop
 				(type padvia)
@@ -405728,7 +405622,7 @@
 		(net "/Channels/CH1/VSET")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30400)
+		(priority 30398)
 		(attr
 			(teardrop
 				(type padvia)
@@ -405806,7 +405700,7 @@
 		(net "/Channels/CH3/VSET")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30405)
+		(priority 30403)
 		(attr
 			(teardrop
 				(type padvia)
@@ -405933,7 +405827,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30482)
+		(priority 30480)
 		(attr
 			(teardrop
 				(type padvia)
@@ -405974,7 +405868,7 @@
 		(net "+15V")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30558)
+		(priority 30556)
 		(attr
 			(teardrop
 				(type padvia)
@@ -406089,7 +405983,7 @@
 		(net "Net-(U1107--)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30483)
+		(priority 30481)
 		(attr
 			(teardrop
 				(type padvia)
@@ -406130,7 +406024,7 @@
 		(net "Net-(U1002-+)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30525)
+		(priority 30523)
 		(attr
 			(teardrop
 				(type padvia)
@@ -406214,7 +406108,7 @@
 		(net "Net-(U702-+)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30589)
+		(priority 30587)
 		(attr
 			(teardrop
 				(type padvia)
@@ -406255,7 +406149,7 @@
 		(net "/Channels/CH0/VSET")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30484)
+		(priority 30482)
 		(attr
 			(teardrop
 				(type padvia)
@@ -406383,7 +406277,7 @@
 		(net "/Channels/CH4/IB")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30640)
+		(priority 30638)
 		(attr
 			(teardrop
 				(type padvia)
@@ -406421,7 +406315,7 @@
 		(net "/Channels/I_SLOW1")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30559)
+		(priority 30557)
 		(attr
 			(teardrop
 				(type padvia)
@@ -406460,7 +406354,7 @@
 		(net "Net-(U704A-D1)")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30392)
+		(priority 30390)
 		(attr
 			(teardrop
 				(type padvia)
@@ -406501,7 +406395,7 @@
 		(net "/Channels/CH0/SENSE")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30418)
+		(priority 30416)
 		(attr
 			(teardrop
 				(type padvia)
@@ -406542,7 +406436,7 @@
 		(net "/Channels/CH0/SENSE")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30417)
+		(priority 30415)
 		(attr
 			(teardrop
 				(type padvia)
@@ -406584,7 +406478,7 @@
 		(net "+15V")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30530)
+		(priority 30528)
 		(attr
 			(teardrop
 				(type padvia)
@@ -406801,7 +406695,7 @@
 		(net "/Channels/CH0/F")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30491)
+		(priority 30489)
 		(attr
 			(teardrop
 				(type padvia)
@@ -406880,7 +406774,7 @@
 		(net "/Channels/CH1/F")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30590)
+		(priority 30588)
 		(attr
 			(teardrop
 				(type padvia)
@@ -407007,7 +406901,7 @@
 		(net "/Channels/CH0/IA")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30492)
+		(priority 30490)
 		(attr
 			(teardrop
 				(type padvia)
@@ -407051,7 +406945,7 @@
 		(net "GND")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30495)
+		(priority 30493)
 		(attr
 			(teardrop
 				(type padvia)
