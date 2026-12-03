@@ -15,9 +15,11 @@
 	(constraint clearance (min 0.2mm))
 	(condition "A.NetClass == 'LowCurrent' && A.Type != 'Pad' && (B.NetClass == 'Power' || B.NetName == 'GND' || B.NetName == '/Channels/CH*/OUT')"))
 
-# DAC data and clock buses: 0.3 mm between tracks of different nets against crosstalk at 80 MHz.
+# DAC data and clock buses: 0.28 mm between tracks of different nets against crosstalk at 80 MHz.
+# 0.28 and not 0.3 since AFE 0.13.0: 14 lines 0.1 mm wide at 0.38 mm pitch are what fits between the driver row
+# pads (y 52.05) and the DAC pads (y 57.53) with 0.2 mm to both.
 (rule "DAC bus spacing"
-	(constraint clearance (min 0.3mm))
+	(constraint clearance (min 0.28mm))
 	(condition "A.NetClass == 'DAC_Bus' && A.Type == 'Track' && B.Type == 'Track' && A.Net != B.Net"))
 
 # Track width: the fab minimum without surcharge, everywhere (decided 01.12). JLCPCB 1st-order HDI
@@ -42,7 +44,7 @@
 # Through vias: at least 0.35 mm from pads of other nets, tracks and other vias (decided 25.11). A through
 # via inside a pad of its own net is allowed since 01.12 (JLCPCB fills and caps vias on 6+ layers for free),
 # but in the channels only where the mirrored pad on the other side is on the same net, in mirrored pairs. The FPGA BGA fanout is exempt: at 0.8 mm pitch its vias sit between the balls.
-# Since 01.12 the board is 1st-order HDI (JLCPCB): laser microvias F-In1 and B-In4 are allowed in pads
+# Since 01.12 the board is 1st-order HDI (JLCPCB): laser microvias F-In1 and B-In6 are allowed in pads
 # (copper filled and planarized by the fab), so these two rules apply to through vias only.
 (rule "Via to pad 0.35"
 	(constraint physical_clearance (min 0.35mm))
@@ -53,7 +55,7 @@
 	(condition "A.Type == 'Via' && A.Via_Type == 'Through' && (B.Type == 'Track' || B.Type == 'Via') && !A.intersectsCourtyard('U201')"))
 
 # Laser microvias (JLCPCB HDI, 1st order): hole 0.10 mm (fab range 0.075-0.125), pad = hole + 0.15 mm,
-# annular ring 3 mil, one layer deep (F-In1, B-In4). Other clearances follow the board 0.2 mm minimum.
+# annular ring 3 mil, one layer deep (F-In1, B-In6). Other clearances follow the board 0.2 mm minimum.
 # Through vias: smallest size JLCPCB makes without surcharge (decided 01.12). The quote charges extra when
 # the hole is < 0.3 mm and the pad <= 0.4 mm at the same time, so 0.3/0.4 is the free minimum.
 (rule "Through via 0.3/0.4"
@@ -72,3 +74,9 @@
 (rule "LowCurrent into J101 fingers"
 	(constraint clearance (min 0.2mm))
 	(condition "A.NetClass == 'LowCurrent' && B.NetClass != 'LowCurrent' && A.Type != 'Pad' && A.intersectsCourtyard('J101')"))
+
+# Resistor arrays RN201..RN212 (4x0402 convex since AFE 0.11.0): the pads of one array are 0.15 mm apart by
+# the package itself. Only pad to pad inside an array; tracks and other parts keep the board 0.2 mm.
+(rule "Resistor array 4x0402: own pads"
+	(constraint clearance (min 0.15mm))
+	(condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('RN2*') && B.memberOfFootprint('RN2*')"))
