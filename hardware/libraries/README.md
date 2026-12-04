@@ -14,6 +14,7 @@
 | LFE5U-25F-BG256 | Lattice LFE5U-25F-7BG256I, FPGA; секции: банки 0, 1, 2, 3, 6, 7, банк 8 с конфигурацией и JTAG, питание | caBGA-256 14×14 | C1550762 | официальная распиновка Lattice FPGA-SC-02033 2.0 (CSV), сверена с prjtrellis |
 | AD9637 | ADI AD9637BCPZ-80, АЦП осциллографа 8 кан., LVDS. Теплоотвод — вывод 65 (AGND) | LFCSP-64 9×9 | C578856 | ADI Rev. A, рис. 5, табл. 8 |
 | AD7616 | ADI AD7616BSTZ, точный АЦП 16 кан. | LQFP-80 | C90062 | ADI Rev. 0, рис. 7, табл. 7 |
+| AD7606B | ADI AD7606BBSTZ, точный АЦП 8 кан., одновременная выборка | LQFP-64 | C443885 | ADI Rev. B, рис. 2, табл. 7 |
 | TPH2502-SR | 3PEAK TPH2502-SR, сдвоенный быстрый ОУ (драйвер осциллографа) | SOIC-8 | C118223 | 3PEAK Rev. A, Pin Configuration |
 | TLV62569DBV | TI TLV62569DBVR, понижающий преобразователь 2 А | SOT-23-5 | C141836 | TI, Pin Functions |
 | ME6211C25M5G, ME6211C28M5G | Microne ME6211, LDO 2,5 и 2,8 В | SOT-23-5 | C194395, 2,8 В — подобрать | даташит Microne |

@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIRA · ЦАП MS9714</title>
+<style>
+:root{--bg:#0e131d;--p:#151c29;--p2:#1b2433;--ln:#2a3547;--tx:#e6ebf2;--dim:#8a97ab;--acc:#7dd3fc;--in:#7dd3fc;--out:#fbbf24;--pw:#f87171;--gnd:#94a3b8;--bad:#f87171;--ok:#86efac}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;align-items:baseline;gap:14px;padding:12px 20px;border-bottom:1px solid var(--ln);background:#0b1019}
+header h1{font-size:18px;margin:0}
+header .s{color:var(--dim)}
+header .r{margin-left:auto;color:var(--dim);font-size:12px}
+.wrap{display:grid;grid-template-columns:minmax(640px,1.15fr) minmax(420px,.85fr);gap:14px;padding:14px 18px}
+.card{background:var(--p);border:1px solid var(--ln);border-radius:12px;padding:12px 14px}
+.card h2{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--dim);margin:0 0 10px;font-weight:600}
+#chip{width:100%;height:auto;display:block}
+#chip text{font-family:system-ui,sans-serif}
+.pinhit{cursor:pointer}
+.pinhit:hover rect.pbox{stroke:#fff}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+input[type=text],input[type=number],select,textarea{background:var(--p2);color:var(--tx);border:1px solid var(--ln);border-radius:7px;padding:6px 8px;font:inherit}
+input[type=number]{width:96px}
+textarea{width:100%;height:190px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical}
+button{background:#20304a;color:var(--tx);border:1px solid #2f4466;border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer}
+button:hover{background:#2a3e60}
+button.main{background:#1d4ed8;border-color:#2563eb}
+button.main:hover{background:#2563eb}
+.bits{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;margin:8px 0 2px}
+.bit{text-align:center;padding:6px 0;border-radius:6px;background:var(--p2);border:1px solid var(--ln);cursor:pointer;user-select:none;font-variant-numeric:tabular-nums}
+.bit b{display:block;font-size:16px}
+.bit small{color:var(--dim);font-size:10.5px}
+.bit.on{background:#173a63;border-color:#2b6cb0}
+.code{font:600 15px ui-monospace,monospace;color:var(--acc)}
+table.kv{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+table.kv td{padding:4px 2px;border-bottom:1px solid var(--ln)}
+table.kv td:first-child{color:var(--dim)}
+table.kv td:last-child{text-align:right}
+.warn{color:var(--bad);margin:4px 0}
+.okline{color:var(--ok)}
+.lat{max-height:150px;overflow:auto;font:12.5px ui-monospace,monospace;color:#c9d2df}
+.lat div{padding:2px 0;border-bottom:1px solid #202a3a}
+.lat .bad{color:var(--bad)}
+details summary{cursor:pointer;color:var(--dim);margin:4px 0}
+.grid2{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center}
+.grid2 label{color:var(--dim)}
+.full{grid-column:1/3}
+.scopebar{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.tab{padding:5px 12px;border-radius:8px;cursor:pointer;color:var(--dim)}
+.tab.on{background:var(--p2);color:var(--tx);box-shadow:inset 0 -2px 0 var(--acc)}
+#scope,#stat{width:100%;height:390px;display:block;border-radius:8px;background:#0b0f17}
+.readout{font:12.5px ui-monospace,monospace;color:#c9d2df;min-height:18px}
+.note{color:var(--dim);font-size:12px}
+.assume li{color:var(--dim);font-size:12px;margin:3px 0}
+</style>
+</head>
+<body>
+<header><h1>ЦАП MS9714</h1><span class="s">14 разрядов, 125 млн отсчётов/с, токовый выход · модель по даташиту Ruimeng V1.4</span><span class="r">AFE 0.9.0 · в канале: U701 и такие же 15</span></header>
+<div class="wrap">
+  <div style="display:flex;flex-direction:column;gap:14px">
+  <div class="card">
+    <h2>Выводы: что приходит и что выходит</h2>
+    <svg id="chip" viewBox="0 0 960 640" style="max-height:470px"></svg>
+    <div class="note">Синие — входы, жёлтые — выходы, красные — питание, серые — земля. Нажмите на вывод DB, чтобы переключить разряд, на CLOCK — чтобы дать фронт такта, на SLEEP — чтобы перевести ЦАП в сон. Значения на выводах — в момент под курсором осциллографа, без курсора — в конце записи.</div>
+  </div>
+  <div class="card">
+    <div class="scopebar"><div class="tab on" data-t="scope">Осциллограф</div><div class="tab" data-t="stat">Точность экземпляра (INL / DNL)</div>
+      <span class="note" id="hint">колесо — масштаб по времени, перетаскивание — сдвиг, двойной щелчок — вся запись</span></div>
+    <canvas id="scope"></canvas><canvas id="stat" style="display:none"></canvas>
+    <div class="readout" id="readout"></div>
+  </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <div class="card">
+      <h2>Отправить на выводы</h2>
+      <div class="row">Код <input type="text" id="codein" value="8192" style="width:110px"> <span class="note">десятичный, 0x… или 0b…</span></div>
+      <div class="bits" id="bits"></div>
+      <div class="row"><span class="code" id="codeshow"></span></div>
+      <div class="row">
+        <button class="main" id="bWrite">Записать: данные + фронт</button>
+        <button id="bData">Только данные</button>
+        <button id="bEdge">Фронт CLOCK</button>
+        <button id="bWait">Пауза 100 нс</button>
+      </div>
+      <div class="note">Каждое действие добавляется строкой в программу ниже и сразу пересчитывается.</div>
+    </div>
+    <div class="card">
+      <h2>Программа</h2>
+      <div class="row"><select id="preset"></select><button id="bRun" class="main">Выполнить</button><button id="bClear">Сначала</button></div>
+      <textarea id="prog" spellcheck="false"></textarea>
+      <details><summary>Команды</summary><div class="note" style="line-height:1.7">
+        <code>write N</code> — выставить код и дать фронт такта (данные за <code>skew</code> до фронта, по умолчанию 4 нс) ·
+        <code>code N</code> — только выставить код · <code>bit K 0|1</code> — один разряд DB<i>K</i> ·
+        <code>edge</code> — фронт такта · <code>wait 200ns</code> · <code>clock 50MHz</code> / <code>clock off</code> — постоянный такт ·
+        <code>skew 1ns</code> · <code>level 1.8</code> — напряжение логической 1 на входах ·
+        <code>ramp A B шаг</code> · <code>sine 1MHz амплитуда середина длительность</code> (при постоянном такте) ·
+        <code>sleep 1|0</code> · <code>mark текст</code>. Числа: <code>8192</code>, <code>0x2000</code>, <code>0b10000000000000</code>.</div></details>
+      <div id="perr" class="warn"></div>
+    </div>
+    <div class="card">
+      <h2>Условия и экземпляр</h2>
+      <div class="grid2">
+        <label>Как подключён</label><div><select id="preset2"><option value="afe">как в канале AFE (схема)</option><option value="ds">как в даташите: 50 Ом, 20 мА, 5 В</option><option value="custom">свои значения</option></select></div>
+        <label>AVDD / DVDD, В</label><div><input type="number" id="avdd" step="0.1"> <input type="number" id="dvdd" step="0.1"></div>
+        <label>RSET (FS ADJ), Ом</label><div><input type="number" id="rset" step="100"> <span class="note" id="rsetn"></span></div>
+        <label>Опора</label><div><select id="reflo"><option value="acom">внутренняя 1,2 В (REFLO на ACOM)</option><option value="avdd">внешняя (REFLO на AVDD)</option></select> <input type="number" id="vext" step="0.01" title="внешняя опора, В"></div>
+        <label>Нагрузка IOUTA / IOUTB, Ом</label><div><input type="number" id="ra"> <input type="number" id="rb"></div>
+        <label>Ёмкость на выходах, пФ</label><div><input type="number" id="cext" step="1"></div>
+        <label>COMP2, мкФ</label><div><input type="number" id="comp2" step="0.01"></div>
+        <label>Температура, °C</label><div><input type="number" id="temp" step="5"></div>
+        <label class="full">Экземпляр</label><div class="full"><select id="grade"><option value="ideal">идеальный</option><option value="typ" selected>типовой (INL 4, DNL 2 LSB)</option><option value="worst">худший по даташиту (INL 8, DNL 4, усиление −5 %)</option></select> № <input type="number" id="seed" value="1" style="width:60px"></div>
+        <label>Шум выхода</label><div><label style="color:var(--tx)"><input type="checkbox" id="noise"> 30–50 пА/√Гц (с. 9)</label></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Режим</h2><table class="kv" id="op"></table><div id="warns"></div>
+  </div>
+  <div class="card">
+    <h2>Что защёлкнул ЦАП (по фронтам CLOCK)</h2><div class="lat" id="lat"></div>
+    <h2 style="margin-top:14px">Допущения модели</h2><ul class="assume" id="assume"></ul>
+  </div>
+</div>
+<script id="ctx" type="application/json">{"rset": 16900.0, "rsetv": "16.9k 1%", "ra": 499.0, "rb": 499.0, "comp2": 1.0000000000000001e-07, "nets": {"24": "+3.3VA", "27": "+3.3VA", "22": "IA", "21": "IB", "14": "DAC_A0", "13": "DAC_A1", "12": "DAC_A2", "11": "DAC_A3", "10": "DAC_A4", "9": "DAC_A5", "8": "DAC_A6", "7": "DAC_A7", "6": "DAC_A8", "5": "DAC_A9", "4": "DAC_A10", "3": "DAC_A11", "2": "DAC_A12", "1": "DAC_A13", "28": "DAC_CLK0", "15": "GND", "16": "GND", "20": "GND", "26": "GND", "19": "COMP1", "23": "COMP2", "18": "FSADJ", "17": "REFIO", "25": "unconnected-(U701-NC-Pad25"}}</script>
+<script>// MS9714 (Ruimeng): 14-bit, 125 MSPS current-output DAC. Behavioural model from the datasheet V1.4 (2026-03-03).
+// Every number below cites the datasheet page («с. N»). Where the datasheet gives no number, the assumption is
+// marked ASSUMED and shown on the page.
+// Works in the browser (global MS9714) and in node (module.exports) for the tests.
+"use strict";
+const MS9714 = (() => {
+  const DS = {
+    bits: 14, fclkMax: 125e6,                                // с. 1, 9
+    vref: {typ: 1.20, min: 1.08, max: 1.32, tc: 50e-6},       // с. 7–8, ppm/°C
+    ifs: {min: 2e-3, max: 20e-3}, k: 32,                      // IOUTFS = 32 × IREF, с. 8, 23
+    compliance: {min: -1.0, max: 1.25},                        // output voltage range, с. 7
+    rout: 100e3, cout: 5e-12,                                  // с. 7
+    inl: {typ: 4, max: 8}, dnl: {typ: 2, max: 4},              // LSB, с. 7
+    offset: 0.025e-2,                                          // % FSR, с. 7
+    gain: {intTyp: 1e-2, intMax: 5e-2, extTyp: 2e-2},          // с. 7
+    gainTc: 100e-6,                                            // internal reference, с. 8
+    tpd: 1e-9, trise: 2.5e-9, tst: 35e-9,                      // с. 9
+    glitch: 5e-12 / 50,                                        // 5 pV·s on 50 Ω -> A·s at IOUTFS = 20 mA, с. 9
+    noise: {at2mA: 30e-12, at20mA: 50e-12},                    // A/√Hz, с. 9
+    ts: 2e-9, th: 1.5e-9, tlpw: 3.5e-9,                        // setup, hold, latch pulse width, с. 10
+    logic: [[1.8, 1.5, 0.4], [3.0, 2.1, 0.6], [5.0, 3.5, 0.8]],  // DVDD, VIH min, VIL max, с. 10
+    inLeak: 10e-6, cin: 5e-12,                                 // digital input current max, capacitance, с. 10
+    avdd: {min: 2.7, max: 5.5}, dvdd: {min: 1.8, max: 5.5},    // с. 8
+    iavdd: (ifs) => 1.7e-3 + 1.15 * ifs,                       // fit of fig. 22 (4.0 mA @ 2 mA … 24.7 mA @ 20 mA), с. 21
+    isleepMax: 8.5e-3,                                         // с. 8 (max, no typical given)
+    sleepOff: 5e-6, sleepOn: 3.25e-3, comp2Ref: 0.1e-6,        // with 0.1 µF on COMP2, с. 26
+    refioLoadMax: 100e-9, refioRin: 1e6, refBw: 0.4e6,         // с. 7, 24
+    lowAvddIfs: 12e-3,                                         // AVDD < 3 V: keep IOUTFS ≤ 12 mA, с. 8 note 5
+  };
+  const ASSUMED = [
+    'Разбиение источников тока: 5 старших разрядов — 31 одинаковый источник, 9 младших — двоичные (как у аналога AD9744; в даташите MS9714 сказано только «сегментированная структура»).',
+    'Форма переходного процесса: фронт второго порядка с 10–90 % за 2,5 нс плюс провал 6 % через 10 нс, снято с рис. 21 (с. 21).',
+    'Выброс 5 пВ·с относится к переходам, где переключаются двоичные разряды; на переходе 8191 → 8192 он полный, пропорционально меньше на других.',
+    'Ток DVDD — по рис. 24 (DVDD 3 В): ≈ (0,4 + 5,6 × активность данных) мА при 125 МГц, пропорционально частоте.',
+    'Выше 1,25 В на выходе ток плавно проседает к нулю у AVDD − 0,2 В (даташит даёт только допустимый диапазон −1…+1,25 В).',
+    'Ток в режиме сна показан по максимуму даташита (8,5 мА), типового значения в даташите нет.',
+  ];
+  // ---------- one specimen of the part ----------
+  function rng(seed) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+  function gauss(r) { let u = 0, v = 0; while (u === 0) u = r(); v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  const NU = 31, WU = 512, NB = 9;                              // ASSUMED segmentation
+  function levels(eu, eb, grad, su, sb) {
+    const L = new Float64Array(16384);
+    const cu = new Float64Array(NU + 1); for (let i = 0; i < NU; i++) cu[i + 1] = cu[i] + WU + su * eu[i] + grad * (i - 15);
+    for (let c = 0; c < 16384; c++) {
+      let x = cu[c >> 9]; const lo = c & 511;
+      for (let k = 0; k < NB; k++) if (lo >> k & 1) x += (1 << k) + sb * eb[k] * Math.sqrt(1 << k);
+      L[c] = x;
+    }
+    return L;
+  }
+  function linearity(L) {                                        // endpoint INL and DNL in LSB
+    const lsb = (L[16383] - L[0]) / 16383, inl = new Float64Array(16384), dnl = new Float64Array(16384);
+    let mi = 0, md = 0;
+    for (let c = 0; c < 16384; c++) { inl[c] = (L[c] - L[0]) / lsb - c; mi = Math.max(mi, Math.abs(inl[c])); if (c) { dnl[c] = (L[c] - L[c - 1]) / lsb - 1; md = Math.max(md, Math.abs(dnl[c])); } }
+    return {inl, dnl, inlMax: mi, dnlMax: md};
+  }
+  function part(grade = 'typ', seed = 1) {
+    if (grade === 'ideal') {
+      const L = new Float64Array(16384); for (let c = 0; c < 16384; c++) L[c] = c;
+      return {grade, seed, L, vrefErr: 0, gainErr: 0, offset: 0, ...linearity(L)};
+    }
+    const r = rng(seed), eu = Array.from({length: NU}, () => gauss(r)), eb = Array.from({length: NB}, () => gauss(r));
+    const grad = gauss(r) >= 0 ? 1 : -1;
+    const tI = grade === 'worst' ? DS.inl.max : DS.inl.typ, tD = grade === 'worst' ? DS.dnl.max : DS.dnl.typ;
+    // scale mismatch so that max |INL| and max |DNL| equal the datasheet value for this grade
+    let su = 1, sb = 1, g = 0.05;
+    for (let it = 0; it < 12; it++) {
+      const s = linearity(levels(eu, eb, grad * g, su, sb));
+      g *= Math.pow(tI / Math.max(s.inlMax, 1e-6), 0.7); su *= Math.pow(tI / Math.max(s.inlMax, 1e-6), 0.3); sb *= Math.pow(tD / Math.max(s.dnlMax, 1e-6), 0.9);
+    }
+    const L = levels(eu, eb, grad * g, su, sb), lin = linearity(L);
+    const k = grade === 'worst' ? 1 : 0.35;
+    const vrefErr = grade === 'worst' ? -0.03 : 0.006 * gauss(r);                 // part of the gain error with the internal reference
+    const gainErr = grade === 'worst' ? -DS.gain.intMax - vrefErr : DS.gain.intTyp * 0.6 * gauss(r);
+    const offset = (grade === 'worst' ? 1 : 0.3 * gauss(r)) * DS.offset;
+    return {grade, seed, L, vrefErr, gainErr, offset, ...lin, k};
+  }
+  // ---------- logic levels ----------
+  function thresholds(dvdd) {
+    const t = DS.logic; let i = 0; while (i < t.length - 2 && dvdd > t[i + 1][0]) i++;
+    const [a, b] = [t[i], t[i + 1]], f = Math.max(0, Math.min(1, (dvdd - a[0]) / (b[0] - a[0])));
+    return {vih: a[1] + (b[1] - a[1]) * f, vil: a[2] + (b[2] - a[2]) * f};
+  }
+  // ---------- static operating point ----------
+  function operating(cfg, sp) {
+    const T = (cfg.temp ?? 25) - 25, ext = cfg.reflo === 'avdd';
+    const vref = ext ? cfg.vext : DS.vref.typ * (1 + sp.vrefErr) * (1 + (sp.grade === 'ideal' ? 0 : DS.vref.tc * T * (sp.k ?? 0.35)));
+    const iref = vref / cfg.rset;
+    const gain = 1 + sp.gainErr + (ext || sp.grade === 'ideal' ? 0 : DS.gainTc * T * (sp.k ?? 0.35) * 0.5);
+    const ifs = DS.k * iref * gain;
+    const warn = [];
+    if (ext && (cfg.vext < 0.1 || cfg.vext > 1.25)) warn.push(`Внешняя опора ${cfg.vext} В вне 0,1…1,25 В (с. 7)`);
+    if (ifs < DS.ifs.min * 0.999 || ifs > DS.ifs.max * 1.001) warn.push(`IOUTFS = ${(ifs * 1e3).toFixed(2)} мА вне 2…20 мА (с. 8): меняйте RSET`);
+    if (cfg.avdd < 3 && ifs > DS.lowAvddIfs) warn.push('AVDD ниже 3 В: даташит советует IOUTFS ≤ 12 мА (с. 8, прим. 5)');
+    if (cfg.avdd < DS.avdd.min || cfg.avdd > DS.avdd.max) warn.push(`AVDD ${cfg.avdd} В вне 2,7…5,5 В (с. 8)`);
+    if (cfg.dvdd < DS.dvdd.min || cfg.dvdd > DS.dvdd.max) warn.push(`DVDD ${cfg.dvdd} В вне 1,8…5,5 В (с. 8)`);
+    return {vref, iref, ifs, warn, ext};
+  }
+  // ---------- program: commands -> pin events ----------
+  // Commands (one per line, # comments): code N | bit K 0/1 | level V | edge | write N | wait T | clock F | clock off |
+  // skew T | ramp A B STEP | sine F AMP MID DUR | sleep 0/1 | mark TEXT
+  function parseT(s) { const m = String(s).trim().match(/^([-+0-9.e]+)\s*(ps|ns|us|мкс|µs|ms|мс|s|с)?$/i); if (!m) throw new Error('время: ' + s);
+    return +m[1] * ({ps: 1e-12, ns: 1e-9, us: 1e-6, 'мкс': 1e-6, 'µs': 1e-6, ms: 1e-3, 'мс': 1e-3, s: 1, 'с': 1}[(m[2] || 'ns').toLowerCase()]); }
+  function parseF(s) { const m = String(s).trim().match(/^([0-9.e]+)\s*(hz|khz|mhz|гц|кгц|мгц)?$/i); if (!m) throw new Error('частота: ' + s);
+    return +m[1] * ({hz: 1, khz: 1e3, mhz: 1e6, 'гц': 1, 'кгц': 1e3, 'мгц': 1e6}[(m[2] || 'mhz').toLowerCase()]); }
+  function parseN(s) { s = String(s).trim().replace(/_/g, ''); const v = /^0x/i.test(s) ? parseInt(s, 16) : /^0b/i.test(s) ? parseInt(s.slice(2), 2) : Math.round(+s);
+    if (!Number.isFinite(v) || v < 0 || v > 16383) throw new Error('код 0…16383: ' + s); return v; }
+  function compile(text, cfg) {
+    const ev = [], marks = []; let clocked = 0, t = 20e-9, vhi = cfg.dvdd, skew = 4e-9, clk = null, data = 0, sleep = 0;
+    const bits = new Array(14).fill(0);
+    const setBit = (k, b, tt) => { if (bits[k] !== b) { bits[k] = b; ev.push({t: tt, pin: 'DB' + k, v: b ? vhi : 0}); } };
+    const setCode = (c, tt) => { data = c; for (let k = 0; k < 14; k++) setBit(k, c >> k & 1, tt); };
+    const pulse = (tt, w = 5e-9) => { ev.push({t: tt, pin: 'CLOCK', v: vhi}); ev.push({t: tt + w, pin: 'CLOCK', v: 0}); };
+    const runClock = (until) => { // continuous clock between clk.t and until
+      if (!clk) return; const P = 1 / clk.f; let tt = clk.next; while (tt < until) { pulse(tt, P / 2); tt += P; } clk.next = tt; };
+    for (let k = 0; k < 14; k++) ev.push({t: 0, pin: 'DB' + k, v: 0});
+    ev.push({t: 0, pin: 'CLOCK', v: 0}); ev.push({t: 0, pin: 'SLEEP', v: 0});
+    const lines = text.split('\n');
+    lines.forEach((raw, li) => {
+      const line = raw.replace(/#.*/, '').trim(); if (!line) return;
+      const [cmd, ...a] = line.split(/\s+/); const c = cmd.toLowerCase();
+      try {
+        if (c === 'code') { setCode(parseN(a[0]), t); }
+        else if (c === 'bit') { const k = +a[0]; if (!(k >= 0 && k <= 13)) throw new Error('разряд 0…13'); setBit(k, +a[1] ? 1 : 0, t); }
+        else if (c === 'level') { vhi = +a[0]; }
+        else if (c === 'skew') { skew = parseT(a[0]); }
+        else if (c === 'edge') { if (clk) throw new Error('edge при постоянном такте не нужен'); pulse(t); t += 12e-9; }
+        else if (c === 'write') {
+          const v = parseN(a[0]);
+          if (clk) { // data change on the falling edge before the next rising edge
+            const P = 1 / clk.f; const nextRise = Math.max(clk.next, t); runClock(nextRise); setCode(v, nextRise - Math.min(skew, P / 2)); t = nextRise; runClock(t + P * 0.999); t = clk.next;
+          } else { setCode(v, t); pulse(t + skew); t += skew + 40e-9; }
+          marks.push({t, text: String(v)});
+        }
+        else if (c === 'wait') { const d = parseT(a[0]); runClock(t + d); t += d; }
+        else if (c === 'clock') {
+          if (/off/i.test(a[0])) { clk = null; }
+          else { const f = parseF(a[0]); clk = {f, next: t + 2e-9}; clocked = f; }
+        }
+        else if (c === 'sleep') { sleep = +a[0] ? 1 : 0; ev.push({t, pin: 'SLEEP', v: sleep ? vhi : 0}); }
+        else if (c === 'ramp') {
+          const A = parseN(a[0]), B = parseN(a[1]), S = Math.max(1, parseN(a[2] || '1024')); const dir = B >= A ? 1 : -1;
+          for (let v = A; dir > 0 ? v <= B : v >= B; v += dir * S) lines_write(v);
+        }
+        else if (c === 'sine') {
+          if (!clk) throw new Error('sine нужен постоянный такт: clock 50MHz');
+          const f = parseF(a[0]), amp = +a[1], mid = +a[2], dur = parseT(a[3] || '2us'); const P = 1 / clk.f, n = Math.round(dur / P);
+          for (let i = 0; i < n; i++) lines_write(Math.max(0, Math.min(16383, Math.round(mid + amp * Math.sin(2 * Math.PI * f * i * P)))));
+        }
+        else if (c === 'mark') { marks.push({t, text: a.join(' ')}); }
+        else throw new Error('неизвестная команда ' + cmd);
+      } catch (e) { throw new Error(`строка ${li + 1}: ${e.message}`); }
+    });
+    function lines_write(v) {
+      if (clk) { const P = 1 / clk.f; const nr = Math.max(clk.next, t); runClock(nr); setCode(v, nr - Math.min(skew, P / 2)); t = nr; runClock(t + P * 0.999); t = clk.next; }
+      else { setCode(v, t); pulse(t + skew); t += skew + 40e-9; }
+    }
+    t += 60e-9; runClock(t);
+    ev.sort((x, y) => x.t - y.t);
+    return {events: ev, tEnd: t, marks, clocked};
+  }
+  // ---------- latch: what the part actually captures ----------
+  function latch(events, cfg) {
+    const {vih, vil} = thresholds(cfg.dvdd);
+    const pins = {}; for (const e of events) (pins[e.pin] = pins[e.pin] || []).push(e);
+    const lvl = v => v >= vih ? 1 : v <= vil ? 0 : null;
+    const valueAt = (list, t) => { let v = list[0].v, tc = -1, k = 0; for (; k < list.length && list[k].t <= t; k++) { if (list[k].v !== v || k === 0) tc = list[k].t; v = list[k].v; } return {v, tc, next: k < list.length ? list[k].t : Infinity}; };
+    const clk = pins.CLOCK || [], out = [], warn = [];
+    let prevCode = 0, lastRise = -1, prev = 0, highSince = null;
+    for (const e of clk) {
+      const now = lvl(e.v);
+      if (now === null) warn.push({t: e.t, text: `CLOCK ${e.v.toFixed(2)} В — между порогами ${vil.toFixed(2)} и ${vih.toFixed(2)} В (с. 10)`});
+      if (prev === 0 && now === 1) {
+        const te = e.t, w = [];
+        if (lastRise >= 0 && te - lastRise < 1 / DS.fclkMax * 0.999) w.push(`такт ${(1e-6 / (te - lastRise)).toFixed(0)} МГц выше 125 МГц`);
+        let code = 0, bad = false;
+        for (let k = 0; k < 14; k++) {
+          const L = pins['DB' + k]; const {v, tc, next} = valueAt(L, te);
+          let b = lvl(v);
+          const prevBit = prevCode >> k & 1;
+          if (b === null) { w.push(`DB${k}: ${v.toFixed(2)} В между порогами`); b = prevBit; bad = true; }
+          if (te - tc < DS.ts && tc > 0) { w.push(`DB${k}: установка ${((te - tc) * 1e9).toFixed(2)} нс < 2 нс`); b = (valueAt(L, tc - 1e-15).v >= vih) ? 1 : 0; bad = true; }
+          if (next - te < DS.th) { w.push(`DB${k}: удержание ${((next - te) * 1e9).toFixed(2)} нс < 1,5 нс`); bad = true; }
+          code |= b << k;
+        }
+        out.push({t: te, code, prev: prevCode, warn: w, bad});
+        prevCode = code; lastRise = te; highSince = te;
+      }
+      if (prev === 1 && now === 0 && highSince !== null && e.t - highSince < DS.tlpw) warn.push({t: e.t, text: `импульс такта ${((e.t - highSince) * 1e9).toFixed(1)} нс < 3,5 нс (с. 10)`});
+      prev = now === null ? prev : now;
+    }
+    return {latches: out, warn};
+  }
+  // ---------- analog waveform ----------
+  function simulate(cfg, prog, opts = {}) {
+    const sp = cfg.part, op = operating(cfg, sp), {latches, warn} = latch(prog.events, cfg);
+    const T = opts.tEnd || prog.tEnd, N = Math.min(opts.maxPoints || 60000, Math.max(2000, Math.ceil(T / 0.05e-9)));
+    const dt = T / N, t = new Float64Array(N + 1); for (let i = 0; i <= N; i++) t[i] = i * dt;
+    const LS = sp.L, Ltot = LS[16383];
+    const ia = new Float64Array(N + 1), ib = new Float64Array(N + 1);
+    // target currents as steps after tPD, shaped by the 2nd-order rise and the fig. 21 dip
+    const w = 3.36 / DS.trise;                                // critically damped: 10–90 % = 3.36 / ω
+    const ofs = sp.offset * op.ifs;
+    const lev = c => op.ifs * LS[c] / 16384;
+    let cur = 0; const steps = [];
+    for (const l of latches) { if (l.code !== cur) { steps.push({t: l.t + DS.tpd, a0: lev(cur), a1: lev(l.code), c0: cur, c1: l.code}); cur = l.code; } }
+    const s2 = x => x <= 0 ? 0 : 1 - (1 + w * x) * Math.exp(-w * x);
+    const dip = x => -0.06 * Math.exp(-Math.pow((x - 10e-9) / 2.5e-9, 2));      // fig. 21
+    // power state from SLEEP and COMP2: 1 = awake
+    const sl = (prog.events.filter(e => e.pin === 'SLEEP'));
+    const tOff = DS.sleepOff * (cfg.comp2 / DS.comp2Ref), tOn = DS.sleepOn * (cfg.comp2 / DS.comp2Ref);
+    const {vih} = thresholds(cfg.dvdd);
+    const awake = new Float64Array(N + 1);
+    { let a = 1, k = 0, state = 0; for (let i = 0; i <= N; i++) { while (k < sl.length && sl[k].t <= t[i]) { state = sl[k].v >= vih ? 1 : 0; k++; }
+        a += state ? -dt / tOff : dt / tOn * 1.0; a = Math.max(0, Math.min(1, a)); awake[i] = a; } }
+    // steps older than 60 ns have settled (to < 1e-9 of the step): fold them into a running base
+    let base = lev(0), si = 0;
+    for (let i = 0; i <= N; i++) {
+      while (si < steps.length && t[i] - steps[si].t > 60e-9) { base += steps[si].a1 - steps[si].a0; si++; }
+      let a = base;
+      for (let s = si; s < steps.length && steps[s].t <= t[i]; s++) { const x = t[i] - steps[s].t, d = steps[s].a1 - steps[s].a0; a += d * (s2(x) + (x < 40e-9 ? dip(x) : 0)); }
+      ia[i] = a; ib[i] = op.ifs * Ltot / 16384 - a;
+    }
+    // glitch impulse: binary bits that toggle (full 5 pV·s at the major carry), scaled with IOUTFS
+    const q0 = DS.glitch * op.ifs / 20e-3, sg = 0.8e-9;
+    for (const s of steps) {
+      const tog = (s.c0 ^ s.c1) & 511; let m = 0; for (let k = 0; k < 9; k++) if (tog >> k & 1) m += (1 << k) / 511;
+      if ((s.c0 >> 9) !== (s.c1 >> 9) && tog) m = Math.max(m, 1);
+      const q = q0 * m * Math.sign(s.c1 - s.c0); if (!q) continue;
+      const i0 = Math.max(0, Math.floor((s.t + 0.5e-9 - 4 * sg) / dt)), i1 = Math.min(N, Math.ceil((s.t + 0.5e-9 + 4 * sg) / dt));
+      for (let i = i0; i <= i1; i++) { const g = q / (sg * Math.sqrt(2 * Math.PI)) * Math.exp(-0.5 * Math.pow((t[i] - s.t - 0.5e-9) / sg, 2)); ia[i] += g; ib[i] -= g; }
+    }
+    // noise (optional): white current noise, density from the datasheet
+    if (opts.noise) { const r = rng(7), en = DS.noise.at2mA + (DS.noise.at20mA - DS.noise.at2mA) * (op.ifs - 2e-3) / 18e-3, s = en * Math.sqrt(1 / (2 * dt));
+      for (let i = 0; i <= N; i++) { ia[i] += s * gauss(r); ib[i] += s * gauss(r); } }
+    for (let i = 0; i <= N; i++) { ia[i] = (ia[i] + ofs) * awake[i]; ib[i] = ib[i] * awake[i]; }
+    // output nodes: source with 100 kΩ, 5 pF + external C, load R to ground; compliance above +1.25 V
+    function node(I, R, Cx) {
+      const V = new Float64Array(N + 1), Iout = new Float64Array(N + 1), C = DS.cout + Cx, G = 1 / R + 1 / DS.rout; let v = 0;
+      const head = Math.max(0.3, cfg.avdd - 0.2 - DS.compliance.max);
+      for (let i = 0; i <= N; i++) {
+        const h = v <= DS.compliance.max ? 1 : Math.max(0, 1 - Math.pow((v - DS.compliance.max) / head, 2));
+        // implicit Euler on C dv/dt = I·h - v·G
+        v = (v * C / dt + I[i] * h) / (C / dt + G); V[i] = v; Iout[i] = v / R;
+      }
+      return {V, I: Iout};
+    }
+    const A = node(ia, cfg.ra, cfg.cext), B = node(ib, cfg.rb, cfg.cext);
+    const W = [];
+    const vmax = Math.max(...A.V.slice(0, N + 1).filter((_, i) => i % 7 === 0)), vmaxB = Math.max(...B.V.slice(0, N + 1).filter((_, i) => i % 7 === 0));
+    if (Math.max(vmax, vmaxB) > DS.compliance.max) W.push(`Напряжение на выходе до ${Math.max(vmax, vmaxB).toFixed(2)} В, выше допустимых 1,25 В (с. 7): ток проседает, уменьшите RLOAD или IOUTFS`);
+    // supplies
+    const acts = latches.map((l, i) => { let x = l.code ^ l.prev, n = 0; while (x) { n += x & 1; x >>= 1; } return n / 14; });
+    const fclk = latches.length > 1 ? (latches.length - 1) / (latches[latches.length - 1].t - latches[0].t) : 0;
+    const act = acts.length ? acts.reduce((s, x) => s + x, 0) / acts.length : 0;
+    const idvdd = (cfg.dvdd / 3) * (fclk / 125e6) * (0.4e-3 + 5.6e-3 * act);   // ASSUMED from fig. 24
+    const iav = DS.iavdd(op.ifs);
+    return {t, ia: A.I, ib: B.I, va: A.V, vb: B.V, src: {ia, ib}, awake, op, latches, warn: warn.concat(), warnA: W, steps,
+            supply: {iavdd: iav, isleep: DS.isleepMax, idvdd, fclk, act}};
+  }
+  return {DS, ASSUMED, part, thresholds, operating, compile, latch, simulate, parseN, parseT};
+})();
+if (typeof module !== 'undefined') module.exports = MS9714;
+</script>
+<script>
+"use strict";
+const M = MS9714, CTX = JSON.parse(document.getElementById('ctx').textContent);
+const $ = s => document.querySelector(s), NS = 'http://www.w3.org/2000/svg';
+const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const C = (x, d = 3) => String(+x.toFixed(d)).replace('.', ',');
+function fmt(x, u) { const a = Math.abs(x); if (a < 1e-15) return '0 ' + u;
+  for (const [m, p] of [[1, ''], [1e-3, 'м'], [1e-6, 'мк'], [1e-9, 'н'], [1e-12, 'п']]) if (a >= m * 0.9995) { const v = x / m; return (Math.abs(v) >= 100 ? v.toFixed(1) : Math.abs(v) >= 10 ? v.toFixed(2) : v.toFixed(3)).replace('.', ',') + ' ' + p + u; }
+  return (x * 1e15).toFixed(1).replace('.', ',') + ' ф' + u; }
+const fT = t => t < 1e-6 ? C(t * 1e9, 2) + ' нс' : t < 1e-3 ? C(t * 1e6, 3) + ' мкс' : C(t * 1e3, 3) + ' мс';
+// ---------- state ----------
+const PRESETS = [
+  ['Одна запись кода 8192', 'write 8192\nwait 100ns'],
+  ['Полная шкала: фронт и установление', 'write 0\nwait 60ns\nwrite 16383\nwait 80ns\nwrite 0\nwait 80ns'],
+  ['Старший перенос 8191 → 8192: выброс', 'write 8191\nwait 60ns\nwrite 8192\nwait 60ns\nwrite 8191\nwait 60ns'],
+  ['Лестница 0 → 16383 шагом 2048', 'ramp 0 16383 2048\nwait 100ns'],
+  ['Синус 1 МГц при такте 50 МГц', 'clock 50MHz\nsine 1MHz 8000 8192 3us\nclock off'],
+  ['Нарушение установки: данные за 1 нс до фронта', 'write 4096\nwait 50ns\nskew 1ns\nwrite 12288\nwait 50ns\nskew 4ns\nwrite 12288\nwait 60ns'],
+  ['Слишком быстрый такт 150 МГц', 'clock 150MHz\nramp 0 16000 1000\nclock off\nwait 50ns'],
+  ['Слабая логическая 1: 1,8 В при DVDD 3,3 В', 'write 0\nwait 30ns\nlevel 1.8\nwrite 16383\nwait 60ns\nlevel 3.3\nwrite 16383\nwait 60ns'],
+  ['Сон и пробуждение (SLEEP)', 'write 12000\nwait 2us\nsleep 1\nwait 12us\nsleep 0\nwait 4ms'],
+];
+const ps = $('#preset'); PRESETS.forEach(([n], i) => { const o = document.createElement('option'); o.value = i; o.textContent = n; ps.appendChild(o); });
+ps.onchange = () => { $('#prog').value = PRESETS[+ps.value][1]; run(); };
+const fields = ['avdd', 'dvdd', 'rset', 'vext', 'ra', 'rb', 'cext', 'comp2', 'temp'];
+function applyPreset(k) {
+  const v = k === 'afe' ? {avdd: 3.3, dvdd: 3.3, rset: CTX.rset, vext: 1.2, ra: CTX.ra, rb: CTX.rb, cext: 0, comp2: CTX.comp2 * 1e6, temp: 25, reflo: 'acom'}
+                        : {avdd: 5, dvdd: 5, rset: 1920, vext: 1.2, ra: 50, rb: 50, cext: 0, comp2: 0.1, temp: 25, reflo: 'acom'};
+  for (const f of fields) $('#' + f).value = v[f]; $('#reflo').value = v.reflo; $('#rsetn').textContent = k === 'afe' ? 'R701 ' + CTX.rsetv : '';
+}
+applyPreset('afe');
+$('#preset2').onchange = e => { if (e.target.value !== 'custom') applyPreset(e.target.value); run(); };
+for (const f of [...fields, 'reflo', 'grade', 'seed', 'noise']) $('#' + f).onchange = () => { if (fields.includes(f)) $('#preset2').value = 'custom'; run(); };
+let partCache = {};
+function cfg() {
+  const g = $('#grade').value, s = +$('#seed').value || 1, key = g + s;
+  if (!partCache[key]) partCache[key] = M.part(g, s);
+  return {avdd: +$('#avdd').value, dvdd: +$('#dvdd').value, rset: +$('#rset').value, reflo: $('#reflo').value, vext: +$('#vext').value,
+          ra: +$('#ra').value, rb: +$('#rb').value, cext: (+$('#cext').value) * 1e-12, comp2: (+$('#comp2').value) * 1e-6, temp: +$('#temp').value, part: partCache[key]};
+}
+// ---------- bits panel ----------
+let staged = 8192;
+const bitsEl = $('#bits');
+for (let k = 13; k >= 0; k--) { const d = document.createElement('div'); d.className = 'bit'; d.dataset.k = k; d.innerHTML = `<b>0</b><small>DB${k}</small>`; d.onclick = () => { staged ^= 1 << k; showStaged(); }; bitsEl.appendChild(d); }
+function showStaged() { bitsEl.querySelectorAll('.bit').forEach(d => { const b = staged >> +d.dataset.k & 1; d.classList.toggle('on', !!b); d.querySelector('b').textContent = b; });
+  $('#codein').value = staged; $('#codeshow').textContent = `код ${staged} · 0x${staged.toString(16).toUpperCase().padStart(4, '0')} · IOUTA = ${C(staged / 16384 * 100, 2)} % шкалы`; }
+$('#codein').oninput = e => { try { staged = M.parseN(e.target.value); showStaged(); } catch (_) {} };
+showStaged();
+const append = line => { const ta = $('#prog'); ta.value = (ta.value.trim() ? ta.value.trimEnd() + '\n' : '') + line; run(); };
+$('#bWrite').onclick = () => append('write ' + staged);
+$('#bData').onclick = () => append('code ' + staged);
+$('#bEdge').onclick = () => append('edge');
+$('#bWait').onclick = () => append('wait 100ns');
+$('#bRun').onclick = () => run();
+$('#bClear').onclick = () => { $('#prog').value = ''; run(); };
+$('#assume').innerHTML = M.ASSUMED.map(s => `<li>${s}</li>`).join('');
+
+// ---------- NOVA live-simulation bridge: report the setup, accept it back after a re-render ----------
+const inFrame = window.parent !== window;
+function setupState() { const s = {prog: $('#prog').value, conn: $('#preset2').value, example: $('#preset').value, staged}; for (const f of [...fields, 'reflo', 'grade', 'seed']) s[f] = $('#' + f).value; s.noise = $('#noise').checked; return s; }
+function applySetup(s) { if (!s || typeof s !== 'object') return; if (typeof s.prog === 'string') $('#prog').value = s.prog;
+  for (const f of [...fields, 'reflo', 'grade', 'seed']) if (s[f] !== undefined) $('#' + f).value = s[f];
+  if (s.conn) $('#preset2').value = s.conn; if (s.example !== undefined) $('#preset').value = s.example;
+  if (Number.isInteger(s.staged)) { staged = s.staged; showStaged(); } $('#noise').checked = !!s.noise; run(); }
+let restoring = false;
+window.addEventListener('message', e => { const m = e.data; if (e.source === window.parent && m && m.type === 'nova-sim-restore') { restoring = true; applySetup(m.state); restoring = false; } });
+function report() { if (inFrame && !restoring) window.parent.postMessage({type: 'nova-sim-state', state: setupState()}, '*'); }
+// ---------- simulation ----------
+let R = null, P = null, view = null, cursor = null;
+function run() {
+  const c = cfg(); $('#perr').textContent = '';
+  try { P = M.compile($('#prog').value || 'wait 50ns', c); } catch (e) { $('#perr').textContent = e.message; return; }
+  R = M.simulate(c, P, {noise: $('#noise').checked}); R.cfg = c;
+  view = [0, R.t[R.t.length - 1]]; cursor = null; panel(); drawScope(); drawChip(); drawStat(); report();
+}
+function panel() {
+  const o = R.op, s = R.supply, a = R.awake[R.awake.length - 1];
+  const rows = [['Опора VREFIO', fmt(o.vref, 'В') + (o.ext ? ' (внешняя)' : ' (внутренняя)')], ['IREF = VREFIO / RSET', fmt(o.iref, 'А')], ['IOUTFS = 32 × IREF', fmt(o.ifs, 'А')],
+    ['1 LSB тока', fmt(o.ifs / 16384, 'А')], ['Ток AVDD', a > 0.5 ? fmt(s.iavdd, 'А') + ' (рис. 22)' : '≤ ' + fmt(s.isleep, 'А') + ' во сне'],
+    ['Ток DVDD', fmt(s.idvdd, 'А') + (s.fclk ? ` при ${C(s.fclk / 1e6, 1)} МГц` : ' (такт стоит)')],
+    ['Мощность', fmt(R.cfg.avdd * (a > 0.5 ? s.iavdd : s.isleep) + R.cfg.dvdd * s.idvdd, 'Вт')],
+    ['Экземпляр', `${{ideal: 'идеальный', typ: 'типовой', worst: 'худший'}[R.cfg.part.grade]}: INL ${C(R.cfg.part.inlMax, 2)}, DNL ${C(R.cfg.part.dnlMax, 2)} LSB, усиление ${C(R.cfg.part.gainErr * 100, 2)} %`]];
+  $('#op').innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+  const W = [...o.warn, ...R.warnA, ...R.warn.map(w => fT(w.t) + ': ' + w.text)];
+  $('#warns').innerHTML = W.length ? W.map(w => `<div class="warn">⚠ ${w}</div>`).join('') : '<div class="okline">Всё в пределах даташита</div>';
+  $('#lat').innerHTML = R.latches.length ? R.latches.map(l => `<div class="${l.bad ? 'bad' : ''}">${fT(l.t).padStart(12)}  код ${String(l.code).padStart(5)}  0x${l.code.toString(16).toUpperCase().padStart(4, '0')}${l.warn.length ? '  ⚠ ' + l.warn.join('; ') : ''}</div>`).join('') : '<div>фронтов CLOCK не было</div>';
+}
+// ---------- pin values at a time ----------
+function pinsAt(t) {
+  const ev = P.events, val = {};
+  for (const e of ev) { if (e.t > t) break; val[e.pin] = e.v; }
+  const i = Math.max(0, Math.min(R.t.length - 1, Math.round(t / (R.t[1] - R.t[0])))), o = R.op, a = R.awake[i];
+  let code = 0; for (const l of R.latches) { if (l.t > t) break; code = l.code; }
+  return {val, i, code, ia: R.ia[i], ib: R.ib[i], va: R.va[i], vb: R.vb[i], awake: a, vref: o.vref, iref: o.iref};
+}
+// ---------- chip drawing ----------
+const PINS = [  // number, name, side, kind
+  ...Array.from({length: 14}, (_, i) => [i + 1, 'DB' + (13 - i), 'L', 'in']),
+  [15, 'SLEEP', 'R', 'in'], [16, 'REFLO', 'R', 'cfg'], [17, 'REFIO', 'R', 'ref'], [18, 'FS ADJ', 'R', 'ref'], [19, 'COMP1', 'R', 'cap'], [20, 'ACOM', 'R', 'gnd'],
+  [21, 'IOUTB', 'R', 'out'], [22, 'IOUTA', 'R', 'out'], [23, 'COMP2', 'R', 'cap'], [24, 'AVDD', 'R', 'pw'], [25, 'NC', 'R', 'nc'], [26, 'DCOM', 'R', 'gnd'], [27, 'DVDD', 'R', 'pw'], [28, 'CLOCK', 'R', 'in']];
+const KC = {in: '#7dd3fc', out: '#fbbf24', pw: '#f87171', gnd: '#94a3b8', ref: '#c4b5fd', cap: '#94a3b8', cfg: '#94a3b8', nc: '#4b5563'};
+function drawChip() {
+  const svg = $('#chip'); svg.innerHTML = '';
+  const X0 = 330, X1 = 630, Y0 = 30, H = 570, step = H / 14;
+  el('rect', {x: X0, y: Y0, width: X1 - X0, height: H, rx: 10, fill: '#1a2333', stroke: '#3a4a63', 'stroke-width': 2}, svg);
+  el('circle', {cx: X0 + 22, cy: Y0 + 22, r: 7, fill: '#2a3547'}, svg);
+  const tt = el('text', {x: (X0 + X1) / 2, y: Y0 + H / 2 - 6, 'text-anchor': 'middle', fill: '#e6ebf2', 'font-size': 22, 'font-weight': 700}, svg); tt.textContent = 'MS9714';
+  const t2 = el('text', {x: (X0 + X1) / 2, y: Y0 + H / 2 + 16, 'text-anchor': 'middle', fill: '#8a97ab', 'font-size': 12}, svg); t2.textContent = 'TSSOP-28 · U701';
+  const t3 = el('text', {x: (X0 + X1) / 2, y: Y0 + H + 24, 'text-anchor': 'middle', fill: '#7dd3fc', 'font-size': 16, 'font-weight': 600}, svg);
+  const tc = cursor ?? R.t[R.t.length - 1], S = pinsAt(tc), {vih, vil} = M.thresholds(R.cfg.dvdd);
+  t3.textContent = `защёлкнут код ${S.code}` + (S.awake < 0.99 ? (S.awake < 0.01 ? ' · сон' : ' · просыпается') : '');
+  const info = (n, name) => {          // value text and current for a pin
+    const v = S.val, o = R.op, c = R.cfg;
+    const lv = x => x === undefined ? '—' : `${C(x, 2)} В · ${x >= vih ? '1' : x <= vil ? '0' : '?'}`;
+    if (name.startsWith('DB')) return [lv(v[name.replace(' ', '')]), ''];
+    switch (name) {
+      case 'CLOCK': return [lv(v.CLOCK), P.clocked ? `постоянный такт ${C(P.clocked / 1e6, 1)} МГц` : R.supply.fclk ? `фронты в среднем ${C(R.supply.fclk / 1e6, 1)} млн/с` : 'фронт по команде'];
+      case 'SLEEP': return [lv(v.SLEEP), 'внутр. подтяжка к земле'];
+      case 'REFLO': return [c.reflo === 'avdd' ? `${C(c.avdd, 2)} В (на AVDD)` : '0 В (на ACOM)', c.reflo === 'avdd' ? 'внутр. опора выключена' : 'внутр. опора включена'];
+      case 'REFIO': return [`${C(o.vref, 4)} В`, c.reflo === 'avdd' ? `вход 1 МОм: ${fmt(o.vref / 1e6, 'А')}` : '0,1 мкФ на ACOM (C701), нагрузка ≤ 100 нА'];
+      case 'FS ADJ': return [`${C(o.vref, 4)} В`, `→ ${fmt(o.iref, 'А')} в RSET ${C(c.rset / 1e3, 2)} кОм`];
+      case 'COMP1': return ['узел опоры', '0,1 мкФ на AVDD (C702)'];
+      case 'COMP2': return ['смещение ключей', `${C(c.comp2 * 1e6, 3)} мкФ на ACOM (C703)`];
+      case 'ACOM': return ['0 В', `← ${fmt(Math.max(0, R.supply.iavdd * S.awake - S.ia - S.ib), 'А')} (собств. ток)`];
+      case 'IOUTA': return [`${fmt(S.va, 'В')}`, `→ ${fmt(S.ia, 'А')} в ${C(c.ra, 0)} Ом`];
+      case 'IOUTB': return [`${fmt(S.vb, 'В')}`, `→ ${fmt(S.ib, 'А')} в ${C(c.rb, 0)} Ом`];
+      case 'AVDD': return [`${C(c.avdd, 2)} В`, `← ${fmt(S.awake > 0.5 ? R.supply.iavdd : R.supply.isleep, 'А')}`];
+      case 'DVDD': return [`${C(c.dvdd, 2)} В`, `← ${fmt(R.supply.idvdd, 'А')}`];
+      case 'DCOM': return ['0 В', `→ ${fmt(R.supply.idvdd, 'А')}`];
+      default: return ['', 'не подключён'];
+    }
+  };
+  for (const [n, name, side, kind] of PINS) {
+    const idx = side === 'L' ? n - 1 : 28 - n, y = Y0 + step * (idx + 0.5), L = side === 'L';
+    const xp = L ? X0 : X1, dir = L ? -1 : 1;
+    const g = el('g', {class: (kind === 'in' ? 'pinhit' : ''), 'data-pin': name}, svg);
+    el('line', {x1: xp, y1: y, x2: xp + dir * 26, y2: y, stroke: KC[kind], 'stroke-width': 3}, g);
+    const nt = el('text', {x: xp - dir * 8, y: y + 5, 'text-anchor': L ? 'start' : 'end', fill: '#8a97ab', 'font-size': 12}, g); nt.textContent = n;
+    const lt = el('text', {x: xp - dir * 30, y: y + 5, 'text-anchor': L ? 'start' : 'end', fill: '#e6ebf2', 'font-size': 14, 'font-weight': 600}, g); lt.textContent = name;
+    const [v1, v2] = info(n, name);
+    const bx = L ? xp - 26 - 290 : xp + 26, bw = 290;
+    const hi = name.startsWith('DB') && S.val[name] >= vih || name === 'CLOCK' && S.val.CLOCK >= vih || name === 'SLEEP' && S.val.SLEEP >= vih;
+    el('rect', {class: 'pbox', x: bx + 4, y: y - 16, width: bw - 8, height: 32, rx: 7, fill: hi ? '#173a63' : '#121a27', stroke: kind === 'in' ? '#2b4f7a' : '#2a3547'}, g);
+    const a = el('text', {x: L ? bx + bw - 12 : bx + 12, y: y - 1, 'text-anchor': L ? 'end' : 'start', fill: KC[kind], 'font-size': 13.5, 'font-weight': 600}, g); a.textContent = v1;
+    const b = el('text', {x: L ? bx + bw - 12 : bx + 12, y: y + 12, 'text-anchor': L ? 'end' : 'start', fill: '#8a97ab', 'font-size': 11}, g); b.textContent = v2 || (CTX.nets[n] ? 'в канале: ' + CTX.nets[n] : '');
+    if (kind === 'in') g.addEventListener('click', () => {
+      if (name.startsWith('DB')) { const k = +name.slice(2); staged ^= 1 << k; showStaged(); append(`bit ${k} ${staged >> k & 1}`); }
+      else if (name === 'CLOCK') append('edge');
+      else if (name === 'SLEEP') append(`sleep ${S.val.SLEEP >= vih ? 0 : 1}\nwait 10us`);
+    });
+  }
+}
+// ---------- oscilloscope ----------
+const cv = $('#scope'), ctx = cv.getContext('2d');
+function lanes(H) { return [['CLOCK', 0, 0.09], ['DB (код на входах)', 0.11, 0.2], ['ток выходов', 0.24, 0.6], ['напряжение на нагрузке', 0.64, 0.96]].map(([n, a, b]) => [n, a * H, b * H]); }
+function drawScope() {
+  if (!R) return;
+  const W = cv.clientWidth, H = cv.clientHeight, r = devicePixelRatio || 1; cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0);
+  ctx.clearRect(0, 0, W, H); const L0 = 150, X = t => L0 + (t - view[0]) / (view[1] - view[0]) * (W - L0 - 10);
+  ctx.font = '12px system-ui'; const LN = lanes(H);
+  // grid + time axis
+  const span = view[1] - view[0], unit = span < 2e-6 ? [1e-9, 'нс'] : span < 2e-3 ? [1e-6, 'мкс'] : [1e-3, 'мс'];
+  const raw = span / 8, p10 = Math.pow(10, Math.floor(Math.log10(raw))), stp = [1, 2, 5, 10].map(k => k * p10).find(s => s >= raw);
+  ctx.strokeStyle = '#1c2533'; ctx.fillStyle = '#6b7a90';
+  for (let tt = Math.ceil(view[0] / stp) * stp; tt <= view[1]; tt += stp) { const x = X(tt); ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H - 14); ctx.stroke(); ctx.fillText(C(tt / unit[0], 3) + ' ' + unit[1], x + 2, H - 2); }
+  for (const [n, a, b] of LN) { ctx.fillStyle = '#8a97ab'; ctx.fillText(n, 8, a + 14); ctx.strokeStyle = '#243044'; ctx.strokeRect(L0, a, W - L0 - 10, b - a); }
+  const ev = P.events, {vih} = M.thresholds(R.cfg.dvdd);
+  // CLOCK
+  { const [, a, b] = LN[0]; ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 1.5; ctx.beginPath(); let v = 0; ctx.moveTo(X(view[0]), b - 3);
+    for (const e of ev) if (e.pin === 'CLOCK') { const x = X(e.t); if (e.t < view[0]) { v = e.v; continue; } if (e.t > view[1]) break; const y0 = v >= vih ? a + 4 : b - 3; v = e.v; ctx.lineTo(x, y0); ctx.lineTo(x, v >= vih ? a + 4 : b - 3); }
+    ctx.lineTo(X(view[1]), v >= vih ? a + 4 : b - 3); ctx.stroke(); }
+  // DB bus as value boxes (driven data), latched codes as markers
+  { const [, a, b] = LN[1]; const ch = []; let last = null;
+    const codeAt = {}; let cur = 0; const bits = {};
+    for (const e of ev) if (e.pin.startsWith('DB')) { bits[e.pin] = e.v; const key = e.t.toFixed(15); codeAt[key] = e.t; }
+    const times = [...new Set(ev.filter(e => e.pin.startsWith('DB')).map(e => e.t))].sort((x, y) => x - y);
+    const vals = times.map(tt => { let c = 0; const bb = {}; for (const e of ev) { if (e.t > tt) break; if (e.pin.startsWith('DB')) bb[e.pin] = e.v; } for (let k = 0; k < 14; k++) if ((bb['DB' + k] || 0) >= vih) c |= 1 << k; return c; });
+    ctx.lineWidth = 1;
+    for (let k = 0; k < times.length; k++) { const t0 = times[k], t1 = k + 1 < times.length ? times[k + 1] : R.t[R.t.length - 1]; if (t1 < view[0] || t0 > view[1]) continue;
+      const x0 = Math.max(L0, X(t0)), x1 = Math.min(W - 10, X(t1)); ctx.strokeStyle = '#4b6a91'; ctx.beginPath(); ctx.moveTo(x0, (a + b) / 2); ctx.lineTo(x0 + 4, a + 3); ctx.lineTo(x1 - 4, a + 3); ctx.lineTo(x1, (a + b) / 2); ctx.lineTo(x1 - 4, b - 3); ctx.lineTo(x0 + 4, b - 3); ctx.closePath(); ctx.stroke();
+      if (x1 - x0 > 46) { ctx.fillStyle = '#c9d2df'; ctx.fillText(String(vals[k]), x0 + 8, (a + b) / 2 + 4); } }
+    for (const l of R.latches) { if (l.t < view[0] || l.t > view[1]) continue; const x = X(l.t); ctx.fillStyle = l.bad ? '#f87171' : '#86efac'; ctx.beginPath(); ctx.moveTo(x, b + 1); ctx.lineTo(x - 4, b + 7); ctx.lineTo(x + 4, b + 7); ctx.fill(); } }
+  // analog lanes with min/max per pixel
+  const trace = (arr, a, b, lo, hi, color) => {
+    const t = R.t, N = t.length - 1, dt = t[1] - t[0]; ctx.strokeStyle = color; ctx.lineWidth = 1.6; ctx.beginPath();
+    const px = W - L0 - 10; let first = true;
+    for (let p = 0; p <= px; p++) { const ta = view[0] + span * p / px, tb = view[0] + span * (p + 1) / px; let i0 = Math.max(0, Math.floor(ta / dt)), i1 = Math.min(N, Math.ceil(tb / dt)); if (i1 < i0) continue;
+      let mn = Infinity, mx = -Infinity; for (let i = i0; i <= i1; i++) { if (arr[i] < mn) mn = arr[i]; if (arr[i] > mx) mx = arr[i]; }
+      const Y = v => b - 4 - (v - lo) / (hi - lo || 1) * (b - a - 8);
+      if (first) { ctx.moveTo(L0 + p, Y(mn)); first = false; } ctx.lineTo(L0 + p, Y(mn)); ctx.lineTo(L0 + p, Y(mx)); }
+    ctx.stroke(); };
+  const range = (A, B) => { let lo = Infinity, hi = -Infinity; const dt = R.t[1] - R.t[0], i0 = Math.floor(view[0] / dt), i1 = Math.min(R.t.length - 1, Math.ceil(view[1] / dt));
+    for (const arr of [A, B]) for (let i = Math.max(0, i0); i <= i1; i++) { if (arr[i] < lo) lo = arr[i]; if (arr[i] > hi) hi = arr[i]; } const m = (hi - lo) * 0.08 || Math.abs(hi) * 0.1 || 1e-6; return [lo - m, hi + m]; };
+  { const [, a, b] = LN[2]; const [lo, hi] = range(R.ia, R.ib); trace(R.ib, a, b, lo, hi, '#f59e0b88'); trace(R.ia, a, b, lo, hi, '#fbbf24');
+    ctx.fillStyle = '#fbbf24'; ctx.fillText('IOUTA', 8, a + 32); ctx.fillStyle = '#f59e0b99'; ctx.fillText('IOUTB', 8, a + 48); ctx.fillStyle = '#6b7a90'; ctx.textAlign = 'right'; ctx.fillText(fmt(hi, 'А'), W - 14, a + 12); ctx.fillText(fmt(lo, 'А'), W - 14, b - 6); ctx.textAlign = 'left'; }
+  { const [, a, b] = LN[3]; const [lo, hi] = range(R.va, R.vb); trace(R.vb, a, b, lo, hi, '#a78bfa88'); trace(R.va, a, b, lo, hi, '#c4b5fd');
+    ctx.fillStyle = '#c4b5fd'; ctx.fillText('VOUTA', 8, a + 32); ctx.fillStyle = '#a78bfa99'; ctx.fillText('VOUTB', 8, a + 48); ctx.fillStyle = '#6b7a90'; ctx.textAlign = 'right'; ctx.fillText(fmt(hi, 'В'), W - 14, a + 12); ctx.fillText(fmt(lo, 'В'), W - 14, b - 6); ctx.textAlign = 'left';
+    if (hi > 1.25 && lo < 1.25) { const Y = b - 4 - (1.25 - lo) / (hi - lo) * (b - a - 8); ctx.strokeStyle = '#f8717188'; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(L0, Y); ctx.lineTo(W - 10, Y); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = '#f87171'; ctx.fillText('+1,25 В — предел выхода', W - 170, Y - 4); } }
+  for (const m of P.marks) if (m.t >= view[0] && m.t <= view[1] && R.latches.length < 40) { /* write marks are shown by the latch triangles */ }
+  if (cursor !== null && cursor >= view[0] && cursor <= view[1]) { const x = X(cursor); ctx.strokeStyle = '#ffffff66'; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H - 14); ctx.stroke();
+    const S = pinsAt(cursor); $('#readout').textContent = `t = ${fT(cursor)}   защёлкнут ${S.code}   IOUTA ${fmt(S.ia, 'А')}   IOUTB ${fmt(S.ib, 'А')}   VOUTA ${fmt(S.va, 'В')}   VOUTB ${fmt(S.vb, 'В')}`; }
+  else $('#readout').textContent = `запись ${fT(R.t[R.t.length - 1])}, ${R.latches.length} фронтов CLOCK · наведите курсор, чтобы увидеть значения на выводах в этот момент`;
+}
+let drag = null;
+cv.addEventListener('wheel', e => { e.preventDefault(); const W = cv.clientWidth, L0 = 150; const f = (e.offsetX - L0) / (W - L0 - 10), tc = view[0] + f * (view[1] - view[0]);
+  const k = Math.exp(e.deltaY * 0.0015), T = R.t[R.t.length - 1]; let w = Math.min(T, Math.max(2e-9, (view[1] - view[0]) * k)); let a = tc - f * w; a = Math.max(0, Math.min(T - w, a)); view = [a, a + w]; drawScope(); }, {passive: false});
+cv.addEventListener('mousedown', e => drag = [e.clientX, view.slice()]);
+window.addEventListener('mouseup', () => drag = null);
+window.addEventListener('mousemove', e => { if (!drag) return; const W = cv.clientWidth - 160, T = R.t[R.t.length - 1], w = drag[1][1] - drag[1][0];
+  let a = drag[1][0] - (e.clientX - drag[0]) / W * w; a = Math.max(0, Math.min(T - w, a)); view = [a, a + w]; drawScope(); });
+cv.addEventListener('dblclick', () => { view = [0, R.t[R.t.length - 1]]; drawScope(); });
+cv.addEventListener('mousemove', e => { if (drag) return; const W = cv.clientWidth, L0 = 150; if (e.offsetX < L0) return; cursor = view[0] + (e.offsetX - L0) / (W - L0 - 10) * (view[1] - view[0]); drawScope(); drawChip(); });
+cv.addEventListener('mouseleave', () => { cursor = null; drawScope(); drawChip(); });
+// ---------- static accuracy ----------
+const sc = $('#stat'), sx = sc.getContext('2d');
+function drawStat() {
+  if (sc.style.display === 'none' || !R) return;
+  const W = sc.clientWidth, H = sc.clientHeight, r = devicePixelRatio || 1; sc.width = W * r; sc.height = H * r; sx.setTransform(r, 0, 0, r, 0, 0); sx.clearRect(0, 0, W, H);
+  const p = R.cfg.part, L0 = 60, plots = [['INL, LSB', p.inl, 0, H / 2 - 10, Math.max(8.5, p.inlMax * 1.15)], ['DNL, LSB', p.dnl, H / 2 + 10, H - 20, Math.max(4.5, p.dnlMax * 1.15)]];
+  sx.font = '12px system-ui';
+  for (const [n, arr, a, b, lim] of plots) {
+    sx.strokeStyle = '#243044'; sx.strokeRect(L0, a, W - L0 - 10, b - a); sx.fillStyle = '#8a97ab'; sx.fillText(n, 8, a + 14);
+    const Y = v => (a + b) / 2 - v / lim * (b - a) / 2;
+    for (const [v, c] of [[0, '#3a4658'], [n.startsWith('INL') ? 4 : 2, '#4b5563'], [n.startsWith('INL') ? -4 : -2, '#4b5563'], [n.startsWith('INL') ? 8 : 4, '#7f1d1d'], [n.startsWith('INL') ? -8 : -4, '#7f1d1d']]) { sx.strokeStyle = c; sx.beginPath(); sx.moveTo(L0, Y(v)); sx.lineTo(W - 10, Y(v)); sx.stroke(); sx.fillStyle = '#6b7a90'; sx.fillText(String(v), L0 - 24, Y(v) + 4); }
+    sx.strokeStyle = n.startsWith('INL') ? '#7dd3fc' : '#fbbf24'; sx.beginPath(); const px = W - L0 - 10;
+    for (let x = 0; x <= px; x++) { const c0 = Math.floor(x / px * 16383), c1 = Math.max(c0, Math.floor((x + 1) / px * 16383)); let mn = Infinity, mx = -Infinity; for (let c = c0; c <= c1; c++) { mn = Math.min(mn, arr[c]); mx = Math.max(mx, arr[c]); } sx.moveTo(L0 + x, Y(mn)); sx.lineTo(L0 + x, Y(mx) - 0.5); }
+    sx.stroke();
+  }
+  sx.fillStyle = '#6b7a90'; for (let c = 0; c <= 16384; c += 4096) sx.fillText(String(Math.min(c, 16383)), L0 + c / 16383 * (W - L0 - 10) - 10, H - 4);
+  $('#readout').textContent = `экземпляр: ${{ideal: 'идеальный', typ: 'типовой', worst: 'худший по даташиту'}[p.grade]} № ${p.seed}. Серые линии — типовое значение даташита, красные — максимум (с. 7). Скачки DNL — переходы старших источников тока.`;
+}
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => { document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t));
+  const s = t.dataset.t === 'stat'; sc.style.display = s ? 'block' : 'none'; cv.style.display = s ? 'none' : 'block'; $('#hint').style.display = s ? 'none' : ''; s ? drawStat() : drawScope(); });
+window.addEventListener('resize', () => { drawScope(); drawStat(); });
+$('#prog').value = PRESETS[1][1]; ps.value = 1; run();
+</script>
+</body>
+</html>

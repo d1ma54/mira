@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIRA · путь одного импульса</title>
+<style>
+:root{--bg:#f4f2ed;--card:#fff;--ink:#1c2230;--mute:#7b8494;--line:#e3dfd6;--a:#e2552b;--b:#2678d9;--v:#12996f;--bit:#7455e8;--pale:#c9ccd3}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1400px;margin:0 auto;padding:18px 20px 22px;display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+h1{font-size:17px;font-weight:650;margin:0;white-space:nowrap}
+h1 span{color:var(--mute);font-weight:450}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.steps button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;display:flex;gap:7px;align-items:center}
+.steps button i{font-style:normal;width:18px;height:18px;border-radius:50%;background:var(--line);font-size:11px;display:grid;place-items:center;font-weight:650}
+.steps button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.steps button.on i{background:#fff;color:var(--ink)}
+.steps button.done i{background:var(--v);color:#fff}
+.steps button:disabled{opacity:.45;cursor:default;border-style:dashed}
+.views{display:grid;grid-template-columns:1.7fr 1fr;gap:14px}
+.view{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;height:min(52vh,520px);min-height:300px}
+.view>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.view>svg.base{will-change:transform;transform-origin:0 0;pointer-events:none}
+.tag,.legend,.mini{z-index:2}
+.tag{position:absolute;left:14px;top:11px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:650;pointer-events:none}
+.legend{position:absolute;left:10px;bottom:8px;font-size:12px;color:var(--mute);display:flex;gap:12px;pointer-events:none}
+.legend b{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.mini,.legend{background:rgba(255,255,255,.88);border-radius:8px;padding:4px 8px}
+.mini{position:absolute;right:10px;bottom:8px;font-size:12px;color:var(--mute);display:flex;align-items:center;gap:8px;pointer-events:none}
+.view .mini svg{width:92px;height:48px}
+.say{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;display:grid;grid-template-columns:1fr auto;gap:10px 30px;align-items:center}
+.say .n{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:650}
+.say h2{margin:2px 0 6px;font-size:24px;line-height:1.2}
+.say p{margin:0;font-size:17px;max-width:62ch}
+.say p b{font-weight:650;white-space:nowrap}
+.num{text-align:right;min-width:230px}
+.num .big{font-size:46px;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num .sub{font-size:13px;color:var(--mute);margin-top:4px;font-variant-numeric:tabular-nums}
+.ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:600}
+.btn:hover{border-color:#bdb7a8}.btn:disabled{opacity:.4;cursor:default}
+.btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.seg{margin-left:auto;display:flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px}
+.seg span{font-size:14px;color:var(--mute);padding:0 8px}
+.seg button{font:inherit;font-size:14px;border:0;background:none;color:var(--ink);border-radius:7px;padding:6px 10px;cursor:pointer;font-weight:600}
+.seg button.on{background:var(--ink);color:#fff}
+.want{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 14px}
+.want label{font-size:14px;color:var(--mute)}
+.want output{font-weight:700;font-size:18px;min-width:76px;text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:min(240px,40vw);accent-color:var(--ink)}
+.hint{font-size:13px;color:var(--mute)}
+#card{position:fixed;inset:0;background:rgba(28,34,48,.28);display:none;place-items:center;padding:20px;z-index:5}
+#card.on{display:grid}
+#card div.c{background:var(--card);border-radius:16px;padding:22px 24px;max-width:460px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+#card .r{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:650}
+#card h3{margin:2px 0 10px;font-size:22px}
+#card p{margin:0 0 10px}
+#card dl{display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin:14px 0 16px;padding-top:12px;border-top:1px solid var(--line)}
+#card dt{color:var(--mute)}#card dd{margin:0;font-weight:650;text-align:right;font-variant-numeric:tabular-nums}
+.part{cursor:pointer}
+.part rect,.part polygon{transition:fill-opacity .15s}
+.part:hover rect{fill-opacity:.16}
+.chip{pointer-events:none}
+.chip rect{fill:#fff;stroke-width:.25}
+.chip text{font-weight:700;font-variant-numeric:tabular-nums}
+@media (max-width:860px){.views{grid-template-columns:1fr}.view{height:44vh}.say{grid-template-columns:1fr}.num{text-align:left}.want{width:100%}.seg{margin-left:0}input[type=range]{flex:1}.steps{margin-left:0}h1{white-space:normal}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <h1>MIRA · путь одного импульса <span>· канал AFE {VERSION}</span></h1>
+  <div class="steps" id="steps"></div>
+ </header>
+ <div class="views">
+  <div class="view"><span class="tag">Схема · нажми на подсвеченную деталь</span>
+   <svg id="sch" class="base">
+    <defs><g id="schart"><!--SCHSVG--></g><clipPath id="schclip"></clipPath></defs>
+    <use href="#schart" opacity=".2"/>
+    <use href="#schart" clip-path="url(#schclip)"/>
+   </svg>
+   <svg id="schtop"><g id="schov"></g></svg>
+  </div>
+  <div class="view"><span class="tag">Плата</span>
+   <svg id="pcb" class="base"><g id="pcbbase"></g></svg>
+   <svg id="pcbtop"><g id="pcbov"></g></svg>
+   <div class="mini"><span>канал на плате AFE</span><svg id="mini"></svg></div>
+   <div class="legend"><span><b style="background:#9aa1ad"></b>нижний слой</span><span><b style="background:#cfd6e4"></b>внутренний слой</span></div>
+  </div>
+ </div>
+ <section class="say">
+  <div><div class="n" id="sn"></div><h2 id="st"></h2><p id="sp"></p></div>
+  <div class="num"><div class="big" id="big"></div><div class="sub" id="sub"></div></div>
+ </section>
+ <div class="ctl">
+  <button class="btn" id="prev">← Назад</button>
+  <button class="btn pri" id="next">Дальше →</button>
+  <button class="btn" id="play">▶ Проиграть всё</button>
+  <div class="seg" id="cell"><span>Ячейка</span><button data-c="on" class="on">открыта · 10 кОм</button><button data-c="off">закрыта · 5 МОм</button></div>
+  <div class="want"><label for="want">Хотим получить</label><input type="range" id="want" min="-2.5" max="2.5" step="0.01" value="1.2"><output id="wantv"></output></div>
+ </div>
+</div>
+<div id="card"><div class="c"><div class="r" id="cr"></div><h3 id="cn"></h3><p id="cw"></p><p id="cy"></p><dl id="cd"></dl><button class="btn" id="cx">Понятно</button></div></div>
+<script>
+'use strict';
+const D = /*DATA*/;
+const $ = s => document.querySelector(s), NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const COL = {ia: 'var(--a)', va: 'var(--a)', ib: 'var(--b)', vb: 'var(--b)', vset: 'var(--v)', clk: 'var(--ink)', out: 'var(--a)', outm: 'var(--a)', line: 'var(--a)',
+  r1: 'var(--a)', r2: 'var(--a)', r3: 'var(--a)', r4: 'var(--a)', fb: 'var(--b)', meas: 'var(--v)', slow: 'var(--v)'};
+const col = g => COL[g] || 'var(--bit)';
+const ru = (x, d) => x.toFixed(d).replace('.', ',').replace('-', '−');
+const signed = (x, d) => (x > 0 ? '+' : '') + ru(x, d);
+
+/* ---------- the numbers: DAC transfer and the difference stage, from the part values of the schematic ---------- */
+const C = D.ctx, IFS = 32 * 1.2 / C.rset;
+function stage(code) {
+  const ia = code / 16384 * IFS, ib = (16383 - code) / 16384 * IFS;
+  const va = ia / (1 / C.ra + 1 / (C.rin_p + C.rf_p)), vp = va * C.rf_p / (C.rin_p + C.rf_p);   // + input divider loads R702
+  const vb = (ib + vp / C.rin_n) / (1 / C.rb + 1 / C.rin_n);                                    // − input sits at vp
+  return {ia, ib, va, vb, vset: vp - (vb - vp) * C.rf_n / C.rin_n};
+}
+const V0 = stage(0).vset, V1 = stage(16383).vset;
+/* the rest of the channel: the amplifier holds the line at VSET, the cell takes its current through the range resistor */
+const CELLS = {on: 10e3, off: 5e6}, RNAME = ['5 мА', '50 мкА', '500 нА', '5 нА'];
+const sig3 = x => ru(+x.toPrecision(3), 6).replace(/,?0+$/, '');
+const fmtI = i => { const a = Math.abs(i), m = a >= 1e-3 ? [1e3, 'мА'] : a >= 1e-6 ? [1e6, 'мкА'] : [1e9, 'нА']; return sig3(i * m[0]) + ' ' + m[1]; };
+const fmtR = r => r >= 1e6 ? sig3(r / 1e6) + ' МОм' : r >= 1e3 ? sig3(r / 1e3) + ' кОм' : sig3(r) + ' Ом';
+function values(target) {
+  const code = Math.max(0, Math.min(16383, Math.round((target - V0) / (V1 - V0) * 16383))), s = stage(code);
+  const bin = code.toString(2).padStart(14, '0');
+  const rcell = CELLS[cell], vline = s.vset, i = vline / rcell, ai = Math.abs(i);
+  const k = ai > 50e-6 ? 0 : ai > 500e-9 ? 1 : ai > 5e-9 ? 2 : 3, R = C.rng[k], rsw = k < 3 ? C.ron_rng : 0;      // the range that fits the current
+  const f = vline + i * C.ron_line, out = f + i * (R + rsw);
+  const ncur = ai < 1e-10 ? 0 : Math.max(1, Math.min(6, 1 + Math.round(Math.log10(ai / 1e-9) * .8)));
+  return {code, bits: [...bin].reverse().map(Number), s, i, k, ncur,
+    txt: {vline: signed(vline, 2), out: signed(out, 3), f: signed(f, 3), ifast: signed(out - f, 3), i: fmtI(i), rname: RNAME[k], rval: fmtR(R),
+      rmeas: k < 3 ? `(${fmtR(R)} + ключ ${fmtR(rsw)})` : fmtR(R), rcell: fmtR(rcell),
+      target: signed(target, 2), code: code.toLocaleString('ru-RU').replace(/ /g, ' '), bin: bin.replace(/(\d{2})(\d{4})(\d{4})(\d{4})/, '$1 $2 $3 $4') + ' — то же число в битах',
+      ifs: ru(IFS * 1e3, 2), ia: ru(s.ia * 1e3, 2), ib: ru(s.ib * 1e3, 2), va: ru(s.va, 2), vb: ru(s.vb, 2), va3: ru(s.va, 3), vb3: ru(s.vb, 3), vset: signed(s.vset, 2)}};
+}
+const fill = (t, v, bold) => t.replace(/\{(\w+)\}/g, (m, k) => bold ? `<b>${v.txt[k]}</b>` : v.txt[k]);
+/* how many dots run on a hop: more current, more dots */
+function dots(g, v) {
+  if (g.startsWith('bit')) return v.bits[+g.slice(3)] ? 1 : 0;
+  if (g === 'ia') return 1 + Math.round(5 * v.s.ia / IFS);
+  if (g === 'ib') return 1 + Math.round(5 * v.s.ib / IFS);
+  if (/^r\d$/.test(g)) return v.k === +g[1] - 1 ? v.ncur : 0;
+  if (g === 'out' || g === 'line') return v.ncur;
+  return g === 'clk' ? 1 : 2;
+}
+
+/* ---------- static pictures ---------- */
+const sch = $('#sch'), pcb = $('#pcb'), schov = $('#schov'), pcbov = $('#pcbov');
+(function board() {
+  const g = $('#pcbbase'), P = D.pcb;
+  for (const f of P.fps) el('rect', {x: f.box[0], y: f.box[1], width: f.box[2] - f.box[0], height: f.box[3] - f.box[1], rx: .15, fill: '#f7f6f2', stroke: '#e1ddd3', 'stroke-width': .05}, g);
+  for (const L of ['In6', 'B']) for (const t of P.tracks) if (t.l === L)
+    el('polyline', {points: t.p.map(p => p.join(',')).join(' '), fill: 'none', stroke: L === 'B' ? '#b9bec8' : '#dbe1ec', 'stroke-width': t.w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, g);
+  for (const p of P.pads) el('polygon', {points: p.poly.map(q => q.join(',')).join(' '), fill: '#d2d5db'}, g);
+  for (const v of P.vias) el('circle', {cx: v.at[0], cy: v.at[1], r: v.d / 2, fill: '#fff', stroke: '#b9bec8', 'stroke-width': .05}, g);
+  const m = $('#mini'), b = P.board, w = b[2] - b[0], h = b[3] - b[1];
+  m.setAttribute('viewBox', `${b[0] - 2} ${b[1] - 2} ${w + 4} ${h + 4}`);
+  el('rect', {x: b[0], y: b[1], width: w, height: h, rx: 1.5, fill: '#fff', stroke: '#b9bec8', 'stroke-width': 1}, m);
+  el('rect', {x: P.box[0], y: P.box[1], width: P.box[2] - P.box[0], height: P.box[3] - P.box[1], rx: 1, fill: 'var(--ink)'}, m);
+})();
+
+/* ---------- camera ---------- */
+/* The heavy picture (base) is drawn once per step and only moved by the GPU while the camera flies;
+   the light layer with the dots (top) follows with its viewBox. So a moving dot never repaints the schematic. */
+const cam = {sch: {base: sch, top: $('#schtop')}, pcb: {base: pcb, top: $('#pcbtop')}};
+function fit(c, v) {                           // how the viewBox v lands in the panel: screen = s * p + [tx, ty]
+  const W = c.top.clientWidth || 1, H = c.top.clientHeight || 1, s = Math.min(W / v[2], H / v[3]);
+  return [s, (W - v[2] * s) / 2 - v[0] * s, (H - v[3] * s) / 2 - v[1] * s];
+}
+function place(c, v) {
+  c.now = v; c.top.setAttribute('viewBox', v.join(' '));
+  const a = fit(c, c.drawn), b = fit(c, v), k = b[0] / a[0];
+  c.base.style.transform = `translate(${b[1] - a[1] * k}px,${b[2] - a[2] * k}px) scale(${k})`;
+}
+function settle(c, v) { c.drawn = c.now = v; c.base.setAttribute('viewBox', v.join(' ')); c.top.setAttribute('viewBox', v.join(' ')); c.base.style.transform = 'none'; }
+function fly(_, key, box, ms = 750) {
+  const c = cam[key], to = [box[0], box[1], box[2] - box[0], box[3] - box[1]], from = c.now, t0 = performance.now();
+  c.to = to;
+  if (!(ms > 0) || !from) return settle(c, to);
+  const stepf = now => {
+    if (c.to !== to) return;
+    const k = Math.min(1, (now - t0) / ms), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+    if (k < 1) { place(c, from.map((f, i) => f + (to[i] - f) * e)); requestAnimationFrame(stepf); } else settle(c, to);
+  };
+  requestAnimationFrame(stepf);
+}
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => show(cur, true), 150); });
+
+/* ---------- a step ---------- */
+let cur = 0, target = 1.2, cell = 'on', movers = [], chips = [], t0 = 0, playing = null, restoring = false;
+const length = pl => pl.reduce((s, p, i) => i ? s + Math.hypot(p[0] - pl[i - 1][0], p[1] - pl[i - 1][1]) : 0, 0);
+function sampler(runs) {                       // runs: polylines; returns f(u in 0..1) -> [x, y]
+  const segs = []; let total = 0;
+  for (const r of runs) for (let i = 1; i < r.length; i++) { const L = Math.hypot(r[i][0] - r[i - 1][0], r[i][1] - r[i - 1][1]); if (L > 0) { segs.push([total, L, r[i - 1], r[i]]); total += L; } }
+  return u => { const d = u * total; let s = segs[0]; for (const x of segs) { if (x[0] <= d) s = x; else break; } const k = Math.min(1, (d - s[0]) / s[1]); return [s[2][0] + (s[3][0] - s[2][0]) * k, s[2][1] + (s[3][1] - s[2][1]) * k]; };
+}
+let placed = [];
+function chip(layer, at, g, k, box, side) {          // k: size unit of the picture; box: put it beside this footprint
+  const grp = el('g', {class: 'chip'}, layer), r = el('rect', {rx: 1.1 * k, stroke: col(g)}, grp), t = el('text', {fill: col(g), 'font-size': 2.6 * k, 'text-anchor': 'middle'}, grp);
+  return txt => {
+    t.textContent = txt; const w = (txt.length * 1.45 + 2.4) * k, h = 4.2 * k;
+    let x = 0, y = 0;
+    if (at) { x = side < 0 ? at[0] - w - 1.5 * k : at[0] + 1.5 * k; y = at[1] - h - 1.2 * k; }
+    if (box) { const left = (box[0] + box[2]) / 2 < D.pcb.box[0] + 8.4; x = left ? box[0] - w - .8 * k : box[2] + .8 * k; y = (box[1] + box[3]) / 2 - h / 2; }
+    while (placed.some(q => q[0] === layer.parentNode && x < q[1] + q[3] && q[1] < x + w && y < q[2] + h + .6 * k && q[2] < y + h + .6 * k)) y -= h + .8 * k;
+    placed.push([layer.parentNode, x, y, w]);
+    r.setAttribute('x', x); r.setAttribute('y', y); r.setAttribute('width', w); r.setAttribute('height', h); r.setAttribute('stroke-width', .28 * k);
+    t.setAttribute('x', x + w / 2); t.setAttribute('y', y + h * .72);
+  };
+}
+function show(i, fast) {
+  cur = i; const st = D.steps[i], v = values(target);
+  // mm of the picture per screen pixel at this step: dots, lines and labels keep their size on screen at any zoom
+  const mpp = (c, b) => Math.max((b[2] - b[0]) / (c.top.clientWidth || 800), (b[3] - b[1]) / (c.top.clientHeight || 480));
+  const SS = mpp(cam.sch, st.sview), PS = mpp(cam.pcb, st.pview);
+  schov.textContent = ''; pcbov.textContent = ''; movers = []; chips = [];
+  const clip = $('#schclip'); clip.textContent = '';
+  // parts: full contrast on the schematic, a frame to click, coloured pads on the board
+  for (const r of st.parts) {
+    const b = D.sch.parts[r];
+    el('rect', {x: b[0], y: b[1], width: b[2] - b[0], height: b[3] - b[1]}, clip);
+    const g = el('g', {class: 'part'}, schov); g.onclick = () => card(r.split('#')[0]);
+    el('rect', {x: b[0], y: b[1], width: b[2] - b[0], height: b[3] - b[1], rx: 1.4, fill: '#1c2230', 'fill-opacity': .045}, g);
+  }
+  for (const r of st.refs) {
+    const f = D.pcb.fps.find(f => f.ref === r), pg = el('g', {class: 'part'}, pcbov); pg.onclick = () => card(r);
+    el('rect', {x: f.box[0], y: f.box[1], width: f.box[2] - f.box[0], height: f.box[3] - f.box[1], rx: .2, fill: '#1c2230', 'fill-opacity': .07, stroke: '#1c2230', 'stroke-opacity': .5, 'stroke-width': .04}, pg);
+    for (const p of D.pcb.pads) if (p.ref === r) el('polygon', {points: p.poly.map(q => q.join(',')).join(' '), fill: '#8f96a3'}, pg);
+  }
+  for (const h of st.hops) {
+    const c = col(h.g);
+    for (const r of h.sch) { el('rect', {x: Math.min(...r.map(p => p[0])) - 1.5, y: Math.min(...r.map(p => p[1])) - 2.2, width: Math.max(...r.map(p => p[0])) - Math.min(...r.map(p => p[0])) + 3, height: Math.max(...r.map(p => p[1])) - Math.min(...r.map(p => p[1])) + 4.4}, clip); }
+    const lines = [], pads = [];
+    for (const r of h.sch) lines.push(el('polyline', {points: r.map(p => p.join(',')).join(' '), fill: 'none', stroke: c, 'stroke-width': 4.5 * SS, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'pointer-events': 'none'}, schov));
+    for (const r of h.pcb || []) lines.push(el('polyline', {points: r.p.map(p => p.join(',')).join(' '), fill: 'none', stroke: c, 'stroke-width': 4.5 * PS, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-dasharray': r.l === 'B' ? '' : `${6 * PS} ${6 * PS}`, 'pointer-events': 'none'}, pcbov));
+    for (const key of h.pads) { const p = D.pcb.pads.find(p => p.key === key); if (p) pads.push(el('polygon', {points: p.poly.map(q => q.join(',')).join(' '), fill: c, 'pointer-events': 'none'}, pcbov)); }
+    const fs = sampler(h.sch), fp = h.pcb ? sampler(h.pcb.map(r => r.p)) : null, ds = [];
+    for (let k = 0; k < 6; k++) ds.push([el('circle', {r: 5.5 * SS, fill: c, stroke: '#fff', 'stroke-width': 1.8 * SS, 'pointer-events': 'none'}, schov), fp ? el('circle', {r: 5 * PS, fill: c, stroke: '#fff', 'stroke-width': 1.5 * PS, 'pointer-events': 'none'}, pcbov) : null]);
+    movers.push({g: h.g, cur: h.cur, fs, fp, ds, lines, pads});
+  }
+  for (const r of st.refs) {                                   // names on top of everything, with a halo
+    const f = D.pcb.fps.find(f => f.ref === r), big = f.box[2] - f.box[0] > 5;
+    const t = el('text', {x: (f.box[0] + f.box[2]) / 2, y: big ? (f.box[1] + f.box[3]) / 2 + 6 * PS : f.box[1] - 4 * PS, 'font-size': (big ? 17 : 12.5) * PS, 'text-anchor': 'middle', fill: '#1c2230', 'font-weight': 650,
+      stroke: '#fff', 'stroke-width': 3.5 * PS, 'paint-order': 'stroke', 'stroke-linejoin': 'round', 'pointer-events': 'none'}, pcbov); t.textContent = f.slot ? 'слот' : r;
+  }
+  if (st.cell) drawCell(SS);
+  if (st.id === 'code') for (let b = 0; b < 14; b++) {          // the bit on every bus wire
+    const h = st.hops[b], p = h.sch[0][0], t = el('text', {x: p[0] - 5.2, y: p[1] + 5 * SS, 'font-size': 14 * SS, 'font-weight': 700, 'text-anchor': 'middle', 'pointer-events': 'none'}, schov);
+    chips.push(v => { t.textContent = v.bits[b]; t.setAttribute('fill', v.bits[b] ? 'var(--bit)' : '#b3b8c2'); });
+  }
+  for (const c of st.chips) {
+    const ga = el('g', {}, schov), gb = el('g', {}, pcbov), a = chip(ga, c.sch, c.g, 5.6 * SS, null, c.side), b = c.pcb ? chip(gb, null, c.g, 4.8 * PS, c.pcb) : null;
+    chips.push(v => { const on = !c.on || dots(c.on, v) > 0; ga.setAttribute('visibility', on ? 'visible' : 'hidden'); gb.setAttribute('visibility', on ? 'visible' : 'hidden'); if (!on) return; const t = fill(c.v, v); a(t); if (b) b(t); });
+  }
+  fly(sch, 'sch', st.sview, fast ? 0 : 750); fly(pcb, 'pcb', st.pview, fast ? 0 : 750);
+  $('#sn').textContent = `Шаг ${i + 1} из ${D.steps.length + D.later.length}`; $('#st').textContent = st.title;
+  [...$('#steps').children].forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('done', k < i); });
+  $('#prev').disabled = i === 0; $('#next').disabled = i === D.steps.length - 1;
+  t0 = performance.now(); numbers(); report();
+}
+function numbers() {
+  const st = D.steps[cur], v = values(target);
+  $('#sp').innerHTML = fill(st.text, v, true); $('#big').textContent = fill(st.big, v); $('#sub').textContent = fill(st.sub, v);
+  $('#wantv').textContent = signed(target, 2) + ' В';
+  placed = []; for (const c of chips) c(v);
+  for (const m of movers) { m.n = dots(m.g, v); m.rev = m.cur && v.i < 0; const on = m.n > 0; for (const l of m.lines) l.setAttribute('stroke-opacity', on ? .5 : .12); for (const p of m.pads) p.setAttribute('fill-opacity', on ? 1 : .18); }
+}
+const T = 2.4;                                 // seconds for a dot to run a hop, same on both pictures
+function tick(now) {
+  const t = (now - t0) / 1000 - .5;            // the first dot leaves when the camera has arrived
+  for (const m of movers) m.ds.forEach(([a, b], k) => {
+    const u = t / T - k / Math.max(1, m.n), vis = k < m.n && u >= 0, f0 = ((u % 1) + 1) % 1, f = m.rev ? 1 - f0 : f0;
+    if (a._v !== vis) { a._v = vis; a.setAttribute('visibility', vis ? 'visible' : 'hidden'); if (b) b.setAttribute('visibility', vis ? 'visible' : 'hidden'); }
+    if (!vis) return;
+    const p = m.fs(f); a.setAttribute('cx', p[0]); a.setAttribute('cy', p[1]);
+    if (b) { const q = m.fp(f); b.setAttribute('cx', q[0]); b.setAttribute('cy', q[1]); }
+  });
+  requestAnimationFrame(tick);
+}
+
+/* ---------- cards ---------- */
+function card(ref) {
+  const c = D.cards[ref]; if (!c) return; const v = values(target);
+  $('#cr').textContent = ref; $('#cn').textContent = c.name; $('#cw').textContent = c.what; $('#cy').textContent = c.why;
+  $('#cd').innerHTML = c.nums.map(([a, b]) => `<dt>${a}</dt><dd>${fill(b, v)}</dd>`).join('');
+  $('#card').classList.add('on');
+}
+$('#cx').onclick = () => $('#card').classList.remove('on');
+$('#card').onclick = e => { if (e.target.id === 'card') $('#card').classList.remove('on'); };
+
+/* ---------- controls ---------- */
+D.steps.forEach((s, i) => { const b = document.createElement('button'); b.title = s.title; b.innerHTML = `<i>${i + 1}</i>${s.short}`; b.onclick = () => { stop(); show(i); }; $('#steps').appendChild(b); });
+D.later.forEach((s, i) => { const b = document.createElement('button'); b.disabled = true; b.title = 'Этот шаг ещё не готов'; b.innerHTML = `<i>${D.steps.length + i + 1}</i>${s}`; $('#steps').appendChild(b); });
+function stop() { clearInterval(playing); playing = null; $('#play').textContent = '▶ Проиграть всё'; }
+$('#prev').onclick = () => { stop(); if (cur > 0) show(cur - 1); };
+$('#next').onclick = () => { stop(); if (cur < D.steps.length - 1) show(cur + 1); };
+$('#play').onclick = () => {
+  if (playing) return stop();
+  show(0); $('#play').textContent = '■ Стоп';
+  playing = setInterval(() => { if (cur < D.steps.length - 1) show(cur + 1); else stop(); }, 6500);
+};
+$('#want').oninput = e => { target = +e.target.value; numbers(); report(); };
+function setCell(c) { cell = CELLS[c] ? c : 'on'; for (const b of $('#cell').querySelectorAll('button')) b.classList.toggle('on', b.dataset.c === cell); }
+for (const b of $('#cell').querySelectorAll('button')) b.onclick = () => { setCell(b.dataset.c); numbers(); report(); };
+/* the cell is not on this card: a small drawing where the line leaves the sheet */
+function drawCell(SS) {
+  const g = el('g', {'pointer-events': 'none'}, schov), x = 402;
+  el('rect', {x: x - 1.6, y: 117, width: 3.2, height: 6.4, fill: '#fff', stroke: '#1c2230', 'stroke-width': .3}, g);
+  el('path', {d: `M${x - 2.4} 126h4.8M${x - 1.5} 127h3M${x - .6} 128h1.2`, stroke: '#1c2230', 'stroke-width': .3, fill: 'none'}, g);
+  const a = el('text', {x: x + 3, y: 119.6, 'font-size': 15 * SS, 'font-weight': 700, fill: '#1c2230'}, g); a.textContent = 'ячейка мемристора';
+  const b = el('text', {x: x + 3, y: 119.6 + 19 * SS, 'font-size': 14 * SS, fill: '#7b8494'}, g);
+  const c = el('text', {x: 388.5, y: 114.3 + 20 * SS, 'font-size': 12.5 * SS, fill: '#7b8494'}, g); c.textContent = 'слот → кроссбар';
+  chips.push(v => { b.textContent = (cell === 'on' ? 'открыта, ' : 'закрыта, ') + v.txt.rcell; });
+}
+addEventListener('keydown', e => { if (e.key === 'ArrowRight') $('#next').click(); if (e.key === 'ArrowLeft') $('#prev').click(); if (e.key === 'Escape') $('#cx').click(); });
+
+/* ---------- NOVA: the Live simulation widget keeps the step and the wanted voltage ---------- */
+const inFrame = window.parent !== window;
+function report() { if (inFrame && !restoring) window.parent.postMessage({type: 'nova-sim-state', state: {step: D.steps[cur].id, target, cell}}, '*'); }
+addEventListener('message', e => {
+  const m = e.data; if (e.source !== window.parent || !m || m.type !== 'nova-sim-restore' || !m.state) return;
+  restoring = true;
+  if (Number.isFinite(+m.state.target)) { target = Math.max(-2.5, Math.min(2.5, +m.state.target)); $('#want').value = target; }
+  setCell(m.state.cell);
+  const i = D.steps.findIndex(s => s.id === m.state.step); show(i < 0 ? 0 : i, true);
+  restoring = false;
+});
+show(0, true); requestAnimationFrame(tick);
+</script>
+</body>
+</html>

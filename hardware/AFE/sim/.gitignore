@@ -1,0 +1,5 @@
+models/
+.spiceinit
+*.cir
+*.out
+results/
