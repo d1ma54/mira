@@ -26,6 +26,8 @@ The user is the project manager and works in Russian. Write user-facing docs (RE
 - `hardware/<Board>/` holds one KiCad project per board (`MIRA_<Board>.kicad_pro`) and that board's `CHANGELOG.md`.
 - `hardware/libraries` holds the shared `MIRA` symbol library, `MIRA.pretty` and `3d/`. Projects use them through `${KIPRJMOD}/../libraries/...`.
 - `docs/ТЗ.md` holds the requirements, and `docs/concept-3d.html` the standalone 3D layout concept (three.js).
+- `docs/journal/<board>/` holds the board change journal, one entry per file; `docs/pcb-changelog.md` is built from it by `tools/journal/journal.py` (see the `/journal` skill).
+- `tools/journal/` holds the journal tools: `journal.py` (new, draft, attach, build, check, stats, risk) and `pcb_journal.py` (facts and before/after pictures of a commit).
 
 Schematics use hierarchical sheets with pins, and repeated blocks reuse one sheet. For example, the AFE channel sheet is instantiated for all 16 channels.
 
@@ -63,14 +65,8 @@ kicad-cli sch export pdf -o afe.pdf hardware/AFE/MIRA_AFE.kicad_sch   # render, 
 - An empty board reports one DRC error, `invalid_outline`, until an Edge.Cuts outline is drawn.
 
 ## Журнал изменений платы
-После каждого заметного изменения схемы или разводки добавляй запись в docs/pcb-changelog.md по шаблону:
-- **Дата и коммит**
-- **Что изменено**: цепи, компоненты, слои, область платы
-- **Было / стало**: SVG-картинки до и после в docs/img/ с именами YYYY-MM-DD-<тема>-before.svg и -after.svg. Экспорт через kicad-cli pcb export svg (только релевантные слои). Версию «до» бери из предыдущего коммита через git worktree во временную папку, после экспорта удаляй её.
-- **Причина изменения**: какую проблему решает (DRC, длина, наводки, тепло, место, ток и т.п.)
-- **Рассмотренные варианты**: 2–3 альтернативы, плюсы и минусы каждой
-- **Выбранное решение и обоснование**: почему оно лучше альтернатив, с цифрами где возможно (ширина дорожки, ток, длина, зазоры, импеданс)
-- **Риски и что проверить на прототипе**
+После каждого заметного изменения схемы или разводки веди журнал по навыку **`/journal`** (`.claude/skills/journal/SKILL.md`): там весь порядок, формат и команды. Коротко:
+- одна запись — один файл `docs/journal/<плата>/<дата>-<версия>.md`: служебный блок (тип изменения, причины, решения «вопрос → варианты → выбран / почему отвергнут → кто решил», риски с проверкой) и текст на русском по разделам — что изменено, было / стало, причина, варианты, ход решения, выбранное решение с цифрами, риски;
+- варианты записывай в момент обсуждения (`journal.py draft`), а не задним числом; при коммите черновик превращается в запись (`journal.py attach`), факты и картинки «до / после» делает `tools/journal/pcb_journal.py`;
+- `docs/pcb-changelog.md` не правится руками: его собирает `python3 tools/journal/journal.py build`, а `journal.py check` должен проходить перед коммитом.
 Пиши кратко, по-инженерному, на русском. Перед изменением разводки предлагай план; после изменения коммить и обновляй журнал.
-
-Helper: `python3 ~/Projects/mira-sandbox/tools/journal/pcb_journal.py . <commit> docs/img <facts_dir>` does the worktree checkout of `<commit>^` and `<commit>`, crops both boards to the changed area, exports the relevant copper layers plus Edge.Cuts as `docs/img/<date>-<board>-<version>-before/after.svg` (and `-sch-before/after.svg` for a changed sheet), removes the worktree, and writes a JSON of what changed (tracks, vias, layers, nets, moved parts, netlist diff) to draw the entry from. The journal is chronological: new entries go at the end. The theme in file names is `<board>-<version>` (or `<board>-<hash>` for commits without a version).
