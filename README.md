@@ -31,6 +31,18 @@
 
 Тег версии называется по плате, например `afe-v0.1.0`. Выпуск на производство учитывается отдельно и номер версии не меняет.
 
+Моделирование и атлас версионируются так же: теги `sim-vX.Y.Z` и `atlas-vX.Y.Z`.
+
+## История изменений
+
+| Что | Кратко по версиям | Подробно: почему, какие были варианты |
+|---|---|---|
+| Плата AFE | [`hardware/AFE/CHANGELOG.md`](hardware/AFE/CHANGELOG.md) | [`docs/pcb-changelog.md`](docs/pcb-changelog.md) — с картинками «было / стало» |
+| Моделирование | [`hardware/sim/CHANGELOG.md`](hardware/sim/CHANGELOG.md) | [`docs/sim-changelog.md`](docs/sim-changelog.md) — с результатами проверок до и после |
+| Атлас | [`docs/atlas/CHANGELOG.md`](docs/atlas/CHANGELOG.md) | [`docs/atlas-changelog.md`](docs/atlas-changelog.md) |
+
+У каждой версии есть релиз на GitHub. К релизам платы 0.x.0 и к последней версии приложена схема в PDF.
+
 ## Ветки
 
 Каждая плата разрабатывается в своей ветке `board/<плата>`. Готовые шаги вливаются в `main` через PR.
