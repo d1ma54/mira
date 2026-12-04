@@ -44,6 +44,8 @@ Schematic conventions:
 - Tags are per board: `<board>-vX.Y.Z` in lowercase, for example `afe-v0.1.0`.
 - Each board is developed on its own branch `board/<board>`, and finished steps merge into `main` through PRs.
 - Shared files (`hardware/libraries`, `docs/ТЗ.md`) conflict easily across branches. Merge library additions into `main` early, in small steps.
+- **Simulation and atlas are versioned like boards.** Simulation (`hardware/sim`): version in the top heading of `hardware/sim/CHANGELOG.md`, tags `sim-vX.Y.Z`, detailed journal `docs/sim-changelog.md`. Atlas (`docs/atlas`): `docs/atlas/CHANGELOG.md`, tags `atlas-vX.Y.Z`, journal `docs/atlas-changelog.md`. The journals use the same template as `docs/pcb-changelog.md`; for simulation, «было / стало» is the table of check results from `report.md` before and after.
+- **History lives on GitHub (`d1ma54/mira`, private).** Always pass `--repo d1ma54/mira` to `gh`: the `upstream` remote is a public repo. After each version: commit with a descriptive message plus the journal entry, push, PR into `main` with a short Russian summary (what, why, options considered, link to the journal entry), merge with a merge commit, annotated tag whose message is the CHANGELOG section, and a GitHub Release. Board releases for 0.x.0 versions and the latest version carry the schematic PDF (`kicad-cli sch export pdf`) as an asset. Never push `legacy-*` tags to `origin`: push tags by name, not with `--tags`.
 
 ## Tooling
 
