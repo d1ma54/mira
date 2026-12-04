@@ -59,3 +59,16 @@ kicad-cli sch export pdf -o afe.pdf hardware/AFE/MIRA_AFE.kicad_sch   # render, 
 - `kicad-cli pcb drc` caps reported unconnected items at 499. Take the full ratsnest count from `pcbnew` instead.
 - When parsing KiCad files as text, accept both S-expression layouts. Script-written files are single-line `(zone (layer …`. GUI-saved files are multi-line `(zone\n\t(layer …`. A save can reorder objects and outline vertices. Cross-check with `pcbnew` before reporting an object as missing.
 - An empty board reports one DRC error, `invalid_outline`, until an Edge.Cuts outline is drawn.
+
+## Журнал изменений платы
+После каждого заметного изменения схемы или разводки добавляй запись в docs/pcb-changelog.md по шаблону:
+- **Дата и коммит**
+- **Что изменено**: цепи, компоненты, слои, область платы
+- **Было / стало**: SVG-картинки до и после в docs/img/ с именами YYYY-MM-DD-<тема>-before.svg и -after.svg. Экспорт через kicad-cli pcb export svg (только релевантные слои). Версию «до» бери из предыдущего коммита через git worktree во временную папку, после экспорта удаляй её.
+- **Причина изменения**: какую проблему решает (DRC, длина, наводки, тепло, место, ток и т.п.)
+- **Рассмотренные варианты**: 2–3 альтернативы, плюсы и минусы каждой
+- **Выбранное решение и обоснование**: почему оно лучше альтернатив, с цифрами где возможно (ширина дорожки, ток, длина, зазоры, импеданс)
+- **Риски и что проверить на прототипе**
+Пиши кратко, по-инженерному, на русском. Перед изменением разводки предлагай план; после изменения коммить и обновляй журнал.
+
+Helper: `python3 ~/Projects/mira-sandbox/tools/journal/pcb_journal.py . <commit> docs/img <facts_dir>` does the worktree checkout of `<commit>^` and `<commit>`, crops both boards to the changed area, exports the relevant copper layers plus Edge.Cuts as `docs/img/<date>-<board>-<version>-before/after.svg` (and `-sch-before/after.svg` for a changed sheet), removes the worktree, and writes a JSON of what changed (tracks, vias, layers, nets, moved parts, netlist diff) to draw the entry from. The journal is chronological: new entries go at the end. The theme in file names is `<board>-<version>` (or `<board>-<hash>` for commits without a version).
