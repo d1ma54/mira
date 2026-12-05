@@ -7,8 +7,9 @@ import sys,re,math,collections,pcbnew
 sys.path.insert(0,'/home/dima54/Projects/mira-sandbox/work/restart/s3'); import geo
 mm=pcbnew.ToMM; MM=pcbnew.FromMM
 fn=sys.argv[1]; TOL=float(sys.argv[2]) if len(sys.argv)>2 else 0.05
+SIDE=sys.argv[3] if len(sys.argv)>3 else 'S[AB]'   # SA (left), SB (right) or both
 b=pcbnew.LoadBoard(fn); G=geo.Board(b)
-rx=re.compile(r'/(S[AB])_(D[PN]\d|DCO_[PN]|FCO_[PN]|CLK_[PN])$')
+rx=re.compile(r'/(%s)_(D[PN]\d|DCO_[PN]|FCO_[PN]|CLK_[PN])$'%SIDE)
 def lengths():
     L=collections.defaultdict(float); N={}
     for t in b.GetTracks():
@@ -26,7 +27,13 @@ def path_for(ax,ay,ux,uy,vx,vy,sl,nb,a,sgn,bx,by):
         px,py=ax+ux*(s0+0.6*k),ay+uy*(s0+0.6*k)
         pts+=[(px,py),(px+sgn*vx*a,py+sgn*vy*a),(px+ux*0.3+sgn*vx*a,py+uy*0.3+sgn*vy*a),(px+ux*0.3,py+uy*0.3)]
     return pts+[(bx,by)]
+def pair_name(netname):
+    m=re.search(r'_(DP|DN)(\d)$',netname)
+    if m: return netname[:m.start()]+'_'+('DN' if m.group(1)=='DP' else 'DP')+m.group(2)
+    m=re.search(r'_([PN])$',netname)
+    if m: return netname[:-1]+('N' if m.group(1)=='P' else 'P')
 def free(pts,netname,L,hw):
+    pname=pair_name(netname)
     if any(inpkg(x,y) for x,y in pts): return False
     # only the bumps are new copper: pieces lying on the original straight line are not re-checked
     ax,ay=pts[0]; bx,by=pts[-1]; sl=math.hypot(bx-ax,by-ay) or 1
@@ -37,7 +44,9 @@ def free(pts,netname,L,hw):
         for k in range(n+1):
             x,y=x1+(x2-x1)*k/n,y1+(y2-y1)*k/n
             if online(x,y): continue
-            if G.block(x,y,netname,hw+0.22,[L]): return False
+            for lay,desc in G.block(x,y,netname,hw+0.22,[L]):
+                if pname and desc.endswith(' '+pname) and not G.block(x,y,netname,hw+0.12,[L]): continue   # own pair: gap rule 0.1 (+0.02)
+                return False
     return True
 HS=[0.9,0.8,0.7,0.6,0.5,0.45,0.4,0.35,0.3,0.25,0.2,0.18,0.16,0.14,0.12,0.1,0.08,0.06]
 L,N=lengths(); report=[]
