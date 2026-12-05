@@ -58,8 +58,8 @@
 			(layer "dielectric 1"
 				(type "prepreg")
 				(thickness 0.1)
-				(material "FR4")
-				(epsilon_r 4.5)
+				(material "2116")
+				(epsilon_r 4.16)
 				(loss_tangent 0.02)
 			)
 			(layer "In1.Cu"
@@ -69,8 +69,8 @@
 			(layer "dielectric 2"
 				(type "core")
 				(thickness 0.15)
-				(material "FR4")
-				(epsilon_r 4.5)
+				(material "FR4 core")
+				(epsilon_r 4.6)
 				(loss_tangent 0.02)
 			)
 			(layer "In2.Cu"
@@ -80,8 +80,8 @@
 			(layer "dielectric 3"
 				(type "prepreg")
 				(thickness 0.2)
-				(material "FR4")
-				(epsilon_r 4.5)
+				(material "7628")
+				(epsilon_r 4.4)
 				(loss_tangent 0.02)
 			)
 			(layer "In3.Cu"
@@ -91,8 +91,8 @@
 			(layer "dielectric 4"
 				(type "core")
 				(thickness 0.2)
-				(material "FR4")
-				(epsilon_r 4.5)
+				(material "FR4 core")
+				(epsilon_r 4.6)
 				(loss_tangent 0.02)
 			)
 			(layer "In4.Cu"
@@ -102,8 +102,8 @@
 			(layer "dielectric 5"
 				(type "prepreg")
 				(thickness 0.2)
-				(material "FR4")
-				(epsilon_r 4.5)
+				(material "7628")
+				(epsilon_r 4.4)
 				(loss_tangent 0.02)
 			)
 			(layer "In5.Cu"
@@ -113,8 +113,8 @@
 			(layer "dielectric 6"
 				(type "core")
 				(thickness 0.15)
-				(material "FR4")
-				(epsilon_r 4.5)
+				(material "FR4 core")
+				(epsilon_r 4.6)
 				(loss_tangent 0.02)
 			)
 			(layer "In6.Cu"
@@ -124,8 +124,8 @@
 			(layer "dielectric 7"
 				(type "prepreg")
 				(thickness 0.1)
-				(material "FR4")
-				(epsilon_r 4.5)
+				(material "2116")
+				(epsilon_r 4.16)
 				(loss_tangent 0.02)
 			)
 			(layer "B.Cu"

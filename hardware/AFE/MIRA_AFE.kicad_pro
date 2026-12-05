@@ -569,6 +569,25 @@
         "via_diameter": 0.8,
         "via_drill": 0.4,
         "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.1,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.09,
+        "line_style": 0,
+        "microvia_diameter": 0.25,
+        "microvia_drill": 0.1,
+        "name": "LVDS",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.09,
+        "tuning_profile": "",
+        "via_diameter": 0.5,
+        "via_drill": 0.3,
+        "wire_width": 6
       }
     ],
     "meta": {
@@ -640,6 +659,38 @@
       {
         "netclass": "Power",
         "pattern": "+1V1"
+      },
+      {
+        "netclass": "LVDS",
+        "pattern": "/SA_D*"
+      },
+      {
+        "netclass": "LVDS",
+        "pattern": "/SB_D*"
+      },
+      {
+        "netclass": "LVDS",
+        "pattern": "*/SA_DCO_*"
+      },
+      {
+        "netclass": "LVDS",
+        "pattern": "*/SB_DCO_*"
+      },
+      {
+        "netclass": "LVDS",
+        "pattern": "*/SA_FCO_*"
+      },
+      {
+        "netclass": "LVDS",
+        "pattern": "*/SB_FCO_*"
+      },
+      {
+        "netclass": "LVDS",
+        "pattern": "*/SA_CLK_*"
+      },
+      {
+        "netclass": "LVDS",
+        "pattern": "*/SB_CLK_*"
       }
     ]
   },
@@ -789,7 +840,7 @@
   },
   "sheets": [],
   "text_variables": {
-    "VERSION": "0.16.10"
+    "VERSION": "0.16.11"
   },
   "tuning_profiles": {
     "meta": {
