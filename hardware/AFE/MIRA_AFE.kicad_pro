@@ -789,7 +789,7 @@
   },
   "sheets": [],
   "text_variables": {
-    "VERSION": "0.16.0"
+    "VERSION": "0.16.1"
   },
   "tuning_profiles": {
     "meta": {
