@@ -1,0 +1,81 @@
+{
+ "hash": "6a86f90",
+ "full": "6a86f90f27c7cf8c2f4fe3897e21e559cb27d99f",
+ "date": "2026-12-06",
+ "subject": "AFE 0.16.11: стек слоёв 1,4 мм под расчёт сопротивления, класс LVDS 0,09/0,10 мм (~101 Ом)",
+ "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+ "theme": "afe-0.16.11",
+ "files": [
+  [
+   8,
+   0,
+   "docs/worklog/afe-upper-zone.md"
+  ],
+  [
+   9,
+   0,
+   "hardware/AFE/CHANGELOG.md"
+  ],
+  [
+   14,
+   14,
+   "hardware/AFE/MIRA_AFE.kicad_pcb"
+  ],
+  [
+   52,
+   1,
+   "hardware/AFE/MIRA_AFE.kicad_pro"
+  ]
+ ],
+ "changelog_added": "## 0.16.11 — 2026-12-06\n\nСтек слоёв задан под расчёт сопротивления; класс цепей LVDS.\n\n- Стек 1,4 мм, 8 слоёв (свой, материалы и Dk по таблицам JLCPCB; перед заказом — проверка заводом, решение руководителя): F — 2116 0,10 (Dk 4,16) — In1 — ядро 0,15 (4,6) — In2 — 7628 0,20 (4,4) — In3 — ядро 0,20 (4,6) — In4 — 7628 0,20 (4,4) — In5 — ядро 0,15 (4,6) — In6 — 2116 0,10 (4,16) — B; медь 35 мкм на всех слоях. Было: условные εr 4,5.\n- Расчёт (Hammerstad–Jensen с покрытием и IPC-2141 для пары, сходятся): пара на In1 над землёй In2, дорожка 0,09 мм, зазор 0,10 мм — Zdiff 100–102 Ом, Z0 около 68 Ом; над пучком на лицевой — без дорожек.\n- Класс цепей LVDS: дорожка 0,09, пара 0,09 / 0,10, зазор до чужих цепей 0,2; назначен 44 цепям: SA_/SB_ D0…D7, DCO, FCO, CLK.\n- Проверки: DRC без ошибок, расхождений со схемой нет.\n",
+ "images": {},
+ "board": {
+  "tracks_added": 0,
+  "tracks_removed": 0,
+  "vias": {},
+  "len_added_mm": 0.0,
+  "len_removed_mm": 0.0,
+  "layers": {},
+  "new_track_widths_mm": {},
+  "nets": [],
+  "n_nets": 0,
+  "fp_moved_count": 0,
+  "fp_moved": [],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [],
+  "zones_removed": [],
+  "zone_layers": {},
+  "board_before": {
+   "edges": [
+    20.125,
+    28.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 1161,
+   "footprints": 1293,
+   "track_items": 11788
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    28.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 1161,
+   "footprints": 1293,
+   "track_items": 11788
+  },
+  "svg_layers": [
+   "F.Cu",
+   "B.Cu"
+  ]
+ }
+}
