@@ -1,0 +1,211 @@
+{
+ "hash": "0085233",
+ "full": "0085233c99aee82e0d18c98278b8e153e285cae4",
+ "date": "2026-12-06",
+ "subject": "AFE 0.16.8: конденсаторы такта АЦП повёрнуты — прямой вход линий такта; отрезки к выводам такта",
+ "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+ "theme": "afe-0.16.8",
+ "files": [
+  [
+   6,
+   0,
+   "docs/worklog/afe-upper-zone.md"
+  ],
+  [
+   9,
+   0,
+   "hardware/AFE/CHANGELOG.md"
+  ],
+  [
+   30828,
+   30732,
+   "hardware/AFE/MIRA_AFE.kicad_pcb"
+  ],
+  [
+   1,
+   1,
+   "hardware/AFE/MIRA_AFE.kicad_pro"
+  ],
+  [
+   30,
+   13,
+   "tools/upper/adc_clock.py"
+  ]
+ ],
+ "changelog_added": "## 0.16.8 — 2026-12-06\n\nКонденсаторы такта АЦП осциллографа повёрнуты на 90°: линии такта входят в площадки прямо (замечание руководителя).\n\n- C480 / C481 (U401) и C580 / C581 (U501) лежат горизонтально, площадка 1 на линии своего такта: слева C480 на y 43,75, C481 на 44,22 западнее; справа C580 на y 29,9, C581 на 29,4 восточнее, линия SB_CLK_N проходит над C580.\n- Разведены отрезки от площадки 2 к выводам такта АЦП (U401: выводы 9, 10 снизу; U501: 9, 10 сверху) — подход к выводу прямо.\n- Такт и змейки переложены от состояния 0.16.6: разбег в парах такта 0,00; остальные пары LVDS — как в 0.16.7 (остаток до 2,01 мм у 7 пар).\n- Проверки: DRC без ошибок, расхождений со схемой нет; неразведённых связей 1115 → 1111.\n",
+ "images": {
+  "pcb_before": "2026-12-06-afe-0.16.8-before.svg",
+  "pcb_after": "2026-12-06-afe-0.16.8-after.svg"
+ },
+ "board": {
+  "tracks_added": 58,
+  "tracks_removed": 46,
+  "vias": {
+   "+via:micro": 2,
+   "-via:micro": 2
+  },
+  "len_added_mm": 100.1,
+  "len_removed_mm": 91.2,
+  "layers": {
+   "In1.Cu": 56,
+   "F.Cu": 56
+  },
+  "new_track_widths_mm": {
+   "0.1": 31,
+   "0.09": 27
+  },
+  "nets": [
+   [
+    "SB_CLK_P",
+    35
+   ],
+   [
+    "SA_CLK_P",
+    27
+   ],
+   [
+    "SA_DP4",
+    12
+   ],
+   [
+    "SB_DN3",
+    12
+   ],
+   [
+    "SB_CLK_N",
+    5
+   ],
+   [
+    "SA_CLK_N",
+    5
+   ],
+   [
+    "Net-(U501-CLK-)",
+    3
+   ],
+   [
+    "Net-(U401-CLK+)",
+    3
+   ],
+   [
+    "Net-(U401-CLK-)",
+    3
+   ],
+   [
+    "Net-(U501-CLK+)",
+    3
+   ]
+  ],
+  "n_nets": 10,
+  "fp_moved_count": 4,
+  "fp_moved": [
+   {
+    "ref": "C480",
+    "val": "100n",
+    "d": [
+     0.0,
+     0.25
+    ],
+    "rot": [
+     90.0,
+     180.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C481",
+    "val": "100n",
+    "d": [
+     -0.6,
+     0.72
+    ],
+    "rot": [
+     90.0,
+     180.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C580",
+    "val": "100n",
+    "d": [
+     0.0,
+     -1.6
+    ],
+    "rot": [
+     -90.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C581",
+    "val": "100n",
+    "d": [
+     0.6,
+     -2.1
+    ],
+    "rot": [
+     -90.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   }
+  ],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [],
+  "zones_removed": [],
+  "zone_layers": {},
+  "board_before": {
+   "edges": [
+    20.125,
+    28.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 1115,
+   "footprints": 1293,
+   "track_items": 12025
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    28.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 1111,
+   "footprints": 1293,
+   "track_items": 12037
+  },
+  "svg_layers": [
+   "F.Cu",
+   "In1.Cu"
+  ],
+  "crop_mm": [
+   61.17,
+   27.77,
+   112.47,
+   46.59
+  ],
+  "crop_full_board": false
+ }
+}
