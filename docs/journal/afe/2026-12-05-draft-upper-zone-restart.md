@@ -141,7 +141,7 @@ risks:
     cons: ''
     why_not: руководитель выбрал записывать и пробы
 links:
-  nova_decision: NOVA MIRA → Decision Log, 6 строк от 2026-12-05 (upper zone restart; 16 registers; height 60.1; drivers 0.35 mm off axis; 0201 pull-downs; trials into the dataset); Meetings — «AFE upper zone: restart from step one»; задача MIRA_02.28.00
+  nova_decision: 'NOVA MIRA → Decision Log, 6 строк от 2026-12-05 (upper zone restart; 16 registers; height 60.1; drivers 0.35 mm off axis; 0201 pull-downs; trials into the dataset); Meetings — «AFE upper zone: restart from step one»; задача MIRA_02.28.00'
 ---
 1. 05.12: по запросу руководителя составлен план по состоянию AFE 0.15.1 (шаг 4.4 стоит, два пути). Руководитель: начать с первого шага, расстановка неудачная.
 2. Уточнение четырьмя вопросами: вид расстановки устраивает, проблема — разводимость; менять можно всё в верхней зоне, включая ПЛИС и АЦП; высота 60,1 мм — потолок; регистров 16, у каждого канала.
