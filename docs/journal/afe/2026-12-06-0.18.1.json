@@ -1,0 +1,116 @@
+{
+ "hash": "55a6e71",
+ "full": "55a6e71b4ad3581357b80ecb661356a100917e0f",
+ "date": "2026-12-06",
+ "subject": "AFE 0.18.1: 3D-модели для 74AHC594BQ, сборок 4×0201 и генератора Y201; восстановлены ссылки на модели у семи деталей канала 2",
+ "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+ "theme": "afe-0.18.1",
+ "files": [
+  [
+   11,
+   0,
+   "hardware/AFE/CHANGELOG.md"
+  ],
+  [
+   31083,
+   30874,
+   "hardware/AFE/MIRA_AFE.kicad_pcb"
+  ],
+  [
+   1,
+   1,
+   "hardware/AFE/MIRA_AFE.kicad_pro"
+  ],
+  [
+   0,
+   0,
+   "hardware/libraries/3d/DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm.step"
+  ],
+  [
+   0,
+   0,
+   "hardware/libraries/3d/Oscillator_SMD_YXC_YSO110TR-4Pin_3.2x2.5mm.step"
+  ],
+  [
+   0,
+   0,
+   "hardware/libraries/3d/R_Array_Convex_4x0201.step"
+  ],
+  [
+   1,
+   1,
+   "hardware/libraries/MIRA.pretty/DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm.kicad_mod"
+  ],
+  [
+   1,
+   1,
+   "hardware/libraries/MIRA.pretty/Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm.kicad_mod"
+  ],
+  [
+   11,
+   0,
+   "hardware/libraries/MIRA.pretty/R_Array_Convex_4x0201.kicad_mod"
+  ],
+  [
+   1,
+   1,
+   "hardware/libraries/README.md"
+  ],
+  [
+   71,
+   0,
+   "hardware/libraries/tools/make_3d.py"
+  ]
+ ],
+ "changelog_added": "## 0.18.1 — 2026-12-06\n\n3D-модели: у всех деталей AFE, кроме края карты J101 (это медь самой платы), теперь есть рабочая модель. Медь, расстановка и схема не менялись.\n\n- **Новые модели** (скрипт `hardware/libraries/tools/make_3d.py`, номинальные размеры по чертежам производителей):\n  - регистры U220…U235, DHVQFN-16, 2,5 × 3,5 × 0,85 мм — Nexperia SOT763-1;\n  - сборки RN201…RN212, 4×0201, 1,4 × 0,6 × 0,35 мм — Yageo YC104;\n  - генератор Y201, 3,2 × 2,5 × 1,0 мм — YXC YSO110TR.\n- **Восстановлены ссылки** на готовые модели у семи деталей канала 2: U902, U903, R903, R904, R905, R907, C911.\n- **Проверка:** DRC 0 ошибок, соответствие схеме 0.\n",
+ "images": {},
+ "board": {
+  "tracks_added": 0,
+  "tracks_removed": 0,
+  "vias": {},
+  "len_added_mm": 0.0,
+  "len_removed_mm": 0.0,
+  "layers": {},
+  "new_track_widths_mm": {},
+  "nets": [],
+  "n_nets": 0,
+  "fp_moved_count": 0,
+  "fp_moved": [],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [],
+  "zones_removed": [],
+  "zone_layers": {},
+  "board_before": {
+   "edges": [
+    20.125,
+    28.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 1032,
+   "footprints": 1305,
+   "track_items": 13730
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    28.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 1032,
+   "footprints": 1305,
+   "track_items": 13730
+  },
+  "svg_layers": [
+   "F.Cu",
+   "B.Cu"
+  ]
+ }
+}
