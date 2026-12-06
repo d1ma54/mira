@@ -18,9 +18,10 @@
 # DAC data and clock buses: 0.28 mm between tracks of different nets against crosstalk at 80 MHz.
 # 0.28 and not 0.3 since AFE 0.13.0: 14 lines 0.1 mm wide at 0.38 mm pitch are what fits between the driver row
 # pads (y 52.05) and the DAC pads (y 57.53) with 0.2 mm to both.
+# Since 06.12 (AFE 0.18.2) not against LowCurrent nets: this rule comes later in the file and used to lower their 0.5 mm to 0.28 mm.
 (rule "DAC bus spacing"
 	(constraint clearance (min 0.28mm))
-	(condition "A.NetClass == 'DAC_Bus' && A.Type == 'Track' && B.Type == 'Track' && A.Net != B.Net"))
+	(condition "A.NetClass == 'DAC_Bus' && A.Type == 'Track' && B.Type == 'Track' && A.Net != B.Net && B.NetClass != 'LowCurrent'"))
 
 # Track width: the fab minimum without surcharge, everywhere (decided 01.12). JLCPCB 1st-order HDI
 # builds 3/3 mil as standard (2.7 mil costs extra). Routing style still uses 0.3 mm signals and wider
@@ -37,9 +38,16 @@
 # TMUX6112 line switch U#05 (WQFN-16 3x3, 0.5 mm pitch since AFE 0.4.51; was TSSOP-16): a track leaving a
 # LowCurrent pin passes close to the neighbouring pad, so the 0.5 mm rule above makes the pins unroutable.
 # Inside its courtyard use 0.2 mm, the same as pin-to-pin of the IC itself (decided 24.11). Outside 0.5 mm applies.
+# Since 06.12 (AFE 0.18.2) both items must touch the courtyard: before, a long LowCurrent track that only ended at the switch
+# was exempt along its whole length.
+# The LINE arc in the frozen channel cell passes the CONN pads of its own switch at 0.492 mm, just outside the courtyard.
+(rule "LowCurrent to the pads of its own switch"
+	(constraint clearance (min 0.49mm))
+	(condition "A.NetClass == 'LowCurrent' && B.NetClass != 'LowCurrent' && A.Type != 'Pad' && B.Type == 'Pad' && B.memberOfFootprint('U*05') && (A.Layer == 'F.Cu' || A.Layer == 'B.Cu')"))
+
 (rule "LowCurrent fanout TMUX6112"
 	(constraint clearance (min 0.2mm))
-	(condition "A.NetClass == 'LowCurrent' && B.NetClass != 'LowCurrent' && A.Type != 'Pad' && A.intersectsCourtyard('U*05')"))
+	(condition "A.NetClass == 'LowCurrent' && B.NetClass != 'LowCurrent' && A.Type != 'Pad' && A.intersectsCourtyard('U*05') && B.intersectsCourtyard('U*05')"))
 
 # Through vias: at least 0.35 mm from pads of other nets, tracks and other vias (decided 25.11). A through
 # via inside a pad of its own net is allowed since 01.12 (JLCPCB fills and caps vias on 6+ layers for free),
@@ -73,7 +81,7 @@
 # guard GND fingers closer than 0.5 mm; inside the J101 courtyard use 0.2 mm (decided 25.11).
 (rule "LowCurrent into J101 fingers"
 	(constraint clearance (min 0.2mm))
-	(condition "A.NetClass == 'LowCurrent' && B.NetClass != 'LowCurrent' && A.Type != 'Pad' && A.intersectsCourtyard('J101')"))
+	(condition "A.NetClass == 'LowCurrent' && B.NetClass != 'LowCurrent' && A.Type != 'Pad' && A.intersectsCourtyard('J101') && B.intersectsCourtyard('J101')"))
 
 # Resistor arrays RN201..RN212 (4x0402 convex since AFE 0.11.0): the pads of one array are 0.15 mm apart by
 # the package itself. Only pad to pad inside an array; tracks and other parts keep the board 0.2 mm.
