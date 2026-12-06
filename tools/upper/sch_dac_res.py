@@ -22,7 +22,7 @@ GROUPS=[('DAC bus B (front), west lanes',[None,'DAC_B11','DAC_B12','DAC_B13']),(
 # FPGA balls of the south rows follow the array positions (ball -> line)
 BALL={'A15':'A3','A14':'A2','A13':'A1','A12':'A0','B12':'A6','A11':'A5','B11':'A4',
  'A6':'B6','B6':'B5','A5':'B4','B4':'B0','A3':'B1','B3':'B2','A2':'B3',
- 'B9':'B13','B10':'B12','B13':'B11','B14':'B10','A9':'B9','A10':'B8','B16':'B7',
+ 'B9':'B13','B14':'B12','B13':'B11','B10':'B10','A9':'B9','A10':'B8','B16':'B7',
  'B8':'A7','B7':'A8','B5':'A9','A8':'A10','A7':'A11','A4':'A12','B2':'A13','E8':'CLK10'}
 OLD=dict(l.split(':') for l in open(sys.argv[2]).read().split())   # ball:old line, from the netlist before the change
 ren={'DAC_%s_F'%OLD[b]:'DAC_%s_F'%n for b,n in BALL.items()}
