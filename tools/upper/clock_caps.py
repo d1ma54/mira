@@ -23,7 +23,7 @@ if side=='left':
     to_pin('C480','U401','10',lambda x,y,px,py:[(x,y),(x,py+0.66+abs(x-px)),(px,py+0.66),(px,py)])
     to_pin('C481','U401','9', lambda x,y,px,py:[(x,y),(x,py+0.59+abs(px-x)),(px,py+0.59),(px,py)])
 else:
-    place('C580',108.25,29.9,False); place('C581',109.75,29.4,False)
+    place('C580',108.25,29.3,False); place('C581',109.75,28.8,False)
     to_pin('C580','U501','10',lambda x,y,px,py:[(x,y),(x,py-0.44-abs(px-x)),(px,py-0.44),(px,py)])
     to_pin('C581','U501','9', lambda x,y,px,py:[(x,y),(x,py-1.19-abs(x-px)),(px,py-1.19),(px,py)])
 pcbnew.ZONE_FILLER(b).Fill(b.Zones()); b.Save(fn); print('saved')
