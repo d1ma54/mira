@@ -1,0 +1,778 @@
+{
+ "hash": "77eec3d",
+ "full": "77eec3d140cd3230eaab9520e060804463bde717",
+ "date": "2026-12-06",
+ "subject": "AFE 0.18.0: шаг 6.3 закрыт — 16 тактов ЦАП от ПЛИС через сборки RN209…RN212 к каналам (In6 над полосой цепочки) и 7 линий шины ЦАП к RN207 / RN208; шарики тактов и восточной группы шины переназначены; неразведённых 1072 → 1032",
+ "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+ "theme": "afe-0.18.0",
+ "files": [
+  [
+   12,
+   0,
+   "hardware/AFE/CHANGELOG.md"
+  ],
+  [
+   36966,
+   32997,
+   "hardware/AFE/MIRA_AFE.kicad_pcb"
+  ],
+  [
+   1,
+   1,
+   "hardware/AFE/MIRA_AFE.kicad_pro"
+  ],
+  [
+   29,
+   29,
+   "hardware/AFE/fpga.kicad_sch"
+  ],
+  [
+   74,
+   0,
+   "tools/upper/clk_lane_vias.py"
+  ],
+  [
+   118,
+   0,
+   "tools/upper/clk_route.py"
+  ],
+  [
+   74,
+   0,
+   "tools/upper/dac_res_east.py"
+  ],
+  [
+   83,
+   0,
+   "tools/upper/sch_clk_balls.py"
+  ],
+  [
+   27,
+   0,
+   "tools/upper/sch_dac_east_balls.py"
+  ]
+ ],
+ "changelog_added": "## 0.18.0 — 2026-12-06\n\nШаг 6.3 закрыт: все линии каналов к ПЛИС разведены — 16 тактов ЦАП через сборки RN209…RN212 и последние 7 линий шины ЦАП (группа RN207 / RN208).\n\n- **Такты ЦАП, схема:** такты перенесены на шарики у западного и восточного краёв ПЛИС (ряды B…G, столбцы 15 / 16 и 1 / 2), внутри сборок переставлены так, чтобы линии шли к каналам по порядку и не пересекались. SRL_SER и PA_RESET уступили шарики G15 / G16 и перешли на C15 / D14.\n- **Такты ЦАП, плата:** шарик → лицевая → сквозное переходное 0,45 / 0,3 у края ПЛИС (два столбца во дворе ПЛИС) → обратная сторона → сборка → микропереход → In6, ряды y 41,0…43,3 над полосой цепочки → линия канала. Сборки RN209…RN212 перенесены к бокам ПЛИС на обратную сторону. Лицевым каналам 8, 9, 10, 12…15 — ещё одно сквозное переходное у верха линии канала (место подобрано поиском: 0,35 мм до любой меди на всех слоях). Такты каналов 11 и 4, лежащих под ПЛИС, подходят с юга.\n- **Шина ЦАП, группа RN207 / RN208:** семь линий DAC_A7…A13 переназначены между своими семью шариками. A11…A13 — по In1 к трём сквозным переходным в ряд во дворе ПЛИС (y 43,89), дальше по обратной стороне к сборке с северо-запада. A7…A9 — по In1 южнее ряда шариков A, восточнее ПЛИС микропереходом на лицевую; A10 — по лицевой от шарика. Четыре сквозных переходных восточнее RN208, от них по обратной стороне к сборкам с северо-востока.\n- **Сдвинуто:** R205 (обратная сторона) на y 38,6; R206, R208, R209 на 0,22 мм и R207, R210, R220 на 0,13 мм к востоку; открытые концы трёх заготовок опорных линий осциллографа (In1, x 81,2 и 93,04) опущены с y 44,6 до 45,3.\n- **Итог:** DRC 0 ошибок, соответствие схеме 0, ERC без новых замечаний; неразведённых связей 1072 → 1032; все 32 цепи тактов и 28 цепей шины ЦАП от шариков до сборок замкнуты.\n- **Ограничения, найденные по ходу:** зазор от отверстия 0,2 мм задаёт шаг сквозных переходных во дворе ПЛИС 0,575 мм и 0,40 мм от центра переходного до проходящей дорожки — у юго-восточного угла ПЛИС помещаются три переходных, остальные четыре линии выведены дальше на восток.\n- **Риски:** линии DAC_A7…A10 идут по лицевой 4–5 мм над змейками пар LVDS второго АЦП (In1, соседний слой, без земли между ними); до последовательного резистора у этих линий 12–14 мм; заготовки опорных линий осциллографа под ПЛИС закрыты сверху по In1 и In6 — выводить их придётся через лицевую / обратную сторону или In4.\n",
+ "images": {
+  "pcb_before": "2026-12-06-afe-0.18.0-before.svg",
+  "pcb_after": "2026-12-06-afe-0.18.0-after.svg",
+  "sch_before": "2026-12-06-afe-0.18.0-sch-before.svg",
+  "sch_after": "2026-12-06-afe-0.18.0-sch-after.svg"
+ },
+ "board": {
+  "tracks_added": 363,
+  "tracks_removed": 36,
+  "vias": {
+   "+via:through": 31,
+   "+via:micro": 27,
+   "-via:micro": 4
+  },
+  "len_added_mm": 640.2,
+  "len_removed_mm": 41.1,
+  "layers": {
+   "In6.Cu": 164,
+   "F.Cu": 160,
+   "In1.Cu": 139,
+   "B.Cu": 122,
+   "In2.Cu": 31,
+   "In3.Cu": 31,
+   "In4.Cu": 31,
+   "In5.Cu": 31
+  },
+  "new_track_widths_mm": {
+   "0.1": 359,
+   "0.09": 4
+  },
+  "nets": [
+   [
+    "DAC_A13_F",
+    25
+   ],
+   [
+    "DAC_A8_F",
+    24
+   ],
+   [
+    "DAC_A7_F",
+    22
+   ],
+   [
+    "DAC_A9_F",
+    20
+   ],
+   [
+    "DAC_A10_F",
+    19
+   ],
+   [
+    "DAC_A11_F",
+    18
+   ],
+   [
+    "DAC_A12_F",
+    18
+   ],
+   [
+    "DAC_CLK10",
+    16
+   ],
+   [
+    "DAC_CLK12",
+    15
+   ],
+   [
+    "DAC_CLK9",
+    15
+   ],
+   [
+    "DAC_CLK8",
+    15
+   ],
+   [
+    "DAC_CLK13",
+    14
+   ],
+   [
+    "DAC_CLK14",
+    14
+   ],
+   [
+    "DAC_CLK15",
+    12
+   ],
+   [
+    "DAC_CLK6_F",
+    11
+   ],
+   [
+    "DAC_CLK7_F",
+    10
+   ],
+   [
+    "DAC_CLK11",
+    10
+   ],
+   [
+    "DAC_CLK8_F",
+    10
+   ],
+   [
+    "DAC_CLK9_F",
+    9
+   ],
+   [
+    "DAC_CLK4_F",
+    9
+   ],
+   [
+    "DAC_CLK1",
+    9
+   ],
+   [
+    "DAC_CLK15_F",
+    9
+   ],
+   [
+    "DAC_CLK0",
+    9
+   ],
+   [
+    "DAC_CLK2",
+    9
+   ],
+   [
+    "DAC_CLK3",
+    9
+   ],
+   [
+    "DAC_CLK0_F",
+    9
+   ],
+   [
+    "DAC_CLK1_F",
+    8
+   ],
+   [
+    "DAC_CLK4",
+    8
+   ],
+   [
+    "DAC_CLK5",
+    8
+   ],
+   [
+    "DAC_CLK6",
+    8
+   ],
+   [
+    "DAC_CLK14_F",
+    8
+   ],
+   [
+    "DAC_CLK7",
+    8
+   ],
+   [
+    "DAC_CLK12_F",
+    7
+   ],
+   [
+    "DAC_CLK10_F",
+    7
+   ],
+   [
+    "SRL_SER",
+    6
+   ],
+   [
+    "DAC_CLK5_F",
+    5
+   ],
+   [
+    "DAC_CLK11_F",
+    5
+   ],
+   [
+    "DAC_CLK2_F",
+    5
+   ],
+   [
+    "DAC_CLK3_F",
+    5
+   ],
+   [
+    "DAC_CLK13_F",
+    5
+   ]
+  ],
+  "n_nets": 44,
+  "fp_moved_count": 11,
+  "fp_moved": [
+   {
+    "ref": "R205",
+    "val": "1k",
+    "d": [
+     0.0,
+     -1.57
+    ],
+    "rot": [
+     90.0,
+     90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R206",
+    "val": "4.7k",
+    "d": [
+     0.22,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R207",
+    "val": "10k",
+    "d": [
+     0.13,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R208",
+    "val": "10k",
+    "d": [
+     0.22,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R209",
+    "val": "10k",
+    "d": [
+     0.22,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R210",
+    "val": "10k",
+    "d": [
+     0.13,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R220",
+    "val": "33R",
+    "d": [
+     0.13,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "RN209",
+    "val": "36R x4",
+    "d": [
+     -0.3,
+     -0.9
+    ],
+    "rot": [
+     180.0,
+     180.0
+    ],
+    "side": [
+     "F.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "RN210",
+    "val": "36R x4",
+    "d": [
+     -0.3,
+     -2.5
+    ],
+    "rot": [
+     180.0,
+     180.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "RN211",
+    "val": "36R x4",
+    "d": [
+     0.295,
+     0.35
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "RN212",
+    "val": "36R x4",
+    "d": [
+     0.295,
+     -1.25
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   }
+  ],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [],
+  "zones_removed": [],
+  "zone_layers": {},
+  "board_before": {
+   "edges": [
+    20.125,
+    28.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 1072,
+   "footprints": 1305,
+   "track_items": 13349
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    28.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 1032,
+   "footprints": 1305,
+   "track_items": 13730
+  },
+  "svg_layers": [
+   "F.Cu",
+   "In1.Cu",
+   "In6.Cu",
+   "B.Cu"
+  ],
+  "crop_mm": [
+   24.6,
+   35.88,
+   148.85,
+   52.23
+  ],
+  "crop_full_board": false
+ },
+ "schematic": {
+  "components_added": [],
+  "n_added": 0,
+  "components_removed": [],
+  "n_removed": 0,
+  "value_or_footprint_changed": [],
+  "n_changed": 0,
+  "pin_net_changes": 61,
+  "pin_net_changes_by_ref": [
+   [
+    "U201",
+    33
+   ],
+   [
+    "RN211",
+    8
+   ],
+   [
+    "RN212",
+    8
+   ],
+   [
+    "RN209",
+    6
+   ],
+   [
+    "RN210",
+    6
+   ]
+  ],
+  "pin_net_examples": [
+   [
+    "RN209",
+    "1",
+    "/FPGA, configuration, range registers/DAC_CLK8_F",
+    "/FPGA, configuration, range registers/DAC_CLK2_F"
+   ],
+   [
+    "RN209",
+    "2",
+    "/FPGA, configuration, range registers/DAC_CLK9_F",
+    "/FPGA, configuration, range registers/DAC_CLK10_F"
+   ],
+   [
+    "RN209",
+    "3",
+    "/FPGA, configuration, range registers/DAC_CLK10_F",
+    "/FPGA, configuration, range registers/DAC_CLK3_F"
+   ],
+   [
+    "RN209",
+    "6",
+    "/Channels/DAC_CLK10",
+    "/Channels/DAC_CLK3"
+   ],
+   [
+    "RN209",
+    "7",
+    "/Channels/DAC_CLK9",
+    "/Channels/DAC_CLK10"
+   ],
+   [
+    "RN209",
+    "8",
+    "/Channels/DAC_CLK8",
+    "/Channels/DAC_CLK2"
+   ],
+   [
+    "RN210",
+    "2",
+    "/FPGA, configuration, range registers/DAC_CLK1_F",
+    "/FPGA, configuration, range registers/DAC_CLK8_F"
+   ],
+   [
+    "RN210",
+    "3",
+    "/FPGA, configuration, range registers/DAC_CLK2_F",
+    "/FPGA, configuration, range registers/DAC_CLK1_F"
+   ],
+   [
+    "RN210",
+    "4",
+    "/FPGA, configuration, range registers/DAC_CLK3_F",
+    "/FPGA, configuration, range registers/DAC_CLK9_F"
+   ],
+   [
+    "RN210",
+    "5",
+    "/Channels/DAC_CLK3",
+    "/Channels/DAC_CLK9"
+   ],
+   [
+    "RN210",
+    "6",
+    "/Channels/DAC_CLK2",
+    "/Channels/DAC_CLK1"
+   ],
+   [
+    "RN210",
+    "7",
+    "/Channels/DAC_CLK1",
+    "/Channels/DAC_CLK8"
+   ],
+   [
+    "RN211",
+    "1",
+    "/FPGA, configuration, range registers/DAC_CLK12_F",
+    "/FPGA, configuration, range registers/DAC_CLK4_F"
+   ],
+   [
+    "RN211",
+    "2",
+    "/FPGA, configuration, range registers/DAC_CLK13_F",
+    "/FPGA, configuration, range registers/DAC_CLK12_F"
+   ],
+   [
+    "RN211",
+    "3",
+    "/FPGA, configuration, range registers/DAC_CLK14_F",
+    "/FPGA, configuration, range registers/DAC_CLK5_F"
+   ],
+   [
+    "RN211",
+    "4",
+    "/FPGA, configuration, range registers/DAC_CLK15_F",
+    "/FPGA, configuration, range registers/DAC_CLK13_F"
+   ],
+   [
+    "RN211",
+    "5",
+    "/Channels/DAC_CLK15",
+    "/Channels/DAC_CLK13"
+   ],
+   [
+    "RN211",
+    "6",
+    "/Channels/DAC_CLK14",
+    "/Channels/DAC_CLK5"
+   ],
+   [
+    "RN211",
+    "7",
+    "/Channels/DAC_CLK13",
+    "/Channels/DAC_CLK12"
+   ],
+   [
+    "RN211",
+    "8",
+    "/Channels/DAC_CLK12",
+    "/Channels/DAC_CLK4"
+   ],
+   [
+    "RN212",
+    "1",
+    "/FPGA, configuration, range registers/DAC_CLK4_F",
+    "/FPGA, configuration, range registers/DAC_CLK6_F"
+   ],
+   [
+    "RN212",
+    "2",
+    "/FPGA, configuration, range registers/DAC_CLK5_F",
+    "/FPGA, configuration, range registers/DAC_CLK14_F"
+   ],
+   [
+    "RN212",
+    "3",
+    "/FPGA, configuration, range registers/DAC_CLK6_F",
+    "/FPGA, configuration, range registers/DAC_CLK7_F"
+   ],
+   [
+    "RN212",
+    "4",
+    "/FPGA, configuration, range registers/DAC_CLK7_F",
+    "/FPGA, configuration, range registers/DAC_CLK15_F"
+   ],
+   [
+    "RN212",
+    "5",
+    "/Channels/DAC_CLK7",
+    "/Channels/DAC_CLK15"
+   ],
+   [
+    "RN212",
+    "6",
+    "/Channels/DAC_CLK6",
+    "/Channels/DAC_CLK7"
+   ],
+   [
+    "RN212",
+    "7",
+    "/Channels/DAC_CLK5",
+    "/Channels/DAC_CLK14"
+   ],
+   [
+    "RN212",
+    "8",
+    "/Channels/DAC_CLK4",
+    "/Channels/DAC_CLK6"
+   ],
+   [
+    "U201",
+    "A4",
+    "/FPGA, configuration, range registers/DAC_A12_F",
+    "/FPGA, configuration, range registers/DAC_A13_F"
+   ],
+   [
+    "U201",
+    "A7",
+    "/FPGA, configuration, range registers/DAC_A11_F",
+    "/FPGA, configuration, range registers/DAC_A9_F"
+   ],
+   [
+    "U201",
+    "A8",
+    "/FPGA, configuration, range registers/DAC_A10_F",
+    "/FPGA, configuration, range registers/DAC_A7_F"
+   ],
+   [
+    "U201",
+    "B2",
+    "/FPGA, configuration, range registers/DAC_A13_F",
+    "/FPGA, configuration, range registers/DAC_A10_F"
+   ],
+   [
+    "U201",
+    "B5",
+    "/FPGA, configuration, range registers/DAC_A9_F",
+    "/FPGA, configuration, range registers/DAC_A11_F"
+   ],
+   [
+    "U201",
+    "B7",
+    "/FPGA, configuration, range registers/DAC_A8_F",
+    "/FPGA, configuration, range registers/DAC_A12_F"
+   ],
+   [
+    "U201",
+    "B8",
+    "/FPGA, configuration, range registers/DAC_A7_F",
+    "/FPGA, configuration, range registers/DAC_A8_F"
+   ],
+   [
+    "U201",
+    "C1",
+    "unconnected-(U201F-PL5A-PadC1)",
+    "/FPGA, configuration, range registers/DAC_CLK5_F"
+   ],
+   [
+    "U201",
+    "C15",
+    "/FPGA, configuration, range registers/DAC_CLK1_F",
+    "/FPGA, configuration, range registers/SRL_SER"
+   ],
+   [
+    "U201",
+    "C16",
+    "unconnected-(U201C-PR5A-PadC16)",
+    "/FPGA, configuration, range registers/DAC_CLK11_F"
+   ],
+   [
+    "U201",
+    "C2",
+    "unconnected-(U201F-PL5B-PadC2)",
+    "/FPGA, configuration, range registers/DAC_CLK12_F"
+   ],
+   [
+    "U201",
+    "C5",
+    "/FPGA, configuration, range registers/DAC_CLK13_F",
+    "unconnected-(U201A-PT15A-PadC5)"
+   ]
+  ],
+  "nets_added": [
+   "unconnected-(U201A-PT13A-PadE5)",
+   "unconnected-(U201A-PT15A-PadC5)",
+   "unconnected-(U201A-PT20A-PadE6)",
+   "unconnected-(U201A-PT27A/PCLKT0_1-PadC7)",
+   "unconnected-(U201B-PT33A/PCLKT1_1-PadE8)",
+   "unconnected-(U201B-PT40A-PadD9)",
+   "unconnected-(U201B-PT40B-PadE9)",
+   "unconnected-(U201B-PT47A-PadD10)",
+   "unconnected-(U201B-PT58B-PadE12)",
+   "unconnected-(U201F-PL8C-PadF4)"
+  ],
+  "nets_removed": [
+   "unconnected-(U201C-PR11D-PadE16)",
+   "unconnected-(U201C-PR14A-PadF16)",
+   "unconnected-(U201C-PR5A-PadC16)",
+   "unconnected-(U201C-PR8A-PadD16)",
+   "unconnected-(U201C-PR8B-PadE15)",
+   "unconnected-(U201F-PL11D-PadE1)",
+   "unconnected-(U201F-PL14A-PadF1)",
+   "unconnected-(U201F-PL5A-PadC1)",
+   "unconnected-(U201F-PL5B-PadC2)",
+   "unconnected-(U201F-PL8A-PadD1)"
+  ]
+ },
+ "schematic_files": [
+  [
+   58,
+   "fpga.kicad_sch"
+  ]
+ ],
+ "sch_image_sheet": "fpga.kicad_sch"
+}
