@@ -1,0 +1,674 @@
+{
+ "hash": "c004276",
+ "full": "c0042760f36297b4c9a15e53115c3fde2f50f0e9",
+ "date": "2026-12-06",
+ "subject": "AFE 0.17.0: ключи BLEED и CONN — от регистров каналов (Q7, Q3), а не от ПЛИС; 32 линии к ПЛИС сняты, отводы в головах 16 каналов; ТЗ 6.9; неразведённых 1105 → 1072",
+ "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+ "theme": "afe-0.17.0",
+ "files": [
+  [
+   1,
+   1,
+   "\"docs/\\320\\242\\320\\227.md\""
+  ],
+  [
+   12,
+   0,
+   "hardware/AFE/CHANGELOG.md"
+  ],
+  [
+   31809,
+   30914,
+   "hardware/AFE/MIRA_AFE.kicad_pcb"
+  ],
+  [
+   1,
+   1,
+   "hardware/AFE/MIRA_AFE.kicad_pro"
+  ],
+  [
+   1,
+   1,
+   "hardware/AFE/fpga.kicad_sch"
+  ],
+  [
+   68,
+   0,
+   "tools/upper/keys_to_regs.py"
+  ],
+  [
+   29,
+   0,
+   "tools/upper/sch_keys_to_regs.py"
+  ]
+ ],
+ "changelog_added": "## 0.17.0 — 2026-12-06\n\nКлючи BLEED и CONN управляются регистрами каналов, а не ПЛИС (решение руководителя): к ПЛИС от каналов идут только 16 тактов ЦАП вместо 48 линий.\n\n- **Причина:** у боков ПЛИС не хватает места. Слева помещается около 14 сквозных переходных и 5–6 линий без переходных, а нужно было довести 21 линию каналов и 12 прочих; справа теснее.\n- **Схема:** лист ПЛИС. У каждого из 16 регистров 74HC595BQ выход Q7 — BLEEDn, выход Q3 — CONNn (были свободны). 32 шарика ПЛИС освобождены и помечены как неподключённые. ERC без новых замечаний.\n- **Разводка, голова канала:** регистр стоит над линиями своего канала. BLEED: микропереход в площадке Q7 и 0,4 мм по внутреннему слою до линии. CONN: линия обходит площадку Q7 справа, идёт под корпусом регистра (y 48,85) и поднимается микропереходом в площадку Q3, 4,7 мм. Перегиб линии такта ЦАП перенесён из-под регистра ниже его площадок (y 50,2–50,7). Лицевые каналы 8–15 — лицевой слой и In1, обратные 0–7 — зеркально, оборот и In6.\n- **Удалено:** все участки BLEED и CONN выше регистров (32 линии до y 44,6) и их выходы у ПЛИС — 79 дорожек и переходных.\n- **Проверки:** DRC 0 ошибок, соответствие схеме 0. Все 32 цепи соединены полностью. Неразведённых соединений 1105 → 1072.\n- **Следствия:** ключи переключаются записью в цепочку регистров (64 бита на половину карты), все ключи половины меняются одновременно по SRx_RCK. Пока SRx_OE_N высокий (включение, загрузка ПЛИС), линии BLEED и CONN ничем не подтянуты — см. риск в журнале.\n- **ТЗ:** пункт 6.9 обновлён.\n",
+ "images": {
+  "pcb_before": "2026-12-06-afe-0.17.0-before.svg",
+  "pcb_after": "2026-12-06-afe-0.17.0-after.svg"
+ },
+ "board": {
+  "tracks_added": 208,
+  "tracks_removed": 118,
+  "vias": {
+   "+via:micro": 32,
+   "-via:micro": 9
+  },
+  "len_added_mm": 346.9,
+  "len_removed_mm": 494.0,
+  "layers": {
+   "In1.Cu": 186,
+   "In6.Cu": 167,
+   "F.Cu": 39,
+   "B.Cu": 16
+  },
+  "new_track_widths_mm": {
+   "0.1": 208
+  },
+  "nets": [
+   [
+    "BLEED4",
+    16
+   ],
+   [
+    "CONN0",
+    13
+   ],
+   [
+    "CONN9",
+    13
+   ],
+   [
+    "CONN15",
+    11
+   ],
+   [
+    "CONN1",
+    11
+   ],
+   [
+    "CONN7",
+    11
+   ],
+   [
+    "CONN14",
+    10
+   ],
+   [
+    "CONN6",
+    10
+   ],
+   [
+    "CONN8",
+    10
+   ],
+   [
+    "BLEED7",
+    9
+   ],
+   [
+    "CONN4",
+    9
+   ],
+   [
+    "CONN11",
+    9
+   ],
+   [
+    "CONN3",
+    9
+   ],
+   [
+    "BLEED14",
+    9
+   ],
+   [
+    "CONN5",
+    9
+   ],
+   [
+    "CONN2",
+    9
+   ],
+   [
+    "CONN13",
+    9
+   ],
+   [
+    "CONN12",
+    9
+   ],
+   [
+    "CONN10",
+    9
+   ],
+   [
+    "BLEED0",
+    8
+   ],
+   [
+    "BLEED8",
+    7
+   ],
+   [
+    "BLEED6",
+    7
+   ],
+   [
+    "BLEED9",
+    6
+   ],
+   [
+    "BLEED13",
+    6
+   ],
+   [
+    "DAC_CLK13",
+    6
+   ],
+   [
+    "DAC_CLK6",
+    6
+   ],
+   [
+    "DAC_CLK15",
+    6
+   ],
+   [
+    "DAC_CLK10",
+    6
+   ],
+   [
+    "BLEED1",
+    6
+   ],
+   [
+    "DAC_CLK7",
+    6
+   ],
+   [
+    "DAC_CLK5",
+    6
+   ],
+   [
+    "DAC_CLK3",
+    6
+   ],
+   [
+    "DAC_CLK8",
+    6
+   ],
+   [
+    "DAC_CLK11",
+    6
+   ],
+   [
+    "DAC_CLK9",
+    6
+   ],
+   [
+    "DAC_CLK4",
+    6
+   ],
+   [
+    "DAC_CLK12",
+    6
+   ],
+   [
+    "DAC_CLK2",
+    6
+   ],
+   [
+    "DAC_CLK1",
+    6
+   ],
+   [
+    "DAC_CLK0",
+    6
+   ]
+  ],
+  "n_nets": 48,
+  "fp_moved_count": 0,
+  "fp_moved": [],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [],
+  "zones_removed": [],
+  "zone_layers": {},
+  "board_before": {
+   "edges": [
+    20.125,
+    28.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 1105,
+   "footprints": 1305,
+   "track_items": 13236
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    28.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 1072,
+   "footprints": 1305,
+   "track_items": 13349
+  },
+  "svg_layers": [
+   "F.Cu",
+   "In1.Cu",
+   "In6.Cu",
+   "B.Cu"
+  ],
+  "crop_mm": [
+   21.82,
+   37.67,
+   151.83,
+   59.05
+  ],
+  "crop_full_board": false
+ },
+ "schematic": {
+  "components_added": [],
+  "n_added": 0,
+  "components_removed": [],
+  "n_removed": 0,
+  "value_or_footprint_changed": [],
+  "n_changed": 0,
+  "pin_net_changes": 64,
+  "pin_net_changes_by_ref": [
+   [
+    "U201",
+    32
+   ],
+   [
+    "U220",
+    2
+   ],
+   [
+    "U221",
+    2
+   ],
+   [
+    "U222",
+    2
+   ],
+   [
+    "U223",
+    2
+   ],
+   [
+    "U224",
+    2
+   ],
+   [
+    "U225",
+    2
+   ],
+   [
+    "U226",
+    2
+   ],
+   [
+    "U227",
+    2
+   ],
+   [
+    "U228",
+    2
+   ],
+   [
+    "U229",
+    2
+   ],
+   [
+    "U230",
+    2
+   ],
+   [
+    "U231",
+    2
+   ],
+   [
+    "U232",
+    2
+   ],
+   [
+    "U233",
+    2
+   ],
+   [
+    "U234",
+    2
+   ],
+   [
+    "U235",
+    2
+   ]
+  ],
+  "pin_net_examples": [
+   [
+    "U201",
+    "C1",
+    "/Channels/BLEED13",
+    "unconnected-(U201F-PL5A-PadC1)"
+   ],
+   [
+    "U201",
+    "C10",
+    "/Channels/BLEED2",
+    "unconnected-(U201B-PT44B-PadC10)"
+   ],
+   [
+    "U201",
+    "C11",
+    "/Channels/BLEED10",
+    "unconnected-(U201B-PT49B-PadC11)"
+   ],
+   [
+    "U201",
+    "C14",
+    "/Channels/CONN1",
+    "unconnected-(U201C-PR2C-PadC14)"
+   ],
+   [
+    "U201",
+    "C16",
+    "/Channels/BLEED1",
+    "unconnected-(U201C-PR5A-PadC16)"
+   ],
+   [
+    "U201",
+    "C2",
+    "/Channels/BLEED4",
+    "unconnected-(U201F-PL5B-PadC2)"
+   ],
+   [
+    "U201",
+    "C3",
+    "/Channels/CONN4",
+    "unconnected-(U201F-PL2C-PadC3)"
+   ],
+   [
+    "U201",
+    "C6",
+    "/Channels/CONN5",
+    "unconnected-(U201A-PT22A-PadC6)"
+   ],
+   [
+    "U201",
+    "C8",
+    "/Channels/BLEED11",
+    "unconnected-(U201B-PT35A/PCLKT1_0-PadC8)"
+   ],
+   [
+    "U201",
+    "C9",
+    "/Channels/BLEED3",
+    "unconnected-(U201B-PT38B/GR_PCLK1_1-PadC9)"
+   ],
+   [
+    "U201",
+    "D1",
+    "/Channels/CONN6",
+    "unconnected-(U201F-PL8A-PadD1)"
+   ],
+   [
+    "U201",
+    "D11",
+    "/Channels/CONN10",
+    "unconnected-(U201B-PT51A-PadD11)"
+   ],
+   [
+    "U201",
+    "D13",
+    "/Channels/CONN9",
+    "unconnected-(U201B-PT62A-PadD13)"
+   ],
+   [
+    "U201",
+    "D16",
+    "/Channels/BLEED9",
+    "unconnected-(U201C-PR8A-PadD16)"
+   ],
+   [
+    "U201",
+    "D3",
+    "/Channels/BLEED6",
+    "unconnected-(U201F-PL2D-PadD3)"
+   ],
+   [
+    "U201",
+    "D4",
+    "/Channels/CONN13",
+    "unconnected-(U201A-PT9B-PadD4)"
+   ],
+   [
+    "U201",
+    "D6",
+    "/Channels/BLEED5",
+    "unconnected-(U201A-PT20B-PadD6)"
+   ],
+   [
+    "U201",
+    "D7",
+    "/Channels/BLEED12",
+    "unconnected-(U201A-PT24B/GR_PCLK0_0-PadD7)"
+   ],
+   [
+    "U201",
+    "D8",
+    "/Channels/CONN11",
+    "unconnected-(U201B-PT33B/PCLKC1_1-PadD8)"
+   ],
+   [
+    "U201",
+    "E1",
+    "/Channels/CONN14",
+    "unconnected-(U201F-PL11D-PadE1)"
+   ],
+   [
+    "U201",
+    "E10",
+    "/Channels/CONN3",
+    "unconnected-(U201B-PT47B-PadE10)"
+   ],
+   [
+    "U201",
+    "E11",
+    "/Channels/CONN2",
+    "unconnected-(U201B-PT51B-PadE11)"
+   ],
+   [
+    "U201",
+    "E13",
+    "/Channels/CONN0",
+    "unconnected-(U201B-PT62B-PadE13)"
+   ],
+   [
+    "U201",
+    "E14",
+    "/Channels/BLEED8",
+    "unconnected-(U201C-PR5C-PadE14)"
+   ],
+   [
+    "U201",
+    "E15",
+    "/Channels/BLEED0",
+    "unconnected-(U201C-PR8B-PadE15)"
+   ],
+   [
+    "U201",
+    "E16",
+    "/Channels/CONN8",
+    "unconnected-(U201C-PR11D-PadE16)"
+   ],
+   [
+    "U201",
+    "E3",
+    "/Channels/CONN7",
+    "unconnected-(U201F-PL5C-PadE3)"
+   ],
+   [
+    "U201",
+    "E4",
+    "/Channels/BLEED14",
+    "unconnected-(U201A-PT9A-PadE4)"
+   ],
+   [
+    "U201",
+    "E7",
+    "/Channels/CONN12",
+    "unconnected-(U201A-PT24A/GR_PCLK0_1-PadE7)"
+   ],
+   [
+    "U201",
+    "F1",
+    "/Channels/BLEED15",
+    "unconnected-(U201F-PL14A-PadF1)"
+   ],
+   [
+    "U201",
+    "F3",
+    "/Channels/CONN15",
+    "unconnected-(U201F-PL5D-PadF3)"
+   ],
+   [
+    "U201",
+    "F5",
+    "/Channels/BLEED7",
+    "unconnected-(U201F-PL8D-PadF5)"
+   ],
+   [
+    "U220",
+    "3",
+    "unconnected-(U220-Q3-Pad3)",
+    "/Channels/CONN0"
+   ],
+   [
+    "U220",
+    "7",
+    "unconnected-(U220-Q7-Pad7)",
+    "/Channels/BLEED0"
+   ],
+   [
+    "U221",
+    "3",
+    "unconnected-(U221-Q3-Pad3)",
+    "/Channels/CONN1"
+   ],
+   [
+    "U221",
+    "7",
+    "unconnected-(U221-Q7-Pad7)",
+    "/Channels/BLEED1"
+   ],
+   [
+    "U222",
+    "3",
+    "unconnected-(U222-Q3-Pad3)",
+    "/Channels/CONN2"
+   ],
+   [
+    "U222",
+    "7",
+    "unconnected-(U222-Q7-Pad7)",
+    "/Channels/BLEED2"
+   ],
+   [
+    "U223",
+    "3",
+    "unconnected-(U223-Q3-Pad3)",
+    "/Channels/CONN3"
+   ],
+   [
+    "U223",
+    "7",
+    "unconnected-(U223-Q7-Pad7)",
+    "/Channels/BLEED3"
+   ]
+  ],
+  "nets_added": [
+   "unconnected-(U201A-PT20B-PadD6)",
+   "unconnected-(U201A-PT22A-PadC6)",
+   "unconnected-(U201A-PT24A/GR_PCLK0_1-PadE7)",
+   "unconnected-(U201A-PT24B/GR_PCLK0_0-PadD7)",
+   "unconnected-(U201A-PT9A-PadE4)",
+   "unconnected-(U201A-PT9B-PadD4)",
+   "unconnected-(U201B-PT33B/PCLKC1_1-PadD8)",
+   "unconnected-(U201B-PT35A/PCLKT1_0-PadC8)",
+   "unconnected-(U201B-PT38B/GR_PCLK1_1-PadC9)",
+   "unconnected-(U201B-PT44B-PadC10)",
+   "unconnected-(U201B-PT47B-PadE10)",
+   "unconnected-(U201B-PT49B-PadC11)",
+   "unconnected-(U201B-PT51A-PadD11)",
+   "unconnected-(U201B-PT51B-PadE11)",
+   "unconnected-(U201B-PT62A-PadD13)",
+   "unconnected-(U201B-PT62B-PadE13)",
+   "unconnected-(U201C-PR11D-PadE16)",
+   "unconnected-(U201C-PR2C-PadC14)",
+   "unconnected-(U201C-PR5A-PadC16)",
+   "unconnected-(U201C-PR5C-PadE14)",
+   "unconnected-(U201C-PR8A-PadD16)",
+   "unconnected-(U201C-PR8B-PadE15)",
+   "unconnected-(U201F-PL11D-PadE1)",
+   "unconnected-(U201F-PL14A-PadF1)",
+   "unconnected-(U201F-PL2C-PadC3)",
+   "unconnected-(U201F-PL2D-PadD3)",
+   "unconnected-(U201F-PL5A-PadC1)",
+   "unconnected-(U201F-PL5B-PadC2)",
+   "unconnected-(U201F-PL5C-PadE3)",
+   "unconnected-(U201F-PL5D-PadF3)",
+   "unconnected-(U201F-PL8A-PadD1)",
+   "unconnected-(U201F-PL8D-PadF5)"
+  ],
+  "nets_removed": [
+   "unconnected-(U220-Q3-Pad3)",
+   "unconnected-(U220-Q7-Pad7)",
+   "unconnected-(U221-Q3-Pad3)",
+   "unconnected-(U221-Q7-Pad7)",
+   "unconnected-(U222-Q3-Pad3)",
+   "unconnected-(U222-Q7-Pad7)",
+   "unconnected-(U223-Q3-Pad3)",
+   "unconnected-(U223-Q7-Pad7)",
+   "unconnected-(U224-Q3-Pad3)",
+   "unconnected-(U224-Q7-Pad7)",
+   "unconnected-(U225-Q3-Pad3)",
+   "unconnected-(U225-Q7-Pad7)",
+   "unconnected-(U226-Q3-Pad3)",
+   "unconnected-(U226-Q7-Pad7)",
+   "unconnected-(U227-Q3-Pad3)",
+   "unconnected-(U227-Q7-Pad7)",
+   "unconnected-(U228-Q3-Pad3)",
+   "unconnected-(U228-Q7-Pad7)",
+   "unconnected-(U229-Q3-Pad3)",
+   "unconnected-(U229-Q7-Pad7)",
+   "unconnected-(U230-Q3-Pad3)",
+   "unconnected-(U230-Q7-Pad7)",
+   "unconnected-(U231-Q3-Pad3)",
+   "unconnected-(U231-Q7-Pad7)",
+   "unconnected-(U232-Q3-Pad3)",
+   "unconnected-(U232-Q7-Pad7)",
+   "unconnected-(U233-Q3-Pad3)",
+   "unconnected-(U233-Q7-Pad7)",
+   "unconnected-(U234-Q3-Pad3)",
+   "unconnected-(U234-Q7-Pad7)",
+   "unconnected-(U235-Q3-Pad3)",
+   "unconnected-(U235-Q7-Pad7)"
+  ]
+ },
+ "schematic_files": [
+  [
+   2,
+   "fpga.kicad_sch"
+  ]
+ ]
+}
