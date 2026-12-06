@@ -1,0 +1,174 @@
+{
+ "hash": "d2fb2d8",
+ "full": "d2fb2d8ec7ce265abfbeaba3854d390ae962b569",
+ "date": "2026-12-06",
+ "subject": "AFE 0.16.18: шина ЦАП, западная группа — 7 линий от ПЛИС до сборок RN201, RN202 (In1 под углом ПЛИС, микропереходы, лицевая); шарики B10 и B14 поменяны; неразведённых 1112 → 1105",
+ "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+ "theme": "afe-0.16.18",
+ "files": [
+  [
+   10,
+   0,
+   "hardware/AFE/CHANGELOG.md"
+  ],
+  [
+   31271,
+   30170,
+   "hardware/AFE/MIRA_AFE.kicad_pcb"
+  ],
+  [
+   1,
+   1,
+   "hardware/AFE/MIRA_AFE.kicad_pro"
+  ],
+  [
+   1,
+   1,
+   "hardware/AFE/fpga.kicad_sch"
+  ],
+  [
+   53,
+   0,
+   "tools/upper/dac_res_west.py"
+  ],
+  [
+   1,
+   1,
+   "tools/upper/sch_dac_res.py"
+  ]
+ ],
+ "changelog_added": "## 0.16.18 — 2026-12-06\n\nШина ЦАП, западная внешняя группа: 7 линий от ПЛИС до сборок RN201, RN202 разведены.\n\n- **Шарики ПЛИС:** DAC_B10 и DAC_B12 поменяны местами (B10 ↔ B14), чтобы линии под юго-западным углом ПЛИС не пересекались.\n- **Разводка:** шесть линий (шарики B9, B14, B13, B10, A9, A10) уходят микропереходом в шарике на In1, идут под рядами A–C на запад рядами y 42,4–43,4 (шаг 0,2 во дворе ПЛИС), веером расходятся до столбца микропереходов x 77,4 (шаг 0,45) и по лицевой рядами y 41,3–42,8 (шаг 0,3) приходят сверху на площадки сборок. DAC_B7 (шарик B16) идёт целиком по лицевой, южнее столбца микропереходов. Длина линий от шарика до сборки 9–16 мм.\n- **Проверки:** DRC 0 ошибок, соответствие схеме 0, ERC без новых замечаний. Неразведённых соединений 1112 → 1105.\n- **Осталось по шине ЦАП:** 7 линий восточной внешней группы (RN207, RN208).\n- **Замечено:** эти линии заняли на лицевой южную половину свободного треугольника западнее ПЛИС (x 72–77,4, y 41,3–44,8); под сквозные переходные там осталось место x 76,4–79,2, y 38,3–40,7.\n",
+ "images": {
+  "pcb_before": "2026-12-06-afe-0.16.18-before.svg",
+  "pcb_after": "2026-12-06-afe-0.16.18-after.svg"
+ },
+ "board": {
+  "tracks_added": 120,
+  "tracks_removed": 1,
+  "vias": {
+   "+via:micro": 12
+  },
+  "len_added_mm": 95.9,
+  "len_removed_mm": 1.0,
+  "layers": {
+   "In1.Cu": 79,
+   "F.Cu": 66
+  },
+  "new_track_widths_mm": {
+   "0.1": 120
+  },
+  "nets": [
+   [
+    "DAC_B9_F",
+    24
+   ],
+   [
+    "DAC_B10_F",
+    22
+   ],
+   [
+    "DAC_B13_F",
+    20
+   ],
+   [
+    "DAC_B8_F",
+    20
+   ],
+   [
+    "DAC_B11_F",
+    20
+   ],
+   [
+    "DAC_B12_F",
+    15
+   ],
+   [
+    "DAC_B7_F",
+    12
+   ]
+  ],
+  "n_nets": 7,
+  "fp_moved_count": 0,
+  "fp_moved": [],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [],
+  "zones_removed": [],
+  "zone_layers": {},
+  "board_before": {
+   "edges": [
+    20.125,
+    28.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 1112,
+   "footprints": 1305,
+   "track_items": 13105
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    28.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 1105,
+   "footprints": 1305,
+   "track_items": 13236
+  },
+  "svg_layers": [
+   "F.Cu",
+   "In1.Cu"
+  ],
+  "crop_mm": [
+   69.32,
+   39.2,
+   88.55,
+   46.9
+  ],
+  "crop_full_board": false
+ },
+ "schematic": {
+  "components_added": [],
+  "n_added": 0,
+  "components_removed": [],
+  "n_removed": 0,
+  "value_or_footprint_changed": [],
+  "n_changed": 0,
+  "pin_net_changes": 2,
+  "pin_net_changes_by_ref": [
+   [
+    "U201",
+    2
+   ]
+  ],
+  "pin_net_examples": [
+   [
+    "U201",
+    "B10",
+    "/FPGA, configuration, range registers/DAC_B12_F",
+    "/FPGA, configuration, range registers/DAC_B10_F"
+   ],
+   [
+    "U201",
+    "B14",
+    "/FPGA, configuration, range registers/DAC_B10_F",
+    "/FPGA, configuration, range registers/DAC_B12_F"
+   ]
+  ],
+  "nets_added": [],
+  "nets_removed": []
+ },
+ "schematic_files": [
+  [
+   2,
+   "fpga.kicad_sch"
+  ]
+ ]
+}
