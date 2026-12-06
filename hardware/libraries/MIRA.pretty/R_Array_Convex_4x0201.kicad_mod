@@ -52,4 +52,15 @@
 	(pad "7" smd rect (at 0.275 -0.2) (size 0.25 0.15) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "4969a019-b76f-5f73-a40f-ebadee02ae32"))
 	(pad "8" smd rect (at 0.275 -0.6) (size 0.25 0.15) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "491bd463-a189-5bfe-8687-973f04d1b048"))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../libraries/3d/R_Array_Convex_4x0201.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )
