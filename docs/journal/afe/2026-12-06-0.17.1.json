@@ -1,0 +1,774 @@
+{
+ "hash": "1a86a6b",
+ "full": "1a86a6b5255b1fb443d0c807343a9874d9fad441",
+ "date": "2026-12-06",
+ "subject": "AFE 0.17.1: регистры каналов 74HC595BQ → 74AHC594BQ — выходы держат ноль до загрузки ПЛИС (сброс подтянут к земле 1 кОм); символ 74AHC594 в библиотеке; ТЗ 6.9",
+ "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+ "theme": "afe-0.17.1",
+ "files": [
+  [
+   1,
+   1,
+   "\"docs/\\320\\242\\320\\227.md\""
+  ],
+  [
+   11,
+   0,
+   "hardware/AFE/CHANGELOG.md"
+  ],
+  [
+   36077,
+   36077,
+   "hardware/AFE/MIRA_AFE.kicad_pcb"
+  ],
+  [
+   1,
+   1,
+   "hardware/AFE/MIRA_AFE.kicad_pro"
+  ],
+  [
+   2,
+   2,
+   "hardware/AFE/fpga.kicad_sch"
+  ],
+  [
+   1,
+   0,
+   "hardware/libraries/MIRA.kicad_sym"
+  ],
+  [
+   33,
+   0,
+   "tools/upper/reg_594_board.py"
+  ],
+  [
+   40,
+   0,
+   "tools/upper/sch_reg_594.py"
+  ]
+ ],
+ "changelog_added": "## 0.17.1 — 2026-12-06\n\nРегистры каналов заменены: 74HC595BQ → 74AHC594BQ (решение руководителя). Пока ПЛИС не загружена, все выходы регистров держат ноль: ключи BLEED, CONN и пределы выключены, линии не висят.\n\n- **Причина:** после 0.17.0 линии BLEED и CONN оставались без подтяжки, пока выходы регистров отключены. Для 32 резисторов 0201 в ячейках каналов места нет: по всей длине линий канала 12 нет точки, где корпус встаёт, не задев двор соседней детали.\n- **Схема:** U220…U235 — 74AHC594BQ,115 (LCSC C554430), тот же корпус DHVQFN16 и те же номера выводов; вывод 13 — сброс выходного регистра (~STR) вместо отключения выходов. Цепи SRL_OE_N / SRR_OE_N переименованы в SRL_CLR_N / SRR_CLR_N. Резисторы R231, R237: было 10 кОм к +3,3 В, стало 1 кОм к земле. В библиотеку добавлен символ `74AHC594`. ERC без новых замечаний.\n- **Плата:** посадочные места и дорожки не менялись; обновлены тип детали, имена двух цепей и цепь второй площадки R231, R237 (резисторы ещё не разведены). DRC 0 ошибок, соответствие схеме 0, неразведённых 1072.\n- **Следствия:** выходов «в обрыве» больше нет, 48 резисторов на землю у линий пределов (R240…R287) стали необязательными и оставлены. Сброс снимает ПЛИС после загрузки и первой записи в цепочку.\n- **Не проверено:** номера выводов сверены по даташиту TI SN74AHC594 (корпуса D, PW); чертёж корпуса DHVQFN16 Nexperia открыть не удалось.\n- **ТЗ:** пункт 6.9 обновлён.\n",
+ "images": {
+  "pcb_before": "2026-12-06-afe-0.17.1-before.svg",
+  "pcb_after": "2026-12-06-afe-0.17.1-after.svg"
+ },
+ "board": {
+  "tracks_added": 32,
+  "tracks_removed": 32,
+  "vias": {
+   "+via:micro": 34,
+   "-via:micro": 34
+  },
+  "len_added_mm": 217.3,
+  "len_removed_mm": 217.3,
+  "layers": {
+   "In1.Cu": 60,
+   "In6.Cu": 48,
+   "F.Cu": 48,
+   "B.Cu": 44
+  },
+  "new_track_widths_mm": {
+   "0.1": 28,
+   "0.09": 4
+  },
+  "nets": [
+   [
+    "SRL_CLR_N",
+    34
+   ],
+   [
+    "SRL_OE_N",
+    34
+   ],
+   [
+    "SRR_CLR_N",
+    32
+   ],
+   [
+    "SRR_OE_N",
+    32
+   ]
+  ],
+  "n_nets": 4,
+  "fp_moved_count": 0,
+  "fp_moved": [],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [
+   {
+    "ref": "R231",
+    "before": [
+     "10k",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "1k",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R237",
+    "before": [
+     "10k",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "1k",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "U220",
+    "before": [
+     "74HC595BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ],
+    "after": [
+     "74AHC594BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ]
+   },
+   {
+    "ref": "U221",
+    "before": [
+     "74HC595BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ],
+    "after": [
+     "74AHC594BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ]
+   },
+   {
+    "ref": "U222",
+    "before": [
+     "74HC595BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ],
+    "after": [
+     "74AHC594BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ]
+   },
+   {
+    "ref": "U223",
+    "before": [
+     "74HC595BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ],
+    "after": [
+     "74AHC594BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ]
+   },
+   {
+    "ref": "U224",
+    "before": [
+     "74HC595BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ],
+    "after": [
+     "74AHC594BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ]
+   },
+   {
+    "ref": "U225",
+    "before": [
+     "74HC595BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ],
+    "after": [
+     "74AHC594BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ]
+   },
+   {
+    "ref": "U226",
+    "before": [
+     "74HC595BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ],
+    "after": [
+     "74AHC594BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ]
+   },
+   {
+    "ref": "U227",
+    "before": [
+     "74HC595BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ],
+    "after": [
+     "74AHC594BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ]
+   },
+   {
+    "ref": "U228",
+    "before": [
+     "74HC595BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ],
+    "after": [
+     "74AHC594BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ]
+   },
+   {
+    "ref": "U229",
+    "before": [
+     "74HC595BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ],
+    "after": [
+     "74AHC594BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ]
+   },
+   {
+    "ref": "U230",
+    "before": [
+     "74HC595BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ],
+    "after": [
+     "74AHC594BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ]
+   },
+   {
+    "ref": "U231",
+    "before": [
+     "74HC595BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ],
+    "after": [
+     "74AHC594BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ]
+   },
+   {
+    "ref": "U232",
+    "before": [
+     "74HC595BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ],
+    "after": [
+     "74AHC594BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ]
+   },
+   {
+    "ref": "U233",
+    "before": [
+     "74HC595BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ],
+    "after": [
+     "74AHC594BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ]
+   },
+   {
+    "ref": "U234",
+    "before": [
+     "74HC595BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ],
+    "after": [
+     "74AHC594BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ]
+   },
+   {
+    "ref": "U235",
+    "before": [
+     "74HC595BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ],
+    "after": [
+     "74AHC594BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ]
+   }
+  ],
+  "zones_added": [],
+  "zones_removed": [],
+  "zone_layers": {},
+  "board_before": {
+   "edges": [
+    20.125,
+    28.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 1072,
+   "footprints": 1305,
+   "track_items": 13349
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    28.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 1072,
+   "footprints": 1305,
+   "track_items": 13349
+  },
+  "svg_layers": [
+   "F.Cu",
+   "In1.Cu",
+   "In6.Cu",
+   "B.Cu"
+  ],
+  "crop_mm": [
+   21.15,
+   28.75,
+   152.5,
+   52.45
+  ],
+  "crop_full_board": false
+ },
+ "schematic": {
+  "components_added": [],
+  "n_added": 0,
+  "components_removed": [],
+  "n_removed": 0,
+  "value_or_footprint_changed": [
+   {
+    "ref": "R231",
+    "before": [
+     "10k",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "1k",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R237",
+    "before": [
+     "10k",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "1k",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "U220",
+    "before": [
+     "74HC595BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ],
+    "after": [
+     "74AHC594BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ]
+   },
+   {
+    "ref": "U221",
+    "before": [
+     "74HC595BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ],
+    "after": [
+     "74AHC594BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ]
+   },
+   {
+    "ref": "U222",
+    "before": [
+     "74HC595BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ],
+    "after": [
+     "74AHC594BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ]
+   },
+   {
+    "ref": "U223",
+    "before": [
+     "74HC595BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ],
+    "after": [
+     "74AHC594BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ]
+   },
+   {
+    "ref": "U224",
+    "before": [
+     "74HC595BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ],
+    "after": [
+     "74AHC594BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ]
+   },
+   {
+    "ref": "U225",
+    "before": [
+     "74HC595BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ],
+    "after": [
+     "74AHC594BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ]
+   },
+   {
+    "ref": "U226",
+    "before": [
+     "74HC595BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ],
+    "after": [
+     "74AHC594BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ]
+   },
+   {
+    "ref": "U227",
+    "before": [
+     "74HC595BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ],
+    "after": [
+     "74AHC594BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ]
+   },
+   {
+    "ref": "U228",
+    "before": [
+     "74HC595BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ],
+    "after": [
+     "74AHC594BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ]
+   },
+   {
+    "ref": "U229",
+    "before": [
+     "74HC595BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ],
+    "after": [
+     "74AHC594BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ]
+   },
+   {
+    "ref": "U230",
+    "before": [
+     "74HC595BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ],
+    "after": [
+     "74AHC594BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ]
+   },
+   {
+    "ref": "U231",
+    "before": [
+     "74HC595BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ],
+    "after": [
+     "74AHC594BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ]
+   },
+   {
+    "ref": "U232",
+    "before": [
+     "74HC595BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ],
+    "after": [
+     "74AHC594BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ]
+   },
+   {
+    "ref": "U233",
+    "before": [
+     "74HC595BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ],
+    "after": [
+     "74AHC594BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ]
+   },
+   {
+    "ref": "U234",
+    "before": [
+     "74HC595BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ],
+    "after": [
+     "74AHC594BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ]
+   },
+   {
+    "ref": "U235",
+    "before": [
+     "74HC595BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ],
+    "after": [
+     "74AHC594BQ",
+     "MIRA:DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm"
+    ]
+   }
+  ],
+  "n_changed": 18,
+  "pin_net_changes": 22,
+  "pin_net_changes_by_ref": [
+   [
+    "R231",
+    2
+   ],
+   [
+    "R237",
+    2
+   ],
+   [
+    "U201",
+    2
+   ],
+   [
+    "U220",
+    1
+   ],
+   [
+    "U221",
+    1
+   ],
+   [
+    "U222",
+    1
+   ],
+   [
+    "U223",
+    1
+   ],
+   [
+    "U224",
+    1
+   ],
+   [
+    "U225",
+    1
+   ],
+   [
+    "U226",
+    1
+   ],
+   [
+    "U227",
+    1
+   ],
+   [
+    "U228",
+    1
+   ],
+   [
+    "U229",
+    1
+   ],
+   [
+    "U230",
+    1
+   ],
+   [
+    "U231",
+    1
+   ],
+   [
+    "U232",
+    1
+   ],
+   [
+    "U233",
+    1
+   ],
+   [
+    "U234",
+    1
+   ],
+   [
+    "U235",
+    1
+   ]
+  ],
+  "pin_net_examples": [
+   [
+    "R231",
+    "1",
+    "/FPGA, configuration, range registers/SRL_OE_N",
+    "/FPGA, configuration, range registers/SRL_CLR_N"
+   ],
+   [
+    "R231",
+    "2",
+    "+3V3",
+    "GND"
+   ],
+   [
+    "R237",
+    "1",
+    "/FPGA, configuration, range registers/SRR_OE_N",
+    "/FPGA, configuration, range registers/SRR_CLR_N"
+   ],
+   [
+    "R237",
+    "2",
+    "+3V3",
+    "GND"
+   ],
+   [
+    "U201",
+    "G12",
+    "/FPGA, configuration, range registers/SRL_OE_N",
+    "/FPGA, configuration, range registers/SRL_CLR_N"
+   ],
+   [
+    "U201",
+    "P8",
+    "/FPGA, configuration, range registers/SRR_OE_N",
+    "/FPGA, configuration, range registers/SRR_CLR_N"
+   ],
+   [
+    "U220",
+    "13",
+    "/FPGA, configuration, range registers/SRL_OE_N",
+    "/FPGA, configuration, range registers/SRL_CLR_N"
+   ],
+   [
+    "U221",
+    "13",
+    "/FPGA, configuration, range registers/SRL_OE_N",
+    "/FPGA, configuration, range registers/SRL_CLR_N"
+   ],
+   [
+    "U222",
+    "13",
+    "/FPGA, configuration, range registers/SRL_OE_N",
+    "/FPGA, configuration, range registers/SRL_CLR_N"
+   ],
+   [
+    "U223",
+    "13",
+    "/FPGA, configuration, range registers/SRL_OE_N",
+    "/FPGA, configuration, range registers/SRL_CLR_N"
+   ],
+   [
+    "U224",
+    "13",
+    "/FPGA, configuration, range registers/SRR_OE_N",
+    "/FPGA, configuration, range registers/SRR_CLR_N"
+   ],
+   [
+    "U225",
+    "13",
+    "/FPGA, configuration, range registers/SRR_OE_N",
+    "/FPGA, configuration, range registers/SRR_CLR_N"
+   ],
+   [
+    "U226",
+    "13",
+    "/FPGA, configuration, range registers/SRR_OE_N",
+    "/FPGA, configuration, range registers/SRR_CLR_N"
+   ],
+   [
+    "U227",
+    "13",
+    "/FPGA, configuration, range registers/SRR_OE_N",
+    "/FPGA, configuration, range registers/SRR_CLR_N"
+   ],
+   [
+    "U228",
+    "13",
+    "/FPGA, configuration, range registers/SRL_OE_N",
+    "/FPGA, configuration, range registers/SRL_CLR_N"
+   ],
+   [
+    "U229",
+    "13",
+    "/FPGA, configuration, range registers/SRL_OE_N",
+    "/FPGA, configuration, range registers/SRL_CLR_N"
+   ],
+   [
+    "U230",
+    "13",
+    "/FPGA, configuration, range registers/SRL_OE_N",
+    "/FPGA, configuration, range registers/SRL_CLR_N"
+   ],
+   [
+    "U231",
+    "13",
+    "/FPGA, configuration, range registers/SRL_OE_N",
+    "/FPGA, configuration, range registers/SRL_CLR_N"
+   ],
+   [
+    "U232",
+    "13",
+    "/FPGA, configuration, range registers/SRR_OE_N",
+    "/FPGA, configuration, range registers/SRR_CLR_N"
+   ],
+   [
+    "U233",
+    "13",
+    "/FPGA, configuration, range registers/SRR_OE_N",
+    "/FPGA, configuration, range registers/SRR_CLR_N"
+   ],
+   [
+    "U234",
+    "13",
+    "/FPGA, configuration, range registers/SRR_OE_N",
+    "/FPGA, configuration, range registers/SRR_CLR_N"
+   ],
+   [
+    "U235",
+    "13",
+    "/FPGA, configuration, range registers/SRR_OE_N",
+    "/FPGA, configuration, range registers/SRR_CLR_N"
+   ]
+  ],
+  "nets_added": [
+   "/FPGA, configuration, range registers/SRL_CLR_N",
+   "/FPGA, configuration, range registers/SRR_CLR_N"
+  ],
+  "nets_removed": [
+   "/FPGA, configuration, range registers/SRL_OE_N",
+   "/FPGA, configuration, range registers/SRR_OE_N"
+  ]
+ },
+ "schematic_files": [
+  [
+   4,
+   "fpga.kicad_sch"
+  ]
+ ]
+}
