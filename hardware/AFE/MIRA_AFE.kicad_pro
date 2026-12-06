@@ -573,7 +573,7 @@
       {
         "bus_width": 12,
         "clearance": 0.2,
-        "diff_pair_gap": 0.1,
+        "diff_pair_gap": 0.12,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.09,
         "line_style": 0,
@@ -691,6 +691,30 @@
       {
         "netclass": "LVDS",
         "pattern": "*/SB_CLK_*"
+      },
+      {
+        "netclass": "LVDS",
+        "pattern": "*/LINK_CLK_*"
+      },
+      {
+        "netclass": "LVDS",
+        "pattern": "*/RX0_*"
+      },
+      {
+        "netclass": "LVDS",
+        "pattern": "*/RX1_*"
+      },
+      {
+        "netclass": "LVDS",
+        "pattern": "*/TX0_*"
+      },
+      {
+        "netclass": "LVDS",
+        "pattern": "*/TX1_*"
+      },
+      {
+        "netclass": "LVDS",
+        "pattern": "*/TRIG_*"
       }
     ]
   },
@@ -840,7 +864,7 @@
   },
   "sheets": [],
   "text_variables": {
-    "VERSION": "0.16.12"
+    "VERSION": "0.16.13"
   },
   "tuning_profiles": {
     "meta": {
