@@ -864,7 +864,7 @@
   },
   "sheets": [],
   "text_variables": {
-    "VERSION": "0.17.1"
+    "VERSION": "0.18.0"
   },
   "tuning_profiles": {
     "meta": {
