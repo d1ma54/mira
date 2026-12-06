@@ -1,0 +1,260 @@
+{
+ "hash": "5694632",
+ "full": "5694632af82afd2e9c39ac2707dbd398d8690d25",
+ "date": "2026-12-06",
+ "subject": "AFE 0.16.15: изгибы дорожек верхней зоны — дугами (78 из 84)",
+ "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+ "theme": "afe-0.16.15",
+ "files": [
+  [
+   10,
+   0,
+   "hardware/AFE/CHANGELOG.md"
+  ],
+  [
+   31049,
+   30355,
+   "hardware/AFE/MIRA_AFE.kicad_pcb"
+  ],
+  [
+   1,
+   1,
+   "hardware/AFE/MIRA_AFE.kicad_pro"
+  ],
+  [
+   83,
+   0,
+   "tools/upper/round_corners.py"
+  ]
+ ],
+ "changelog_added": "## 0.16.15 — 2026-12-06\n\nОстрые изгибы дорожек верхней зоны заменены дугами (замечание руководителя).\n\n- Изгиб — точка, где сходятся ровно две прямые дорожки одной цепи, слоя и ширины, без площадки, переходного и третьей дорожки. В верхней зоне (y < 44,72) таких было 84: лицевая 47 (43 по 45°, 4 по 90°), In1 36, In4 1. Скруглены 78, радиус до 0,5 мм или сколько позволяют плечи; 6 остались острыми — плечи короче 0,1 мм (4 на In1, 2 на лицевой, под корпусом ПЛИС).\n- Ячейки каналов, полоса цепочки регистров и всё ниже y 44,72 не трогались. Т-соединения этот проход не меняет.\n- После скругления разбег в парах левой половины: 0,00 мм, у D1 0,025 и у такта 0,024 (порог 0,03).\n- Скрипт: `tools/upper/round_corners.py` (с проходом DRC: изгиб, чья дуга нарушает зазор, получает меньший радиус; здесь не понадобилось).\n- Проверки: DRC без ошибок, расхождений со схемой нет; неразведённых связей 1137.\n",
+ "images": {
+  "pcb_before": "2026-12-06-afe-0.16.15-before.svg",
+  "pcb_after": "2026-12-06-afe-0.16.15-after.svg"
+ },
+ "board": {
+  "tracks_added": 219,
+  "tracks_removed": 142,
+  "vias": {},
+  "len_added_mm": 213.7,
+  "len_removed_mm": 216.4,
+  "layers": {
+   "F.Cu": 196,
+   "In1.Cu": 160,
+   "In4.Cu": 5
+  },
+  "new_track_widths_mm": {
+   "0.09": 166,
+   "0.1": 50,
+   "0.3": 3
+  },
+  "nets": [
+   [
+    "GND",
+    70
+   ],
+   [
+    "SB_PDWN",
+    8
+   ],
+   [
+    "SA_SYNC",
+    8
+   ],
+   [
+    "Net-(U401-CLK-)",
+    8
+   ],
+   [
+    "Net-(U401-CLK+)",
+    7
+   ],
+   [
+    "SRL_SER",
+    5
+   ],
+   [
+    "Net-(U201G-PB9A{slash}D3_IO3)",
+    5
+   ],
+   [
+    "PB_CS_N",
+    5
+   ],
+   [
+    "DAC_CLK8",
+    5
+   ],
+   [
+    "SLOT_ID1",
+    5
+   ],
+   [
+    "DAC_CLK6",
+    5
+   ],
+   [
+    "Net-(U201G-CCLK{slash}MCLK_SCK)",
+    5
+   ],
+   [
+    "LINK_CLK_P",
+    5
+   ],
+   [
+    "Net-(U201G-PB9B{slash}D2_IO2)",
+    5
+   ],
+   [
+    "PA_CONVST",
+    5
+   ],
+   [
+    "DAC_CLK14",
+    5
+   ],
+   [
+    "SLOT_ID2",
+    5
+   ],
+   [
+    "DAC_CLK7",
+    5
+   ],
+   [
+    "PB_SDI",
+    5
+   ],
+   [
+    "DAC_A7",
+    5
+   ],
+   [
+    "TX1_P",
+    5
+   ],
+   [
+    "DAC_CLK0",
+    5
+   ],
+   [
+    "PA_CS_N",
+    5
+   ],
+   [
+    "PB_RESET",
+    5
+   ],
+   [
+    "DAC_CLK15",
+    5
+   ],
+   [
+    "Net-(J201-TDI)",
+    5
+   ],
+   [
+    "SB_SCLK",
+    5
+   ],
+   [
+    "RESET_N",
+    5
+   ],
+   [
+    "PA_SDOA",
+    5
+   ],
+   [
+    "PA_BUSY",
+    5
+   ],
+   [
+    "TX0_P",
+    5
+   ],
+   [
+    "BLEED7",
+    5
+   ],
+   [
+    "SRR_SCK",
+    5
+   ],
+   [
+    "BLEED4",
+    5
+   ],
+   [
+    "TX1_N",
+    5
+   ],
+   [
+    "Net-(U201G-PB15A{slash}HOLDN_DI_BUSY_CSSPIN_CEN)",
+    5
+   ],
+   [
+    "BLEED0",
+    5
+   ],
+   [
+    "PB_SCLK",
+    5
+   ],
+   [
+    "LINK_CLK_N",
+    5
+   ],
+   [
+    "+2V8",
+    5
+   ]
+  ],
+  "n_nets": 57,
+  "fp_moved_count": 0,
+  "fp_moved": [],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [],
+  "zones_removed": [],
+  "zone_layers": {},
+  "board_before": {
+   "edges": [
+    20.125,
+    28.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 1137,
+   "footprints": 1293,
+   "track_items": 12300
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    28.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 1137,
+   "footprints": 1293,
+   "track_items": 12377
+  },
+  "svg_layers": [
+   "F.Cu",
+   "In1.Cu"
+  ],
+  "crop_mm": [
+   33.75,
+   28.75,
+   96.37,
+   46.74
+  ],
+  "crop_full_board": false
+ }
+}
