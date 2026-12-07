@@ -260,3 +260,45 @@ def hmap_to(W, pts):
     X = W.X[None, :]; Y = W.Y[:, None]
     for x, y in pts: H = np.minimum(H, np.hypot(X - x, Y - y))
     return H
+
+
+def astar_n(W, blocked, starts, goal, trans, hmap=None, bend=0.3, mult=None, limit=4000000):
+    """A* over any number of layers. blocked: list of maps per layer index. starts: [(li, ix, iy)] (cost 0 each).
+    trans: [(la, lb, mask, cost)] - a change between layer indices la and lb is allowed where mask is False.
+    goal(li, ix, iy) -> True at a target node. Returns (cost, [(li, ix, iy)]) or None."""
+    s = W.s; INF = 1e18; best = {}; prev = {}; heap = []; cnt = 0; pops = 0
+    nb = {}
+    for la, lb, m, c in trans: nb.setdefault(la, []).append((lb, m, c)); nb.setdefault(lb, []).append((la, m, c))
+    for st in starts:
+        u = (st[0], st[1], st[2], 8); best[u] = 0.0; heapq.heappush(heap, (hmap[st[2], st[1]] if hmap is not None else 0.0, cnt, u)); cnt += 1
+    done = None
+    while heap:
+        f, _, u = heapq.heappop(heap); li, ix, iy, d = u; g = best[u]
+        if f - (hmap[iy, ix] if hmap is not None else 0) > g + 1e-9: continue
+        if goal(li, ix, iy): done = u; break
+        pops += 1
+        if pops > limit: return None
+        for k, (dx, dy) in enumerate(DIRS):
+            if d != 8:
+                turn = min((k - d) % 8, (d - k) % 8)
+                if turn > 2: continue
+            else: turn = 0
+            jx, jy = ix + dx, iy + dy
+            if not (0 <= jx < W.nx and 0 <= jy < W.ny) or blocked[li][jy, jx]: continue
+            step = s * (1.4142 if dx and dy else 1.0)
+            if mult is not None: step *= mult[li][jy, jx]
+            ng = g + step + (bend * turn if turn else 0); v = (li, jx, jy, k)
+            if ng < best.get(v, INF):
+                best[v] = ng; prev[v] = u; cnt += 1; heapq.heappush(heap, (ng + (hmap[jy, jx] if hmap is not None else 0), cnt, v))
+        for lb, m, c in nb.get(li, ()):
+            if m[iy, ix] or blocked[lb][iy, ix]: continue
+            v = (lb, ix, iy, 8); ng = g + c
+            if ng < best.get(v, INF):
+                best[v] = ng; prev[v] = u; cnt += 1; heapq.heappush(heap, (ng + (hmap[iy, ix] if hmap is not None else 0), cnt, v))
+    if done is None: return None
+    path = []; u = done
+    while True:
+        path.append((u[0], u[1], u[2]))
+        if u not in prev: break
+        u = prev[u]
+    path.reverse(); return best[done], path
