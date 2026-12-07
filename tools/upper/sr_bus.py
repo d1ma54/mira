@@ -9,6 +9,10 @@ sys.path.insert(0, '/home/dima54/Projects/mira/tools/upper')
 import numpy as np, pcbnew
 from pairlib import round_path, emit
 from gridroute import *
+try:
+    from fastgrid import astar_n_fast as FAST      # numba
+except Exception:
+    FAST = None
 import gridroute
 if "--tight" in sys.argv: gridroute.M = 0.002      # rows of the band lie at pitch 0.38: a microvia on a row has 0.205 to the next row
 MM = pcbnew.FromMM; V2 = lambda x, y: pcbnew.VECTOR2I(MM(x), MM(y))
@@ -80,7 +84,7 @@ def join(net, win, rows_only=False):
         anyt = np.any(tgt, axis=0); ys, xs = np.nonzero(anyt)
         if not starts or not len(xs): log('  ', net.split('/')[-1], 'piece outside the window'); return False
         H = None
-        r = astar_n(W, bl, starts, lambda li, ix, iy: tgt[li][iy, ix], trans, H, limit=6000000)
+        r = FAST(W, bl, starts, tgt, trans, H, limit=6000000) if FAST else astar_n(W, bl, starts, lambda li, ix, iy: tgt[li][iy, ix], trans, H, limit=6000000)
         if not r:
             log('   FAIL', net.split('/')[-1], 'pieces left', len(rest))
             if '--why' in sys.argv:      # flood fill from the joined copper: how far does it get on each layer, how close to each piece
