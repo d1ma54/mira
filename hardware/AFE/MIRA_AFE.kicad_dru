@@ -54,6 +54,10 @@
 # but in the channels only where the mirrored pad on the other side is on the same net, in mirrored pairs. The FPGA BGA fanout is exempt: at 0.8 mm pitch its vias sit between the balls.
 # Since 01.12 the board is 1st-order HDI (JLCPCB): laser microvias F-In1 and B-In6 are allowed in pads
 # (copper filled and planarized by the fab), so these two rules apply to through vias only.
+# Strip between the FPGA balls and the edge of its courtyard (decided 07.12): new through vias there are placed 0.2 mm from
+# tracks of other nets and 0.35 mm from other vias and pads (tools/upper/gridroute.py). The DRC does not check these numbers:
+# the older via row of DAC_A0-A6 (0.5 / 0.3) stands 0.1 mm from the neighbouring stubs. What the DRC does hold inside the
+# courtyard is the floor of the fab: copper to copper 0.1 mm (fanout rule) and hole to copper 0.2 mm (board setup).
 (rule "Via to pad 0.35"
 	(constraint physical_clearance (min 0.35mm))
 	(condition "A.Type == 'Via' && A.Via_Type == 'Through' && B.Type == 'Pad' && A.Net != B.Net && !A.intersectsCourtyard('U201')"))

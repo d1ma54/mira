@@ -94,8 +94,8 @@ def _in_cy(x0, y0, x1, y1): return x1 > CY[0] and x0 < CY[2] and y1 > CY[1] and 
 def masks(it, W, own, tlayers, micro=(), via=True, ownc=0.2):
     """blocked maps for net `own`: T[layer] for a track centre, V for a through via centre, Mi[(outer, inner)] for a microvia.
     Two sets are painted: board rules, and the rules of the U201 courtyard (clearance 0.1 between tracks, pads and microvias that
-    both touch the courtyard); nodes inside the courtyard use the second. Through vias keep 0.35 mm everywhere: the DRC
-    exempts them inside the courtyard for the ball field only, new ones outside the balls follow the board rule."""
+    both touch the courtyard); nodes inside the courtyard use the second. A new through via in the strip
+    between the balls and the courtyard edge keeps 0.2 mm to tracks and 0.35 mm to vias and pads; none in the ball field."""
     Z = lambda: np.zeros((W.ny, W.nx), bool)
     T = {l: Z() for l in tlayers}; V = Z() if via else None; Mi = {p: Z() for p in micro}
     T2 = {l: Z() for l in tlayers}; V2 = Z() if via else None; Mi2 = {p: Z() for p in micro}
@@ -107,7 +107,7 @@ def masks(it, W, own, tlayers, micro=(), via=True, ownc=0.2):
         if a[5] in T:
             W.seg(T[a[5]], a[0], a[1], a[2], a[3], hw + c + HW + M); W.seg(T2[a[5]], a[0], a[1], a[2], a[3], hw + (0.1 - 0.0005 if ic else c + M) + HW)      # the fanout bundle sits at exactly 0.1
         if via:
-            W.seg(V, a[0], a[1], a[2], a[3], hw + max(c, 0.35) + RV + M); W.seg(V2, a[0], a[1], a[2], a[3], hw + max(c, 0.35) + RV + M)
+            W.seg(V, a[0], a[1], a[2], a[3], hw + max(c, 0.35) + RV + M); W.seg(V2, a[0], a[1], a[2], a[3], hw + (0.2 if a[7] != 'LowCurrent' else c) + RV + M)      # strip at the FPGA edge: 0.2 to tracks (07.12)
         for p in Mi:
             if a[5] in p:
                 W.seg(Mi[p], a[0], a[1], a[2], a[3], hw + c + RM + M); W.seg(Mi2[p], a[0], a[1], a[2], a[3], hw + (0.25 if ic else c + RM) + M)
@@ -121,14 +121,14 @@ def masks(it, W, own, tlayers, micro=(), via=True, ownc=0.2):
             for l in lays:
                 if l in T:
                     W.seg(T[l], v[0], v[1], v[0], v[1], r + c + HW + M)
-                    W.seg(T2[l], v[0], v[1], v[0], v[1], (r + 0.1 if ic and (not thr or ball) else r + 0.2 if ic else r + c) + HW + M)
+                    W.seg(T2[l], v[0], v[1], v[0], v[1], (r + 0.125 if ic and (not thr or ball) else r + 0.2 if ic else r + c) + HW + M)      # 0.125 from the pad = 0.2 from the hole (board hole clearance)
         if via:
             W.seg(V, v[0], v[1], v[0], v[1], r + 0.35 + RV + M if not own_v else r + 0.2 + RV)   # own vias: hole to hole
             W.seg(V2, v[0], v[1], v[0], v[1], r + 0.35 + RV + M if not own_v else r + 0.2 + RV)
         for p in Mi:
             if thr or v[3] in p or v[4] in p:
                 W.seg(Mi[p], v[0], v[1], v[0], v[1], r + c + RM + M if not own_v else r + 0.2 + RM)
-                W.seg(Mi2[p], v[0], v[1], v[0], v[1], (r + 0.1 + RM if ic and (not thr or ball) else r + c + RM) + M if not own_v else r + 0.2 + RM)
+                W.seg(Mi2[p], v[0], v[1], v[0], v[1], (r + 0.125 + RM if ic and (not thr or ball) else r + c + RM) + M if not own_v else r + 0.2 + RM)
     for q in it.pd:
         if q[5] == own or not W.inside(q): continue
         ic = _in_cy(q[0], q[1], q[2], q[3])
@@ -145,7 +145,9 @@ def masks(it, W, own, tlayers, micro=(), via=True, ownc=0.2):
         ins = (X > CY[0] + r) & (X < CY[2] - r) & (Y > CY[1] + r) & (Y < CY[3] - r)
         return np.where(ins, b, a)
     T = {l: comb(T[l], T2[l], 0.0) for l in T}
-    if via: V = comb(V, V2, 0.0)
+    if via:
+        V = comb(V, V2, RV)
+        V |= (X > 80.50 - RV) & (X < 93.16 + RV) & (Y > 31.47 - RV) & (Y < 44.20 + RV)      # no new through vias in the ball field
     Mi = {p: comb(Mi[p], Mi2[p], 0.0) for p in Mi}
     return T, V, Mi
 
