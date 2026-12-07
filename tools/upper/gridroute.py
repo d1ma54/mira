@@ -85,37 +85,68 @@ class Win:
     def inside(self, a): return a[0] < self.x1 + 1 and a[2] > self.ox - 1 and a[1] < self.y1 + 1 and a[3] > self.oy - 1
 
 
-def masks(it, W, own, tlayers, micro=(), via=True):
-    """blocked maps for net `own`: T[layer] for a track centre, V for a through via centre, Mi[(outer, inner)] for a microvia"""
-    T = {l: np.zeros((W.ny, W.nx), bool) for l in tlayers}
-    V = np.zeros((W.ny, W.nx), bool) if via else None
-    Mi = {p: np.zeros((W.ny, W.nx), bool) for p in micro}
+CY = (78.78, 29.755, 94.87, 45.395)      # courtyard of U201: inside it the board rules are relaxed (see MIRA_AFE.kicad_dru)
+
+
+def _in_cy(x0, y0, x1, y1): return x1 > CY[0] and x0 < CY[2] and y1 > CY[1] and y0 < CY[3]
+
+
+def masks(it, W, own, tlayers, micro=(), via=True, ownc=0.2):
+    """blocked maps for net `own`: T[layer] for a track centre, V for a through via centre, Mi[(outer, inner)] for a microvia.
+    Two sets are painted: board rules, and the rules of the U201 courtyard (clearance 0.1 between tracks, pads and microvias that
+    both touch the courtyard); nodes inside the courtyard use the second. Through vias keep 0.35 mm everywhere: the DRC
+    exempts them inside the courtyard for the ball field only, new ones outside the balls follow the board rule."""
+    Z = lambda: np.zeros((W.ny, W.nx), bool)
+    T = {l: Z() for l in tlayers}; V = Z() if via else None; Mi = {p: Z() for p in micro}
+    T2 = {l: Z() for l in tlayers}; V2 = Z() if via else None; Mi2 = {p: Z() for p in micro}
     for a in it.tr:
         if a[6] == own: continue
         if not (min(a[0], a[2]) < W.x1 + 1 and max(a[0], a[2]) > W.ox - 1 and min(a[1], a[3]) < W.y1 + 1 and max(a[1], a[3]) > W.oy - 1): continue
-        c = tclr(a[7])
-        if a[5] in T: W.seg(T[a[5]], a[0], a[1], a[2], a[3], a[4] + c + HW + M)
-        if via: W.seg(V, a[0], a[1], a[2], a[3], a[4] + max(c, 0.35) + RV + M)
+        c = max(tclr(a[7]), ownc if a[7] != 'LowCurrent' else 0); hw = a[4]      # ownc: track-to-track clearance of the routed net's class
+        ic = _in_cy(min(a[0], a[2]) - hw, min(a[1], a[3]) - hw, max(a[0], a[2]) + hw, max(a[1], a[3]) + hw) and a[7] != 'LowCurrent'
+        if a[5] in T:
+            W.seg(T[a[5]], a[0], a[1], a[2], a[3], hw + c + HW + M); W.seg(T2[a[5]], a[0], a[1], a[2], a[3], hw + (0.1 - 0.0005 if ic else c + M) + HW)      # the fanout bundle sits at exactly 0.1
+        if via:
+            W.seg(V, a[0], a[1], a[2], a[3], hw + max(c, 0.35) + RV + M); W.seg(V2, a[0], a[1], a[2], a[3], hw + max(c, 0.35) + RV + M)
         for p in Mi:
-            if a[5] in p: W.seg(Mi[p], a[0], a[1], a[2], a[3], a[4] + c + RM + M)
+            if a[5] in p:
+                W.seg(Mi[p], a[0], a[1], a[2], a[3], hw + c + RM + M); W.seg(Mi2[p], a[0], a[1], a[2], a[3], hw + (0.25 if ic else c + RM) + M)
     for v in it.vi:
         if not (W.ox - 1 < v[0] < W.x1 + 1 and W.oy - 1 < v[1] < W.y1 + 1): continue
-        own_v = v[5] == own
-        lays = CU if v[6] else [v[3], v[4]]; c = 0.35 if v[6] else 0.2
+        own_v = v[5] == own; r = v[2]; thr = v[6]
+        lays = CU if thr else [v[3], v[4]]; c = 0.35 if thr else 0.2
+        ic = _in_cy(v[0] - r, v[1] - r, v[0] + r, v[1] + r)
+        ball = thr and 80.6 < v[0] < 93.1 and 31.6 < v[1] < 44.0      # through via in a ball pad of U201: tracks pass it at 0.1 (fanout rule)
         if not own_v:
             for l in lays:
-                if l in T: W.seg(T[l], v[0], v[1], v[0], v[1], v[2] + c + HW + M)
-        if via: W.seg(V, v[0], v[1], v[0], v[1], v[2] + 0.35 + RV + M if not own_v else v[2] + 0.2 + RV)   # own vias: hole to hole
+                if l in T:
+                    W.seg(T[l], v[0], v[1], v[0], v[1], r + c + HW + M)
+                    W.seg(T2[l], v[0], v[1], v[0], v[1], (r + 0.1 if ic and (not thr or ball) else r + 0.2 if ic else r + c) + HW + M)
+        if via:
+            W.seg(V, v[0], v[1], v[0], v[1], r + 0.35 + RV + M if not own_v else r + 0.2 + RV)   # own vias: hole to hole
+            W.seg(V2, v[0], v[1], v[0], v[1], r + 0.35 + RV + M if not own_v else r + 0.2 + RV)
         for p in Mi:
-            if v[6] or v[3] in p or v[4] in p:
-                W.seg(Mi[p], v[0], v[1], v[0], v[1], v[2] + c + RM + M if not own_v else v[2] + 0.2 + RM)
+            if thr or v[3] in p or v[4] in p:
+                W.seg(Mi[p], v[0], v[1], v[0], v[1], r + c + RM + M if not own_v else r + 0.2 + RM)
+                W.seg(Mi2[p], v[0], v[1], v[0], v[1], (r + 0.1 + RM if ic and (not thr or ball) else r + c + RM) + M if not own_v else r + 0.2 + RM)
     for q in it.pd:
         if q[5] == own or not W.inside(q): continue
+        ic = _in_cy(q[0], q[1], q[2], q[3])
         for l in T:
-            if l in q[4]: W.rect(T[l], q[0], q[1], q[2], q[3], 0.2 + HW + M)
-        if via: W.rect(V, q[0], q[1], q[2], q[3], 0.35 + RV + M)
+            if l in q[4]:
+                W.rect(T[l], q[0], q[1], q[2], q[3], 0.2 + HW + M); W.rect(T2[l], q[0], q[1], q[2], q[3], (0.1 if ic else 0.2) + HW + M)
+        if via:
+            W.rect(V, q[0], q[1], q[2], q[3], 0.35 + RV + M); W.rect(V2, q[0], q[1], q[2], q[3], 0.35 + RV + M)
         for p in Mi:
-            if p[0] in q[4] or p[1] in q[4]: W.rect(Mi[p], q[0], q[1], q[2], q[3], 0.2 + RM + M)
+            if p[0] in q[4] or p[1] in q[4]:
+                W.rect(Mi[p], q[0], q[1], q[2], q[3], 0.2 + RM + M); W.rect(Mi2[p], q[0], q[1], q[2], q[3], (0.25 if ic else 0.2 + RM) + M)
+    X = W.X[None, :]; Y = W.Y[:, None]
+    def comb(a, b, r):       # the new item must lie inside the courtyard
+        ins = (X > CY[0] + r) & (X < CY[2] - r) & (Y > CY[1] + r) & (Y < CY[3] - r)
+        return np.where(ins, b, a)
+    T = {l: comb(T[l], T2[l], 0.0) for l in T}
+    if via: V = comb(V, V2, 0.0)
+    Mi = {p: comb(Mi[p], Mi2[p], 0.0) for p in Mi}
     return T, V, Mi
 
 
