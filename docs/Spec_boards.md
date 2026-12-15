@@ -6,6 +6,8 @@ This document is intended to let a contractor decide whether to take on a board,
 
 **Where the figures come from.** AFE: from the completed schematic and the current board layout. The other boards have not been designed yet. Their interfaces and currents are taken from the [interface document](Интерфейсы.md) and the [power budget](Бюджет%20мощности.md) (both in Russian). Values marked **≈**, as well as the layer counts and design rules of the other boards, are estimates to be refined during schematic design.
 
+New to electronics? Abbreviations and terms are explained in section 11.
+
 ## 1. Summary
 
 | Board | Size, mm | Layers | Parts | Most complex package | Min. track / gap, mm | Vias, mm |
@@ -177,3 +179,79 @@ For each board you are willing to take on:
 5. Lead time and price for one prototype and for a batch of 5.
 
 For the AFE separately: can you make an 8-layer HDI board 1.4 mm thick with a gold-plated, bevelled edge?
+
+## 11. Abbreviations and terms
+
+For readers who do not work with electronics. The explanations are simplified and are not requirements.
+
+### Instrument and crossbar
+
+| Term | Meaning |
+|---|---|
+| **Crossbar** | A grid of crossing lines with a memory cell at each intersection. “Crossbar board” is the board that holds it |
+| **32×8×8** | Number of lines in the three groups: 32 + 8 + 8 = 48 lines |
+| **Channel** | The electronics for one line: applies a voltage to it and measures the current |
+| **Forming** | The first switching of a new cell with an elevated voltage. After that the cell starts to work as memory |
+| **Current oscilloscope** | The part of the AFE card that quickly records how the current changes over time |
+| **STOP** | Emergency shutdown button |
+
+### Boards and manufacturing
+
+| Term | Meaning |
+|---|---|
+| **AFE** | Analog front end. The card that works directly with the crossbar lines |
+| **Mainboard** | The main board that the others plug into |
+| **Slots** | Long connectors that take the edge of a card. Computer memory connectors (DDR4 DIMM) are used here |
+| **Socket** | A holder that takes a chip without soldering, so it can be replaced |
+| **Layers** | A board is made of several layers of copper tracks. More layers make it more complex and expensive |
+| **HDI** | High-density interconnect: a board with very dense routing and tiny laser-drilled holes |
+| **1+6+1** | HDI board structure: six inner layers plus one layer with laser-drilled holes on each side |
+| **Vias** | Copper-plated holes that connect tracks on different layers. The smallest, laser-drilled ones are called microvias |
+| **Track / gap** | The width of a copper line and the distance to the next one. The smaller they are, the harder the board is to make |
+| **Pads** | Copper areas to which component leads are soldered |
+| **Nets** | Electrical connections: everything joined together is one net |
+| **Schematic** | A drawing that shows which parts are connected to which |
+| **Layout** | Placing the parts and drawing the copper tracks on the board according to the schematic |
+| **Footprints** | The pattern of pads on the board for a particular part |
+| **BGA** | A chip package with solder balls underneath instead of leads. The number after BGA is the number of balls |
+| **CQFP64** | A ceramic package with 64 leads along four sides |
+| **QFN, TSSOP, SOIC** | Common small chip packages. They are easier to solder than BGA |
+| **0201** | The size of a very small part: about 0.6 × 0.3 mm |
+| **LCP, PTFE** | Plastics that insulate very well. PTFE is also known as Teflon |
+| **KiCad** | The software used to draw schematics and boards |
+| **ERC, DRC** | Automatic checks: ERC looks for errors in the schematic, DRC for rule violations on the board |
+| **Gerber** | The file format a fab uses to make the board |
+| **JLCPCB, LCSC** | A board fabrication and assembly company and its associated parts store |
+
+### Electronics and communication
+
+| Term | Meaning |
+|---|---|
+| **DAC** | Digital-to-analogue converter: turns a number into a voltage |
+| **ADC** | Analogue-to-digital converter: measures a voltage and turns it into a number |
+| **Op amp** | Operational amplifier: amplifies signals and helps to set voltages and measure currents accurately |
+| **Switches** | Electronic switches with no moving parts. They connect and disconnect lines |
+| **Registers** | Simple chips that store a few bits. Here they hold the switches in the required position |
+| **FPGA** | A chip whose internal logic is defined by the developer. It performs many fast operations at the same time |
+| **Zynq** | A chip that combines a processor and an FPGA. The “brain” of the instrument |
+| **DDR3** | Fast working memory. DDR4 in this document refers only to the connector type |
+| **LVDS** | A way to send fast signals over two tracks at once (a differential pair). This makes them less sensitive to noise |
+| **100 Ω** | The impedance of the pair. It is set by the track width and gap so that the signal is not distorted |
+| **SuperSpeed** | The fast mode of USB 3. It needs its own pairs of tracks |
+| **SPI, I2C, UART** | Simple ways for chips to exchange data |
+| **JTAG** | An interface for programming and debugging chips |
+| **EEPROM** | A small memory that keeps its data without power |
+| **Firmware** | Programs that run inside the instrument itself |
+| **Rails and buses** | A rail is a common supply line with one voltage for all boards. A bus is a group of lines shared for signals or data |
+| **Supervisor** | A chip that monitors the supplies and faults |
+| **Ripple** | Small fluctuations of the supply voltage that disturb precise measurements |
+| **Switching converters** | Efficient circuits that convert one voltage to another. They generate noise |
+| **Leakage** | A tiny current that flows where it should not, for example through dirt on the board. It disturbs low-current measurement |
+
+### Units and notation
+
+| Term | Meaning |
+|---|---|
+| **mA, µA, nA, picoampere** | One thousandth, millionth, billionth and trillionth of an ampere |
+| **Bits** | A measure of resolution: 12 bits is 4096 steps, 16 bits is 65,536 steps |
+| **MSPS, kSPS** | Million and thousand samples per second: how many times per second the signal is measured or updated |

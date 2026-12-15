@@ -2,6 +2,8 @@
 
 15 December 2026 · Full version with rationale: [ТЗ.md](ТЗ.md) (in Russian) · Russian original: [ТЗ_кратко.md](ТЗ_кратко.md)
 
+New to electronics? Abbreviations and terms are explained in section 7.
+
 ## 1. What we are building
 
 A benchtop instrument for studying memristor crossbars of different types. It must:
@@ -85,3 +87,64 @@ Order of schematic and layout work: AFE → power → Crossbar → forming → m
 - The actual crossbar and socket. For now, an example is used for sizing: 32×8×8 in a CQFP64 package.
 - How many lines must have their voltage monitored simultaneously during a pulse.
 - Cooling: fan size and card pitch need to be verified by thermal analysis.
+
+## 7. Abbreviations and terms
+
+For readers who do not work with electronics. The explanations are simplified and are not requirements.
+
+**In simple terms.** A crossbar is a grid of wires with a tiny memory cell at every crossing. Each cell remembers its resistance. The instrument applies voltages to the wires, measures the currents and so reads the cells, changes them, or uses the whole grid to compute.
+
+### Instrument and crossbar
+
+| Term | Meaning |
+|---|---|
+| **Crossbar** | A grid of crossing lines with a memory cell at each intersection. “Crossbar board” is the board that holds it |
+| **Memristor** | A component whose resistance can be changed by a voltage and is then remembered. The crossbar cells are made of memristors |
+| **32×8×8** | Number of lines in the three groups: 32 + 8 + 8 = 48 lines |
+| **BL, WL, NL** | The three groups of crossbar lines. BL is the bit line, WL is the word line, NL is the third group, whose purpose depends on the crossbar |
+| **Channel** | The electronics for one line: applies a voltage to it and measures the current |
+| **Forming** | The first switching of a new cell with an elevated voltage. After that the cell starts to work as memory |
+| **VMM** | Vector–matrix multiplication. The line voltages are the vector, the cells are the matrix, and the output currents are the result |
+| **Spiking models** | Neuron models that exchange short pulses (spikes), as in the brain |
+| **STDP** | Spike-timing-dependent plasticity: a learning rule in which a connection grows stronger or weaker depending on which pulse came first |
+| **Current oscilloscope** | The part of the instrument that quickly records how the current changes over time |
+| **STOP** | Emergency shutdown button |
+
+### Boards and manufacturing
+
+| Term | Meaning |
+|---|---|
+| **AFE** | Analog front end. The card that works directly with the crossbar lines |
+| **Mainboard** | The main board that the others plug into |
+| **Slots** | Long connectors that take the edge of a card. Computer memory connectors (DDR4 DIMM) are used here |
+| **Socket** | A holder that takes a chip without soldering, so it can be replaced |
+| **Layers** | A board is made of several layers of copper tracks. More layers make it more complex and expensive |
+| **HDI** | High-density interconnect: a board with very dense routing and tiny laser-drilled holes |
+| **Schematic** | A drawing that shows which parts are connected to which |
+| **Layout** | Placing the parts and drawing the copper tracks on the board according to the schematic |
+| **BGA** | A chip package with solder balls underneath instead of leads. The number after BGA is the number of balls |
+| **CQFP64** | A ceramic package with 64 leads along four sides |
+| **JLCPCB, LCSC** | A board fabrication and assembly company and its associated parts store |
+
+### Electronics and communication
+
+| Term | Meaning |
+|---|---|
+| **ADC** | Analogue-to-digital converter: measures a voltage and turns it into a number |
+| **FPGA** | A chip whose internal logic is defined by the developer. It performs many fast operations at the same time |
+| **Zynq** | A chip that combines a processor and an FPGA. The “brain” of the instrument |
+| **DDR3** | Fast working memory |
+| **Differential pairs** | Two tracks that carry one fast signal. This makes it less sensitive to noise |
+| **Firmware** | Programs that run inside the instrument itself |
+| **Switching converters** | Efficient circuits that convert one voltage to another. They generate noise |
+| **Leakage** | A tiny current that flows where it should not, for example through dirt on the board. It disturbs low-current measurement |
+
+### Units and notation
+
+| Term | Meaning |
+|---|---|
+| **mA, µA, nA** | One thousandth, one millionth and one billionth of an ampere |
+| **µs** | Microsecond, one millionth of a second |
+| **Bits** | A measure of resolution: 12 bits is 4096 steps, 16 bits is 65,536 steps |
+| **MSPS** | Million samples per second: how many times per second the signal is measured |
+| **≈** | Approximate value |
