@@ -1,0 +1,845 @@
+{
+ "hash": "4ca8d28",
+ "full": "4ca8d28a9318e4a91a8ea55354c543aedda66991",
+ "date": "2026-12-21",
+ "subject": "AFE 0.19.0: плата разведена полностью — 983 → 0 несоединённых, высота 66,75 мм",
+ "body": "Верхняя зона, питание и 18 линий к слоту J101 разведены на рабочей копии\nот 0.18.7 (18–19.12) и перенесены в проект. Верхний край +5 мм.\nСхема: 8 медленных сигналов АЦП (PDWN, CSB_N, SYNC, RESET) переведены\nс шариков ПЛИС на свободные выходы регистров 74AHC594.\nПравила: зазор сквозного перехода 0,35 → 0,2 мм; переходы в площадках U401/U501.\nDRC 0 ошибок, сверка со схемой 0.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+ "theme": "afe-0.19.0",
+ "files": [
+  [
+   2,
+   2,
+   "\"docs/\\320\\242\\320\\227.md\""
+  ],
+  [
+   27,
+   0,
+   "hardware/AFE/CHANGELOG.md"
+  ],
+  [
+   28,
+   6,
+   "hardware/AFE/MIRA_AFE.kicad_dru"
+  ],
+  [
+   157707,
+   92280,
+   "hardware/AFE/MIRA_AFE.kicad_pcb"
+  ],
+  [
+   1,
+   1,
+   "hardware/AFE/MIRA_AFE.kicad_pro"
+  ],
+  [
+   1,
+   1,
+   "hardware/AFE/fpga.kicad_sch"
+  ]
+ ],
+ "changelog_added": "## 0.19.0 — 2026-12-21\n\nВерхняя зона и питание разведены: несоединённых связей 983 → 0. Высота платы 66,75 мм. Разводка сделана 18–19.12 на рабочей копии от 0.18.7 и перенесена в проект.\n\n- **Высота:** верхний край поднят на 5 мм (y 28,3 → 23,3), плата 133,4 × 66,75 мм (было 61,75). Слои земли In2 / In5 и +3,3 В на In3 продлены до нового края.\n- **Схема: 8 медленных сигналов АЦП переведены с шариков ПЛИС на свободные выходы регистров 74AHC594.** На каждое крыло ПЛИС выходило 13 управляющих линий, помещается 9.\n\n  | Сигнал | Был шарик U201 | Стал выход регистра |\n  |---|---|---|\n  | SA_PDWN | J16 | U230 Q1 |\n  | SA_CSB_N | K14 | U230 Q2 |\n  | SA_SYNC | J15 | U222 Q1 |\n  | PA_RESET | D14 | U222 Q2 |\n  | SB_PDWN | J2 | U225 Q1 |\n  | SB_CSB_N | J1 | U225 Q2 |\n  | SB_SYNC | J3 | U233 Q1 |\n  | PB_RESET | G2 | U234 Q1 |\n\n- **Прошивке:** после включения все выходы регистров в нуле, то есть выбор кристалла быстрых АЦП (SA_CSB_N, SB_CSB_N) активен. Первой же записью в регистры его надо поднять в единицу. Сброс точных АЦП — импульсом бита RESET.\n- **Правила платы (`MIRA_AFE.kicad_dru`):** зазор сквозного перехода до чужих площадок, дорожек и переходов 0,35 → 0,2 мм: при 0,35 мм около 35 цепей не проводились. Под U401 и U501 переход в площадке держит норму завода (медь 0,1 мм, отверстие до меди 0,2 мм). Окна под пасту площадкой не считаются.\n- **Линии к слоту J101:** 18 из 18, шесть пар LVDS — по In4.\n- **Питание:** +1V1 — линия 0,4 мм от стабилизатора и полигон под ПЛИС на обратной стороне; +1V8, +2V5 и питание быстрых АЦП — дорожками.\n- **Детали:** C219 и C223 повёрнуты на 180°; R201–R204 — в ряд на обороте над ПЛИС; R206–R210 и R220 — блоком на обороте у флеш-памяти; R205 сдвинут.\n- **При переносе:** убраны 6 лишних сквозных переходов, лежавших точно друг на друге (D523, D525).\n- **Проверки:** DRC 0 ошибок, 425 предупреждений (406 — шелкография, 14 — висящие концы дорожек, 4 — посадочные места отличаются от библиотеки, 1 — микропереход вплотную к сквозному в цепи Net-(D510-K2)); сверка со схемой 0; ERC без новых замечаний.\n- **Не доделано:** +1V8 — 229 мм при кратчайших 98; SRL_CLR_N / SRR_CLR_N по 20+ переходов; половинки пар не выровнены (TRIG — 7 мм, TX1 — 3 мм, RX0 — 2,8 мм); изгибы углами 45°, капель нет.\n",
+ "images": {
+  "pcb_before": "2026-12-21-afe-0.19.0-before.svg",
+  "pcb_after": "2026-12-21-afe-0.19.0-after.svg"
+ },
+ "board": {
+  "tracks_added": 6679,
+  "tracks_removed": 866,
+  "vias": {
+   "+via:through": 411,
+   "+via:micro": 754,
+   "-via:micro": 181,
+   "-via:through": 43
+  },
+  "len_added_mm": 9467.5,
+  "len_removed_mm": 2441.6,
+  "layers": {
+   "B.Cu": 3638,
+   "F.Cu": 3090,
+   "In1.Cu": 2030,
+   "In6.Cu": 1974,
+   "In4.Cu": 953,
+   "In2.Cu": 454,
+   "In3.Cu": 454,
+   "In5.Cu": 454
+  },
+  "new_track_widths_mm": {
+   "0.1": 4044,
+   "0.12": 790,
+   "0.16": 766,
+   "0.2": 424,
+   "0.09": 348,
+   "0.3": 122
+  },
+  "nets": [
+   [
+    "GND",
+    1996
+   ],
+   [
+    "+3V3",
+    397
+   ],
+   [
+    "Net-(D510-K2)",
+    239
+   ],
+   [
+    "Net-(U503A-+)",
+    222
+   ],
+   [
+    "Net-(U503B-+)",
+    211
+   ],
+   [
+    "Net-(U403A-+)",
+    206
+   ],
+   [
+    "SRL_CLR_N",
+    182
+   ],
+   [
+    "Net-(D410-K2)",
+    181
+   ],
+   [
+    "SRR_CLR_N",
+    164
+   ],
+   [
+    "SRR_RCK",
+    145
+   ],
+   [
+    "SRL_RCK",
+    143
+   ],
+   [
+    "+3.3VA",
+    116
+   ],
+   [
+    "+1V8",
+    107
+   ],
+   [
+    "+2V5",
+    95
+   ],
+   [
+    "+1V1",
+    95
+   ],
+   [
+    "+5V",
+    81
+   ],
+   [
+    "AVCC_B",
+    71
+   ],
+   [
+    "Net-(D414-K1{slash}A2)",
+    66
+   ],
+   [
+    "AVCC_A",
+    61
+   ],
+   [
+    "Net-(D425-K1{slash}A2)",
+    61
+   ],
+   [
+    "Net-(D423-K1{slash}A2)",
+    61
+   ],
+   [
+    "Net-(D424-K1{slash}A2)",
+    58
+   ],
+   [
+    "I2C_SDA",
+    55
+   ],
+   [
+    "Net-(D422-K1{slash}A2)",
+    54
+   ],
+   [
+    "Net-(D512-K1{slash}A2)",
+    54
+   ],
+   [
+    "I2C_SCL",
+    54
+   ],
+   [
+    "Net-(D411-K1{slash}A2)",
+    53
+   ],
+   [
+    "Net-(U201G-PB11B{slash}D0_MOSI_IO0)",
+    50
+   ],
+   [
+    "Net-(D513-K1{slash}A2)",
+    48
+   ],
+   [
+    "RX0_N",
+    48
+   ],
+   [
+    "Net-(C210-Pad1)",
+    46
+   ],
+   [
+    "Net-(D418-K1{slash}A2)",
+    46
+   ],
+   [
+    "PB_SDOA",
+    45
+   ],
+   [
+    "I_SLOW5",
+    43
+   ],
+   [
+    "Net-(D510-K1{slash}A2)",
+    43
+   ],
+   [
+    "Net-(D417-K1{slash}A2)",
+    43
+   ],
+   [
+    "SLOT_ID2",
+    43
+   ],
+   [
+    "RX0_P",
+    42
+   ],
+   [
+    "Net-(D415-K1{slash}A2)",
+    42
+   ],
+   [
+    "+15V",
+    41
+   ]
+  ],
+  "n_nets": 212,
+  "fp_moved_count": 13,
+  "fp_moved": [
+   {
+    "ref": "C219",
+    "val": "10u",
+    "d": [
+     0.0,
+     0.0
+    ],
+    "rot": [
+     90.0,
+     -90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C223",
+    "val": "10u",
+    "d": [
+     0.0,
+     0.0
+    ],
+    "rot": [
+     90.0,
+     -90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R201",
+    "val": "4.7k",
+    "d": [
+     -2.675,
+     -5.04
+    ],
+    "rot": [
+     90.0,
+     -90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R202",
+    "val": "4.7k",
+    "d": [
+     0.525,
+     -4.92
+    ],
+    "rot": [
+     90.0,
+     -90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R203",
+    "val": "4.7k",
+    "d": [
+     1.005,
+     -1.84
+    ],
+    "rot": [
+     0.0,
+     -90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R204",
+    "val": "4.7k",
+    "d": [
+     -1.275,
+     -5.04
+    ],
+    "rot": [
+     90.0,
+     -90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R205",
+    "val": "1k",
+    "d": [
+     -0.3,
+     -1.7
+    ],
+    "rot": [
+     90.0,
+     90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R206",
+    "val": "4.7k",
+    "d": [
+     5.185,
+     -8.35
+    ],
+    "rot": [
+     0.0,
+     180.0
+    ],
+    "side": [
+     "F.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R207",
+    "val": "10k",
+    "d": [
+     2.165,
+     -8.35
+    ],
+    "rot": [
+     0.0,
+     180.0
+    ],
+    "side": [
+     "F.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R208",
+    "val": "10k",
+    "d": [
+     5.185,
+     -8.35
+    ],
+    "rot": [
+     0.0,
+     180.0
+    ],
+    "side": [
+     "F.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R209",
+    "val": "10k",
+    "d": [
+     5.185,
+     -8.35
+    ],
+    "rot": [
+     0.0,
+     180.0
+    ],
+    "side": [
+     "F.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R210",
+    "val": "10k",
+    "d": [
+     2.165,
+     -8.35
+    ],
+    "rot": [
+     0.0,
+     180.0
+    ],
+    "side": [
+     "F.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R220",
+    "val": "33R",
+    "d": [
+     2.165,
+     -8.35
+    ],
+    "rot": [
+     0.0,
+     180.0
+    ],
+    "side": [
+     "F.Cu",
+     "B.Cu"
+    ]
+   }
+  ],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [
+   {
+    "net": "+1V1",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 86.32,
+    "rule_area": false
+   },
+   {
+    "net": "+3V3",
+    "layers": [
+     "In3.Cu"
+    ],
+    "area_mm2": 2227.83,
+    "rule_area": false
+   },
+   {
+    "net": "GND",
+    "layers": [
+     "In2.Cu"
+    ],
+    "area_mm2": 8627.75,
+    "rule_area": false
+   },
+   {
+    "net": "GND",
+    "layers": [
+     "In5.Cu"
+    ],
+    "area_mm2": 8627.75,
+    "rule_area": false
+   }
+  ],
+  "zones_removed": [
+   {
+    "net": "+3V3",
+    "layers": [
+     "In3.Cu"
+    ],
+    "area_mm2": 1754.83,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/I_SLOW0",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.12,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/I_SLOW1",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.12,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/I_SLOW10",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.12,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/I_SLOW11",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.12,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/I_SLOW12",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.12,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/I_SLOW13",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.12,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/I_SLOW14",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.12,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/I_SLOW15",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.12,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/I_SLOW2",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.12,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/I_SLOW3",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.12,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/I_SLOW4",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.12,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/I_SLOW5",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.12,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/I_SLOW6",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.12,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/I_SLOW7",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.12,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/I_SLOW8",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.12,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/I_SLOW9",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.12,
+    "rule_area": false
+   },
+   {
+    "net": "GND",
+    "layers": [
+     "In2.Cu"
+    ],
+    "area_mm2": 7960.99,
+    "rule_area": false
+   },
+   {
+    "net": "GND",
+    "layers": [
+     "In5.Cu"
+    ],
+    "area_mm2": 7960.99,
+    "rule_area": false
+   }
+  ],
+  "zone_layers": {
+   "B.Cu": 9,
+   "In5.Cu": 2,
+   "In2.Cu": 2,
+   "In3.Cu": 2,
+   "F.Cu": 8
+  },
+  "board_before": {
+   "edges": [
+    20.125,
+    28.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 983,
+   "footprints": 1309,
+   "track_items": 14264
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    23.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 1309,
+   "track_items": 21018
+  },
+  "svg_layers": [
+   "F.Cu",
+   "In1.Cu",
+   "In6.Cu",
+   "B.Cu"
+  ],
+  "crop_mm": [
+   19.62,
+   22.77,
+   154.03,
+   90.58
+  ],
+  "crop_full_board": true
+ },
+ "schematic": {
+  "components_added": [],
+  "n_added": 0,
+  "components_removed": [],
+  "n_removed": 0,
+  "value_or_footprint_changed": [],
+  "n_changed": 0,
+  "pin_net_changes": 16,
+  "pin_net_changes_by_ref": [
+   [
+    "U201",
+    8
+   ],
+   [
+    "U222",
+    2
+   ],
+   [
+    "U225",
+    2
+   ],
+   [
+    "U230",
+    2
+   ],
+   [
+    "U233",
+    1
+   ],
+   [
+    "U234",
+    1
+   ]
+  ],
+  "pin_net_examples": [
+   [
+    "U201",
+    "D14",
+    "/FPGA, configuration, range registers/PA_RESET",
+    "unconnected-(U201C-PR2D-PadD14)"
+   ],
+   [
+    "U201",
+    "G2",
+    "/FPGA, configuration, range registers/PB_RESET",
+    "unconnected-(U201F-PL14B-PadG2)"
+   ],
+   [
+    "U201",
+    "J1",
+    "/FPGA, configuration, range registers/SB_CSB_N",
+    "unconnected-(U201F-PL23A/PCLKT7_1-PadJ1)"
+   ],
+   [
+    "U201",
+    "J15",
+    "/FPGA, configuration, range registers/SA_SYNC",
+    "unconnected-(U201C-PR23B/PCLKC2_1-PadJ15)"
+   ],
+   [
+    "U201",
+    "J16",
+    "/FPGA, configuration, range registers/SA_PDWN",
+    "unconnected-(U201C-PR23A/PCLKT2_1-PadJ16)"
+   ],
+   [
+    "U201",
+    "J2",
+    "/FPGA, configuration, range registers/SB_PDWN",
+    "unconnected-(U201F-PL23B/PCLKC7_1-PadJ2)"
+   ],
+   [
+    "U201",
+    "J3",
+    "/FPGA, configuration, range registers/SB_SYNC",
+    "unconnected-(U201F-PL20C/GR_PCLK7_0-PadJ3)"
+   ],
+   [
+    "U201",
+    "K14",
+    "/FPGA, configuration, range registers/SA_CSB_N",
+    "unconnected-(U201C-PR20D-PadK14)"
+   ],
+   [
+    "U222",
+    "1",
+    "unconnected-(U222-Q1-Pad1)",
+    "/FPGA, configuration, range registers/SA_SYNC"
+   ],
+   [
+    "U222",
+    "2",
+    "unconnected-(U222-Q2-Pad2)",
+    "/FPGA, configuration, range registers/PA_RESET"
+   ],
+   [
+    "U225",
+    "1",
+    "unconnected-(U225-Q1-Pad1)",
+    "/FPGA, configuration, range registers/SB_PDWN"
+   ],
+   [
+    "U225",
+    "2",
+    "unconnected-(U225-Q2-Pad2)",
+    "/FPGA, configuration, range registers/SB_CSB_N"
+   ],
+   [
+    "U230",
+    "1",
+    "unconnected-(U230-Q1-Pad1)",
+    "/FPGA, configuration, range registers/SA_PDWN"
+   ],
+   [
+    "U230",
+    "2",
+    "unconnected-(U230-Q2-Pad2)",
+    "/FPGA, configuration, range registers/SA_CSB_N"
+   ],
+   [
+    "U233",
+    "1",
+    "unconnected-(U233-Q1-Pad1)",
+    "/FPGA, configuration, range registers/SB_SYNC"
+   ],
+   [
+    "U234",
+    "1",
+    "unconnected-(U234-Q1-Pad1)",
+    "/FPGA, configuration, range registers/PB_RESET"
+   ]
+  ],
+  "nets_added": [
+   "unconnected-(U201C-PR20D-PadK14)",
+   "unconnected-(U201C-PR23A/PCLKT2_1-PadJ16)",
+   "unconnected-(U201C-PR23B/PCLKC2_1-PadJ15)",
+   "unconnected-(U201C-PR2D-PadD14)",
+   "unconnected-(U201F-PL14B-PadG2)",
+   "unconnected-(U201F-PL20C/GR_PCLK7_0-PadJ3)",
+   "unconnected-(U201F-PL23A/PCLKT7_1-PadJ1)",
+   "unconnected-(U201F-PL23B/PCLKC7_1-PadJ2)"
+  ],
+  "nets_removed": [
+   "unconnected-(U222-Q1-Pad1)",
+   "unconnected-(U222-Q2-Pad2)",
+   "unconnected-(U225-Q1-Pad1)",
+   "unconnected-(U225-Q2-Pad2)",
+   "unconnected-(U230-Q1-Pad1)",
+   "unconnected-(U230-Q2-Pad2)",
+   "unconnected-(U233-Q1-Pad1)",
+   "unconnected-(U234-Q1-Pad1)"
+  ]
+ },
+ "schematic_files": [
+  [
+   2,
+   "fpga.kicad_sch"
+  ]
+ ]
+}
