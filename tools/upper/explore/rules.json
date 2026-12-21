@@ -1,0 +1,67 @@
+{
+ "_about": "Placement rules for the variant funnel. distance = from the part's node pad to its anchor, mm. Above 'want' each mm costs 'weight'; above 'max' ten times more. Rules marked planned are written down but not yet used by a placer.",
+ "placement": {
+  "scope_clamp_diode": {
+   "parts": "D410-D425, D510-D525",
+   "anchor": "its AD9637 input pin",
+   "want": 6.0,
+   "max": 15.0,
+   "weight": 2.0,
+   "why": "the clamp must sit on the line, close to the input it protects"
+  },
+  "adc_input_capacitor": {
+   "parts": "C411-C432, C511-C532",
+   "anchor": "its AD9637 input pin pair",
+   "want": 1.2,
+   "max": 2.0,
+   "weight": 10.0,
+   "status": "planned",
+   "why": "works only at the pins"
+  },
+  "decoupling_100n": {
+   "parts": "100n at supply pins",
+   "anchor": "its supply pin",
+   "want": 1.0,
+   "max": 2.5,
+   "weight": 10.0,
+   "status": "planned",
+   "why": "loop inductance"
+  },
+  "bulk_capacitor": {
+   "parts": "4.7u-22u",
+   "anchor": "its IC",
+   "want": 5.0,
+   "max": 12.0,
+   "weight": 1.0,
+   "status": "planned",
+   "why": "low frequency, may stand further away"
+  },
+  "reference_buffer": {
+   "parts": "U402, U502 with their RC",
+   "anchor": "centre of the 8 drivers it feeds",
+   "want": 30.0,
+   "max": 60.0,
+   "weight": 0.2,
+   "status": "planned",
+   "why": "DC reference, distance is cheap"
+  },
+  "lvds_source": {
+   "parts": "U401, U501",
+   "anchor": "FPGA U201",
+   "want": 12.0,
+   "max": 25.0,
+   "weight": 5.0,
+   "status": "planned",
+   "why": "fast pairs: short, no vias"
+  },
+  "dac_series_resistors": {
+   "parts": "RN201-RN212",
+   "anchor": "FPGA ball of the line",
+   "want": 4.0,
+   "max": 8.0,
+   "weight": 5.0,
+   "status": "planned",
+   "why": "source termination works at the driver"
+  }
+ }
+}

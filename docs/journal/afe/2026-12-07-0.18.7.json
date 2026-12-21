@@ -1,0 +1,155 @@
+{
+ "hash": "920541f",
+ "full": "920541f17896634225625a25663f40b8f8604422",
+ "date": "2026-12-07",
+ "subject": "AFE 0.18.7: шина управления регистрами каналов замкнута — 8 цепей из 8",
+ "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+ "theme": "afe-0.18.7",
+ "files": [
+  [
+   10,
+   0,
+   "docs/worklog/afe-upper-zone.md"
+  ],
+  [
+   12,
+   0,
+   "hardware/AFE/CHANGELOG.md"
+  ],
+  [
+   33070,
+   31502,
+   "hardware/AFE/MIRA_AFE.kicad_pcb"
+  ],
+  [
+   1,
+   1,
+   "hardware/AFE/MIRA_AFE.kicad_pro"
+  ],
+  [
+   42,
+   0,
+   "tools/upper/gridroute.py"
+  ],
+  [
+   31,
+   0,
+   "tools/upper/scout/net_islands.py"
+  ],
+  [
+   160,
+   0,
+   "tools/upper/sr_bus.py"
+  ]
+ ],
+ "changelog_added": "## 0.18.7 — 2026-12-07\n\nШина управления регистрами каналов замкнута: 8 цепей из 8 (SRL_ / SRR_: SCK, RCK, CLR_N, SER).\n\n- **Что было:** у каждой цепи стояли два готовых ряда (регистры лицевых и обратных каналов) и отвод от шарика ПЛИС до края её контура; между собой они соединены не были. При закрытии шага 6.3 (0.18.0) это не было отмечено.\n- **Ряды лицевых и обратных регистров** соединены над каналами, вдали от ПЛИС: по одному сквозному переходному 0,45 / 0,3 на цепь (x 39,9 слева; x 117,8–135,9 справа), 4–8 мм дорожек на соединение.\n- **Подводы от ПЛИС:** по одному на цепь, к ближнему концу рядов. Слева CLR_N и SCK — к восточному концу лицевых рядов (x 86), SER — к заготовке U223 через переходное (73,60; 37,80). SRL_RCK идёт в обход севернее ПЛИС: 30,7 мм (In1 14,0 → лицевая 15,2 → In1 1,5): прямой выход на запад занят двумя соседними линиями. Справа подводы 12–22 мм.\n- **Резисторы сброса R231 / R237** подключены по обратной стороне.\n- Всего 38 дорожек 0,1 мм (172 мм), 9 сквозных переходных, 17 микропереходов.\n- **Инструменты:** `tools/upper/sr_bus.py` (сначала ряды, потом подводы; `--rows-only`, `--no-rows`, `--tight`, `--why`), `gridroute.astar_n` (поиск по пяти слоям с микропереходами и сквозными переходными), `tools/upper/scout/net_islands.py` (на сколько кусков разбита цепь).\n- Проверки: DRC 0 ошибок, сверка со схемой 0; свободные концы заготовок: 43 из 46 выходят на север, как до изменения.\n",
+ "images": {
+  "pcb_before": "2026-12-07-afe-0.18.7-before.svg",
+  "pcb_after": "2026-12-07-afe-0.18.7-after.svg"
+ },
+ "board": {
+  "tracks_added": 136,
+  "tracks_removed": 0,
+  "vias": {
+   "+via:micro": 17,
+   "+via:through": 9
+  },
+  "len_added_mm": 171.8,
+  "len_removed_mm": 0.0,
+  "layers": {
+   "F.Cu": 75,
+   "In1.Cu": 64,
+   "In6.Cu": 38,
+   "B.Cu": 29,
+   "In2.Cu": 9,
+   "In3.Cu": 9,
+   "In4.Cu": 9,
+   "In5.Cu": 9
+  },
+  "new_track_widths_mm": {
+   "0.1": 136
+  },
+  "nets": [
+   [
+    "SRL_RCK",
+    34
+   ],
+   [
+    "SRR_RCK",
+    28
+   ],
+   [
+    "SRL_SCK",
+    26
+   ],
+   [
+    "SRL_CLR_N",
+    25
+   ],
+   [
+    "SRR_CLR_N",
+    19
+   ],
+   [
+    "SRR_SCK",
+    14
+   ],
+   [
+    "SRR_SER",
+    9
+   ],
+   [
+    "SRL_SER",
+    7
+   ]
+  ],
+  "n_nets": 8,
+  "fp_moved_count": 0,
+  "fp_moved": [],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [],
+  "zones_removed": [],
+  "zone_layers": {},
+  "board_before": {
+   "edges": [
+    20.125,
+    28.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 999,
+   "footprints": 1309,
+   "track_items": 14102
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    28.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 983,
+   "footprints": 1309,
+   "track_items": 14264
+  },
+  "svg_layers": [
+   "F.Cu",
+   "In1.Cu",
+   "In6.Cu",
+   "B.Cu"
+  ],
+  "crop_mm": [
+   34.35,
+   27.77,
+   138.65,
+   48.38
+  ],
+  "crop_full_board": false
+ }
+}

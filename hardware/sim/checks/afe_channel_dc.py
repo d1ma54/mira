@@ -2,7 +2,7 @@
 
 DAC code -> TP2582 scaling -> VSET -> OPA197 channel amplifier -> range resistor on TMUX6111 -> F ->
 TMUX6112 -> line -> cell resistor. The current is read the way the card reads it: the difference
-amplifier output I_FAST0 = V(OUT) - V(FB) divided by the range resistance (R + Ron) || 200 MOhm.
+amplifier output FAST_A0 = V(OUT) - V(FB) divided by the range resistance (R + Ron) || 200 MOhm.
 Switch Ron is taken as known (it is calibrated). Leakage of the switches is included.
 """
 import kicad2spice as k2s
@@ -61,7 +61,7 @@ def deck(rng, rcell, vset, t, step, vary=None, code=None):
         f.text, f"RCELL LINE0 0 {rcell}", "CLINE LINE0 0 30p",
         ".options rshunt=1e14", f".tran {step} {t} uic",          # uic: the TI model has no DC operating point from zero supplies
         ".control", "run",
-        f"let n = length(time) - 1", f"let il = v(LINE0)[n] / {rcell}", f"let im = v(I_FAST0)[n] / {reff!r}",
+        f"let n = length(time) - 1", f"let il = v(LINE0)[n] / {rcell}", f"let im = v(FAST_A0)[n] / {reff!r}",
         "let vl = v(LINE0)[n]", "let vs = v(VSET)[n]",
         "echo RESULT il $&il", "echo RESULT im $&im", "echo RESULT vl $&vl", "echo RESULT vs $&vs",
         ".endc", ".end"])

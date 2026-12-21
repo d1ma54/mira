@@ -1,0 +1,172 @@
+{
+ "hash": "daa0c6c",
+ "full": "daa0c6c416a7e529e7b8a3ee05ef7928a8038a19",
+ "date": "2026-12-06",
+ "subject": "AFE 0.16.5: плата выше на 1,7 мм, J201 поднят над пучком LVDS; ТЗ 2.5 — 61,75 мм",
+ "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+ "theme": "afe-0.16.5",
+ "files": [
+  [
+   12,
+   0,
+   "docs/worklog/afe-upper-zone.md"
+  ],
+  [
+   1,
+   1,
+   "\"docs/\\320\\242\\320\\227.md\""
+  ],
+  [
+   10,
+   0,
+   "hardware/AFE/CHANGELOG.md"
+  ],
+  [
+   30348,
+   30348,
+   "hardware/AFE/MIRA_AFE.kicad_pcb"
+  ],
+  [
+   1,
+   1,
+   "hardware/AFE/MIRA_AFE.kicad_pro"
+  ],
+  [
+   23,
+   0,
+   "tools/upper/raise_top.py"
+  ]
+ ],
+ "changelog_added": "## 0.16.5 — 2026-12-06\n\nПлата выше на 1,7 мм: разъём JTAG J201 поднят над пучком LVDS.\n\n- Верхний край платы перенесён с y 30,0 на 28,3; плата 133,4 × 61,75 мм (было 60,05). Полигоны GND на In2 и In5 и +3,3 В на In3 продлены до нового края.\n- J201 (1×6, шаг 1,27, выводы в отверстиях) поднят на 1,7 мм на прежнем x: выводы на y 29,9. Причина: после подъёма ПЛИС на 1,7 мм (0.16.0) верхние пары LVDS западной стороны (SA_D0…D2) выходят из-под ПЛИС на y 30,7–32,6 и упирались в выводы разъёма, перекрывающие все слои.\n- Рассмотрено: перенос J201 вдоль края (места нет нигде; над AD9637 между контурами остаётся 0,43 мм при нужных 0,79 для 0201 C411, C414, R481–R488); SMD-разъём (отклонён руководителем: площадки могут оторваться при втыкании кабеля); контактные площадки под щуп; +1,0 мм (пучок LVDS пришлось бы сжимать).\n- ТЗ 2.5: высота AFE 61,75 мм.\n- Проверки: DRC без ошибок, расхождений со схемой нет; неразведённых связей 1161.\n",
+ "images": {
+  "pcb_before": "2026-12-06-afe-0.16.5-before.svg",
+  "pcb_after": "2026-12-06-afe-0.16.5-after.svg"
+ },
+ "board": {
+  "tracks_added": 0,
+  "tracks_removed": 0,
+  "vias": {},
+  "len_added_mm": 0.0,
+  "len_removed_mm": 0.0,
+  "layers": {},
+  "new_track_widths_mm": {},
+  "nets": [],
+  "n_nets": 0,
+  "fp_moved_count": 1,
+  "fp_moved": [
+   {
+    "ref": "J201",
+    "val": "JTAG_1x6",
+    "d": [
+     0.0,
+     -1.7
+    ],
+    "rot": [
+     90.0,
+     90.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   }
+  ],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [
+   {
+    "net": "+3V3",
+    "layers": [
+     "In3.Cu"
+    ],
+    "area_mm2": 1754.83,
+    "rule_area": false
+   },
+   {
+    "net": "GND",
+    "layers": [
+     "In2.Cu"
+    ],
+    "area_mm2": 7960.99,
+    "rule_area": false
+   },
+   {
+    "net": "GND",
+    "layers": [
+     "In5.Cu"
+    ],
+    "area_mm2": 7960.99,
+    "rule_area": false
+   }
+  ],
+  "zones_removed": [
+   {
+    "net": "+3V3",
+    "layers": [
+     "In3.Cu"
+    ],
+    "area_mm2": 1594.01,
+    "rule_area": false
+   },
+   {
+    "net": "GND",
+    "layers": [
+     "In2.Cu"
+    ],
+    "area_mm2": 7734.3,
+    "rule_area": false
+   },
+   {
+    "net": "GND",
+    "layers": [
+     "In5.Cu"
+    ],
+    "area_mm2": 7734.3,
+    "rule_area": false
+   }
+  ],
+  "zone_layers": {
+   "In2.Cu": 2,
+   "In3.Cu": 2,
+   "In5.Cu": 2
+  },
+  "board_before": {
+   "edges": [
+    20.125,
+    29.975,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 1161,
+   "footprints": 1293,
+   "track_items": 11788
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    28.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 1161,
+   "footprints": 1293,
+   "track_items": 11788
+  },
+  "svg_layers": [
+   "F.Cu",
+   "In3.Cu"
+  ],
+  "crop_mm": [
+   19.62,
+   27.77,
+   154.03,
+   90.58
+  ],
+  "crop_full_board": true
+ }
+}

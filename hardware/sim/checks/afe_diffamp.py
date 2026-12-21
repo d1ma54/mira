@@ -40,7 +40,7 @@ def deck(nl, seeds, temp_rise):
     ctl = []
     for j, tm in enumerate(meas):
         for i in range(len(seeds)):
-            ctl += [f"meas tran m{j}_{i} FIND v(I_FAST0_{i}) AT={tm:.6g}", f"echo RESULT m{j}_{i} $&m{j}_{i}"]
+            ctl += [f"meas tran m{j}_{i} FIND v(FAST_A0_{i}) AT={tm:.6g}", f"echo RESULT m{j}_{i} $&m{j}_{i}"]
     return "\n".join([
         "* AFE difference amplifier Monte Carlo (generated from the schematic)", k2s.includes(libs),
         "VCC P15V 0 PWL(0 0 5u 15)", "VEE N15V 0 PWL(0 0 5u -15)",

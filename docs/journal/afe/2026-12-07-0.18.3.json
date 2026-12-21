@@ -1,0 +1,126 @@
+{
+ "hash": "7e27ee7",
+ "full": "7e27ee79ef16690040cd8a1450d9049fac323674",
+ "date": "2026-12-07",
+ "subject": "AFE 0.18.3: линии ЦАП A7…A10 убраны с пары LVDS SB_D0; посчитан разбег длин шины ЦАП",
+ "body": "A10 и A9 — между парами SB_D1 и SB_D0, A8 и A7 — южнее пары. Данные относительно такта: −0,11…+0,26 нс при периоде 12,5 нс.\nDRC 0, соответствие схеме 0, неразведённых 1036.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+ "theme": "afe-0.18.3",
+ "files": [
+  [
+   21,
+   0,
+   "docs/worklog/afe-upper-zone.md"
+  ],
+  [
+   9,
+   0,
+   "hardware/AFE/CHANGELOG.md"
+  ],
+  [
+   31006,
+   31006,
+   "hardware/AFE/MIRA_AFE.kicad_pcb"
+  ],
+  [
+   1,
+   1,
+   "hardware/AFE/MIRA_AFE.kicad_pro"
+  ],
+  [
+   42,
+   0,
+   "tools/upper/dac_east_spread.py"
+  ],
+  [
+   86,
+   0,
+   "tools/upper/dac_lengths.py"
+  ]
+ ],
+ "changelog_added": "## 0.18.3 — 2026-12-07\n\nХвост шага 6.4: линии шины ЦАП убраны с пары LVDS, посчитан разбег длин шины.\n\n- **DAC_A7…A10 (ПЛИС → переходные восточнее RN208):** на лицевой стороне линии A9 и A8 шли прямо над парой SB_D0 (слой In1, y 42,62–43,01) — 3,6 и 1,7 мм вдоль пары. Теперь A10 и A9 идут между парами SB_D1 и SB_D0 (y 41,75 и 42,13), A8 — южнее пары (y 43,26), A7 — южнее переходного такта DAC_CLK12 (y 44,68) и входит в своё переходное снизу. Пары пересекаются только под 90° и 45°. Переходные, обратная сторона и вывод из-под ПЛИС прежние. Скрипт `tools/upper/dac_east_spread.py`.\n- **Разбег длин шины ЦАП** (`tools/upper/dac_lengths.py`, путь шарик → сборка → вывод каждого ЦАП): данные относительно такта своего канала от −15,9 до +36,5 мм, то есть от −0,11 до +0,26 нс при 7 пс/мм; внутри шины у одного ЦАП до 50 мм (0,35 нс). Период 12,5 нс при 80 МГц; выравнивание длин не нужно.\n- **ТЗ 3.5:** требование «до ±5 В» снято решением руководителя, канал даёт ±2,69 В.\n- **Итог:** DRC 0 ошибок (две пробы: 2 → 0), соответствие схеме 0, неразведённых связей 1036.\n",
+ "images": {
+  "pcb_before": "2026-12-07-afe-0.18.3-before.svg",
+  "pcb_after": "2026-12-07-afe-0.18.3-after.svg"
+ },
+ "board": {
+  "tracks_added": 17,
+  "tracks_removed": 17,
+  "vias": {
+   "+via:micro": 3,
+   "-via:micro": 3
+  },
+  "len_added_mm": 41.5,
+  "len_removed_mm": 41.4,
+  "layers": {
+   "F.Cu": 34,
+   "In1.Cu": 12
+  },
+  "new_track_widths_mm": {
+   "0.1": 17
+  },
+  "nets": [
+   [
+    "DAC_A10_F",
+    10
+   ],
+   [
+    "DAC_A8_F",
+    10
+   ],
+   [
+    "DAC_A9_F",
+    10
+   ],
+   [
+    "DAC_A7_F",
+    10
+   ]
+  ],
+  "n_nets": 4,
+  "fp_moved_count": 0,
+  "fp_moved": [],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [],
+  "zones_removed": [],
+  "zone_layers": {},
+  "board_before": {
+   "edges": [
+    20.125,
+    28.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 1036,
+   "footprints": 1309,
+   "track_items": 13730
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    28.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 1036,
+   "footprints": 1309,
+   "track_items": 13730
+  },
+  "svg_layers": [
+   "F.Cu",
+   "In1.Cu"
+  ],
+  "crop_mm": [
+   93.28,
+   39.65,
+   107.4,
+   46.94
+  ],
+  "crop_full_board": false
+ }
+}

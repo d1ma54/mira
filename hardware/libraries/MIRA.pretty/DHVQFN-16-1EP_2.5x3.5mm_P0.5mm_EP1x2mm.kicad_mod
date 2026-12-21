@@ -434,7 +434,7 @@
 		(zone_connect 2)
 	)
 	(embedded_fonts no)
-	(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm.step"
+	(model "${KIPRJMOD}/../libraries/3d/DHVQFN-16-1EP_2.5x3.5mm_P0.5mm_EP1x2mm.step"
 		(offset
 			(xyz 0 0 0)
 		)

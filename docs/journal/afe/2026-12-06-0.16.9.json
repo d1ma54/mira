@@ -1,0 +1,155 @@
+{
+ "hash": "ca2605b",
+ "full": "ca2605bd760d8e61e93734ef79bdc14ed0b96ed7",
+ "date": "2026-12-06",
+ "subject": "AFE 0.16.9: разбег во всех парах LVDS и такта АЦП 0,00 мм — распределённые волны",
+ "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+ "theme": "afe-0.16.9",
+ "files": [
+  [
+   7,
+   0,
+   "docs/worklog/afe-upper-zone.md"
+  ],
+  [
+   8,
+   0,
+   "hardware/AFE/CHANGELOG.md"
+  ],
+  [
+   32244,
+   30996,
+   "hardware/AFE/MIRA_AFE.kicad_pcb"
+  ],
+  [
+   1,
+   1,
+   "hardware/AFE/MIRA_AFE.kicad_pro"
+  ],
+  [
+   80,
+   0,
+   "tools/upper/lvds_tune2.py"
+  ]
+ ],
+ "changelog_added": "## 0.16.9 — 2026-12-06\n\nДлины внутри всех пар LVDS и такта АЦП выровнены: разбег 0,00 мм (по замечанию руководителя — убрать сейчас).\n\n- Оставшиеся 13 линий (SA_DCO, SA_FCO, SA_D5, SA_D7, SB_D0, SB_D2, SB_FCO и шесть пар с разбегом 0,12–0,16) выровнены волнами, распределёнными по короткой линии: на каждом прямом участке вне корпуса ПЛИС столько волн, сколько помещается с зазором 0,2 мм (+0,02), высота 0,06–0,34 мм, ширина 0,3, шаг 0,6. Средние линии пучка получили 7 волн по 0,07 мм.\n- Полная длина считается от шарика ПЛИС до вывода АЦП (вместе с отводом под ПЛИС). Разброс длин между линиями одного АЦП 12,9–19,9 мм.\n- Проверки: DRC без ошибок, расхождений со схемой нет; неразведённых связей 1111.\n",
+ "images": {
+  "pcb_before": "2026-12-06-afe-0.16.9-before.svg",
+  "pcb_after": "2026-12-06-afe-0.16.9-after.svg"
+ },
+ "board": {
+  "tracks_added": 171,
+  "tracks_removed": 15,
+  "vias": {},
+  "len_added_mm": 90.2,
+  "len_removed_mm": 80.5,
+  "layers": {
+   "F.Cu": 126,
+   "In1.Cu": 60
+  },
+  "new_track_widths_mm": {
+   "0.1": 117,
+   "0.09": 54
+  },
+  "nets": [
+   [
+    "SA_DCO_P",
+    30
+   ],
+   [
+    "SB_FCO_N",
+    30
+   ],
+   [
+    "SA_FCO_P",
+    30
+   ],
+   [
+    "SB_DN2",
+    16
+   ],
+   [
+    "SA_DP5",
+    16
+   ],
+   [
+    "SB_DN0",
+    14
+   ],
+   [
+    "SA_DP7",
+    14
+   ],
+   [
+    "SB_DP6",
+    6
+   ],
+   [
+    "SA_DN1",
+    6
+   ],
+   [
+    "SA_DN6",
+    6
+   ],
+   [
+    "SB_DP1",
+    6
+   ],
+   [
+    "SB_DP5",
+    6
+   ],
+   [
+    "SA_DN2",
+    6
+   ]
+  ],
+  "n_nets": 13,
+  "fp_moved_count": 0,
+  "fp_moved": [],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [],
+  "zones_removed": [],
+  "zone_layers": {},
+  "board_before": {
+   "edges": [
+    20.125,
+    28.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 1111,
+   "footprints": 1293,
+   "track_items": 12037
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    28.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 1111,
+   "footprints": 1293,
+   "track_items": 12193
+  },
+  "svg_layers": [
+   "F.Cu",
+   "In1.Cu"
+  ],
+  "crop_mm": [
+   65.91,
+   30.07,
+   107.75,
+   44.15
+  ],
+  "crop_full_board": false
+ }
+}

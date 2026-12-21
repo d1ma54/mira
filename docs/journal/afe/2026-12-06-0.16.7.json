@@ -1,0 +1,159 @@
+{
+ "hash": "6392359",
+ "full": "639235976d0fc1bbe079acb88d8108a897d2a8a4",
+ "date": "2026-12-06",
+ "subject": "AFE 0.16.7: такт АЦП осциллографа, выравнивание длин в парах LVDS (9 из 16)",
+ "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+ "theme": "afe-0.16.7",
+ "files": [
+  [
+   8,
+   0,
+   "docs/worklog/afe-upper-zone.md"
+  ],
+  [
+   9,
+   0,
+   "hardware/AFE/CHANGELOG.md"
+  ],
+  [
+   30917,
+   30237,
+   "hardware/AFE/MIRA_AFE.kicad_pcb"
+  ],
+  [
+   1,
+   1,
+   "hardware/AFE/MIRA_AFE.kicad_pro"
+  ],
+  [
+   32,
+   0,
+   "tools/upper/adc_clock.py"
+  ],
+  [
+   22,
+   0,
+   "tools/upper/lvds_lengths.py"
+  ],
+  [
+   66,
+   0,
+   "tools/upper/lvds_tune.py"
+  ]
+ ],
+ "changelog_added": "## 0.16.7 — 2026-12-06\n\nШаг 6.2.3: такт АЦП осциллографа и выравнивание длин в парах LVDS.\n\n- Пары такта: SA_CLK — по In1 под парой D7 к C480 / C481 (микропереход в площадке), SB_CLK — по лицевой вдоль верхнего края над ПЛИС и пучком LVDS к C580 / C581. Линия SA_CLK_N поднята до y 44,22: до заготовки DAC_CLK10 нужно 0,28 мм (класс шины ЦАП).\n- Выравнивание длин внутри пар (полная длина от шарика ПЛИС до вывода АЦП, вместе с отводом под ПЛИС): змейка на более короткой линии — волны 0,3 мм шириной с шагом 0,6 мм, высота 0,23–0,68 мм. Выровнены 9 линий: SA_CLK, SA_D0, SA_D3, SA_D4, SB_CLK, SB_DCO, SB_D3, SB_D4, SB_D7 — разбег 0,00 мм.\n- Остаётся разбег: SA_D7, SB_D0 — 2,01 мм; SA_DCO, SA_FCO, SB_FCO — 0,99; SA_D5, SB_D2 — 0,91 (это средние линии пучка и нижние пары, соседи с обеих сторон на 0,3–0,5 мм); D1, D2, D6 и др. — до 0,16. Разброс длин между линиями одного АЦП 12,9–19,9 мм.\n- Проверки: DRC без ошибок, расхождений со схемой нет; неразведённых связей 1119 → 1115.\n",
+ "images": {
+  "pcb_before": "2026-12-06-afe-0.16.7-before.svg",
+  "pcb_after": "2026-12-06-afe-0.16.7-after.svg"
+ },
+ "board": {
+  "tracks_added": 90,
+  "tracks_removed": 7,
+  "vias": {
+   "+via:micro": 2
+  },
+  "len_added_mm": 125.5,
+  "len_removed_mm": 34.1,
+  "layers": {
+   "F.Cu": 70,
+   "In1.Cu": 31
+  },
+  "new_track_widths_mm": {
+   "0.1": 63,
+   "0.09": 27
+  },
+  "nets": [
+   [
+    "SB_CLK_P",
+    19
+   ],
+   [
+    "SA_CLK_P",
+    13
+   ],
+   [
+    "SA_DN0",
+    10
+   ],
+   [
+    "SB_DP7",
+    10
+   ],
+   [
+    "SB_DP4",
+    10
+   ],
+   [
+    "SB_DCO_N",
+    10
+   ],
+   [
+    "SA_DP4",
+    6
+   ],
+   [
+    "SA_DN3",
+    6
+   ],
+   [
+    "SA_CLK_N",
+    6
+   ],
+   [
+    "SB_DN3",
+    6
+   ],
+   [
+    "SB_CLK_N",
+    3
+   ]
+  ],
+  "n_nets": 11,
+  "fp_moved_count": 0,
+  "fp_moved": [],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [],
+  "zones_removed": [],
+  "zone_layers": {},
+  "board_before": {
+   "edges": [
+    20.125,
+    28.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 1119,
+   "footprints": 1293,
+   "track_items": 11940
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    28.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 1115,
+   "footprints": 1293,
+   "track_items": 12025
+  },
+  "svg_layers": [
+   "F.Cu",
+   "In1.Cu"
+  ],
+  "crop_mm": [
+   62.38,
+   27.77,
+   111.2,
+   46.27
+  ],
+  "crop_full_board": false
+ }
+}

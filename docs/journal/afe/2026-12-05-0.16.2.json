@@ -1,0 +1,106 @@
+{
+ "hash": "ca17982",
+ "full": "ca17982aca58cffef2baeafd8c29e7b2f04deaa2",
+ "date": "2026-12-05",
+ "subject": "AFE 0.16.2: сквозное переходное земли у конденсатора драйвера C530",
+ "body": "Единственное место по правилам среди 16 конденсаторов драйверов осциллографа. HDI второго порядка пока не берём.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+ "theme": "afe-0.16.2",
+ "files": [
+  [
+   8,
+   0,
+   "hardware/AFE/CHANGELOG.md"
+  ],
+  [
+   30399,
+   30370,
+   "hardware/AFE/MIRA_AFE.kicad_pcb"
+  ],
+  [
+   1,
+   1,
+   "hardware/AFE/MIRA_AFE.kicad_pro"
+  ]
+ ],
+ "changelog_added": "## 0.16.2 — 2026-12-05\n\nЗемля конденсатора драйвера осциллографа C530 (канал 7, обратная сторона) — сквозное переходное рядом с площадкой.\n\n- Переходное 0,5/0,3 в (146,8; 52,7), дорожка 0,15 мм от площадки 1,2 мм. Прежняя петля земли этого конденсатора (около 14 мм) оставлена.\n- У остальных 15 конденсаторов места под сквозное переходное по правилам нет: под ними на In6 линии пределов, DAC_CLK и BLEED канала обратной стороны, на внешних слоях — подтяжки этого канала и шины ЦАП. Проба переноса конденсаторов на ось ячейки отклонена (нужна была правка правила для окон пасты). HDI второго порядка (микропереход до плоскости земли) пока не берём — решение руководителя.\n- Проверки: DRC без ошибок, расхождений со схемой нет.\n",
+ "images": {
+  "pcb_before": "2026-12-05-afe-0.16.2-before.svg",
+  "pcb_after": "2026-12-05-afe-0.16.2-after.svg"
+ },
+ "board": {
+  "tracks_added": 1,
+  "tracks_removed": 0,
+  "vias": {
+   "+via:through": 1
+  },
+  "len_added_mm": 1.2,
+  "len_removed_mm": 0.0,
+  "layers": {
+   "B.Cu": 2,
+   "F.Cu": 1,
+   "In1.Cu": 1,
+   "In2.Cu": 1,
+   "In3.Cu": 1,
+   "In4.Cu": 1,
+   "In5.Cu": 1,
+   "In6.Cu": 1
+  },
+  "new_track_widths_mm": {
+   "0.15": 1
+  },
+  "nets": [
+   [
+    "GND",
+    2
+   ]
+  ],
+  "n_nets": 1,
+  "fp_moved_count": 0,
+  "fp_moved": [],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [],
+  "zones_removed": [],
+  "zone_layers": {},
+  "board_before": {
+   "edges": [
+    20.125,
+    29.975,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 1229,
+   "footprints": 1293,
+   "track_items": 11361
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    29.975,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 1229,
+   "footprints": 1293,
+   "track_items": 11363
+  },
+  "svg_layers": [
+   "F.Cu",
+   "In1.Cu",
+   "In3.Cu",
+   "B.Cu"
+  ],
+  "crop_mm": [
+   144.06,
+   49.29,
+   150.06,
+   55.29
+  ],
+  "crop_full_board": false
+ }
+}

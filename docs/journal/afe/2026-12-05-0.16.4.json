@@ -1,0 +1,147 @@
+{
+ "hash": "e1b9d81",
+ "full": "e1b9d811981f62abd7bbe713a5cc9648eeec5f33",
+ "date": "2026-12-05",
+ "subject": "AFE 0.16.4: отводы из-под ПЛИС для SPI AD9637 (10 линий)",
+ "body": "Север, запад и восток ПЛИС выведены целиком. DRC без ошибок.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+ "theme": "afe-0.16.4",
+ "files": [
+  [
+   8,
+   0,
+   "docs/worklog/afe-upper-zone.md"
+  ],
+  [
+   8,
+   0,
+   "hardware/AFE/CHANGELOG.md"
+  ],
+  [
+   30598,
+   30470,
+   "hardware/AFE/MIRA_AFE.kicad_pcb"
+  ],
+  [
+   1,
+   1,
+   "hardware/AFE/MIRA_AFE.kicad_pro"
+  ],
+  [
+   52,
+   0,
+   "tools/upper/spi_stubs.py"
+  ],
+  [
+   50,
+   0,
+   "tools/upper/spi_stubs_fine.py"
+  ]
+ ],
+ "changelog_added": "## 0.16.4 — 2026-12-05\n\nШаг 6.1 (хвост): отводы из-под ПЛИС для 10 линий SPI и управления AD9637.\n\n- SA_SCLK, SA_SDIO, SA_CSB_N, SA_PDWN, SA_SYNC (западная сторона, шарики J15, J16, K14–K16) и SB_* (восточная, J1–J3, K2, K3): отводы до 1,5 мм за крайний ряд шариков, как у остальных. Крайний ряд — по лицевой прямо, второй — по лицевой между шариками крайнего ряда, третий — микропереход в шарике и In1. В 0.15.1 эти линии не были разведены.\n- Порядок — от глубокого ряда к крайнему: при обратном порядке отводы крайних рядов закрывали путь глубоким (две пробы, обе откатаны).\n- Проверки: DRC без ошибок, расхождений со схемой нет. Из-под ПЛИС выведены север 39/39, запад 51/51, восток 49/49; юг (47) — на шагах 6.3–6.4.\n",
+ "images": {
+  "pcb_before": "2026-12-05-afe-0.16.4-before.svg",
+  "pcb_after": "2026-12-05-afe-0.16.4-after.svg"
+ },
+ "board": {
+  "tracks_added": 16,
+  "tracks_removed": 0,
+  "vias": {},
+  "len_added_mm": 23.6,
+  "len_removed_mm": 0.0,
+  "layers": {
+   "F.Cu": 13,
+   "In1.Cu": 3
+  },
+  "new_track_widths_mm": {
+   "0.09": 16
+  },
+  "nets": [
+   [
+    "SB_PDWN",
+    3
+   ],
+   [
+    "SA_SYNC",
+    3
+   ],
+   [
+    "SB_SCLK",
+    2
+   ],
+   [
+    "SA_SDIO",
+    2
+   ],
+   [
+    "SB_CSB_N",
+    1
+   ],
+   [
+    "SB_SDIO",
+    1
+   ],
+   [
+    "SB_SYNC",
+    1
+   ],
+   [
+    "SA_CSB_N",
+    1
+   ],
+   [
+    "SA_PDWN",
+    1
+   ],
+   [
+    "SA_SCLK",
+    1
+   ]
+  ],
+  "n_nets": 10,
+  "fp_moved_count": 0,
+  "fp_moved": [],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [],
+  "zones_removed": [],
+  "zone_layers": {},
+  "board_before": {
+   "edges": [
+    20.125,
+    29.975,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 1161,
+   "footprints": 1293,
+   "track_items": 11772
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    29.975,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 1161,
+   "footprints": 1293,
+   "track_items": 11788
+  },
+  "svg_layers": [
+   "F.Cu",
+   "In1.Cu"
+  ],
+  "crop_mm": [
+   77.28,
+   34.16,
+   96.37,
+   40.16
+  ],
+  "crop_full_board": false
+ }
+}
