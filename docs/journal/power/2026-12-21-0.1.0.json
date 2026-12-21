@@ -1,0 +1,712 @@
+{
+ "hash": "32e9c55",
+ "full": "32e9c556036d633645dc8588342fe58f009a8954",
+ "date": "2026-12-21",
+ "subject": "Power 0.1.0: первая схема карты питания — 5 листов, 200 деталей",
+ "body": "Вход 18–30 В с электронным предохранителем, шины +5 В, +3,3 В, ±18 В\nи дежурная 3,3 В, супервизор STM32G0B1, аппаратная защёлка ARM_OK,\nконтуры STOP на размыкание, телеметрия INA226, вентиляторы.\nРаспиновка слота — docs/Слот_питания.md. В общую библиотеку добавлены\n22 символа и 18 посадочных мест. ERC: 0 ошибок, 1 предупреждение\n(нет посадочного места TPS552882).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+ "theme": "power-0.1.0",
+ "files": [
+  [
+   38,
+   0,
+   "\"docs/\\320\\241\\320\\273\\320\\276\\321\\202_\\320\\277\\320\\270\\321\\202\\320\\260\\320\\275\\320\\270\\321\\217.md\""
+  ],
+  [
+   18,
+   0,
+   "hardware/Power/CHANGELOG.md"
+  ],
+  [
+   1,
+   1,
+   "hardware/Power/MIRA_Power.kicad_pro"
+  ],
+  [
+   1,
+   18,
+   "hardware/Power/MIRA_Power.kicad_sch"
+  ],
+  [
+   2281,
+   0,
+   "hardware/Power/analog.kicad_sch"
+  ],
+  [
+   1337,
+   0,
+   "hardware/Power/digital.kicad_sch"
+  ],
+  [
+   3307,
+   0,
+   "hardware/Power/slot.kicad_sch"
+  ],
+  [
+   1195,
+   0,
+   "hardware/Power/supervisor.kicad_sch"
+  ],
+  [
+   0,
+   0,
+   "hardware/libraries/3d/CP_Elec_6.3x7.7.step"
+  ],
+  [
+   0,
+   0,
+   "hardware/libraries/3d/C_1210_3225Metric.step"
+  ],
+  [
+   0,
+   0,
+   "hardware/libraries/3d/D_SMB.step"
+  ],
+  [
+   0,
+   0,
+   "hardware/libraries/3d/L_Changjiang_FXL1040.step"
+  ],
+  [
+   0,
+   0,
+   "hardware/libraries/3d/L_Sunlord_SWPA4030S.step"
+  ],
+  [
+   0,
+   0,
+   "hardware/libraries/3d/L_Sunlord_SWPA6045S.step"
+  ],
+  [
+   0,
+   0,
+   "hardware/libraries/3d/MSOP-10_3x3mm_P0.5mm.step"
+  ],
+  [
+   0,
+   0,
+   "hardware/libraries/3d/R_2512_6332Metric.step"
+  ],
+  [
+   0,
+   0,
+   "hardware/libraries/3d/SOIC-14_3.9x8.7mm_P1.27mm.step"
+  ],
+  [
+   0,
+   0,
+   "hardware/libraries/3d/SOT-23-6.step"
+  ],
+  [
+   0,
+   0,
+   "hardware/libraries/3d/TO-252-2.step"
+  ],
+  [
+   0,
+   0,
+   "hardware/libraries/3d/TSSOP-14_4.4x5mm_P0.65mm.step"
+  ],
+  [
+   1948,
+   0,
+   "hardware/libraries/MIRA.kicad_sym"
+  ],
+  [
+   372,
+   0,
+   "hardware/libraries/MIRA.pretty/CP_Elec_6.3x7.7.kicad_mod"
+  ],
+  [
+   112,
+   0,
+   "hardware/libraries/MIRA.pretty/C_1210_3225Metric.kicad_mod"
+  ],
+  [
+   265,
+   0,
+   "hardware/libraries/MIRA.pretty/D_SMB.kicad_mod"
+  ],
+  [
+   246,
+   0,
+   "hardware/libraries/MIRA.pretty/L_Changjiang_FXL1040.kicad_mod"
+  ],
+  [
+   210,
+   0,
+   "hardware/libraries/MIRA.pretty/L_Sunlord_SWPA4030S.kicad_mod"
+  ],
+  [
+   210,
+   0,
+   "hardware/libraries/MIRA.pretty/L_Sunlord_SWPA6045S.kicad_mod"
+  ],
+  [
+   470,
+   0,
+   "hardware/libraries/MIRA.pretty/L_TaiTech_TMPC1265_13.5x12.5mm.kicad_mod"
+  ],
+  [
+   312,
+   0,
+   "hardware/libraries/MIRA.pretty/MSOP-10_3x3mm_P0.5mm.kicad_mod"
+  ],
+  [
+   112,
+   0,
+   "hardware/libraries/MIRA.pretty/R_2512_6332Metric.kicad_mod"
+  ],
+  [
+   336,
+   0,
+   "hardware/libraries/MIRA.pretty/SOIC-14_3.9x8.7mm_P1.27mm.kicad_mod"
+  ],
+  [
+   343,
+   0,
+   "hardware/libraries/MIRA.pretty/SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm.kicad_mod"
+  ],
+  [
+   288,
+   0,
+   "hardware/libraries/MIRA.pretty/SOT-23-6.kicad_mod"
+  ],
+  [
+   163,
+   0,
+   "hardware/libraries/MIRA.pretty/SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm.kicad_mod"
+  ],
+  [
+   441,
+   0,
+   "hardware/libraries/MIRA.pretty/TI_LM76005_RNP0030G.kicad_mod"
+  ],
+  [
+   259,
+   0,
+   "hardware/libraries/MIRA.pretty/TO-252-2.kicad_mod"
+  ],
+  [
+   336,
+   0,
+   "hardware/libraries/MIRA.pretty/TSSOP-14_4.4x5mm_P0.65mm.kicad_mod"
+  ],
+  [
+   412,
+   0,
+   "hardware/libraries/MIRA.pretty/Texas_DRB0008A.kicad_mod"
+  ],
+  [
+   536,
+   0,
+   "hardware/libraries/MIRA.pretty/VQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm.kicad_mod"
+  ],
+  [
+   14,
+   0,
+   "hardware/libraries/README.md"
+  ]
+ ],
+ "changelog_added": "## 0.1.0 — 2026-12-21\n\nПервая схема карты питания: 200 деталей, 5 листов. Платы ещё нет.\n\n- **Вход 24 В (18–30 В):** TPS26631 с внешним транзистором. Переполюсовка, отключение ниже 16,5 В и выше 32,6 В, ограничение 4,5 А с защёлкой, плавный пуск.\n- **+3V3_AON:** LMR51610, до 1 А, берётся до электронного предохранителя, поэтому супервизор работает и после отключения входа.\n- **+5 В, 5 А и +3,3 В:** два одинаковых LM76005, 400 кГц.\n- **+18 В, 1,2 А:** TPS552882 (понижающе-повышающий) с парой AO4828, предел выхода 2 А.\n- **−18 В, 1,2 А:** TPS54560 в инвертирующем включении. Контроль напряжения — компаратор LM393: норма от −16,5 до −20,3 В.\n- **Телеметрия:** пять INA226 (0x40, 0x41, 0x42, 0x44, 0x45) и датчик температуры.\n- **Супервизор:** STM32G0B1RBT6 со сторожевым таймером TPS3851. При его сбросе все шины выключаются.\n- **ARM_OK:** аппаратная защёлка. Снимается без прошивки при отказе любой шины, FAULT_N, STOP или остановке WDOG; сама не взводится.\n- **STOP:** два нормально замкнутых контура. Обрыв, замыкание на землю и отключённый кабель читаются как STOP.\n- **Вентиляторы:** общий ключ 24 В, ШИМ, четыре тахометра.\n- **Слот:** распиновка в `docs/Слот_питания.md`.\n- **Проверки:** ERC 0 ошибок, 1 предупреждение: у TPS552882 нет посадочного места, его надо начертить по даташиту до расстановки.\n- **Не проверено:** устойчивость ±18 В (компенсация рассчитана вручную), пульсации, нагрев.\n",
+ "images": {
+  "sch_after": "2026-12-21-power-0.1.0-sch-after.svg"
+ },
+ "schematic": {
+  "components_added": [
+   [
+    "C101",
+    "2.2u 100V",
+    "MIRA:C_1206_3216Metric"
+   ],
+   [
+    "C102",
+    "2.2u 100V",
+    "MIRA:C_1206_3216Metric"
+   ],
+   [
+    "C103",
+    "100n",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C104",
+    "100u 35V",
+    "MIRA:CP_Elec_6.3x7.7"
+   ],
+   [
+    "C105",
+    "10u 50V",
+    "MIRA:C_1210_3225Metric"
+   ],
+   [
+    "C106",
+    "100n",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C107",
+    "2.2u 100V",
+    "MIRA:C_1206_3216Metric"
+   ],
+   [
+    "C108",
+    "100n",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C109",
+    "22u 25V",
+    "MIRA:C_1206_3216Metric"
+   ],
+   [
+    "C201",
+    "10u 50V",
+    "MIRA:C_1210_3225Metric"
+   ],
+   [
+    "C202",
+    "10u 50V",
+    "MIRA:C_1210_3225Metric"
+   ],
+   [
+    "C203",
+    "100n",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C204",
+    "2.2u",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C205",
+    "22n",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C206",
+    "470n",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C207",
+    "150p",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C208",
+    "47u 10V",
+    "MIRA:C_1206_3216Metric"
+   ],
+   [
+    "C209",
+    "47u 10V",
+    "MIRA:C_1206_3216Metric"
+   ],
+   [
+    "C210",
+    "47u 10V",
+    "MIRA:C_1206_3216Metric"
+   ],
+   [
+    "C211",
+    "47u 10V",
+    "MIRA:C_1206_3216Metric"
+   ],
+   [
+    "C212",
+    "47u 10V",
+    "MIRA:C_1206_3216Metric"
+   ],
+   [
+    "C213",
+    "47u 10V",
+    "MIRA:C_1206_3216Metric"
+   ],
+   [
+    "C214",
+    "100n",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C215",
+    "10u 50V",
+    "MIRA:C_1210_3225Metric"
+   ],
+   [
+    "C216",
+    "10u 50V",
+    "MIRA:C_1210_3225Metric"
+   ],
+   [
+    "C217",
+    "100n",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C218",
+    "2.2u",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C219",
+    "22n",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C220",
+    "470n",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C221",
+    "150p",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C222",
+    "47u 10V",
+    "MIRA:C_1206_3216Metric"
+   ],
+   [
+    "C223",
+    "47u 10V",
+    "MIRA:C_1206_3216Metric"
+   ],
+   [
+    "C224",
+    "47u 10V",
+    "MIRA:C_1206_3216Metric"
+   ],
+   [
+    "C225",
+    "47u 10V",
+    "MIRA:C_1206_3216Metric"
+   ],
+   [
+    "C226",
+    "47u 10V",
+    "MIRA:C_1206_3216Metric"
+   ],
+   [
+    "C227",
+    "47u 10V",
+    "MIRA:C_1206_3216Metric"
+   ],
+   [
+    "C228",
+    "100n",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C301",
+    "100n",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C302",
+    "100n",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C303",
+    "10u 50V",
+    "MIRA:C_1210_3225Metric"
+   ],
+   [
+    "C304",
+    "10u 50V",
+    "MIRA:C_1210_3225Metric"
+   ],
+   [
+    "C305",
+    "10u 50V",
+    "MIRA:C_1210_3225Metric"
+   ],
+   [
+    "C306",
+    "100n",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C307",
+    "4.7u",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C308",
+    "33n",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C309",
+    "220p",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C310",
+    "10u 50V",
+    "MIRA:C_1210_3225Metric"
+   ],
+   [
+    "C311",
+    "10u 50V",
+    "MIRA:C_1210_3225Metric"
+   ],
+   [
+    "C312",
+    "10u 50V",
+    "MIRA:C_1210_3225Metric"
+   ],
+   [
+    "C313",
+    "100u 35V",
+    "MIRA:CP_Elec_6.3x7.7"
+   ],
+   [
+    "C314",
+    "10u 50V",
+    "MIRA:C_1210_3225Metric"
+   ],
+   [
+    "C315",
+    "10u 50V",
+    "MIRA:C_1210_3225Metric"
+   ],
+   [
+    "C316",
+    "100n",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C317",
+    "100n",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C318",
+    "10u 50V",
+    "MIRA:C_1210_3225Metric"
+   ],
+   [
+    "C319",
+    "10u 50V",
+    "MIRA:C_1210_3225Metric"
+   ],
+   [
+    "C320",
+    "10u 50V",
+    "MIRA:C_1210_3225Metric"
+   ],
+   [
+    "C321",
+    "10u 50V",
+    "MIRA:C_1210_3225Metric"
+   ],
+   [
+    "C322",
+    "100n",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C323",
+    "10n",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C324",
+    "220p",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C325",
+    "10u 50V",
+    "MIRA:C_1210_3225Metric"
+   ],
+   [
+    "C326",
+    "10u 50V",
+    "MIRA:C_1210_3225Metric"
+   ],
+   [
+    "C327",
+    "10u 50V",
+    "MIRA:C_1210_3225Metric"
+   ],
+   [
+    "C328",
+    "100u 35V",
+    "MIRA:CP_Elec_6.3x7.7"
+   ],
+   [
+    "C329",
+    "10u 50V",
+    "MIRA:C_1210_3225Metric"
+   ],
+   [
+    "C330",
+    "100n",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C401",
+    "4.7u",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C402",
+    "100n",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C403",
+    "100n",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C404",
+    "100n",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C405",
+    "100n",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C406",
+    "100n",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C407",
+    "100n",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C408",
+    "100n",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C409",
+    "100n",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "D101",
+    "SMBJ33CA",
+    "MIRA:D_SMB"
+   ],
+   [
+    "D102",
+    "SS510",
+    "MIRA:D_SMA"
+   ],
+   [
+    "D103",
+    "12V",
+    "MIRA:D_SOD-123"
+   ],
+   [
+    "D104",
+    "SS510",
+    "MIRA:D_SMA"
+   ]
+  ],
+  "n_added": 200,
+  "components_removed": [],
+  "n_removed": 0,
+  "value_or_footprint_changed": [],
+  "n_changed": 0,
+  "pin_net_changes": 0,
+  "pin_net_changes_by_ref": [],
+  "pin_net_examples": [],
+  "nets_added": [
+   "+18V",
+   "+24V",
+   "+3V3",
+   "+3V3_AON",
+   "+5V",
+   "-18V",
+   "/+18 V and -18 V rails/EN_N18",
+   "/+18 V and -18 V rails/EN_P18",
+   "/+18 V and -18 V rails/MON_SCL",
+   "/+18 V and -18 V rails/MON_SDA",
+   "/+18 V and -18 V rails/PG_N18",
+   "/+18 V and -18 V rails/PG_P18",
+   "/+18 V and -18 V rails/VMON_N18",
+   "/+5 V and +3.3 V rails/EN_3V3",
+   "/+5 V and +3.3 V rails/EN_5V",
+   "/+5 V and +3.3 V rails/PG_3V3",
+   "/+5 V and +3.3 V rails/PG_5V",
+   "/Slot, input, standby supply, fans/ARM_OK",
+   "/Slot, input, standby supply, fans/EFUSE_FLT_N",
+   "/Slot, input, standby supply, fans/EFUSE_SHDN_N",
+   "/Slot, input, standby supply, fans/FAN_EN",
+   "/Slot, input, standby supply, fans/FAN_PWM_DRV",
+   "/Slot, input, standby supply, fans/FAULT_N",
+   "/Slot, input, standby supply, fans/IND_INT_N",
+   "/Slot, input, standby supply, fans/IND_SCL",
+   "/Slot, input, standby supply, fans/IND_SDA",
+   "/Slot, input, standby supply, fans/PG_IN",
+   "/Slot, input, standby supply, fans/PWR_EN",
+   "/Slot, input, standby supply, fans/SLOT_TYPE0",
+   "/Slot, input, standby supply, fans/SLOT_TYPE1",
+   "/Slot, input, standby supply, fans/STOP_A",
+   "/Slot, input, standby supply, fans/STOP_B",
+   "/Slot, input, standby supply, fans/TACH1",
+   "/Slot, input, standby supply, fans/TACH2",
+   "/Slot, input, standby supply, fans/TACH3",
+   "/Slot, input, standby supply, fans/TACH4",
+   "/Slot, input, standby supply, fans/UART_RX",
+   "/Slot, input, standby supply, fans/UART_TX",
+   "/Slot, input, standby supply, fans/WDOG",
+   "GND",
+   "Net-(C206-Pad2)",
+   "Net-(C220-Pad2)",
+   "Net-(C302-Pad1)",
+   "Net-(C308-Pad1)",
+   "Net-(C323-Pad1)",
+   "Net-(D101-A1)",
+   "Net-(D102-K)",
+   "Net-(D103-A)",
+   "Net-(D104-K)",
+   "Net-(D105-A)",
+   "Net-(D201-A)",
+   "Net-(D202-A)",
+   "Net-(D301-A)",
+   "Net-(D302-A)",
+   "Net-(D302-K)",
+   "Net-(D401-A)",
+   "Net-(D402-A)",
+   "Net-(J101-FAN_PWM)",
+   "Net-(J401-NRST)",
+   "Net-(J401-SWCLK)"
+  ],
+  "nets_removed": []
+ },
+ "schematic_files": [
+  [
+   19,
+   "MIRA_Power.kicad_sch"
+  ],
+  [
+   2281,
+   "analog.kicad_sch"
+  ],
+  [
+   1337,
+   "digital.kicad_sch"
+  ],
+  [
+   3307,
+   "slot.kicad_sch"
+  ],
+  [
+   1195,
+   "supervisor.kicad_sch"
+  ]
+ ],
+ "sch_image_sheet": "slot.kicad_sch"
+}
