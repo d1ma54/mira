@@ -49,7 +49,8 @@
 	(constraint clearance (min 0.2mm))
 	(condition "A.NetClass == 'LowCurrent' && B.NetClass != 'LowCurrent' && A.Type != 'Pad' && A.intersectsCourtyard('U*05') && B.intersectsCourtyard('U*05')"))
 
-# Through vias: at least 0.35 mm from pads of other nets, tracks and other vias (decided 25.11). A through
+# Through vias: at least 0.2 mm from pads of other nets, tracks and other vias (0.35 mm from 25.11 to 0.18.7; eased in 0.19.0,
+# with 0.35 mm about 35 nets had no room for a via; hole to foreign copper stays 0.25 mm, fab limit 0.2 mm). A through
 # via inside a pad of its own net is allowed since 01.12 (JLCPCB fills and caps vias on 6+ layers for free),
 # but in the channels only where the mirrored pad on the other side is on the same net, in mirrored pairs. The FPGA BGA fanout is exempt: at 0.8 mm pitch its vias sit between the balls.
 # Since 01.12 the board is 1st-order HDI (JLCPCB): laser microvias F-In1 and B-In6 are allowed in pads
@@ -58,12 +59,12 @@
 # tracks of other nets and 0.35 mm from other vias and pads (tools/upper/gridroute.py). The DRC does not check these numbers:
 # the older via row of DAC_A0-A6 (0.5 / 0.3) stands 0.1 mm from the neighbouring stubs. What the DRC does hold inside the
 # courtyard is the floor of the fab: copper to copper 0.1 mm (fanout rule) and hole to copper 0.2 mm (board setup).
-(rule "Via to pad 0.35"
-	(constraint physical_clearance (min 0.35mm))
-	(condition "A.Type == 'Via' && A.Via_Type == 'Through' && B.Type == 'Pad' && A.Net != B.Net && !A.intersectsCourtyard('U201')"))
+(rule "Via to pad 0.2"
+	(constraint physical_clearance (min 0.2mm))
+	(condition "A.Type == 'Via' && A.Via_Type == 'Through' && B.Type == 'Pad' && A.Net != B.Net && !A.intersectsCourtyard('U201') && (B.existsOnLayer('F.Cu') || B.existsOnLayer('B.Cu'))"))
 
-(rule "Via to track and via 0.35"
-	(constraint clearance (min 0.35mm))
+(rule "Via to track and via 0.2"
+	(constraint clearance (min 0.2mm))
 	(condition "A.Type == 'Via' && A.Via_Type == 'Through' && (B.Type == 'Track' || B.Type == 'Via') && !A.intersectsCourtyard('U201')"))
 
 # Laser microvias (JLCPCB HDI, 1st order): hole 0.10 mm (fab range 0.075-0.125), pad = hole + 0.15 mm,
@@ -98,3 +99,24 @@
 (rule "LVDS pair gap 0.1"
 	(constraint clearance (min 0.1mm))
 	(condition "(A.NetName == '/SA_DP0' && B.NetName == '/SA_DN0') || (A.NetName == '/SA_DP1' && B.NetName == '/SA_DN1') || (A.NetName == '/SA_DP2' && B.NetName == '/SA_DN2') || (A.NetName == '/SA_DP3' && B.NetName == '/SA_DN3') || (A.NetName == '/SA_DP4' && B.NetName == '/SA_DN4') || (A.NetName == '/SA_DP5' && B.NetName == '/SA_DN5') || (A.NetName == '/SA_DP6' && B.NetName == '/SA_DN6') || (A.NetName == '/SA_DP7' && B.NetName == '/SA_DN7') || (A.NetName == '/FPGA, configuration, range registers/SA_DCO_P' && B.NetName == '/FPGA, configuration, range registers/SA_DCO_N') || (A.NetName == '/FPGA, configuration, range registers/SA_FCO_P' && B.NetName == '/FPGA, configuration, range registers/SA_FCO_N') || (A.NetName == '/FPGA, configuration, range registers/SA_CLK_P' && B.NetName == '/FPGA, configuration, range registers/SA_CLK_N') || (A.NetName == '/SB_DP0' && B.NetName == '/SB_DN0') || (A.NetName == '/SB_DP1' && B.NetName == '/SB_DN1') || (A.NetName == '/SB_DP2' && B.NetName == '/SB_DN2') || (A.NetName == '/SB_DP3' && B.NetName == '/SB_DN3') || (A.NetName == '/SB_DP4' && B.NetName == '/SB_DN4') || (A.NetName == '/SB_DP5' && B.NetName == '/SB_DN5') || (A.NetName == '/SB_DP6' && B.NetName == '/SB_DN6') || (A.NetName == '/SB_DP7' && B.NetName == '/SB_DN7') || (A.NetName == '/FPGA, configuration, range registers/SB_DCO_P' && B.NetName == '/FPGA, configuration, range registers/SB_DCO_N') || (A.NetName == '/FPGA, configuration, range registers/SB_FCO_P' && B.NetName == '/FPGA, configuration, range registers/SB_FCO_N') || (A.NetName == '/FPGA, configuration, range registers/SB_CLK_P' && B.NetName == '/FPGA, configuration, range registers/SB_CLK_N')"))
+
+# Fast ADCs U401, U501 (QFN, 0.5 mm pitch) have their decoupling capacitors on the back right under the pins.
+# The through via that joins a pin to its capacitor stands in the pin pad, so inside these courtyards a via keeps
+# the fab floor (copper 0.1 mm; hole to copper 0.2 mm stays from the board setup), as under the BGA.
+# These rules stand after the 0.2 mm via rules on purpose: the later rule wins.
+(rule "U401 pad vias: clearance"
+	(constraint clearance (min 0.1mm))
+	(condition "A.Type == 'Via' && A.Via_Type == 'Through' && A.intersectsCourtyard('U401')"))
+
+(rule "U401 pad vias: to pad"
+	(constraint physical_clearance (min 0.1mm))
+	(condition "A.Type == 'Via' && A.Via_Type == 'Through' && B.Type == 'Pad' && A.Net != B.Net && A.intersectsCourtyard('U401') && (B.existsOnLayer('F.Cu') || B.existsOnLayer('B.Cu'))"))
+
+(rule "U501 pad vias: clearance"
+	(constraint clearance (min 0.1mm))
+	(condition "A.Type == 'Via' && A.Via_Type == 'Through' && A.intersectsCourtyard('U501')"))
+
+(rule "U501 pad vias: to pad"
+	(constraint physical_clearance (min 0.1mm))
+	(condition "A.Type == 'Via' && A.Via_Type == 'Through' && B.Type == 'Pad' && A.Net != B.Net && A.intersectsCourtyard('U501') && (B.existsOnLayer('F.Cu') || B.existsOnLayer('B.Cu'))"))
+
