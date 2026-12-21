@@ -409,4 +409,15 @@
 		(uuid "e57efd26-d4ba-495c-9a01-0110e1693c07")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../libraries/3d/Texas_S-PVSON-N8.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

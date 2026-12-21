@@ -3,7 +3,11 @@
 Frame: origin = footprint origin, board surface z = 0, +y = up on the screen (footprint y with the sign changed), mm, nominal sizes.
   DHVQFN-16  Nexperia SOT763-1 (package information, 20 June 2022)
   R_Array 4x0201  Yageo YC104 (YC/TC series 102 to 358, V.9, table 1)
-  Oscillator 3.2 x 2.5  YXC YSO110TR datasheet, drawing 3.2x2.5x1.00"""
+  Oscillator 3.2 x 2.5  YXC YSO110TR datasheet, drawing 3.2x2.5x1.00
+  WQFN-30 4 x 6 (LM76005 RNP0030G), VQFN-HR-26 4 x 3.5 (TPS552882 RPM0026A)  body size and height from TI, terminals as the
+      pads of the footprint cut at the body edge (the footprints follow TI land patterns), 0.2 mm thick
+  L TaiTech TMPC1265  13.5 x 12.5 x 6.2 as the footprint says; terminals after its pads, not from the maker's drawing
+Names after the folder build only those models."""
 import os, sys
 import cadquery as cq
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '3d')
@@ -68,4 +72,37 @@ def yso110tr():
     mark = cq.Workplane('XY').circle(0.15).extrude(0.05).translate((-0.95, -0.65, A - 0.05))
     save('Oscillator_SMD_YXC_YSO110TR-4Pin_3.2x2.5mm', [('ceramic', ceramic, BLACK), ('pads', metal, GOLD), ('ring', ring, GOLD), ('lid', lid.cut(mark), TIN), ('pin1', mark, GLASS)])
 
-dhvqfn16(); yc104(); yso110tr()
+def qfn(name, X, Y, A, pads, mark_at):
+    """Leadless package X x Y x A; pads = (x, y, w, h) in footprint coordinates (y down)."""
+    c, A1 = 0.2, 0.02
+    metal = union([box(max(x - w / 2, -X / 2), min(x + w / 2, X / 2), max(-y - h / 2, -Y / 2), min(-y + h / 2, Y / 2), 0, c) for x, y, w, h in pads])
+    mark = cq.Workplane('XY').circle(0.2).extrude(0.02).translate((mark_at[0], mark_at[1], A - 0.02))
+    body = box(-X / 2, X / 2, -Y / 2, Y / 2, A1, A).cut(metal).cut(mark)
+    save(name, [('body', body, BLACK), ('leads', metal, TIN), ('pin1', mark, MARK)])
+
+def lm76005_rnp():
+    pads = [(sx * 1.825, (i - 5) * 0.5, 0.75, 0.25) for sx in (-1, 1) for i in range(11)]
+    pads += [(x, sy * 2.9, 0.25, 0.6) for sy in (-1, 1) for x in (-0.75, -0.25, 0.25, 0.75)] + [(0, 0, 1.8, 4.5)]
+    qfn('TI_LM76005_RNP0030G', 4.0, 6.0, 0.8, pads, (-1.4, 2.4))
+
+def tps552882_rpm():
+    pads = [(sx * 1.6, sy * 1.4875, 0.8, 0.225) for sx in (-1, 1) for sy in (-1, 1)]                 # corner terminals 1, 7, 13, 19
+    pads += [(sx * 1.9, sy * 1.0, 0.6, 0.25) for sx in (-1, 1) for sy in (-1, 1)] + [(sx * 1.8375, y, 0.725, 0.25) for sx in (-1, 1) for y in (-0.5, 0, 0.5)]
+    pads += [(x, 1.6375, 0.25, 0.625) for x in (-1.125, -0.625, -0.125, 0.625, 1.125)] + [(x, -1.6125, 0.25, 0.675) for x in (-1.05, 1.05)] + [(x, -1.65, 0.25, 0.6) for x in (-0.25, 0.25)]
+    pads += [(x, 0, 0.375, 1.425) for x in (-0.625, 0, 0.625)]
+    qfn('TI_RPM0026A_VQFN-HR-26_3.5x4mm', 4.0, 3.5, 1.0, pads, (-1.5, 1.25))
+
+def tmpc1265():
+    B, H, T, tw, t = 12.5, 6.2, 13.5, 4.7, 0.15                                # moulded body B x B x H; T over the terminals, each tw wide
+    body = box(-B / 2, B / 2, -B / 2, B / 2, 0.05, H).edges('|Z').chamfer(0.5).faces('>Z').edges().fillet(0.4)
+    term = []
+    for s in (-1, 1):
+        under = box(min(s * 4.0, s * T / 2), max(s * 4.0, s * T / 2), -tw / 2, tw / 2, 0, t)        # the foot the pad meets (pads 3.1 x 5 at 5.55)
+        up = box(min(s * (T / 2 - t), s * T / 2), max(s * (T / 2 - t), s * T / 2), -tw / 2, tw / 2, 0, 2.5)
+        fill = box(min(s * B / 2, s * (T / 2 - t)), max(s * B / 2, s * (T / 2 - t)), -tw / 2, tw / 2, 0, 2.5)   # the terminal lies on the side of the body
+        term.append(under.union(up).union(fill))
+    term = union(term)
+    save('L_TaiTech_TMPC1265_13.5x12.5mm', [('body', body.cut(term), (0.25, 0.25, 0.25)), ('terminals', term, TIN)])
+
+ALL = dict(dhvqfn16=dhvqfn16, yc104=yc104, yso110tr=yso110tr, lm76005_rnp=lm76005_rnp, tps552882_rpm=tps552882_rpm, tmpc1265=tmpc1265)
+for n in (sys.argv[2:] or ALL): ALL[n]()

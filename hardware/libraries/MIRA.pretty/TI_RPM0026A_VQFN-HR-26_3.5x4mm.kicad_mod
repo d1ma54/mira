@@ -34,4 +34,15 @@
  (pad "24" smd roundrect (at -0.625 0) (size 0.375 1.425) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.1333) (solder_mask_margin 0.05))
  (pad "25" smd roundrect (at 0 0) (size 0.375 1.425) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.1333) (solder_mask_margin 0.05))
  (pad "26" smd roundrect (at 0.625 0) (size 0.375 1.425) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.1333) (solder_mask_margin 0.05))
+	(model "${KIPRJMOD}/../libraries/3d/TI_RPM0026A_VQFN-HR-26_3.5x4mm.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )
