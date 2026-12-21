@@ -31,7 +31,7 @@
 | TPS26631RGE | TI TPS26631RGER, электронный предохранитель | VQFN-24 | C1850273 | TI SLVSE94G, табл. 5-1 |
 | LMR51610X | TI LMR51610XDBVR, понижающий 1 А | SOT-23-6 | C20539658 | TI SLUSEY1B, табл. 5-1 |
 | LM76005RNP | TI LM76005RNPR, понижающий 5 А | WQFN-30 | C2866241 | TI SNVSBK5A, Pin Functions |
-| TPS552882 | TI TPS552882RPMR, понижающе-повышающий. **Посадочного места нет** | VQFN-HR-26 | C3188898 | TI SLVSFC5, табл. 5-1 |
+| TPS552882 | TI TPS552882RPMR, понижающе-повышающий. Посадочное место построено по чертежу TI 4224618/A | VQFN-HR-26 | C3188898 | TI SLVSFC5, табл. 5-1 |
 | TPS54560 | TI TPS54560BDDAR, 60 В 5 А | HSOP-8 | C1850354 | TI, Pin Functions |
 | INA226 | TI INA226AIDGSR, монитор тока и напряжения | VSSOP-10 | C49851 | TI, Pin Functions |
 | TPS3851H33E | TI TPS3851H33EDRBR, супервизор со сторожевым таймером | SON-8 | C717624 | TI, Pin Functions |
