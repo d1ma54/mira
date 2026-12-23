@@ -58,6 +58,8 @@ for b in sorted(used - lv - {osc}):
     if re.search(r'PB11A|PB11B|PB9A|PB9B|PB15A|PB4A|PB4B', fn[b]):  # flash data and mode pins: after configuration ordinary bank 8 IO
         ports.append('inout ' + name); body.append("wire %s_i; BB %s_b (.B(%s), .I(cnt[5]), .T(cnt[23]), .O(%s_i));" % ((name,) * 4)); taps.append(name + '_i')
     elif re.search(INP, n) or n.startswith('I2C'):
+        if b in ('K14', 'J3') and n.endswith('SDIO'):               # read-back balls of the 1.8 V SDIO
+            ports.append('input ' + name); taps.append(name); pin(name, b, 'LVCMOS12', 'PULLMODE=NONE'); lpf.append('# ' + n); sing += 1; continue
         if n.startswith('I2C') or n.endswith('SDIO'):
             ports.append('inout ' + name); body.append("wire %s_i; BB %s_b (.B(%s), .I(1'b0), .T(cnt[20]), .O(%s_i));" % ((name,) * 4)); taps.append(name + '_i')
         else: ports.append('input ' + name); taps.append(name)
