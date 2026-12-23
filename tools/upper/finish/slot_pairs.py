@@ -14,6 +14,14 @@ def seg(net, l, w, *pts):
 def arc(net, l, w, a, m, c):
     t = pcbnew.PCB_ARC(b); t.SetStart(V(a)); t.SetMid(V(m)); t.SetEnd(V(c)); t.SetWidth(FM(w)); t.SetLayer(l); t.SetNet(b.FindNet(net)); b.Add(t)
 near = lambda a, c, e=.02: math.dist(a, c) < e
+# ---- 0. exact duplicates of tracks above the channels
+seen = set()
+for t in list(b.GetTracks()):
+    if t.Type() != pcbnew.PCB_TRACE_T or max(t.GetStart().y, t.GetEnd().y) > FM(44.72): continue
+    q = (t.GetNetCode(), t.GetLayer(), t.GetWidth(), *sorted([(t.GetStart().x, t.GetStart().y), (t.GetEnd().x, t.GetEnd().y)]))
+    if q in seen: rm(t)
+    seen.add(q)
+print('duplicate tracks removed', len(KEEP))
 # ---- 1. TRIG_N
 N = full('TRIG_N')
 if any(near(P(t.GetPosition()), (80.225, 31.8)) for t in b.GetTracks() if t.GetNetname() == N and t.Type() == pcbnew.PCB_VIA_T):
@@ -24,6 +32,15 @@ if any(near(P(t.GetPosition()), (80.225, 31.8)) for t in b.GetTracks() if t.GetN
     seg('Net-(J201-TDI)', I4, .09, (84.175, 31.25), (84.04, 31.385), (82.935, 31.385), (82.8, 31.25), (77.325, 31.25))
     seg(N, F_, .09, (83.225, 31.8), (83.225, 30.97)); v = pcbnew.PCB_VIA(b); v.SetPosition(V((83.225, 30.97))); v.SetViaType(pcbnew.VIATYPE_THROUGH); v.SetWidth(F_, FM(.4)); v.SetDrill(FM(.3)); v.SetLayerPair(F_, pcbnew.B_Cu); v.SetNet(b.FindNet(N)); b.Add(v)
     seg(N, I4, .09, (83.225, 30.97), (83.345, 30.85), (84.237, 30.85), (85.082, 30.005))
+# ---- 1b. TX1_N ran 4 mm north on In4 and back over itself: straight from its via into the pair
+N = full('TX1_N'); hp = [t for t in b.GetTracks() if t.GetNetname() == N and t.GetLayer() == I4 and t.Type() == pcbnew.PCB_TRACE_T and min(mm(t.GetStart().x), mm(t.GetEnd().x)) > 89.42 and max(mm(t.GetStart().y), mm(t.GetEnd().y)) < 40.25]
+if len(hp) >= 4:
+    for t in hp: rm(t)
+    for t in b.GetTracks():
+        if t.GetNetname() == N and t.GetLayer() == I4 and t.Type() == pcbnew.PCB_TRACE_T:
+            for g, e in ((t.GetStart, t.SetStart), (t.GetEnd, t.SetEnd)):
+                if near(P(g()), (89.43, 40.093)): e(V((89.323, 40.2)))
+    seg(N, I4, .09, (90.775, 40.2), (89.323, 40.2))
 # ---- lengths over the graph
 def path(name):
     net = full(name); T = [t for t in b.GetTracks() if t.GetNetname() == net]; G = collections.defaultdict(list); pts = collections.defaultdict(set)
@@ -57,7 +74,7 @@ def path(name):
         if t.Type() == pcbnew.PCB_TRACE_T and L > .01:
             for q in pts[t.GetLayer()]:
                 s = ((q[0] - a[0]) * (e[0] - a[0]) + (q[1] - a[1]) * (e[1] - a[1])) / L
-                if 0 < s < L and abs((q[0] - a[0]) * (e[1] - a[1]) - (q[1] - a[1]) * (e[0] - a[0])) / L < .04: on.append((s, q))
+                if 0 < s < L and abs((q[0] - a[0]) * (e[1] - a[1]) - (q[1] - a[1]) * (e[0] - a[0])) / L < .07: on.append((s, q))          # touching itself counts: current takes the short way
         on.sort()
         for (s, q), (s2, q2) in zip(on, on[1:]): ln(k(t.GetLayer(), q), k(t.GetLayer(), q2), s2 - s)
     D = {('p', 'U201'): 0}; h = [(0, 0, ('p', 'U201'))]; c = 0
@@ -84,9 +101,11 @@ def room(Q, ob):          # least spare room of points Q (n,2) to obstacles ob (
 def sd(p, a, c):
     n = (c[0] - a[0]) ** 2 + (c[1] - a[1]) ** 2; k = max(0, min(1, ((p[0] - a[0]) * (c[0] - a[0]) + (p[1] - a[1]) * (c[1] - a[1])) / n)) if n else 0
     return math.hypot(p[0] - a[0] - k * (c[0] - a[0]), p[1] - a[1] - k * (c[1] - a[1]))
-for pair in ('TRIG', 'TX0', 'TX1', 'RX0', 'RX1', 'LINK_CLK'):
-    (lp, dp), (ln_, dn) = path(pair + '_P'), path(pair + '_N'); need = abs(lp - ln_); print(pair, 'P %.2f N %.2f diff %.2f' % (lp, ln_, lp - ln_), end=' ')
-    if need < .1: print('ok'); continue
+for pair, part in [(q, f) for q in ('TRIG', 'TX0', 'TX1', 'RX0', 'RX1', 'LINK_CLK') for f in (1, .7, .5, 1, .5, 1, .5, 1)]:      # all at once, else in shares over several straight pieces
+    (lp, dp), (ln_, dn) = path(pair + '_P'), path(pair + '_N'); need = abs(lp - ln_)
+    if need < .1: continue
+    print(pair, 'P %.2f N %.2f diff %.2f' % (lp, ln_, lp - ln_), end=' ')
+    need *= part
     s, D = (pair + '_P', dp) if lp < ln_ else (pair + '_N', dn); net = full(s); mate = full(pair + ('_N' if s[-1] == 'P' else '_P')); done = False
     ob = np.array([(*x, *y, w) for x, y, w in shapes(net, mate)]); mt = [(P(t.GetStart()), P(t.GetEnd())) for t in b.GetTracks() if t.GetNetname() == mate and t.Type() == pcbnew.PCB_TRACE_T and t.GetLayer() == I4]
     c = [t for t in b.GetTracks() if t.GetNetname() == net and t.Type() == pcbnew.PCB_TRACE_T and t.GetLayer() == I4 and mm(t.GetLength()) > 2.5]
@@ -98,7 +117,7 @@ for pair in ('TRIG', 'TX0', 'TX1', 'RX0', 'RX1', 'LINK_CLK'):
         side = min(((-u[1], u[0]), (u[1], -u[0])), key=lambda n: -min(sd((m[0] + n[0] * .1, m[1] + n[1] * .1), *q) for q in mt))
         lo, hi = np.minimum(a, e) - 2, np.maximum(a, e) + 2
         on = ob[(np.minimum(ob[:, 0], ob[:, 2]) < hi[0]) & (np.maximum(ob[:, 0], ob[:, 2]) > lo[0]) & (np.minimum(ob[:, 1], ob[:, 3]) < hi[1]) & (np.maximum(ob[:, 1], ob[:, 3]) > lo[1])]
-        for n in range(max(1, math.ceil(need / (2.2832 * .3))), 14):
+        for n in range(max(1, math.ceil(need / (2.2832 * .3))), 20):
             r = need / n / 2.2832; g = max(.25, .3 - 2 * r + .2); run = n * (4 * r + g)
             if r < .1 or run > L - .6: continue
             X = lambda s0, h: (a[0] + u[0] * s0 + side[0] * h, a[1] + u[1] * s0 + side[1] * h); k = r * math.sqrt(.5)
@@ -114,6 +133,6 @@ for pair in ('TRIG', 'TX0', 'TX1', 'RX0', 'RX1', 'LINK_CLK'):
                 rm(t); [seg(net, I4, w, *q) for q in pts]; done = True; print('%s: %d waves r %.3f at %.1f mm from the FPGA, near (%.1f, %.1f)' % (s, n, r, dist(t) + s0, *X(s0, 0))); break
             if done: break
         if done: break
-    if not done: print('NO ROOM')
+    if not done: print('no room for %.2f mm in one piece' % need)
 print('after:', *['%s %+.3f' % (q, path(q + '_P')[0] - path(q + '_N')[0]) for q in ('TRIG', 'TX0', 'TX1', 'RX0', 'RX1', 'LINK_CLK')])
 pcbnew.ZONE_FILLER(b).Fill(b.Zones()); b.Save(sys.argv[2])
