@@ -1,0 +1,222 @@
+{
+ "hash": "578a7e6",
+ "full": "578a7e69dc65d11fa78d89394079428ca664a5c4",
+ "date": "2026-12-23",
+ "subject": "AFE 1.0.0: плата закончена в KiCad — регистры быстрых АЦП читаются, PB_CS_N на J2",
+ "body": "SA_SDIO и SB_SDIO заведены на вторые шарики K14 и J3 (LVCMOS12): 1,8 В от АЦП ниже порога LVCMOS33.\nU902, U903, C911 совпадают с библиотекой. Пометки схемы приведены к факту.\nDRC 0 ошибок, несоединённых 0, сверка 0, nextpnr проходит при DCO 240 и 480 МГц.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+ "theme": "afe-1.0.0",
+ "files": [
+  [
+   13,
+   7,
+   "docs/worklog/afe-todo.md"
+  ],
+  [
+   6,
+   0,
+   "docs/worklog/afe-upper-zone.md"
+  ],
+  [
+   14,
+   0,
+   "hardware/AFE/CHANGELOG.md"
+  ],
+  [
+   73020,
+   69496,
+   "hardware/AFE/MIRA_AFE.kicad_pcb"
+  ],
+  [
+   1,
+   1,
+   "hardware/AFE/MIRA_AFE.kicad_pro"
+  ],
+  [
+   1,
+   1,
+   "hardware/AFE/channel.kicad_sch"
+  ],
+  [
+   1,
+   1,
+   "hardware/AFE/fpga.kicad_sch"
+  ],
+  [
+   1,
+   1,
+   "hardware/AFE/scope_adc.kicad_sch"
+  ],
+  [
+   2,
+   0,
+   "tools/upper/finish/fpga_pins/pincheck.py"
+  ]
+ ],
+ "changelog_added": "## 1.0.0 — 2026-12-23\n\nПлата закончена в KiCad. Медь и детали каналов с 0.20.0 не менялись.\n\n- **Регистры быстрых АЦП теперь читаются.** АЦП отвечает уровнем 1,8 В, а порог входа ПЛИС был 2,0 В. SA_SDIO и SB_SDIO заведены ещё на один шарик каждая: K14 и J3, стандарт LVCMOS12, порог 0,78 В (Lattice FPGA-TN-02032, табл. 4.2). Новых деталей нет.\n- **PB_CS_N** переведён с шарика J5 на J2: прежняя дорожка закрывала место между K3 и J3.\n- **Прошивке:** писать SDIO через K15 и K3, читать через K14 и J3; PB_CS_N — на J2.\n- **Посадочные места:** U902, U903 и C911 снова совпадают с библиотекой (расходились на 0,00003 мм). У U201 верна версия платы: контур корпуса с юга уменьшен намеренно (0.16.17).\n- **Пометки на схеме** приведены к факту: nextpnr пройден, C#5 — 68 пФ, пределы устойчивы по моделированию.\n- **Пары к слоту:** дифференциальное сопротивление на In4 — около 90 Ом, где половинки идут рядом, и до 111 Ом, где расходятся (расчёт решателем поля). Дольше всего врозь идёт TX1 — 17,5 мм.\n- **Проверки:** DRC 0 ошибок, несоединённых 0, сверка со схемой 0, ERC без ошибок, nextpnr без ошибок при DCO 240 и 480 МГц. Gerber, сверловка, координаты и BOM выгружаются. Предупреждения DRC: рамки соседних деталей на шелкографии (не меньше 199) и U201.\n- **Принято как есть:** SRL_CLR_N / SRR_CLR_N (26 и 24 перехода) и I2C (по 101 мм) — медленные линии, на работу длина не влияет (оценка).\n- **До заказа:** подобрать номера LCSC для 48 строк BOM из 76; сверить выводы 74AHC594BQ с документацией Nexperia (сайт автоматическую загрузку не отдаёт); отправить стек слоёв заводу.\n",
+ "images": {
+  "pcb_before": "2026-12-23-afe-1.0.0-before.svg",
+  "pcb_after": "2026-12-23-afe-1.0.0-after.svg"
+ },
+ "board": {
+  "tracks_added": 4,
+  "tracks_removed": 8,
+  "vias": {},
+  "len_added_mm": 2.4,
+  "len_removed_mm": 3.6,
+  "layers": {
+   "F.Cu": 12
+  },
+  "new_track_widths_mm": {
+   "0.12": 4
+  },
+  "nets": [
+   [
+    "PB_CS_N",
+    10
+   ],
+   [
+    "SA_SDIO",
+    1
+   ],
+   [
+    "SB_SDIO",
+    1
+   ]
+  ],
+  "n_nets": 3,
+  "fp_moved_count": 0,
+  "fp_moved": [],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [
+   {
+    "net": "/FPGA, configuration, range registers/PB_CS_N",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.05,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/SA_SDIO",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.05,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/SB_SDIO",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.05,
+    "rule_area": false
+   }
+  ],
+  "zones_removed": [],
+  "zone_layers": {
+   "F.Cu": 3
+  },
+  "board_before": {
+   "edges": [
+    20.125,
+    23.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 1309,
+   "track_items": 22386
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    23.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 1309,
+   "track_items": 22382
+  },
+  "svg_layers": [
+   "F.Cu"
+  ],
+  "crop_mm": [
+   79.56,
+   34.14,
+   94.76,
+   40.14
+  ],
+  "crop_full_board": false
+ },
+ "schematic": {
+  "components_added": [],
+  "n_added": 0,
+  "components_removed": [],
+  "n_removed": 0,
+  "value_or_footprint_changed": [],
+  "n_changed": 0,
+  "pin_net_changes": 4,
+  "pin_net_changes_by_ref": [
+   [
+    "U201",
+    4
+   ]
+  ],
+  "pin_net_examples": [
+   [
+    "U201",
+    "J2",
+    "unconnected-(U201F-PL23B/PCLKC7_1-PadJ2)",
+    "/FPGA, configuration, range registers/PB_CS_N"
+   ],
+   [
+    "U201",
+    "J3",
+    "unconnected-(U201F-PL20C/GR_PCLK7_0-PadJ3)",
+    "/FPGA, configuration, range registers/SB_SDIO"
+   ],
+   [
+    "U201",
+    "J5",
+    "/FPGA, configuration, range registers/PB_CS_N",
+    "unconnected-(U201F-PL17D-PadJ5)"
+   ],
+   [
+    "U201",
+    "K14",
+    "unconnected-(U201C-PR20D-PadK14)",
+    "/FPGA, configuration, range registers/SA_SDIO"
+   ]
+  ],
+  "nets_added": [
+   "unconnected-(U201F-PL17D-PadJ5)"
+  ],
+  "nets_removed": [
+   "unconnected-(U201C-PR20D-PadK14)",
+   "unconnected-(U201F-PL20C/GR_PCLK7_0-PadJ3)",
+   "unconnected-(U201F-PL23B/PCLKC7_1-PadJ2)"
+  ]
+ },
+ "schematic_files": [
+  [
+   2,
+   "channel.kicad_sch"
+  ],
+  [
+   2,
+   "fpga.kicad_sch"
+  ],
+  [
+   2,
+   "scope_adc.kicad_sch"
+  ]
+ ]
+}
