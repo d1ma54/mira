@@ -10,6 +10,7 @@ mm = pcbnew.ToMM; MM = pcbnew.FromMM
 fn = sys.argv[1]; args = [a for a in sys.argv[2:] if not a.startswith('--')]; LIST = '--list' in sys.argv
 SH = json.load(open(args[0])) if args else {}
 YMAX = 44.72; R = 0.5
+PAIRS = tuple('/%s_%s' % (n, h) for n in ('TRIG', 'TX0', 'TX1', 'RX0', 'RX1', 'LINK_CLK') for h in 'PN')      # slot pairs on In4: rounded over the channels too
 b = pcbnew.LoadBoard(fn)
 K = lambda p: (p.x // 500, p.y // 500)          # 0.5 um buckets
 node = collections.defaultdict(list); solid = set()
@@ -31,9 +32,10 @@ for (layer, netc, k), lst in node.items():
     (t1, e1), (t2, e2) = lst
     if t1.Type() != pcbnew.PCB_TRACE_T or t2.Type() != pcbnew.PCB_TRACE_T or t1.GetWidth() != t2.GetWidth(): continue
     c = t1.GetStart() if e1 == 0 else t1.GetEnd()
-    if mm(c.y) > YMAX or at_pad(layer, netc, c): continue
+    deep = layer == pcbnew.In4_Cu and t1.GetNetname().endswith(PAIRS)
+    if mm(c.y) > YMAX and not deep or at_pad(layer, netc, c): continue
     a = P(t1.GetEnd() if e1 == 0 else t1.GetStart()); d = P(t2.GetEnd() if e2 == 0 else t2.GetStart()); cc = P(c)
-    if max(a[1], d[1]) > YMAX: continue
+    if max(a[1], d[1]) > YMAX and not deep: continue
     L1, L2 = math.dist(a, cc), math.dist(cc, d)
     if L1 < 1e-4 or L2 < 1e-4: continue
     v1 = ((cc[0] - a[0]) / L1, (cc[1] - a[1]) / L1); v2 = ((d[0] - cc[0]) / L2, (d[1] - cc[1]) / L2)
@@ -43,6 +45,25 @@ for (layer, netc, k), lst in node.items():
 if LIST:
     cnt = collections.Counter((b.GetLayerName(i['layer']), round(math.degrees(i['th']))) for i in info)
     print(len(info), 'bends'); [print(' ', k, v) for k, v in sorted(cnt.items())]; sys.exit()
+# a branch, via or pad of the same net resting on the part of the legs that the arc would cut off: leave that bend sharp
+touch = collections.defaultdict(list)
+for t in b.GetTracks():
+    if t.Type() == pcbnew.PCB_VIA_T:
+        for l in b.GetEnabledLayers().CuStack():
+            if t.IsOnLayer(l): touch[(l, t.GetNetCode())].append((P(t.GetPosition()), mm(t.GetWidth(l)) / 2, t.m_Uuid.AsString()))
+    else:
+        for e in (t.GetStart(), t.GetEnd()): touch[(t.GetLayer(), t.GetNetCode())].append((P(e), 0.0, t.m_Uuid.AsString()))
+def rests(i):
+    T = R * math.tan(i['th'] / 2) + .02; me = (i['t1'].m_Uuid.AsString(), i['t2'].m_Uuid.AsString()); w = mm(i['t1'].GetWidth()) / 2; c = i['c']
+    for q, r, u in touch[(i['layer'], i['net'])]:
+        if u in me or math.dist(q, c) > T + r + w: continue
+        for o, L in ((i['a'], i['L1']), (i['d'], i['L2'])):
+            v = ((o[0] - c[0]) / L, (o[1] - c[1]) / L); s = (q[0] - c[0]) * v[0] + (q[1] - c[1]) * v[1]; off = abs((q[0] - c[0]) * v[1] - (q[1] - c[1]) * v[0])
+            if -r - .02 <= s <= min(T, L) + r and off < w + r + .02: return True
+    for p in pads[i['net']]:
+        if p.IsOnLayer(i['layer']) and p.HitTest(pl.V(*c), MM(T * .7)): return True
+    return False
+n0 = len(info); info = [i for i in info if not rests(i)]; print('bends with a branch, via or pad on them, left as they are:', n0 - len(info))
 # tangent lengths: wanted, then fitted to the legs (a leg shared by two bends is split in proportion)
 for i in info:
     key = '%.3f,%.3f,%s' % (i['c'][0], i['c'][1], b.GetLayerName(i['layer'])); i['key'] = key
@@ -54,7 +75,7 @@ for i in info:
     k = 1.0
     for t, L in ((i['t1'], i['L1']), (i['t2'], i['L2'])):
         u = use[t.m_Uuid.AsString()]
-        if u > L - 1e-6: k = min(k, (L - 1e-6) / u)
+        if u > L - .02: k = min(k, max(L - .02, 0) / u)       # a short straight piece stays between two arcs
     i['T'] *= k
 # apply: trim the two legs, add the arc
 trim = collections.defaultdict(dict)
