@@ -101,7 +101,7 @@ def room(Q, ob):          # least spare room of points Q (n,2) to obstacles ob (
 def sd(p, a, c):
     n = (c[0] - a[0]) ** 2 + (c[1] - a[1]) ** 2; k = max(0, min(1, ((p[0] - a[0]) * (c[0] - a[0]) + (p[1] - a[1]) * (c[1] - a[1])) / n)) if n else 0
     return math.hypot(p[0] - a[0] - k * (c[0] - a[0]), p[1] - a[1] - k * (c[1] - a[1]))
-for pair, part in [(q, f) for q in ('TRIG', 'TX0', 'TX1', 'RX0', 'RX1', 'LINK_CLK') for f in (1, .7, .5, 1, .5, 1, .5, 1)]:      # all at once, else in shares over several straight pieces
+for pair, part in [] if '--no-waves' in sys.argv else [(q, f) for q in ('TRIG', 'TX0', 'TX1', 'RX0', 'RX1', 'LINK_CLK') for f in (1, .7, .5, 1, .5, 1, .5, 1)]:      # all at once, else in shares over several straight pieces
     (lp, dp), (ln_, dn) = path(pair + '_P'), path(pair + '_N'); need = abs(lp - ln_)
     if need < .1: continue
     print(pair, 'P %.2f N %.2f diff %.2f' % (lp, ln_, lp - ln_), end=' ')

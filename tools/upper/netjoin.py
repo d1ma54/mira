@@ -2,7 +2,7 @@
 """netjoin.py : joins the pieces of a net (pads and copper not yet connected) one by one on five layers.
 Used by scope_out.py; the same search as in sr_bus.py, with a distance heuristic so that large windows stay fast."""
 import sys, math, collections
-sys.path.insert(0, '/home/dima54/Projects/mira/tools/upper')
+sys.path.insert(0, __file__.rsplit('/', 1)[0])
 import numpy as np, pcbnew
 from gridroute import *
 try:
@@ -53,7 +53,7 @@ class Joiner:
         if len(ps) < 2: return True, 0.0, 0, 0
         pts = [(q[0], q[1]) for p in ps for q in p[1]] + [(s[0], s[1]) for p in ps for s in p[0]] + [(s[2], s[3]) for p in ps for s in p[0]]
         x0 = min(p[0] for p in pts) - margin; x1 = max(p[0] for p in pts) + margin
-        y0 = max(29.0, min(p[1] for p in pts) - margin); y1 = min(47.3, max(p[1] for p in pts) + margin)
+        y0 = max(23.9, min(p[1] for p in pts) - margin); y1 = min(47.3, max(p[1] for p in pts) + margin)
         W = Win(x0, y0, x1, y1, x0, y0)
         T, Vm, Mi = masks(it, W, net, LAYS, micro=[(F, I1), (B, I6)], via=True, ownc=ownc)
         X = W.X[None, :]; Y = W.Y[:, None]
