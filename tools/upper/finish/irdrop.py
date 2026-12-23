@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""irdrop.py BOARD : DC drop of the low-voltage rails over the real copper (tracks, arcs, vias, filled zones on a 0.25 mm grid).
+Copper: outer 35 um, inner 17.5 um, 20 C -> x1.2 for a warm board. Ferrites are joined by their DC resistance.
+Loads are worst case from the data sheets where known; ASSUMED ones are marked. Needs numpy + scipy."""
+import sys, math, collections, pcbnew, numpy as np
+from scipy.sparse import coo_matrix; from scipy.sparse.linalg import spsolve
+mm = pcbnew.ToMM; b = pcbnew.LoadBoard(sys.argv[1]); RHO = 1.72e-5 * 1.2     # ohm*mm, warm
+CU = list(b.GetEnabledLayers().CuStack()); TH = {l: .035 if l in (pcbnew.F_Cu, pcbnew.B_Cu) else .0175 for l in CU}; G = 0.25
+pads = collections.defaultdict(list)
+for f in b.GetFootprints():
+    for p in f.Pads(): pads[p.GetNetname()].append((f.GetReference(), p))
+def split(refs, n, i):
+    k = [r + '.' + q for r, q in refs]; return {x: i / len(k) for x in k}
+def net_of(ref, num): return next(p.GetNetname() for f in [b.FindFootprintByReference(ref)] for p in f.Pads() if p.GetNumber() == num)
+AV = '1 4 7 8 11 12 37 42 45 48 51 59 62'.split(); DV = '14 35'.split()
+RAILS = {
+ '+1V8': dict(v=1.8, src='L102.2', nets=['+1V8', net_of('U401', '1'), net_of('U401', '14'), net_of('U501', '1'), net_of('U501', '14')],
+   links=[('FB401', .15), ('FB402', .15), ('FB501', .15), ('FB502', .15)],
+   load={**{u + '.' + p: .234 / 13 for u in ('U401', 'U501') for p in AV}, **{u + '.' + p: .085 / 2 for u in ('U401', 'U501') for p in DV}}, lo=1.7, note='AD9637-80 max'),
+ '+1V1': dict(v=1.1, src='L101.2', nets=['+1V1'], links=[], load={'U201.' + p: .5 / 6 for p in 'G6 G7 G9 L8 L9 L10'.split()}, lo=1.045, note='ASSUMED 0.5 A core'),
+ '+2V5': dict(v=2.5, src='U103.5', nets=['+2V5', net_of('U201', 'G11')], links=[('FB201', .15)], load={**{'U201.' + p: .1 / 4 for p in 'J6 J7 K11 L11'.split()}, 'U201.G11': .02, 'U201.L7': .02}, lo=2.375, note='ASSUMED 0.1 A IO + 40 mA AUX'),
+}
+def points(t):
+    s, e = t.GetStart(), t.GetEnd(); P = lambda v: (mm(v.x), mm(v.y))
+    return P(s), P(e)
+def solve(name, R):
+    idx = {}; ed = []
+    def node(k): return idx.setdefault(k, len(idx))
+    def add(a, c, r): ed.append((node(a), node(c), 1 / max(r, 1e-6)))
+    maxi = {}
+    for net in R['nets']:
+        T = [t for t in b.GetTracks() if t.GetNetname() == net]; pts = collections.defaultdict(list)   # layer -> contact points
+        vias = [t for t in T if t.Type() == pcbnew.PCB_VIA_T]; seg = [t for t in T if t.Type() != pcbnew.PCB_VIA_T]
+        for v in vias:
+            q = (mm(v.GetX()), mm(v.GetY())); ls = [l for l in CU if v.IsOnLayer(l)]; micro = v.GetViaType() == pcbnew.VIATYPE_MICROVIA
+            for l in ls: pts[l].append((('v', v.m_Uuid.AsString(), l), q, mm(v.GetWidth(l)) / 2))
+            for l, m in zip(ls, ls[1:]): add(('v', v.m_Uuid.AsString(), l), ('v', v.m_Uuid.AsString(), m), .0012 if micro else .0003)
+        for ref, p in pads[net]:
+            for l in CU:
+                if p.IsOnLayer(l): pts[l].append((('p', ref + '.' + p.GetNumber()), p, None))
+            node(('p', ref + '.' + p.GetNumber()))
+        for l in CU:                                          # a via in (or touching) a pad, pads that overlap
+            P_ = [x for x in pts[l] if x[2] is None]
+            for k, q, rad in pts[l]:
+                if rad is None: continue
+                for k2, p, _ in P_:
+                    if p.HitTest(pcbnew.VECTOR2I(pcbnew.FromMM(q[0]), pcbnew.FromMM(q[1])), pcbnew.FromMM(rad * .8)): add(k, k2, 1e-4)
+        for z in b.Zones():
+            if z.GetNetname() != net or z.IsTeardropArea(): continue
+            for l in z.GetLayerSet().Seq():
+                fp = z.GetFilledPolysList(l); bb = fp.BBox(); x0, y0 = mm(bb.GetLeft()), mm(bb.GetTop()); nx, ny = int(mm(bb.GetWidth()) / G) + 2, int(mm(bb.GetHeight()) / G) + 2
+                r = RHO / TH[l]; ins = {}
+                for i in range(nx):
+                    for j in range(ny):
+                        if fp.Contains(pcbnew.VECTOR2I(pcbnew.FromMM(x0 + i * G), pcbnew.FromMM(y0 + j * G))): ins[(i, j)] = 1
+                for i, j in ins:
+                    for d in ((1, 0), (0, 1)):
+                        if (i + d[0], j + d[1]) in ins: add(('z', net, l, i, j), ('z', net, l, i + d[0], j + d[1]), r)
+                for k, q, rad in list(pts[l]):
+                    c = q if rad is not None else (mm(q.GetX()), mm(q.GetY())); rr = max(rad or 0, .2) + G
+                    near = [(i, j) for i in range(int((c[0] - rr - x0) / G), int((c[0] + rr - x0) / G) + 2) for j in range(int((c[1] - rr - y0) / G), int((c[1] + rr - y0) / G) + 2) if (i, j) in ins and math.dist(c, (x0 + i * G, y0 + j * G)) <= rr]
+                    for i, j in near: add(k, ('z', net, l, i, j), r * .5 * len(near) ** .5)
+        # tracks cut at every contact
+        for t in seg:
+            a, e = points(t); l = t.GetLayer(); L = mm(t.GetLength()); w = mm(t.GetWidth()); cut = [(0, ('t', l, net, round(a[0], 2), round(a[1], 2))), (1, ('t', l, net, round(e[0], 2), round(e[1], 2)))]
+            D = math.dist(a, e)
+            def on(q):
+                if D < 1e-6: return None
+                s = max(0, min(1, ((q[0] - a[0]) * (e[0] - a[0]) + (q[1] - a[1]) * (e[1] - a[1])) / D / D)); return s, math.dist(q, (a[0] + s * (e[0] - a[0]), a[1] + s * (e[1] - a[1])))
+            for k, q, rad in pts[l]:
+                if rad is not None:
+                    h = on(q)
+                    if h and h[1] < rad: cut.append((h[0], k))
+                else:
+                    for s, v in ((0, t.GetStart()), (1, t.GetEnd())):
+                        if q.HitTest(v): cut.append((s, k))
+            if t.Type() == pcbnew.PCB_TRACE_T:
+                for o in seg:
+                    if o is not t and o.GetLayer() == l:
+                        for q in points(o):
+                            h = on(q)
+                            if h and h[1] < w / 2: cut.append((h[0], ('t', l, net, round(q[0], 2), round(q[1], 2))))
+            cut.sort(key=lambda c: c[0])
+            for (s, k), (s2, k2) in zip(cut, cut[1:]):
+                if k != k2: add(k, k2, RHO * (s2 - s) * L / w / TH[l])
+    for ref, r in R['links']: add(('p', ref + '.1'), ('p', ref + '.2'), r)
+    n = len(idx); src = idx[('p', R['src'])]; I = np.zeros(n)
+    for k, i in R['load'].items(): I[idx[('p', k)]] -= i
+    a = np.array([e[0] for e in ed]); c = np.array([e[1] for e in ed]); g = np.array([e[2] for e in ed])
+    A = coo_matrix((np.r_[g, g, -g, -g, [1e6], np.full(n, 1e-9)], (np.r_[a, c, a, c, [src], np.arange(n)], np.r_[a, c, c, a, [src], np.arange(n)])), shape=(n, n)).tocsr()
+    v = spsolve(A, I); inv = {k: v[i] for k, i in idx.items()}; drop = {k: -inv[('p', k)] * 1000 for k in R['load']}
+    w = sorted(drop.items(), key=lambda q: -q[1]); bad = [k for k, d in w if R['v'] - d / 1000 < R['lo']]
+    print('%s total %.2f A (%s): worst %s %.0f mV -> %.3f V (min %.3f V) %s' % (name, sum(R['load'].values()), R['note'], w[0][0], w[0][1], R['v'] - w[0][1] / 1000, R['lo'], 'FAIL %d pins' % len(bad) if bad else 'ok'))
+    print('   ', ' '.join('%s %.0f' % q for q in w))
+for n, R in RAILS.items(): solve(n, R)
