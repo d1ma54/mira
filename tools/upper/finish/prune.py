@@ -38,7 +38,7 @@ for u in dict.fromkeys(ids('track_dangling')):
     if t.Type() == pcbnew.PCB_ARC_T:
         print('cut arc', name, lay, P(t.GetStart()), round(mm(t.GetLength()), 3)); b.Remove(t); KEEP.append(t); continue
     a, e, L, touch, nodes = contacts(t)
-    if not touch: print('remove loose', name, lay, a, e); b.Remove(t); KEEP.append(t); continue
+    if not touch or L < 0.05: print('remove loose', name, lay, a, e); b.Remove(t); KEEP.append(t); continue
     def tight(s0):        # the exact node nearest to a contact
         c = [s for s, off in nodes if abs(s - s0) < 0.25]
         return min(c, key=lambda s: abs(s - s0)) if c else s0
@@ -53,6 +53,9 @@ for u in dict.fromkeys(ids('track_dangling')):
     if startfree: t.SetStart(s0)
     if endfree: t.SetEnd(s1)
     print('trim', name, lay, 'was', a, e, 'now', P(t.GetStart()), P(t.GetEnd()), 'cut', round(L - mm(t.GetLength()), 3))
+for u in dict.fromkeys(ids('via_dangling')):           # a micro via whose inner branch is gone
+    v = T.get(u)
+    if v and v.Type() == pcbnew.PCB_VIA_T and v.GetViaType() == pcbnew.VIATYPE_MICROVIA and mm(v.GetY()) < YMAX: print('remove via', v.GetNetname().split('/')[-1], P(v.GetPosition())); b.Remove(v); KEEP.append(v)
 for v in d['violations']:
     if v['type'] == 'hole_to_hole':
         x = [T[i['uuid']] for i in v['items'] if i['uuid'] in T]

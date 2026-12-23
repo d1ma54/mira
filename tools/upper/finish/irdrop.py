@@ -20,6 +20,9 @@ RAILS = {
  '+1V1': dict(v=1.1, src='L101.2', nets=['+1V1'], links=[], load={'U201.' + p: .5 / 6 for p in 'G6 G7 G9 L8 L9 L10'.split()}, lo=1.045, note='ASSUMED 0.5 A core'),
  '+2V5': dict(v=2.5, src='U103.5', nets=['+2V5', net_of('U201', 'G11')], links=[('FB201', .15)], load={**{'U201.' + p: .1 / 4 for p in 'J6 J7 K11 L11'.split()}, 'U201.G11': .02, 'U201.L7': .02}, lo=2.375, note='ASSUMED 0.1 A IO + 40 mA AUX'),
 }
+DRV = [f.GetReference() for f in b.GetFootprints() if any(p.GetNumber() == '8' and p.GetNetname() == '+2V8' for p in f.Pads())]
+RAILS['+2V8'] = dict(v=2.8, src='U104.5', nets=['+2V8'], links=[], load={r + '.8': .015 for r in DRV}, lo=2.6, note='ASSUMED 15 mA per driver x %d' % len(DRV))
+RAILS['+3V3'] = dict(v=3.3, src='FB104.2', nets=['+3V3'], links=[], load={**{'U201.' + p: .3 / 9 for p in 'F6 F7 F10 F11 H11 J11 H6 H7 L6'.split()}, **{'U%d.16' % (220 + i): .005 for i in range(16)}, 'U202.8': .03, 'U301.4': .01, 'U302.4': .01}, lo=3.135, note='ASSUMED 0.3 A FPGA IO + logic')
 def points(t):
     s, e = t.GetStart(), t.GetEnd(); P = lambda v: (mm(v.x), mm(v.y))
     return P(s), P(e)
@@ -85,6 +88,7 @@ def solve(name, R):
                 if k != k2: add(k, k2, RHO * (s2 - s) * L / w / TH[l])
     for ref, r in R['links']: add(('p', ref + '.1'), ('p', ref + '.2'), r)
     n = len(idx); src = idx[('p', R['src'])]; I = np.zeros(n)
+    R['load'] = {k: i for k, i in R['load'].items() if ('p', k) in idx}
     for k, i in R['load'].items(): I[idx[('p', k)]] -= i
     a = np.array([e[0] for e in ed]); c = np.array([e[1] for e in ed]); g = np.array([e[2] for e in ed])
     A = coo_matrix((np.r_[g, g, -g, -g, [1e6], np.full(n, 1e-9)], (np.r_[a, c, a, c, [src], np.arange(n)], np.r_[a, c, c, a, [src], np.arange(n)])), shape=(n, n)).tocsr()
