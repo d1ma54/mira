@@ -8,7 +8,7 @@
 |---|---|---|
 | Mainboard | Материнская плата: слоты, линии каналов к сокету, разъём Zynq-модуля | [`hardware/Mainboard`](hardware/Mainboard/MIRA_Mainboard.kicad_pro) |
 | AFE | Карта на 16 каналов с осциллографом тока. В комплекте четыре одинаковые карты | [`hardware/AFE`](hardware/AFE/MIRA_AFE.kicad_pro) |
-| Zynq | Модуль с Zynq под сокетом: тайминг импульсов, сбор данных, USB 3 | [`hardware/Zynq`](hardware/Zynq/MIRA_Zynq.kicad_pro) |
+| Zynq | Модуль с Zynq под сокетом: тайминг импульсов, сбор данных, связь с ПК | [`hardware/Zynq`](hardware/Zynq/MIRA_Zynq.kicad_pro) |
 | Crossbar | Сменная плата с сокетом под конкретный кроссбар | [`hardware/Crossbar`](hardware/Crossbar/MIRA_Crossbar.kicad_pro) |
 | Forming | Карта формовки до ±10 В с ограничением тока | [`hardware/Forming`](hardware/Forming/MIRA_Forming.kicad_pro) |
 | Power | Карта питания: вход 24 В, промежуточные шины, супервизор, аппаратные разрешения | [`hardware/Power`](hardware/Power/MIRA_Power.kicad_pro) |

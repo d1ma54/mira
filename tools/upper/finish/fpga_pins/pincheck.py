@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """pincheck.py NETLIST.xml OUTDIR : test design for nextpnr-ecp5 made from the schematic pinout of U201 (LFE5U-25F-7BG256I).
 Every used IO ball gets the primitive its function needs: scope ADC pairs = LVDS input + DDRX2 on an edge clock from DCO, FCO the
-same, slot pairs = DDRX2 in/out, ADC clocks and DAC lines = ODDR. A pair whose P half stands on the complement ball is
+same, slot pairs = DDRX2 in/out at 5.6 x LINK_MHZ, ADC clocks and DAC lines = ODDR. A pair whose P half stands on the complement ball is
 entered on the true ball and inverted in logic (reported). DCO_MHZ = ADC bit clock (240 = 40 MSPS x 12 bit, DDR)."""
 import sys, os, re, xml.etree.ElementTree as ET
 xml, out = sys.argv[1:3]; BIT = float(os.environ.get('DCO_MHZ', '240')); os.makedirs(out, exist_ok=True)
@@ -28,9 +28,7 @@ def din(name, p, n, freq=None):
 def dout(name, p, n):
     b, sw, ab = pair(p, n); assert ab, ('true LVDS output only on A/B', p); ports.append('output ' + name); pin(name, b, 'LVDS', 'DRIVE=NA' if 0 else ''); return sw
 osc = [b for b in net if b == 'K1'][0]; ports.append('input clk25'); pin('clk25', osc, 'LVCMOS33', '', 25)
-body.append('''wire clk; wire pll_fb, lock; reg [23:0] cnt = 0; always @(posedge clk) cnt <= cnt + 1; wire clkh;
-(* FREQUENCY_PIN_CLKOP="80" *) EHXPLLL #(.CLKI_DIV(5),.CLKFB_DIV(16),.CLKOP_DIV(7),.CLKOP_ENABLE("ENABLED"),.FEEDBK_PATH("CLKOP")) pll
- (.CLKI(clk25),.CLKFB(clk),.CLKOP(clk),.LOCK(lock),.RST(1'b0),.STDBY(1'b0),.PHASESEL0(1'b0),.PHASESEL1(1'b0),.PHASEDIR(1'b0),.PHASESTEP(1'b0),.PHASELOADREG(1'b0),.PLLWAKESYNC(1'b0),.ENCLKOP(1'b0));''')
+body.append('wire clk; reg [23:0] cnt = 0; always @(posedge clk) cnt <= cnt + 1; assign clk = clk25;')      # both PLLs serve the slot, slow logic runs from the oscillator
 def rx(tag, clkname, sw_clk, lanes):
     body.append('wire %s_e, %s_s;\nECLKSYNCB %s_es (.ECLKI(%s), .STOP(1\'b0), .ECLKO(%s_e));\nCLKDIVF #(.DIV("2.0")) %s_div (.CLKI(%s_e), .RST(1\'b0), .ALIGNWD(1\'b0), .CDIVX(%s_s));' % ((tag,) * 3 + (clkname,) + (tag,) * 4))
     for l, sw in lanes:
@@ -41,14 +39,32 @@ for s in ('SA', 'SB'):
     lanes = [('%s_D%d' % (s, i), din('%s_D%d' % (s, i), '%s_DP%d' % (s, i), '%s_DN%d' % (s, i))) for i in range(8)] + [(s + '_FCO', din(s + '_FCO', s + '_FCO_P', s + '_FCO_N'))]
     rx(s, s + '_DCO', c, lanes)
     dout(s + '_CLK', s + '_CLK_P', s + '_CLK_N'); body.append('ODDRX1F %s_co (.D0(1\'b1), .D1(1\'b0), .SCLK(clk), .RST(1\'b0), .Q(%s_CLK));' % (s, s))
-LINK = float(os.environ.get('LINK_MHZ', '125'))
+LINK = float(os.environ.get('LINK_MHZ', '125'))                 # link clock; slot pairs run at 5.6 x LINK_MHZ (700 Mbit/s): PLL to ECLK 350 MHz, DDRX2
 din('LINK_CLK', 'LINK_CLK_P', 'LINK_CLK_N', LINK)
-body.append('''wire lclk, lk2; EHXPLLL #(.CLKI_DIV(1),.CLKFB_DIV(1),.CLKOP_DIV(5),.CLKOP_ENABLE("ENABLED"),.FEEDBK_PATH("CLKOP")) lpll
- (.CLKI(LINK_CLK),.CLKFB(lclk),.CLKOP(lclk),.LOCK(lk2),.RST(1'b0),.STDBY(1'b0),.PHASESEL0(1'b0),.PHASESEL1(1'b0),.PHASEDIR(1'b0),.PHASESTEP(1'b0),.PHASELOADREG(1'b0),.PLLWAKESYNC(1'b0),.ENCLKOP(1'b0));''')
-for r in ('RX0', 'RX1', 'TRIG'):
-    din(r, r + '_P', r + '_N'); body.append('wire %s_a, %s_b; IDDRX1F %s_i (.D(%s), .SCLK(lclk), .RST(1\'b0), .Q0(%s_a), .Q1(%s_b));' % ((r,) * 6)); taps += [r + '_a', r + '_b']
-for t in ('TX0', 'TX1'):
-    dout(t, t + '_P', t + '_N'); body.append('ODDRX1F %s_o (.D0(cnt[3]), .D1(cnt[4]), .SCLK(lclk), .RST(1\'b0), .Q(%s));' % (t, t))
+for sd in 'LR':                                                   # one PLL per side of the chip: an edge clock cannot be fed from the PLL of the other side
+    body.append(("wire h%s, lk%s; EHXPLLL #(.CLKI_DIV(5),.CLKFB_DIV(14),.CLKOP_DIV(2),.CLKOP_ENABLE(\"ENABLED\"),.FEEDBK_PATH(\"CLKOP\")) pll%s (.CLKI(LINK_CLK),.CLKFB(h%s),.CLKOP(h%s),.LOCK(lk%s),"
+                 ".RST(1'b0),.STDBY(1'b0),.PHASESEL0(1'b0),.PHASESEL1(1'b0),.PHASEDIR(1'b0),.PHASESTEP(1'b0),.PHASELOADREG(1'b0),.PLLWAKESYNC(1'b0),.ENCLKOP(1'b0));") % ((sd,) * 6))
+bank = lambda b: {('L', 0): 7, ('L', 1): 6, ('R', 0): 2, ('R', 1): 3}[(fn[b][1], int(re.match(r'P[LR](\d+)', fn[b]).group(1)) > 23)]
+TX = sorted({n[:-2] for n in ball if re.match(r'TX\d_P$', n)}); RX = sorted({n[:-2] for n in ball if re.match(r'(RX\d|TRIG)_P$', n)})
+sides = {}
+for x in TX + RX: sides.setdefault(bank(ball[x + '_P']), []).append(x)
+div = {}
+for bk in sorted(sides):                                          # one edge clock per bank, one divider per side (TN-02035, 5.12)
+    sd = 'L' if bk in (6, 7) else 'R'
+    body.append("wire e%d; ECLKSYNCB es%d (.ECLKI(h%s), .STOP(1'b0), .ECLKO(e%d));" % (bk, bk, sd, bk))
+    if sd not in div:
+        div[sd] = 's' + sd; body.append('wire s%s; CLKDIVF #(.DIV("2.0")) dv%s (.CLKI(e%d), .RST(1\'b0), .ALIGNWD(1\'b0), .CDIVX(s%s));' % (sd, sd, bk, sd))
+for bk, xs in sides.items():
+    s_ = div['L' if bk in (6, 7) else 'R']
+    for x in xs:
+        if x in TX:
+            dout(x, x + '_P', x + '_N')
+            body.append("reg [3:0] %s_r; always @(posedge %s) %s_r <= {cnt[3], cnt[4], cnt[5], cnt[7]}; ODDRX2F %s_o (.D0(%s_r[0]), .D1(%s_r[1]), .D2(%s_r[2]), .D3(%s_r[3]), .ECLK(e%d), .SCLK(%s), .RST(1'b0), .Q(%s));" % (x, s_, x, x, x, x, x, x, bk, s_, x))
+        else:
+            din(x, x + '_P', x + '_N')
+            body.append("wire %s_d; wire [3:0] %s_q; reg [3:0] %s_r; DELAYG #(.DEL_MODE(\"USER_DEFINED\"), .DEL_VALUE(20)) %s_dl (.A(%s), .Z(%s_d)); IDDRX2F %s_g (.D(%s_d), .RST(1'b0), .ECLK(e%d), .SCLK(%s), .Q0(%s_q[0]), .Q1(%s_q[1]), .Q2(%s_q[2]), .Q3(%s_q[3])); always @(posedge %s) %s_r <= %s_q;" % (x, x, x, x, x, x, x, x, bk, s_, x, x, x, x, s_, x, x))
+            taps.append('^%s_r' % x)
+print('slot pairs out', TX, 'in', RX, 'by bank', sides, 'link', 5.6 * LINK, 'Mbit/s')
 INP = r'SDO[AB]$|BUSY$|SLOT_ID|^SA_SDIO|^SB_SDIO'; done = set()
 used = {b for b in net if re.match(r'P[LRTB]\d+[ABCD]', fn[b])}
 lv = {b for b in used if re.search(r'(_[PN]|_D[PN]\d)$', net[b])}

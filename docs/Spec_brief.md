@@ -26,7 +26,7 @@ The crossbar sits on an interchangeable board. The rest of the electronics does 
 | Precision current measurement | 16 [bits](#t-bits), at constant voltage * |
 | [Current oscilloscope](#t-current-oscilloscope) | 12 bits, 20–40 [MSPS](#t-sps), on all 64 lines simultaneously |
 | [Forming](#t-forming) | up to ±10 V with current limiting, one cell at a time * |
-| PC connection | USB 3 * |
+| PC connection | faster than 20 Gbit/s; the link type is being chosen |
 | Power | 24 V; estimated 36 W typical and 71 W maximum * |
 | Protection | in hardware, independent of [firmware](#t-firmware): the [crossbar](#t-crossbar) is powered only when the supplies are good, there are no faults and [STOP](#t-stop) is not pressed |
 | Manufacturing | fabrication and assembly by [JLCPCB](#t-jlcpcb) (the [AFE](#t-afe) fab is still to be confirmed); parts from LCSC stock where possible |
@@ -36,7 +36,7 @@ The crossbar sits on an interchangeable board. The rest of the electronics does 
 ## 3. Architecture
 
 ```
- PC ── USB 3 ── Zynq module ──┬── 4 × AFE (16 channels each) ──┐
+ PC ─────────── Zynq module ──┬── 4 × AFE (16 channels each) ──┐
                               └── Forming ─────────────────────┴── Crossbar
 
  24 V ── Power ── all boards
@@ -63,7 +63,7 @@ For details of each board, including functional blocks, currents and design rule
 ### Where the difficulty lies
 
 - **AFE.** About 1300 parts on two sides, an [FPGA](#t-fpga) in [BGA](#t-bga)-256, fast [ADCs](#t-adc) next to nanoampere-level current measurement. The hardest board in the project.
-- **Zynq module.** A processor with FPGA fabric in a BGA package, [DDR3](#t-ddr3) memory, USB 3 and 24 high-speed [differential pairs](#t-differential-pairs) on a small board.
+- **Zynq module.** A processor with FPGA fabric in a BGA package, [DDR3](#t-ddr3) memory, a PC link faster than 20 Gbit/s and more than 40 high-speed [differential pairs](#t-differential-pairs) on a small board.
 - **Mainboard.** Few parts, but a large board: 6 slots, 64 sensitive low-[leakage](#t-leakage) lines, length-matched pairs to all AFE cards.
 - **Forming.** Accurate and fast current limiting, so that the cell is not burnt out.
 - **Power.** [Switching converters](#t-switching-converters) rated at several amperes, heat and noise.
