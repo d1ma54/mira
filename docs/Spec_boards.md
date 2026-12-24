@@ -63,10 +63,10 @@ Vias are given as hole / pad. One instrument needs 4 AFE cards and one of each o
 | Parameter | Value |
 |---|---|
 | Power | 5 V, ≈ 3.5 W typical, up to ≈ 5.5 W |
-| [AFE](#t-afe) connection | 24 [LVDS](#t-lvds) pairs, 6 per card |
+| [AFE](#t-afe) connection | 18 [LVDS](#t-lvds) pairs: 4 per card, a shared clock and a shared trigger |
 | PC connection | USB 3: 2 [SuperSpeed](#t-superspeed) pairs and one USB 2 pair |
 | Other | ≈ 25 signals: SPI, I2C, UART, reset, protection |
-| Connectors | 2 board-to-board connectors, 100 contacts each, 0.8 mm pitch |
+| Connectors | 2 board-to-board connectors, 100 and 80 contacts, 0.8 mm pitch, 8 mm between the boards |
 
 **Challenges:**
 
@@ -85,14 +85,14 @@ Vias are given as hole / pad. One instrument needs 4 AFE cards and one of each o
 
 - 6 DDR4 DIMM-288 [slots](#t-slots): 4 for [AFE](#t-afe) cards, 1 for power, 1 for [forming](#t-forming);
 - [Crossbar](#t-crossbar) connectors: 2 with 80 contacts and 1 with 40;
-- 2 [Zynq](#t-zynq) module connectors, 100 contacts each;
-- clock fan-out buffer, dual-[channel](#t-channel) bias [DAC](#t-dac) with buffer;
+- 2 [Zynq](#t-zynq) module connectors, 100 and 80 contacts;
+- clock and trigger fan-out buffers, dual-[channel](#t-channel) bias [DAC](#t-dac) with buffer;
 - 24 V input with fuse, USB 3, 4 fans, indicator cable.
 
 | Parameter | Value |
 |---|---|
 | Channel lines | 64, each routed between grounds, ≈ 20–70 mm |
-| [LVDS](#t-lvds) | 24 pairs, [100 Ω](#t-impedance), equal length to all AFE cards |
+| [LVDS](#t-lvds) | 24 pairs to the cards and 2 from the module to the fan-out buffers, [100 Ω](#t-impedance), equal length to all AFE cards |
 | USB 3 | ≈ 90 mm from the module to the board edge |
 | Currents | 24 V up to 4.1 A, 5 V up to 5 A, 3.3 V up to 2.5 A, ±18 V up to 1.2 A |
 
@@ -102,7 +102,9 @@ Vias are given as hole / pad. One instrument needs 4 AFE cards and one of each o
 - high-speed pairs and sensitive lines converge at the centre of the board;
 - the large board carries vertical cards, so it must be rigid.
 
-**Not yet defined:** LVDS length-matching tolerance, board-to-board connector models.
+Contacts of every connector and the floor plan: [`Разъёмы_материнской.md`](Разъёмы_материнской.md) (in Russian).
+
+**Not yet defined:** LVDS length-matching tolerance.
 
 ## 5. Forming card (qty 1)
 
