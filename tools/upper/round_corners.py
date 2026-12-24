@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""round_corners.py board [shrink.json] [--list] : replace sharp bends of tracks in the upper zone (y < YMAX) with tangent arcs.
+"""round_corners.py board [shrink.json] [--list] [--nets=A,B] : replace sharp bends of tracks in the upper zone (y < YMAX) with tangent arcs.
 A bend = a point where exactly two straight tracks of one net, layer and width meet at an angle, with no pad, via or third
 track there. Radius: R (0.5 mm) or as much as the two legs allow (half of a leg that has a bend at its other end too).
 shrink.json {"x,y,layer": factor} comes from the DRC pass (round_loop.sh): a bend whose arc broke a clearance gets a smaller
@@ -8,9 +8,10 @@ import sys, math, json, collections, pcbnew
 sys.path.insert(0, __file__.rsplit('/', 1)[0]); import pairlib as pl
 mm = pcbnew.ToMM; MM = pcbnew.FromMM
 fn = sys.argv[1]; args = [a for a in sys.argv[2:] if not a.startswith('--')]; LIST = '--list' in sys.argv
+NETS = next((set(a[7:].split(',')) for a in sys.argv if a.startswith('--nets=')), None)                # only these nets, by the last part of the name
 SH = json.load(open(args[0])) if args else {}
 YMAX = 44.72; R = 0.5
-PAIRS = tuple('/%s_%s' % (n, h) for n in ('TRIG', 'TX0', 'TX1', 'RX0', 'RX1', 'LINK_CLK') for h in 'PN')      # slot pairs on In4: rounded over the channels too
+PAIRS = tuple('/%s_%s' % (n, h) for n in ('TRIG', 'LINK_CLK', 'RX0', 'RX1', *('TX%d' % i for i in range(8))) for h in 'PN')      # slot pairs on In4: rounded over the channels too
 b = pcbnew.LoadBoard(fn)
 K = lambda p: (p.x // 500, p.y // 500)          # 0.5 um buckets
 node = collections.defaultdict(list); solid = set()
@@ -28,7 +29,7 @@ P = lambda v: (mm(v.x), mm(v.y))
 bends = {}                                        # track id -> {end: tangent length wanted}
 info = []
 for (layer, netc, k), lst in node.items():
-    if len(lst) != 2 or (layer, k) in solid: continue
+    if len(lst) != 2 or (layer, k) in solid or NETS and lst[0][0].GetNetname().split('/')[-1] not in NETS: continue
     (t1, e1), (t2, e2) = lst
     if t1.Type() != pcbnew.PCB_TRACE_T or t2.Type() != pcbnew.PCB_TRACE_T or t1.GetWidth() != t2.GetWidth(): continue
     c = t1.GetStart() if e1 == 0 else t1.GetEnd()

@@ -1,0 +1,101 @@
+{
+ "window": [
+  85.5,
+  23.6,
+  101.5,
+  46.6
+ ],
+ "region": [
+  86,
+  23.6,
+  99.5,
+  45.3
+ ],
+ "nets": [
+  "Net-(U201G-PB11B{slash}D0_MOSI_IO0)",
+  "Net-(U201G-PB11A{slash}D1_MISO_IO1)",
+  "Net-(U201G-PB9B{slash}D2_IO2)",
+  "Net-(U201G-PB15A{slash}HOLDN_DI_BUSY_CSSPIN_CEN)",
+  "I2C_SDA",
+  "PB_CS_N",
+  "PB_CONVST",
+  "SRR_CLR_N",
+  "SRR_RCK",
+  "SRR_SCK",
+  "Net-(U201G-PB4B{slash}D6_IO6)",
+  "Net-(U201G-PB4A{slash}D7_IO7)"
+ ],
+ "soft": [
+  "Net-(U201G-PB9A{slash}D3_IO3)",
+  "Net-(U201G-CCLK{slash}MCLK_SCK)",
+  "PB_SDOA",
+  "PB_SDOB",
+  "PB_SCLK",
+  "PB_BUSY",
+  "PB_SDI",
+  "SRR_SER",
+  "SB_SCLK",
+  "SB_SDIO",
+  "Net-(U202-CLK)",
+  "RESET_N"
+ ],
+ "cand": {
+  "SRR_CLR_N": [
+   "C5",
+   "C6",
+   "D5",
+   "D6",
+   "E5",
+   "D7"
+  ],
+  "SRR_RCK": [
+   "E5",
+   "D5",
+   "C5",
+   "D6",
+   "C6",
+   "D7"
+  ],
+  "SRR_SCK": [
+   "D7",
+   "C6",
+   "D6",
+   "E7",
+   "D8"
+  ],
+  "PB_CONVST": [
+   "J1",
+   "G2",
+   "J5"
+  ],
+  "PB_CS_N": [
+   "J2",
+   "J1",
+   "G2"
+  ]
+ },
+ "ball": {
+  "SRR_CLR_N": "P8",
+  "SRR_RCK": "G5",
+  "SRR_SCK": "G4",
+  "PB_CONVST": "H5",
+  "PB_CS_N": "J2"
+ },
+ "layer_cost": [
+  1.0,
+  1.0,
+  1.8,
+  1.0,
+  1.0
+ ],
+ "iters": 24,
+ "pf0": 0.6,
+ "bend": 0.3,
+ "via": 2.6,
+ "micro": 0.6,
+ "x1": {
+  "PB_SDI": 98.72
+ },
+ "seeds": 40,
+ "time": 48
+}
