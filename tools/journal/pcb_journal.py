@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Board change journal helper: facts + before/after SVGs for one commit.
 
-usage: pcb_journal.py <repo> <commit> <img_dir> <facts_dir> [--wt <worktree>] [--theme <slug>]
+usage: pcb_journal.py <repo> <commit> <img_dir> <facts_dir> [--wt <worktree>] [--theme <slug>] [--base <commit>]
+       (--base or the variable JOURNAL_BASE: a version made of several commits is compared with that commit)
 
 For <commit> it checks out <commit>^ and <commit> in a temporary git worktree
 (created if missing, removed at the end unless --wt was given), and writes:
@@ -253,22 +254,25 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('repo'); ap.add_argument('commit'); ap.add_argument('img_dir'); ap.add_argument('facts_dir')
     ap.add_argument('--wt'); ap.add_argument('--theme'); ap.add_argument('--board', default='AFE')
+    ap.add_argument('--base', default=os.environ.get('JOURNAL_BASE'), help='compare with this commit instead of the parent (a version made of several commits)')
     a = ap.parse_args()
     repo = os.path.abspath(a.repo)
     full = sh('git', 'rev-parse', a.commit, cwd=repo).strip(); h = full[:7]
     date = sh('git', 'show', '-s', '--format=%ad', '--date=short', full, cwd=repo).strip()
     subj = sh('git', 'show', '-s', '--format=%s', full, cwd=repo).strip()
     body = sh('git', 'show', '-s', '--format=%b', full, cwd=repo).strip()
-    parent = sh('git', 'rev-parse', '--verify', '-q', full + '^', cwd=repo, check=False).strip()
+    parent = sh('git', 'rev-parse', '--verify', '-q', (a.base + '^{commit}') if a.base else full + '^', cwd=repo, check=False).strip()
+    if a.base and not parent: sys.exit('no such base commit: ' + a.base)
+    span = ['diff', parent, full] if a.base else ['show', '--format=', full]
     m = re.match(r'%s (\d+\.\d+\.\d+)' % a.board, subj)
     theme = a.theme or ('%s-%s' % (a.board.lower(), m.group(1)) if m else '%s-%s' % (a.board.lower(), h))
     bdir = 'hardware/%s' % a.board; pcbrel = '%s/MIRA_%s.kicad_pcb' % (bdir, a.board); root = 'MIRA_%s.kicad_sch' % a.board
-    numstat = [l.split('\t') for l in sh('git', 'show', '--format=', '--numstat', full, cwd=repo).splitlines() if l]
+    numstat = [l.split('\t') for l in sh('git', *span, '--numstat', cwd=repo).splitlines() if l]
     changed = [(int(x[0]) if x[0] != '-' else 0, int(x[1]) if x[1] != '-' else 0, x[2]) for x in numstat]
     pcb_changed = any(c[2] == pcbrel for c in changed)
     sch_changed = [(c[0] + c[1], os.path.basename(c[2])) for c in changed
                    if c[2].startswith(bdir + '/') and c[2].endswith('.kicad_sch')]
-    clog = sh('git', 'show', '--format=', '-U0', full, '--', bdir + '/CHANGELOG.md', cwd=repo)
+    clog = sh('git', *span, '-U0', '--', bdir + '/CHANGELOG.md', cwd=repo)
     clog = '\n'.join(l[1:] for l in clog.splitlines() if l.startswith('+') and not l.startswith('+++'))
 
     own_wt = not a.wt

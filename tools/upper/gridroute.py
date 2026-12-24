@@ -13,6 +13,7 @@ mm = pcbnew.ToMM
 M = 0.012                     # numeric margin on every clearance
 HW = 0.05                     # half width of the routed track
 RV, RM = 0.225, 0.125         # through via / microvia pad radius
+VC = 0.2                      # through via to foreign copper outside the FPGA (0.35 until AFE 0.18.7)
 CU = [pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.In3_Cu, pcbnew.In4_Cu, pcbnew.In5_Cu, pcbnew.In6_Cu, pcbnew.B_Cu]
 DIRS = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
 
@@ -95,7 +96,7 @@ def masks(it, W, own, tlayers, micro=(), via=True, ownc=0.2):
     """blocked maps for net `own`: T[layer] for a track centre, V for a through via centre, Mi[(outer, inner)] for a microvia.
     Two sets are painted: board rules, and the rules of the U201 courtyard (clearance 0.1 between tracks, pads and microvias that
     both touch the courtyard); nodes inside the courtyard use the second. A new through via in the strip
-    between the balls and the courtyard edge keeps 0.2 mm to tracks and 0.35 mm to vias and pads; none in the ball field."""
+    between the balls and the courtyard edge keeps 0.2 mm to tracks and VC mm to vias and pads; none in the ball field."""
     Z = lambda: np.zeros((W.ny, W.nx), bool)
     T = {l: Z() for l in tlayers}; V = Z() if via else None; Mi = {p: Z() for p in micro}
     T2 = {l: Z() for l in tlayers}; V2 = Z() if via else None; Mi2 = {p: Z() for p in micro}
@@ -107,14 +108,14 @@ def masks(it, W, own, tlayers, micro=(), via=True, ownc=0.2):
         if a[5] in T:
             W.seg(T[a[5]], a[0], a[1], a[2], a[3], hw + c + HW + M); W.seg(T2[a[5]], a[0], a[1], a[2], a[3], hw + (0.1 - 0.0005 if ic else c + M) + HW)      # the fanout bundle sits at exactly 0.1
         if via:
-            W.seg(V, a[0], a[1], a[2], a[3], hw + max(c, 0.35) + RV + M); W.seg(V2, a[0], a[1], a[2], a[3], hw + (0.2 if a[7] != 'LowCurrent' else c) + RV + M)      # strip at the FPGA edge: 0.2 to tracks (07.12)
+            W.seg(V, a[0], a[1], a[2], a[3], hw + max(c, VC) + RV + M); W.seg(V2, a[0], a[1], a[2], a[3], hw + (0.2 if a[7] != 'LowCurrent' else c) + RV + M)      # strip at the FPGA edge: 0.2 to tracks (07.12)
         for p in Mi:
             if a[5] in p:
                 W.seg(Mi[p], a[0], a[1], a[2], a[3], hw + c + RM + M); W.seg(Mi2[p], a[0], a[1], a[2], a[3], hw + (0.25 if ic else c + RM) + M)
     for v in it.vi:
         if not (W.ox - 1 < v[0] < W.x1 + 1 and W.oy - 1 < v[1] < W.y1 + 1): continue
         own_v = v[5] == own; r = v[2]; thr = v[6]
-        lays = CU if thr else [v[3], v[4]]; c = 0.35 if thr else 0.2
+        lays = CU if thr else [v[3], v[4]]; c = VC if thr else 0.2
         ic = _in_cy(v[0] - r, v[1] - r, v[0] + r, v[1] + r)
         ball = thr and 80.6 < v[0] < 93.1 and 31.6 < v[1] < 44.0      # through via in a ball pad of U201: tracks pass it at 0.1 (fanout rule)
         if not own_v:
@@ -123,8 +124,8 @@ def masks(it, W, own, tlayers, micro=(), via=True, ownc=0.2):
                     W.seg(T[l], v[0], v[1], v[0], v[1], r + c + HW + M)
                     W.seg(T2[l], v[0], v[1], v[0], v[1], (r + 0.125 if ic and (not thr or ball) else r + 0.2 if ic else r + c) + HW + M)      # 0.125 from the pad = 0.2 from the hole (board hole clearance)
         if via:
-            W.seg(V, v[0], v[1], v[0], v[1], r + 0.35 + RV + M if not own_v else r + 0.2 + RV)   # own vias: hole to hole
-            W.seg(V2, v[0], v[1], v[0], v[1], r + 0.35 + RV + M if not own_v else r + 0.2 + RV)
+            W.seg(V, v[0], v[1], v[0], v[1], r + VC + RV + M if not own_v else r + 0.2 + RV)   # own vias: hole to hole
+            W.seg(V2, v[0], v[1], v[0], v[1], r + VC + RV + M if not own_v else r + 0.2 + RV)
         for p in Mi:
             if thr or v[3] in p or v[4] in p:
                 W.seg(Mi[p], v[0], v[1], v[0], v[1], r + c + RM + M if not own_v else r + 0.2 + RM)
@@ -136,7 +137,7 @@ def masks(it, W, own, tlayers, micro=(), via=True, ownc=0.2):
             if l in q[4]:
                 W.rect(T[l], q[0], q[1], q[2], q[3], 0.2 + HW + M); W.rect(T2[l], q[0], q[1], q[2], q[3], (0.1 if ic else 0.2) + HW + M)
         if via:
-            W.rect(V, q[0], q[1], q[2], q[3], 0.35 + RV + M); W.rect(V2, q[0], q[1], q[2], q[3], 0.35 + RV + M)
+            W.rect(V, q[0], q[1], q[2], q[3], VC + RV + M); W.rect(V2, q[0], q[1], q[2], q[3], VC + RV + M)
         for p in Mi:
             if p[0] in q[4] or p[1] in q[4]:
                 W.rect(Mi[p], q[0], q[1], q[2], q[3], 0.2 + RM + M); W.rect(Mi2[p], q[0], q[1], q[2], q[3], (0.25 if ic else 0.2 + RM) + M)
