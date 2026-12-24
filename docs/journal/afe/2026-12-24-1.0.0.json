@@ -1,0 +1,948 @@
+{
+ "hash": "24c9952",
+ "full": "24c995294c266487424da18a06a0d9bdf646d452",
+ "date": "2026-12-24",
+ "subject": "AFE 1.0.0: край карты по стандарту DDR4, широкие полигоны +5 В и +3,3 В от слота, ARM_OK и FAULT_N, осциллограф до ±6 В",
+ "body": "- Край карты сверен с чертежами Molex SD-151080, TE 2199154 и Micron: ключ на 72,25 мм (был на 70,925), вырез 1,50 × 3,85 мм с полным радиусом, концы края подняты на 0,50 мм, внешние углы выемок острые. Пальцы и посадочное место DIMM288_CardEdge поправлены.\n- +5 В и +3,3 В от слота шли дорожками 0,3 мм на внутреннем слое: теряли до 489 и 584 мВ. Теперь полигоны, потери 82 и 52 мВ. FB104 переехал к правому краю, рядом с FB101.\n- ARM_OK (контакт 214) и FAULT_N (216) доведены до ПЛИС: шары C7 и C8.\n- Осциллограф: 18 резисторов 10,7 кОм заменены на 12,1 кОм, полная шкала ±6,05 В вместо ±5,35 В: 5 мА больше не обрезаются.\n- Подписи на схемах приведены к действующим номиналам и микросхемам.\n- Инструменты: tools/slot/card_edge.py (проверка и черчение края карты), irdrop.py считает шины от контактов слота, drops_silk.py --nets.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+ "theme": "afe-1.0.0",
+ "files": [
+  [
+   78121,
+   74705,
+   "hardware/AFE/MIRA_AFE.kicad_pcb"
+  ],
+  [
+   8,
+   0,
+   "hardware/AFE/MIRA_AFE.kicad_pro"
+  ],
+  [
+   1,
+   1,
+   "hardware/AFE/MIRA_AFE.kicad_sch"
+  ],
+  [
+   1,
+   1,
+   "hardware/AFE/channel.kicad_sch"
+  ],
+  [
+   2,
+   2,
+   "hardware/AFE/fpga.kicad_sch"
+  ],
+  [
+   2,
+   2,
+   "hardware/AFE/power.kicad_sch"
+  ],
+  [
+   1,
+   1,
+   "hardware/AFE/scope_adc.kicad_sch"
+  ],
+  [
+   1,
+   1,
+   "hardware/libraries/MIRA.kicad_sym"
+  ],
+  [
+   752,
+   651,
+   "hardware/libraries/MIRA.pretty/DIMM288_CardEdge.kicad_mod"
+  ],
+  [
+   148,
+   0,
+   "tools/slot/card_edge.py"
+  ],
+  [
+   9,
+   5,
+   "tools/upper/finish/drops_silk.py"
+  ],
+  [
+   32,
+   6,
+   "tools/upper/finish/irdrop.py"
+  ]
+ ],
+ "changelog_added": "",
+ "images": {
+  "pcb_before": "2026-12-24-afe-1.0.0-before.svg",
+  "pcb_after": "2026-12-24-afe-1.0.0-after.svg"
+ },
+ "board": {
+  "tracks_added": 63,
+  "tracks_removed": 46,
+  "vias": {
+   "+via:through": 34,
+   "+via:micro": 3,
+   "-via:through": 8,
+   "-via:micro": 2
+  },
+  "len_added_mm": 138.4,
+  "len_removed_mm": 353.6,
+  "layers": {
+   "In1.Cu": 90,
+   "F.Cu": 67,
+   "In6.Cu": 61,
+   "In4.Cu": 60,
+   "B.Cu": 51,
+   "In2.Cu": 42,
+   "In3.Cu": 42,
+   "In5.Cu": 42
+  },
+  "new_track_widths_mm": {
+   "0.09": 46,
+   "0.1": 17
+  },
+  "nets": [
+   [
+    "Net-(FB103-Pad1)",
+    39
+   ],
+   [
+    "Net-(FB104-Pad1)",
+    32
+   ],
+   [
+    "ARM_OK",
+    27
+   ],
+   [
+    "FAULT_N",
+    24
+   ],
+   [
+    "SRL_CLR_N",
+    12
+   ],
+   [
+    "SLOT_ID0",
+    11
+   ],
+   [
+    "+3V3",
+    8
+   ],
+   [
+    "GND",
+    3
+   ]
+  ],
+  "n_nets": 8,
+  "fp_moved_count": 1,
+  "fp_moved": [
+   {
+    "ref": "FB104",
+    "val": "BLM18PG121SN1D",
+    "d": [
+     112.385,
+     -3.695
+    ],
+    "rot": [
+     90.0,
+     180.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   }
+  ],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [
+   {
+    "ref": "R410",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R416",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R422",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R428",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R434",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R440",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R446",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R452",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R495",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R510",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R516",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R522",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R528",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R534",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R540",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R546",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R552",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R595",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   }
+  ],
+  "zones_added": [
+   {
+    "net": "+2V8",
+    "layers": [
+     "In3.Cu"
+    ],
+    "area_mm2": 362.11,
+    "rule_area": false
+   },
+   {
+    "net": "+3V3",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 3.67,
+    "rule_area": false
+   },
+   {
+    "net": "+3V3",
+    "layers": [
+     "In3.Cu"
+    ],
+    "area_mm2": 2264.1,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/ARM_OK",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.03,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/ARM_OK",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/ARM_OK",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.03,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/ARM_OK",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.04,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/ARM_OK",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.02,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/ARM_OK",
+    "layers": [
+     "In6.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/FAULT_N",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/FAULT_N",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/FAULT_N",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.03,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/FAULT_N",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/SLOT_ID0",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.03,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/SLOT_ID0",
+    "layers": [
+     "In6.Cu"
+    ],
+    "area_mm2": 0.03,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(FB103-Pad1)",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 3.08,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(FB103-Pad1)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 3.08,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(FB103-Pad1)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 4.05,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(FB103-Pad1)",
+    "layers": [
+     "In3.Cu"
+    ],
+    "area_mm2": 1133.46,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(FB103-Pad1)",
+    "layers": [
+     "In4.Cu"
+    ],
+    "area_mm2": 478.8,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(FB104-Pad1)",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 2.51,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(FB104-Pad1)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 2.51,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(FB104-Pad1)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 3.6,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(FB104-Pad1)",
+    "layers": [
+     "In4.Cu"
+    ],
+    "area_mm2": 514.03,
+    "rule_area": false
+   }
+  ],
+  "zones_removed": [
+   {
+    "net": "+2V8",
+    "layers": [
+     "In3.Cu"
+    ],
+    "area_mm2": 1435.21,
+    "rule_area": false
+   },
+   {
+    "net": "+3V3",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.23,
+    "rule_area": false
+   },
+   {
+    "net": "+3V3",
+    "layers": [
+     "In3.Cu"
+    ],
+    "area_mm2": 2227.83,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(FB103-Pad1)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.28,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(FB103-Pad1)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.31,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(FB103-Pad1)",
+    "layers": [
+     "In4.Cu"
+    ],
+    "area_mm2": 0.28,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(FB104-Pad1)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.23,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(FB104-Pad1)",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(FB104-Pad1)",
+    "layers": [
+     "In4.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   }
+  ],
+  "zone_layers": {
+   "B.Cu": 7,
+   "In1.Cu": 4,
+   "F.Cu": 11,
+   "In6.Cu": 2,
+   "In3.Cu": 5,
+   "In4.Cu": 4
+  },
+  "board_before": {
+   "edges": [
+    20.125,
+    23.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 1309,
+   "track_items": 22382
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    23.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 1309,
+   "track_items": 22426
+  },
+  "svg_layers": [
+   "F.Cu",
+   "In1.Cu",
+   "In4.Cu",
+   "B.Cu"
+  ],
+  "crop_mm": [
+   19.62,
+   22.77,
+   154.03,
+   90.58
+  ],
+  "crop_full_board": true
+ },
+ "schematic": {
+  "components_added": [],
+  "n_added": 0,
+  "components_removed": [],
+  "n_removed": 0,
+  "value_or_footprint_changed": [
+   {
+    "ref": "R410",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R416",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R422",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R428",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R434",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R440",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R446",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R452",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R495",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R510",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R516",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R522",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R528",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R534",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R540",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R546",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R552",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R595",
+    "before": [
+     "10.7k 1%",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "12.1k 1%",
+     "MIRA:R_0201_0603Metric"
+    ]
+   }
+  ],
+  "n_changed": 18,
+  "pin_net_changes": 4,
+  "pin_net_changes_by_ref": [
+   [
+    "J101",
+    2
+   ],
+   [
+    "U201",
+    2
+   ]
+  ],
+  "pin_net_examples": [
+   [
+    "J101",
+    "214",
+    "unconnected-(J101-RSVD-Pad214)",
+    "/FPGA, configuration, range registers/ARM_OK"
+   ],
+   [
+    "J101",
+    "216",
+    "unconnected-(J101-RSVD-Pad216)",
+    "/FPGA, configuration, range registers/FAULT_N"
+   ],
+   [
+    "U201",
+    "C7",
+    "unconnected-(U201A-PT27A/PCLKT0_1-PadC7)",
+    "/FPGA, configuration, range registers/ARM_OK"
+   ],
+   [
+    "U201",
+    "C8",
+    "unconnected-(U201B-PT35A/PCLKT1_0-PadC8)",
+    "/FPGA, configuration, range registers/FAULT_N"
+   ]
+  ],
+  "nets_added": [
+   "/FPGA, configuration, range registers/ARM_OK",
+   "/FPGA, configuration, range registers/FAULT_N"
+  ],
+  "nets_removed": [
+   "unconnected-(J101-RSVD-Pad214)",
+   "unconnected-(J101-RSVD-Pad216)",
+   "unconnected-(U201A-PT27A/PCLKT0_1-PadC7)",
+   "unconnected-(U201B-PT35A/PCLKT1_0-PadC8)"
+  ]
+ },
+ "schematic_files": [
+  [
+   2,
+   "MIRA_AFE.kicad_sch"
+  ],
+  [
+   2,
+   "channel.kicad_sch"
+  ],
+  [
+   4,
+   "fpga.kicad_sch"
+  ],
+  [
+   4,
+   "power.kicad_sch"
+  ],
+  [
+   2,
+   "scope_adc.kicad_sch"
+  ]
+ ]
+}

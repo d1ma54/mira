@@ -2,18 +2,21 @@
 """drops_silk.py IN OUT : 1) teardrops above the channels (y < 44.72) at pads and vias, same proportions as in the channels (width 0.8, length 0.5
 of the pad, curved). KiCad has no script call for them, so a channel teardrop is duplicated (that keeps its type flag) and given
 a new outline; the zone filler then trims it to the clearances. 2) references of small passives leave the silkscreen (they
-stay on the assembly layer); ICs, connectors, inductors keep theirs."""
+stay on the assembly layer); ICs, connectors, inductors keep theirs.
+drops_silk.py IN OUT --nets A,B : only adds teardrops to these nets on the whole board and touches nothing else (names by their last part)."""
 import sys, math, re, collections, pcbnew
 mm, FM = pcbnew.ToMM, pcbnew.FromMM; Y = FM(44.72); b = pcbnew.LoadBoard(sys.argv[1]); KEEP = []
 P = lambda v: (mm(v.x), mm(v.y)); V = lambda q: pcbnew.VECTOR2I(FM(q[0]), FM(q[1]))
 drops = [z for z in b.Zones() if z.IsTeardropArea()]; model = next(z for z in drops if z.GetBoundingBox().GetTop() > Y)
+ONLY = set(sys.argv[4].split(',')) if len(sys.argv) > 4 and sys.argv[3] == '--nets' else None; mine = lambda n: ONLY is None or n.split('/')[-1] in ONLY
+if ONLY: Y = FM(1000)
 for z in drops:
-    if z.GetBoundingBox().GetBottom() < Y: b.Remove(z); KEEP.append(z)
+    if z.GetBoundingBox().GetBottom() < Y and mine(z.GetNetname()): b.Remove(z); KEEP.append(z)
 T = collections.defaultdict(list); pads = collections.defaultdict(list)
 for t in b.GetTracks():
     if t.Type() != pcbnew.PCB_VIA_T and min(t.GetStart().y, t.GetEnd().y) < Y: T[(t.GetNetCode(), t.GetLayer())].append(t)
 for p in b.GetPads(): pads[p.GetNetCode()].append(p)
-CU = [l for l in b.GetEnabledLayers().CuStack()]; prio = 40000; made = skipped = 0
+CU = [l for l in b.GetEnabledLayers().CuStack()]; prio = max([40000] + [z.GetAssignedPriority() for z in b.Zones() if z.IsTeardropArea()]) if ONLY else 40000; made = skipped = 0
 def curve(a, c1, c2, e, n=6): return [tuple((1 - k) ** 3 * a[i] + 3 * (1 - k) ** 2 * k * c1[i] + 3 * (1 - k) * k * k * c2[i] + k ** 3 * e[i] for i in (0, 1)) for k in (j / n for j in range(n + 1))]
 def drop(item, c, size, lay, inside):
     global prio, made, skipped
@@ -41,18 +44,19 @@ def drop(item, c, size, lay, inside):
         for q in pts: o.Append(V(q))
         prio += 1; z.SetAssignedPriority(prio); b.Add(z); made += 1
 for net, L in pads.items():
-    if net <= 0: continue
+    if net <= 0 or not mine(L[0].GetNetname()): continue
     for p in L:
         if p.GetPosition().y > Y or not p.GetTeardropsEnabled(): continue
         for l in CU:
             if p.IsOnLayer(l): drop(p, P(p.GetPosition()), mm(min(p.GetSizeX(), p.GetSizeY())), l, lambda q, p=p: p.HitTest(V(q)))
 nv = 0
 for v in list(b.GetTracks()):
-    if v.Type() != pcbnew.PCB_VIA_T or v.GetPosition().y > Y or v.GetNetCode() <= 0: continue
+    if v.Type() != pcbnew.PCB_VIA_T or v.GetPosition().y > Y or v.GetNetCode() <= 0 or not mine(v.GetNetname()): continue
     for l in CU:
         if not v.IsOnLayer(l) or any(p.IsOnLayer(l) and p.HitTest(v.GetPosition()) for p in pads[v.GetNetCode()]): continue
         c = P(v.GetPosition()); r = mm(v.GetWidth(l)) / 2; k = made; drop(v, c, 2 * r, l, lambda q: math.dist(q, c) < r); nv += made - k
 print('teardrops made', made, 'of them at vias', nv, 'left out (arc or no room)', skipped)
+if ONLY: pcbnew.ZONE_FILLER(b).Fill(b.Zones()); b.Save(sys.argv[2]); sys.exit()
 n = 0
 for f in b.GetFootprints():
     if re.match(r'(R|C|RN|FB|D)\d+$', f.GetReference()) and f.Reference().IsVisible() and 'Silk' in b.GetLayerName(f.Reference().GetLayer()): f.Reference().SetVisible(False); n += 1
