@@ -1,0 +1,10 @@
+(version 1)
+(rule "fine pins"
+	(condition "A.intersectsArea('fine_pins') && B.intersectsArea('fine_pins')")
+	(constraint clearance (min 0.15mm)))
+(rule "one spoke is enough, every ground pad also has its own via"
+	(condition "A.Type == 'Zone' || B.Type == 'Zone'")
+	(constraint min_resolved_spokes 1))
+(rule "the package of U303 itself has 0.2 between its pads"
+	(condition "A.memberOfFootprint('U303') && B.memberOfFootprint('U303')")
+	(constraint clearance (min 0.2mm)))
