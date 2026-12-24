@@ -142,8 +142,9 @@
 			(layer "B.SilkS"
 				(type "Bottom Silk Screen")
 			)
-			(copper_finish "None")
+			(copper_finish "ENIG")
 			(dielectric_constraints no)
+			(edge_connector yes)
 		)
 		(pad_to_mask_clearance 0)
 		(allow_soldermask_bridges_in_footprints no)
@@ -190899,7 +190900,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C718252"
+		(property "LCSC" "C76939"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -223498,7 +223499,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2803379"
+		(property "LCSC" "C190862"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
