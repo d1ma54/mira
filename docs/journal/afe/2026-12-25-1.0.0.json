@@ -1,0 +1,1523 @@
+{
+ "hash": "3ffff16",
+ "full": "3ffff162d3d79d015852bc169fd2101b91e2498e",
+ "date": "2026-12-25",
+ "subject": "AFE 1.0.0: восемь быстрых пар к Zynq вместо двух, 5,6 Гбит/с с карты",
+ "body": "Требование руководителя проекта: связь с ПК быстрее 20 Гбит/с. Узким местом была карта: 2 пары, 1,4 Гбит/с.\n\n- Схема: выходы TX0–TX7 (банки 3 и 6 ПЛИС), входы RX0, RX1, TRIG — в банке 7, LINK_CLK на P6/P5. Символ слота и лист слота с новыми контактами: 82–95, 227–240, 247–251.\n- Разводка: 12 пар на In4, половинки равны до 0,02 мм; медленные линии справа от ПЛИС переложены. DRC 0, несоединённых 0, сверка со схемой 0, nextpnr проходит.\n- Детали: светодиоды D201, D202 с резисторами R222, R223 — к верхнему краю на обороте; C201, C203, C218, C219 сдвинуты на 0,05–0,2 мм. Каналы, ЦАП, АЦП и питание не менялись.\n- Документы: Слот_AFE.md, ТЗ 2.10, 5.4, 6.5, 9.1, 9.2 (решено), 9.4 (открыто), краткое ТЗ, интерфейсы, бюджет мощности, CHANGELOG, журнал работ.\n- Инструменты: tools/upper/six_pairs (плата собирается скриптом run.sh из выпущенной 24.12), sch_six_pairs.py, проверка выводов ПЛИС под две PLL и DDRX2.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+ "theme": "afe-1.0.0",
+ "files": [
+  [
+   1,
+   1,
+   "README.md"
+  ],
+  [
+   3,
+   3,
+   "docs/Spec_brief.md"
+  ],
+  [
+   11,
+   0,
+   "docs/worklog/afe-upper-zone.md"
+  ],
+  [
+   1,
+   1,
+   "\"docs/\\320\\221\\321\\216\\320\\264\\320\\266\\320\\265\\321\\202 \\320\\274\\320\\276\\321\\211\\320\\275\\320\\276\\321\\201\\321\\202\\320\\270.md\""
+  ],
+  [
+   1,
+   1,
+   "\"docs/\\320\\230\\320\\275\\321\\202\\320\\265\\321\\200\\321\\204\\320\\265\\320\\271\\321\\201\\321\\213.md\""
+  ],
+  [
+   23,
+   22,
+   "\"docs/\\320\\241\\320\\273\\320\\276\\321\\202_AFE.md\""
+  ],
+  [
+   6,
+   5,
+   "\"docs/\\320\\242\\320\\227.md\""
+  ],
+  [
+   3,
+   3,
+   "\"docs/\\320\\242\\320\\227_\\320\\272\\321\\200\\320\\260\\321\\202\\320\\272\\320\\276.md\""
+  ],
+  [
+   14,
+   0,
+   "hardware/AFE/CHANGELOG.md"
+  ],
+  [
+   93721,
+   86901,
+   "hardware/AFE/MIRA_AFE.kicad_pcb"
+  ],
+  [
+   24,
+   0,
+   "hardware/AFE/MIRA_AFE.kicad_pro"
+  ],
+  [
+   13,
+   1,
+   "hardware/AFE/MIRA_AFE.kicad_sch"
+  ],
+  [
+   78,
+   2,
+   "hardware/AFE/fpga.kicad_sch"
+  ],
+  [
+   50,
+   2,
+   "hardware/AFE/power.kicad_sch"
+  ],
+  [
+   1,
+   1,
+   "hardware/libraries/MIRA.kicad_sym"
+  ],
+  [
+   15,
+   8,
+   "tools/upper/finish/drops_silk.py"
+  ],
+  [
+   27,
+   11,
+   "tools/upper/finish/fpga_pins/pincheck.py"
+  ],
+  [
+   1,
+   1,
+   "tools/upper/finish/fpga_pins/run.sh"
+  ],
+  [
+   7,
+   26,
+   "tools/upper/finish/slot_pairs.py"
+  ],
+  [
+   1,
+   1,
+   "tools/upper/pairlib.py"
+  ],
+  [
+   4,
+   3,
+   "tools/upper/round_corners.py"
+  ],
+  [
+   183,
+   0,
+   "tools/upper/sch_six_pairs.py"
+  ],
+  [
+   80,
+   0,
+   "tools/upper/six_pairs/apply.py"
+  ],
+  [
+   63,
+   0,
+   "tools/upper/six_pairs/board.py"
+  ],
+  [
+   21,
+   0,
+   "tools/upper/six_pairs/diffnets.py"
+  ],
+  [
+   205,
+   0,
+   "tools/upper/six_pairs/draw.py"
+  ],
+  [
+   434,
+   0,
+   "tools/upper/six_pairs/nego.py"
+  ],
+  [
+   120,
+   0,
+   "tools/upper/six_pairs/pairs12.py"
+  ],
+  [
+   101,
+   0,
+   "tools/upper/six_pairs/right_half.json"
+  ],
+  [
+   1,
+   0,
+   "tools/upper/six_pairs/right_half_60.json"
+  ],
+  [
+   17,
+   0,
+   "tools/upper/six_pairs/run.sh"
+  ],
+  [
+   1,
+   0,
+   "tools/upper/six_pairs/sharp.json"
+  ],
+  [
+   122,
+   0,
+   "tools/upper/tround.py"
+  ]
+ ],
+ "changelog_added": "### Изменения 25.12.2026 — восемь быстрых пар к Zynq\n\nВерсия прежняя, новых деталей нет. Каналы, ЦАП, АЦП и питание не менялись: через каналы переложены только проходящие линии.\n\n- **Связь с Zynq:** 8 пар LVDS от карты вместо 2, по 700 Мбит/с. Это 5,6 Гбит/с с карты (было 1,4) и 22,4 Гбит/с с четырёх. До ≈ 28 MSPS осциллограф передаёт все линии непрерывно, запись 10 мкс при 40 MSPS выгружается за ≈ 14 мкс.\n- **Контакты слота:** пары теперь на 82–95, 227–240 и 247–251, каждая между землями. Таблица — `docs/Слот_AFE.md`. Линии каналов, питание, I2C, SLOT_ID, RESET_N, ARM_OK и FAULT_N остались на своих контактах.\n- **ПЛИС та же** (LFE5U-25F-7BG256I). Выходы TX0–TX3 — в банке 3, TX4–TX7 — в банке 6, входы RX0, RX1 и TRIG — в банке 7. Другие шарики также у LINK_CLK, SA_D4, SB_D3, PB_CS_N, PB_CONVST, SRR_SCK, SRR_RCK, SRR_CLR_N и SLOT_ID2.\n- **Разводка:** 12 пар на In4, половинки каждой пары равны до 0,02 мм, длина пар 50–77 мм. Сопротивление пар по расчёту 104 Ом, под ПЛИС 91 Ом. Наводка от соседней пары по расчёту: 1,8 % на ближнем конце, 0,2 % на дальнем. Медленные линии справа от ПЛИС переложены шириной 0,1 мм.\n- **Детали:** светодиоды D201, D202 и их резисторы R222, R223 переехали к верхнему краю на обороте; C201, C203, C218 и C219 сдвинуты на 0,05–0,2 мм.\n- **Прошивке:**\n  - нужны две PLL, по одной на сторону кристалла, обе от LINK_CLK 125 МГц (350 МГц для ODDRX2); медленная логика — от генератора 25 МГц;\n  - кроме прежних 11 пар инвертировать TX0–TX4, RX0 и RX1.\n- **Проверки:** DRC 0 ошибок, несоединённых 0, сверка со схемой 0, ERC без ошибок, nextpnr проходит (175 МГц нужно, 351 МГц получается). Напряжения питания в допуске, край карты совпадает со стандартом DDR4. Плата повторяется скриптом `tools/upper/six_pairs/run.sh`.\n",
+ "images": {
+  "pcb_before": "2026-12-25-afe-1.0.0-before.svg",
+  "pcb_after": "2026-12-25-afe-1.0.0-after.svg",
+  "sch_before": "2026-12-25-afe-1.0.0-sch-before.svg",
+  "sch_after": "2026-12-25-afe-1.0.0-sch-after.svg"
+ },
+ "board": {
+  "tracks_added": 1421,
+  "tracks_removed": 1393,
+  "vias": {
+   "+via:micro": 50,
+   "+via:through": 79,
+   "-via:micro": 86,
+   "-via:through": 50
+  },
+  "len_added_mm": 2458.5,
+  "len_removed_mm": 2028.7,
+  "layers": {
+   "In4.Cu": 1222,
+   "F.Cu": 721,
+   "B.Cu": 644,
+   "In6.Cu": 609,
+   "In1.Cu": 535,
+   "In2.Cu": 129,
+   "In3.Cu": 129,
+   "In5.Cu": 129
+  },
+  "new_track_widths_mm": {
+   "0.09": 720,
+   "0.1": 660,
+   "0.15": 34,
+   "0.2": 5,
+   "0.16": 2
+  },
+  "nets": [
+   [
+    "GND",
+    202
+   ],
+   [
+    "TX1_N",
+    135
+   ],
+   [
+    "RX0_P",
+    100
+   ],
+   [
+    "Net-(U201G-PB11B{slash}D0_MOSI_IO0)",
+    94
+   ],
+   [
+    "RX0_N",
+    93
+   ],
+   [
+    "SB_SDIO",
+    91
+   ],
+   [
+    "TX1_P",
+    81
+   ],
+   [
+    "I2C_SDA",
+    78
+   ],
+   [
+    "LINK_CLK_P",
+    76
+   ],
+   [
+    "PB_CONVST",
+    74
+   ],
+   [
+    "TRIG_N",
+    74
+   ],
+   [
+    "PB_SDOA",
+    72
+   ],
+   [
+    "RX1_N",
+    67
+   ],
+   [
+    "LINK_CLK_N",
+    65
+   ],
+   [
+    "TX0_P",
+    63
+   ],
+   [
+    "PB_CS_N",
+    63
+   ],
+   [
+    "RX1_P",
+    63
+   ],
+   [
+    "PB_SDI",
+    62
+   ],
+   [
+    "SB_SCLK",
+    62
+   ],
+   [
+    "SLOT_ID2",
+    61
+   ],
+   [
+    "Net-(U201G-PB15A{slash}HOLDN_DI_BUSY_CSSPIN_CEN)",
+    61
+   ],
+   [
+    "TRIG_P",
+    60
+   ],
+   [
+    "Net-(U201G-PB9A{slash}D3_IO3)",
+    60
+   ],
+   [
+    "I2C_SCL",
+    59
+   ],
+   [
+    "Net-(U201G-PB9B{slash}D2_IO2)",
+    53
+   ],
+   [
+    "TX0_N",
+    53
+   ],
+   [
+    "Net-(U201G-CCLK{slash}MCLK_SCK)",
+    53
+   ],
+   [
+    "SRR_CLR_N",
+    52
+   ],
+   [
+    "PB_SCLK",
+    48
+   ],
+   [
+    "Net-(U201G-PB11A{slash}D1_MISO_IO1)",
+    45
+   ],
+   [
+    "SLOT_ID1",
+    44
+   ],
+   [
+    "PB_BUSY",
+    42
+   ],
+   [
+    "SRR_RCK",
+    41
+   ],
+   [
+    "TX5_P",
+    40
+   ],
+   [
+    "TX2_N",
+    37
+   ],
+   [
+    "TX5_N",
+    36
+   ],
+   [
+    "SLOT_ID0",
+    35
+   ],
+   [
+    "TX6_P",
+    35
+   ],
+   [
+    "TX4_N",
+    35
+   ],
+   [
+    "TX3_N",
+    34
+   ]
+  ],
+  "n_nets": 66,
+  "fp_moved_count": 8,
+  "fp_moved": [
+   {
+    "ref": "C201",
+    "val": "10u",
+    "d": [
+     0.0,
+     -0.15
+    ],
+    "rot": [
+     90.0,
+     90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C203",
+    "val": "10u",
+    "d": [
+     0.0,
+     -0.15
+    ],
+    "rot": [
+     90.0,
+     90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C218",
+    "val": "100n",
+    "d": [
+     0.05,
+     0.0
+    ],
+    "rot": [
+     180.0,
+     180.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C219",
+    "val": "10u",
+    "d": [
+     -0.2,
+     0.0
+    ],
+    "rot": [
+     -90.0,
+     -90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "D201",
+    "val": "green",
+    "d": [
+     8.175,
+     -9.32
+    ],
+    "rot": [
+     90.0,
+     180.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "D202",
+    "val": "green",
+    "d": [
+     5.9,
+     -9.32
+    ],
+    "rot": [
+     90.0,
+     180.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R222",
+    "val": "1k",
+    "d": [
+     10.575,
+     -8.02
+    ],
+    "rot": [
+     90.0,
+     180.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R223",
+    "val": "1k",
+    "d": [
+     5.175,
+     -5.53
+    ],
+    "rot": [
+     90.0,
+     180.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   }
+  ],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [
+   {
+    "net": "/FPGA, configuration, range registers/DAC_A11_F",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.03,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/I2C_SCL",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/I2C_SCL",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.12,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/I2C_SDA",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.12,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/I2C_SDA",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.03,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/I2C_SDA",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.04,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/I2C_SDA",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/I2C_SDA",
+    "layers": [
+     "In4.Cu"
+    ],
+    "area_mm2": 0.05,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/I2C_SDA",
+    "layers": [
+     "In6.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/LINK_CLK_N",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/LINK_CLK_N",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/LINK_CLK_N",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/LINK_CLK_N",
+    "layers": [
+     "In4.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/LINK_CLK_P",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/LINK_CLK_P",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/LINK_CLK_P",
+    "layers": [
+     "In4.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/PA_SDI",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.02,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/PB_BUSY",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.04,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/PB_CONVST",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.03,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/PB_CONVST",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.04,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/PB_CONVST",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.05,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/PB_CONVST",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/PB_CONVST",
+    "layers": [
+     "In6.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/PB_CS_N",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/PB_CS_N",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/PB_SDI",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.04,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/PB_SDOA",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/PB_SDOA",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/PB_SDOB",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.05,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RX0_N",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.04,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RX0_N",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RX0_N",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RX0_N",
+    "layers": [
+     "In4.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RX0_P",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RX0_P",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.12,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RX0_P",
+    "layers": [
+     "In4.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RX1_N",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RX1_N",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RX1_N",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.04,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RX1_N",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   }
+  ],
+  "zones_removed": [
+   {
+    "net": "/FPGA, configuration, range registers/DAC_A11_F",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.02,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/I2C_SDA",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/I2C_SDA",
+    "layers": [
+     "In6.Cu"
+    ],
+    "area_mm2": 0.04,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/LINK_CLK_N",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/LINK_CLK_N",
+    "layers": [
+     "In4.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/LINK_CLK_P",
+    "layers": [
+     "In4.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/PA_SDI",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.03,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/PB_CONVST",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.07,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/PB_CONVST",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.07,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/PB_CS_N",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.07,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/PB_CS_N",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.05,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/PB_CS_N",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.07,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/PB_SCLK",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.02,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/PB_SDOA",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.07,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/PB_SDOA",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.07,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/PB_SDOA",
+    "layers": [
+     "In6.Cu"
+    ],
+    "area_mm2": 0.07,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/PB_SDOB",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.03,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/PB_SDOB",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.07,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/PB_SDOB",
+    "layers": [
+     "In6.Cu"
+    ],
+    "area_mm2": 0.03,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/PB_SDOB",
+    "layers": [
+     "In6.Cu"
+    ],
+    "area_mm2": 0.07,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RX0_N",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RX0_N",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RX0_N",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RX0_N",
+    "layers": [
+     "In4.Cu"
+    ],
+    "area_mm2": 0.05,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RX0_P",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RX0_P",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RX0_P",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RX1_N",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.03,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RX1_N",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RX1_N",
+    "layers": [
+     "In4.Cu"
+    ],
+    "area_mm2": 0.03,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RX1_P",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.03,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RX1_P",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RX1_P",
+    "layers": [
+     "In4.Cu"
+    ],
+    "area_mm2": 0.04,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/SB_SCLK",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.05,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/SB_SCLK",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.07,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/SB_SCLK",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.04,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/SB_SDIO",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.05,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/SB_SDIO",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.07,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/SB_SDIO",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.05,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/SB_SDIO",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.07,
+    "rule_area": false
+   }
+  ],
+  "zone_layers": {
+   "In1.Cu": 43,
+   "F.Cu": 95,
+   "In4.Cu": 35,
+   "B.Cu": 86,
+   "In6.Cu": 28
+  },
+  "board_before": {
+   "edges": [
+    20.125,
+    23.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 1309,
+   "track_items": 22426
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    23.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 1309,
+   "track_items": 22447
+  },
+  "svg_layers": [
+   "F.Cu",
+   "In1.Cu",
+   "In4.Cu",
+   "B.Cu"
+  ],
+  "crop_mm": [
+   74.8,
+   22.77,
+   130.86,
+   89.69
+  ],
+  "crop_full_board": false
+ },
+ "schematic": {
+  "components_added": [],
+  "n_added": 0,
+  "components_removed": [],
+  "n_removed": 0,
+  "value_or_footprint_changed": [],
+  "n_changed": 0,
+  "pin_net_changes": 68,
+  "pin_net_changes_by_ref": [
+   [
+    "U201",
+    42
+   ],
+   [
+    "J101",
+    26
+   ]
+  ],
+  "pin_net_examples": [
+   [
+    "J101",
+    "227",
+    "/FPGA, configuration, range registers/LINK_CLK_P",
+    "/FPGA, configuration, range registers/TX1_P"
+   ],
+   [
+    "J101",
+    "228",
+    "/FPGA, configuration, range registers/LINK_CLK_N",
+    "/FPGA, configuration, range registers/TX1_N"
+   ],
+   [
+    "J101",
+    "230",
+    "/FPGA, configuration, range registers/TRIG_P",
+    "/FPGA, configuration, range registers/TX3_P"
+   ],
+   [
+    "J101",
+    "231",
+    "/FPGA, configuration, range registers/TRIG_N",
+    "/FPGA, configuration, range registers/TX3_N"
+   ],
+   [
+    "J101",
+    "233",
+    "/FPGA, configuration, range registers/TX0_P",
+    "/FPGA, configuration, range registers/RX1_P"
+   ],
+   [
+    "J101",
+    "234",
+    "/FPGA, configuration, range registers/TX0_N",
+    "/FPGA, configuration, range registers/RX1_N"
+   ],
+   [
+    "J101",
+    "236",
+    "/FPGA, configuration, range registers/TX1_P",
+    "/FPGA, configuration, range registers/TX4_P"
+   ],
+   [
+    "J101",
+    "237",
+    "/FPGA, configuration, range registers/TX1_N",
+    "/FPGA, configuration, range registers/TX4_N"
+   ],
+   [
+    "J101",
+    "239",
+    "unconnected-(J101-RSVD-Pad239)",
+    "/FPGA, configuration, range registers/TX6_P"
+   ],
+   [
+    "J101",
+    "240",
+    "GND",
+    "/FPGA, configuration, range registers/TX6_N"
+   ],
+   [
+    "J101",
+    "247",
+    "/FPGA, configuration, range registers/RX0_P",
+    "/FPGA, configuration, range registers/TX7_P"
+   ],
+   [
+    "J101",
+    "248",
+    "/FPGA, configuration, range registers/RX0_N",
+    "/FPGA, configuration, range registers/TX7_N"
+   ],
+   [
+    "J101",
+    "250",
+    "/FPGA, configuration, range registers/RX1_P",
+    "/FPGA, configuration, range registers/LINK_CLK_P"
+   ],
+   [
+    "J101",
+    "251",
+    "/FPGA, configuration, range registers/RX1_N",
+    "/FPGA, configuration, range registers/LINK_CLK_N"
+   ],
+   [
+    "J101",
+    "82",
+    "GND",
+    "/FPGA, configuration, range registers/TX0_P"
+   ],
+   [
+    "J101",
+    "83",
+    "GND",
+    "/FPGA, configuration, range registers/TX0_N"
+   ],
+   [
+    "J101",
+    "85",
+    "unconnected-(J101-RSVD-Pad85)",
+    "/FPGA, configuration, range registers/TX2_P"
+   ],
+   [
+    "J101",
+    "86",
+    "GND",
+    "/FPGA, configuration, range registers/TX2_N"
+   ],
+   [
+    "J101",
+    "87",
+    "unconnected-(J101-RSVD-Pad87)",
+    "GND"
+   ],
+   [
+    "J101",
+    "88",
+    "GND",
+    "/FPGA, configuration, range registers/RX0_P"
+   ],
+   [
+    "J101",
+    "89",
+    "GND",
+    "/FPGA, configuration, range registers/RX0_N"
+   ],
+   [
+    "J101",
+    "91",
+    "unconnected-(J101-RSVD-Pad91)",
+    "/FPGA, configuration, range registers/TRIG_P"
+   ],
+   [
+    "J101",
+    "92",
+    "GND",
+    "/FPGA, configuration, range registers/TRIG_N"
+   ],
+   [
+    "J101",
+    "93",
+    "unconnected-(J101-RSVD-Pad93)",
+    "GND"
+   ],
+   [
+    "J101",
+    "94",
+    "GND",
+    "/FPGA, configuration, range registers/TX5_P"
+   ],
+   [
+    "J101",
+    "95",
+    "GND",
+    "/FPGA, configuration, range registers/TX5_N"
+   ],
+   [
+    "U201",
+    "C3",
+    "unconnected-(U201F-PL2C-PadC3)",
+    "/FPGA, configuration, range registers/TRIG_P"
+   ],
+   [
+    "U201",
+    "C5",
+    "unconnected-(U201A-PT15A-PadC5)",
+    "/FPGA, configuration, range registers/SRR_RCK"
+   ],
+   [
+    "U201",
+    "D14",
+    "unconnected-(U201C-PR2D-PadD14)",
+    "/FPGA, configuration, range registers/SLOT_ID2"
+   ],
+   [
+    "U201",
+    "D3",
+    "unconnected-(U201F-PL2D-PadD3)",
+    "/FPGA, configuration, range registers/TRIG_N"
+   ],
+   [
+    "U201",
+    "D6",
+    "unconnected-(U201A-PT20B-PadD6)",
+    "/FPGA, configuration, range registers/SRR_SCK"
+   ],
+   [
+    "U201",
+    "E3",
+    "unconnected-(U201F-PL5C-PadE3)",
+    "/FPGA, configuration, range registers/RX1_N"
+   ],
+   [
+    "U201",
+    "E5",
+    "unconnected-(U201A-PT13A-PadE5)",
+    "/FPGA, configuration, range registers/SRR_CLR_N"
+   ],
+   [
+    "U201",
+    "F12",
+    "/FPGA, configuration, range registers/SLOT_ID2",
+    "unconnected-(U201C-PR8D-PadF12)"
+   ],
+   [
+    "U201",
+    "F3",
+    "unconnected-(U201F-PL5D-PadF3)",
+    "/FPGA, configuration, range registers/RX1_P"
+   ],
+   [
+    "U201",
+    "F4",
+    "unconnected-(U201F-PL8C-PadF4)",
+    "/FPGA, configuration, range registers/RX0_N"
+   ],
+   [
+    "U201",
+    "F5",
+    "unconnected-(U201F-PL8D-PadF5)",
+    "/FPGA, configuration, range registers/RX0_P"
+   ],
+   [
+    "U201",
+    "G2",
+    "unconnected-(U201F-PL14B-PadG2)",
+    "/FPGA, configuration, range registers/PB_CS_N"
+   ],
+   [
+    "U201",
+    "G4",
+    "/FPGA, configuration, range registers/SRR_SCK",
+    "unconnected-(U201F-PL11B-PadG4)"
+   ],
+   [
+    "U201",
+    "G5",
+    "/FPGA, configuration, range registers/SRR_RCK",
+    "unconnected-(U201F-PL11A-PadG5)"
+   ]
+  ],
+  "nets_added": [
+   "/FPGA, configuration, range registers/TX2_N",
+   "/FPGA, configuration, range registers/TX2_P",
+   "/FPGA, configuration, range registers/TX3_N",
+   "/FPGA, configuration, range registers/TX3_P",
+   "/FPGA, configuration, range registers/TX4_N",
+   "/FPGA, configuration, range registers/TX4_P",
+   "/FPGA, configuration, range registers/TX5_N",
+   "/FPGA, configuration, range registers/TX5_P",
+   "/FPGA, configuration, range registers/TX6_N",
+   "/FPGA, configuration, range registers/TX6_P",
+   "/FPGA, configuration, range registers/TX7_N",
+   "/FPGA, configuration, range registers/TX7_P",
+   "unconnected-(U201C-PR8D-PadF12)",
+   "unconnected-(U201D-PR47C/LRC_GPLL0T_IN-PadP11)",
+   "unconnected-(U201D-PR47D/LRC_GPLL0C_IN-PadP12)",
+   "unconnected-(U201F-PL11A-PadG5)",
+   "unconnected-(U201F-PL11B-PadG4)",
+   "unconnected-(U201F-PL17A-PadH5)",
+   "unconnected-(U201F-PL23B/PCLKC7_1-PadJ2)",
+   "unconnected-(U201G-PB13B/CS1N-PadP8)"
+  ],
+  "nets_removed": [
+   "unconnected-(J101-RSVD-Pad239)",
+   "unconnected-(J101-RSVD-Pad85)",
+   "unconnected-(J101-RSVD-Pad87)",
+   "unconnected-(J101-RSVD-Pad91)",
+   "unconnected-(J101-RSVD-Pad93)",
+   "unconnected-(U201A-PT13A-PadE5)",
+   "unconnected-(U201A-PT15A-PadC5)",
+   "unconnected-(U201A-PT20B-PadD6)",
+   "unconnected-(U201C-PR2D-PadD14)",
+   "unconnected-(U201D-PR41A-PadP13)",
+   "unconnected-(U201D-PR41B-PadR14)",
+   "unconnected-(U201D-PR44C-PadM12)",
+   "unconnected-(U201D-PR44D-PadN12)",
+   "unconnected-(U201E-PL41A-PadP4)",
+   "unconnected-(U201E-PL41B-PadR3)",
+   "unconnected-(U201E-PL44C-PadM5)",
+   "unconnected-(U201E-PL44D-PadN5)",
+   "unconnected-(U201F-PL14B-PadG2)",
+   "unconnected-(U201F-PL23A/PCLKT7_1-PadJ1)",
+   "unconnected-(U201F-PL2C-PadC3)",
+   "unconnected-(U201F-PL2D-PadD3)",
+   "unconnected-(U201F-PL5C-PadE3)",
+   "unconnected-(U201F-PL5D-PadF3)",
+   "unconnected-(U201F-PL8C-PadF4)",
+   "unconnected-(U201F-PL8D-PadF5)"
+  ]
+ },
+ "schematic_files": [
+  [
+   14,
+   "MIRA_AFE.kicad_sch"
+  ],
+  [
+   80,
+   "fpga.kicad_sch"
+  ],
+  [
+   52,
+   "power.kicad_sch"
+  ]
+ ],
+ "sch_image_sheet": "fpga.kicad_sch"
+}
