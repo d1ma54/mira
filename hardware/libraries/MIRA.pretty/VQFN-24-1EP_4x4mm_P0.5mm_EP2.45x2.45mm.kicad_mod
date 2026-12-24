@@ -533,4 +533,15 @@
 		(zone_connect 2)
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../libraries/3d/Texas_RGE0024H_VQFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

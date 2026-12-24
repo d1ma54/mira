@@ -46,15 +46,15 @@ The [mainboard](#t-mainboard) connects everything together. The [AFE](#t-afe), p
 
 ## 4. Boards
 
-There are seven different boards, ten in total per instrument. **Exact data is available only for the [AFE](#t-afe).** For the others, the size, [layer](#t-layers) count and complexity are rough estimates made before [schematic](#t-schematic) design.
+There are seven different boards, ten in total per instrument. **Exact data is available for the [AFE](#t-afe) and the power card.** For the others, the size, [layer](#t-layers) count and complexity are rough estimates made before [schematic](#t-schematic) design.
 
 | Board | Qty | Function | Size, mm | Layers | Complexity |
 |---|---|---|---|---|---|
-| **AFE** | 4 | 16 [channels](#t-channel): applies voltage, measures current | 133 × 62 | 8, [HDI](#t-hdi) | Very high |
+| **AFE** | 4 | 16 [channels](#t-channel): applies voltage, measures current | 133 × 67 | 8, [HDI](#t-hdi) | Very high |
 | **[Zynq](#t-zynq) module** | 1 | Controls the experiment, collects data, communicates with the PC | [≈](#t-approx) 60 × 60 | 8–10 | High |
 | **[Mainboard](#t-mainboard)** | 1 | [Slots](#t-slots) and connections between boards | ≈ 182 × 166 | 6–8 | Medium / high |
 | **[Forming](#t-forming)** | 1 | Pulses up to ±10 V with current limiting | 133 × ≈ 60 | 4 | Medium |
-| **Power** | 1 | Converts 24 V to ±18, 5 and 3.3 V; power sequencing and protection | 133 × ≈ 60 | 4 | Medium |
+| **Power** | 1 | Converts 24 V to ±18, 5 and 3.3 V; power sequencing and protection | 133 × 40 | 4 | Medium |
 | **[Crossbar](#t-crossbar)** | 1 per crossbar type | [Socket](#t-socket), line mapping, forming switches | ≈ 60 × 60 | 4 | Medium |
 | **Indicator** | 1 | LEDs and [STOP](#t-stop) button | small | 2 | Low |
 
@@ -73,13 +73,14 @@ For details of each board, including functional blocks, currents and design rule
 
 | Item | Status |
 |---|---|
-| [AFE](#t-afe) | [Schematic](#t-schematic) complete, [layout](#t-layout) in progress |
+| [AFE](#t-afe) | [Schematic](#t-schematic) and [layout](#t-layout) complete |
+| Power | Schematic and layout done; a fab for 70 µm copper is needed before ordering |
 | Board-to-board interfaces | Agreed in draft |
-| [Mainboard](#t-mainboard), power, [forming](#t-forming), [Crossbar](#t-crossbar), indicator | Schematics not started |
+| [Mainboard](#t-mainboard), [forming](#t-forming), [Crossbar](#t-crossbar), indicator | Schematics not started |
 | [Zynq](#t-zynq) module | To be developed after the main boards |
 | [Firmware](#t-firmware) and PC software | Separate specification required |
 
-Order of schematic and layout work: AFE → power → Crossbar → forming → mainboard. The mainboard comes last because it brings together the connectors of all the other boards.
+Order of schematic and layout work: AFE → power → mainboard → the rest, forming last (decided 23 December). The mainboard comes right after power because it sets the connectors and contacts for the other boards. Space and contacts for the forming card are reserved on it from the start.
 
 ## 6. Open questions
 

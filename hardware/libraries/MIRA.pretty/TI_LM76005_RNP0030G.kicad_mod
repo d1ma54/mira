@@ -438,4 +438,15 @@
 		(roundrect_rratio 0.011111)
 		(uuid "392356f6-024f-40b5-bdd3-778f179dcf60")
 	)
+	(model "${KIPRJMOD}/../libraries/3d/TI_LM76005_RNP0030G.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

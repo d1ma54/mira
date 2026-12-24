@@ -467,4 +467,15 @@
 		(uuid "fdb3150f-7b5c-4b67-b101-e0eba3c66191")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../libraries/3d/L_TaiTech_TMPC1265_13.5x12.5mm.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

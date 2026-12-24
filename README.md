@@ -2,7 +2,7 @@
 
 Исследовательская платформа для работы с мемристорными кроссбарами: чтение и программирование ячеек, формовка, умножение вектора на матрицу (VMM), спайковые модели.
 
-Карты вставляются в слоты материнской платы. Сокет кроссбара стоит в центре, четыре карты AFE — квадратом вокруг него.
+Карты вставляются в слоты материнской платы. Сокет кроссбара стоит в центре, четыре карты AFE — двумя рядами по две по обе стороны от него.
 
 | Плата | Назначение | Проект KiCad |
 |---|---|---|
@@ -37,6 +37,7 @@
 
 | Что | Кратко по версиям | Подробно: почему, какие были варианты |
 |---|---|---|
+| Карта питания | [`hardware/Power/CHANGELOG.md`](hardware/Power/CHANGELOG.md) | [`docs/pcb-changelog.md`](docs/pcb-changelog.md) — вместе с платой AFE |
 | Плата AFE | [`hardware/AFE/CHANGELOG.md`](hardware/AFE/CHANGELOG.md) | [`docs/pcb-changelog.md`](docs/pcb-changelog.md) — с картинками «было / стало» |
 | Моделирование | [`hardware/sim/CHANGELOG.md`](hardware/sim/CHANGELOG.md) | [`docs/sim-changelog.md`](docs/sim-changelog.md) — с результатами проверок до и после |
 | Атлас | [`docs/atlas/CHANGELOG.md`](docs/atlas/CHANGELOG.md) | [`docs/atlas-changelog.md`](docs/atlas-changelog.md) |
