@@ -12,11 +12,11 @@ New to electronics? Abbreviations and terms are explained in [section 11](#terms
 
 | Board | Size, mm | [Layers](#t-layers) | Parts | Most complex package | Min. [track / gap](#t-track-gap), mm | [Vias](#t-vias), mm |
 |---|---|---|---|---|---|---|
-| [AFE](#t-afe) | 133.4 × 61.8 | 8, [HDI](#t-hdi) [1+6+1](#t-stack) | 1309, two-sided | [BGA](#t-bga)-256, 0.8 mm pitch | 0.09 / 0.1 | laser 0.10 / 0.25 and through-hole from 0.3 / 0.4 |
+| [AFE](#t-afe) | 133.35 × 66.75 | 8, [HDI](#t-hdi) [1+6+1](#t-stack) | 1309, two-sided | [BGA](#t-bga)-256, 0.8 mm pitch | 0.09 / 0.1 | laser 0.10 / 0.25 and through-hole from 0.3 / 0.4 |
 | [Zynq](#t-zynq) module | ≈ 60 × 60 | ≈ 8–10 | ≈ 250–350, two-sided | BGA-400 or 484, 0.8 mm pitch | ≈ 0.09 / 0.09 | ≈ 0.2 / 0.4, possibly HDI |
 | [Mainboard](#t-mainboard) | ≈ 182 × 166 | ≈ 6–8 | ≈ 80–150 | 288-contact [slots](#t-slots) | ≈ 0.1 / 0.1 | ≈ 0.3 / 0.5 |
 | [Forming](#t-forming) | 133.4 × ≈ 60 | ≈ 4 | ≈ 100–200 | [QFN](#t-packages) / TSSOP | ≈ 0.15 / 0.15 | ≈ 0.3 / 0.6 |
-| Power | 133.4 × ≈ 60 | ≈ 4, heavy power copper | ≈ 150–250 | QFN with thermal pad | ≈ 0.15 / 0.15 | ≈ 0.3 / 0.6 |
+| Power | 133.35 × 40 | 4, 70 µm copper on every layer | 210, two-sided | QFN with thermal pad | 0.2 / 0.2 | 0.3 / 0.6 |
 | [Crossbar](#t-crossbar) | ≈ 60 × 60 | ≈ 4 | ≈ 30–60 | crossbar [socket](#t-socket) | ≈ 0.15 / 0.15 | ≈ 0.3 / 0.6 |
 | Indicator | small | 2 | ≈ 20–40 | SOIC / QFN | ≈ 0.2 / 0.2 | ≈ 0.3 / 0.6 |
 
@@ -33,7 +33,7 @@ Vias are given as hole / pad. One instrument needs 4 AFE cards and one of each o
 | Signal | 14 [bits](#t-bits), 10 [MSPS](#t-sps) per channel |
 | Precision measurement | 16 bits, all channels simultaneously, up to 800 kSPS |
 | [Current oscilloscope](#t-current-oscilloscope) | 12 bits, 20–40 MSPS per channel |
-| Power | ±18 V, 5 V, 3.3 V from the [slot](#t-slots); 5 W typical, up to 10.5 W |
+| Power | ±18 V, 5 V, 3.3 V from the [slot](#t-slots); 6.6 W typical, up to 11.2 W |
 | Connector | gold-plated edge for a DDR4 DIMM slot, 288 contacts |
 
 **Main ICs:**
@@ -43,7 +43,7 @@ Vias are given as hole / pad. One instrument needs 4 AFE cards and one of each o
 - 64 × OPA197 [op amps](#t-opamp), 18 × TPH2502 dual op amps;
 - 32 × TMUX6111 / TMUX6112 [switch ICs](#t-switches), 16 × 74AHC594 [registers](#t-registers).
 
-**[Layout](#t-layout) scope:** 1094 [nets](#t-nets), 5834 [pads](#t-pads), passives down to [0201](#t-0201).
+**[Layout](#t-layout) scope:** 851 [nets](#t-nets), 5834 [pads](#t-pads), passives down to [0201](#t-0201).
 
 **Challenges:**
 
@@ -52,7 +52,7 @@ Vias are given as hole / pad. One instrument needs 4 AFE cards and one of each o
 - **Density.** Parts on both sides; copper-filled laser [microvias](#t-vias) in pads are needed under the FPGA and the channels.
 - **Thickness 1.4 ± 0.1 mm**, as required by the slot. **No fab has been found yet:** on 1 December 2026 the [JLCPCB](#t-jlcpcb) calculator offered 1.2 and 1.6 mm for a 6-layer board, but not 1.4 mm.
 
-**Status.** The [schematic](#t-schematic) is complete and the board is partially routed: about 1000 connections remain.
+**Status.** The [schematic](#t-schematic) and the board are complete in KiCad (version 1.0.0, December 2026). Open before ordering: a fab for 1.4 mm thickness and two ICs that are out of stock.
 
 ## 3. Zynq module (qty 1)
 
@@ -94,7 +94,7 @@ Vias are given as hole / pad. One instrument needs 4 AFE cards and one of each o
 | Channel lines | 64, each routed between grounds, ≈ 20–70 mm |
 | [LVDS](#t-lvds) | 24 pairs, [100 Ω](#t-impedance), equal length to all AFE cards |
 | USB 3 | ≈ 90 mm from the module to the board edge |
-| Currents | 24 V up to 3.9 A, 5 V up to 5 A, 3.3 V up to 2.5 A, ±18 V up to 1.2 A |
+| Currents | 24 V up to 4.1 A, 5 V up to 5 A, 3.3 V up to 2.5 A, ±18 V up to 1.2 A |
 
 **Challenges:**
 
@@ -127,7 +127,7 @@ Vias are given as hole / pad. One instrument needs 4 AFE cards and one of each o
 
 | Rail | Current |
 |---|---|
-| 24 V input (18–30 V) | up to 3.9 A |
+| 24 V input (18–30 V) | up to 4.1 A |
 | +18 V / −18 V | 1.2 A each |
 | +5 V | 5 A |
 | +3.3 V | 2.5 A |
@@ -143,7 +143,9 @@ Vias are given as hole / pad. One instrument needs 4 AFE cards and one of each o
 - shutdown on [STOP](#t-stop) and on faults must work without [firmware](#t-firmware);
 - removal of ≈ 6–12 W of heat.
 
-**Not yet defined:** allowable [ripple](#t-ripple) on the rails.
+- 70 µm copper on a 1.4 mm board with a gold-plated edge: the fab is not chosen yet.
+
+**Status.** Schematic and layout done (version 0.2.0, 24 December 2026). Calculated [ripple](#t-ripple) at the slot: +18 V 0.8 mV, −18 V 1.9 mV.
 
 ## 7. Crossbar board (qty 1 per crossbar type)
 
@@ -178,7 +180,7 @@ For each board you are willing to take on:
 4. What information is missing for an accurate estimate?
 5. Lead time and price for one prototype and for a batch of 5.
 
-For the [AFE](#t-afe) separately: can you make an 8-[layer](#t-layers) HDI board 1.4 mm thick with a gold-plated, bevelled edge?
+For the [AFE](#t-afe) separately: can you make an 8-[layer](#t-layers) HDI board 1.4 mm thick with a gold-plated edge without a bevel? For the power card: 4 layers with 70 µm copper, the same thickness and the same edge?
 
 <a id="terms"></a>
 

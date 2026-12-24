@@ -1,16 +1,16 @@
 # Power budget, first estimate. Currents: typical / maximum from datasheets (rounded), per part.
 # rail: (part, qty, I_typ_mA, I_max_mA, note)
-AFE={
- '+15V':[('OPA197 (channel amp, F buffer, diff amp)',48,1.0,1.5,'Iq'),('OPA197 channel output load',16,0.3,5.0,'line current: typ VMM, max 5 mA all channels'),
-         ('TP2582 (DAC scaling)',16,1.0,1.6,'Iq; supply 3-36 V OK'),('TMUX6112',16,0.05,0.1,''),('DG212B',16,0.03,0.1,'')],
- '-15V':[('OPA197',48,1.0,1.5,'Iq'),('OPA197 channel output load',16,0.3,5.0,'sink'),('TP2582',16,1.0,1.6,''),('TMUX6112',16,0.05,0.1,''),('DG212B',16,0.03,0.1,'')],
- '+3.3VA':[('MS9714 (fast DAC, 125 MSPS)',16,12.0,15.0,'≈ 0.7 W per card at 3.3 V')],
- '+2.8V':[('TPH2502 (scope drivers, VCM)',18,7.0,9.0,'2 amps × 3.5 mA')],
- '+5VA':[('AD7616 (precise ADC) analog',1,30.0,40.0,'')],
- '+3V3':[('AD7616 digital',1,5.0,8.0,''),('74HC595',6,0.1,0.5,''),('Flash W25Q128',1,5.0,25.0,'25 mA while configuring'),('EEPROM',1,0.1,3.0,''),('Oscillator 25 MHz',1,5.0,8.0,''),('ECP5 VCCIO (3.3 V banks)',1,20.0,40.0,'')],
- '+2V5':[('ECP5 VCCAUX + LVDS banks',1,60.0,110.0,'')],
- '+1V1':[('ECP5-25 core',1,150.0,350.0,'depends on design; 350 mA = busy oscilloscope')],
- '+1V8':[('AD9637 ×2 (scope ADC, 80 MSPS)',2,180.0,220.0,'≈ 300–380 mW each')],
+AFE={                                                       # AFE 1.0.0, part counts from its netlist; currents from the datasheets, typ / max
+ '+15V':[('OPA197',64,1.0,1.3,'Iq'),('channel output load',16,0.3,5.0,'line current: typ VMM, max 5 mA in all channels'),
+         ('TMUX6111 + TMUX6112',32,0.05,0.1,''),('LM317M divider',1,5.2,5.2,'1.25 V / 240 ohm')],
+ '-15V':[('OPA197',64,1.0,1.3,'Iq'),('channel output load',16,0.3,5.0,'sink'),('TMUX6111 + TMUX6112',32,0.05,0.1,''),('LM337 divider',1,5.2,5.2,'1.25 V / 240 ohm')],
+ '+3.3VA':[('MS9714 (channel DAC)',16,12.0,15.0,'45 mW at 3 V, IOUTFS 2 mA, 100 MSPS; here 2.3 mA and 10 MSPS')],
+ '+2.8V':[('TPH2502 (scope drivers, VCM)',18,13.0,15.0,'2 amplifiers x 6.5 / 7.5 mA')],
+ '+5VA':[('AD7606B (precise ADC) AVCC',2,43.0,47.5,'800 kSPS')],
+ '+3V3':[('AD7606B VDRIVE',2,1.1,1.5,''),('74AHC594',16,0.1,0.5,''),('Flash W25Q128',1,5.0,25.0,'25 mA while configuring'),('EEPROM',1,0.1,3.0,''),('Oscillator 25 MHz',1,5.0,8.0,''),('ECP5 VCCIO (3.3 V banks)',1,20.0,40.0,'estimate'),('LEDs',2,1.0,1.5,'')],
+ '+2V5':[('ECP5 VCCAUX + LVDS banks',1,60.0,110.0,'estimate')],
+ '+1V1':[('ECP5-25 core',1,150.0,350.0,'estimate, depends on the design; 350 mA = busy oscilloscope')],
+ '+1V8':[('AD9637-80 (scope ADC)',2,279.0,319.0,'IAVDD 221 / 234 + IDRVDD 58 / 85 at 80 MSPS')],
 }
 # How each card rail is made from the slot rails: (source, kind, efficiency)
 SRC={'+15V':('+18V','LDO LM317M'),'-15V':('-18V','LDO LM337'),'+3.3VA':('+5V','LDO AMS1117'),'+2.8V':('+3V3','LDO ME6211'),'+5VA':('+5V','filter'),
