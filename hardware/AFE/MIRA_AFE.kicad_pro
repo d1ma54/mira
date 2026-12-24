@@ -722,6 +722,30 @@
       },
       {
         "netclass": "LVDS",
+        "pattern": "*/TX2_*"
+      },
+      {
+        "netclass": "LVDS",
+        "pattern": "*/TX3_*"
+      },
+      {
+        "netclass": "LVDS",
+        "pattern": "*/TX4_*"
+      },
+      {
+        "netclass": "LVDS",
+        "pattern": "*/TX5_*"
+      },
+      {
+        "netclass": "LVDS",
+        "pattern": "*/TX6_*"
+      },
+      {
+        "netclass": "LVDS",
+        "pattern": "*/TX7_*"
+      },
+      {
+        "netclass": "LVDS",
         "pattern": "*/TRIG_*"
       }
     ]

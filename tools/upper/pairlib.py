@@ -34,7 +34,7 @@ def round_path(path, fixed=False, end_keep=0.02):
     for j in range(n - 1):
         L = math.dist(pts[j], pts[j + 1]); a, b = T[j], T[j + 1]
         room = L - (end_keep if j == 0 else 0) - (end_keep if j + 1 == n - 1 else 0)
-        if a + b > room + 1e-9:
+        if a + b > 0 and a + b > room + 1e-9:
             if fixed: raise ValueError('radius does not fit at %s' % (pts[j],))
             k = room / (a + b); T[j] *= k; T[j + 1] *= k
     out = []; cur = pts[0]
