@@ -622,6 +622,14 @@
       },
       {
         "netclass": "Power",
+        "pattern": "Net-(FB103-Pad1)"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "Net-(FB104-Pad1)"
+      },
+      {
+        "netclass": "Power",
         "pattern": "+15V"
       },
       {
