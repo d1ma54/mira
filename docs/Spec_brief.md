@@ -51,8 +51,8 @@ There are seven different boards, ten in total per instrument. **Exact data is a
 | Board | Qty | Function | Size, mm | Layers | Complexity |
 |---|---|---|---|---|---|
 | **AFE** | 4 | 16 [channels](#t-channel): applies voltage, measures current | 133 × 67 | 8, [HDI](#t-hdi) | Very high |
-| **[Zynq](#t-zynq) module** | 1 | Controls the experiment, collects data, communicates with the PC | [≈](#t-approx) 60 × 60 | 8–10 | High |
-| **[Mainboard](#t-mainboard)** | 1 | [Slots](#t-slots) and connections between boards | ≈ 182 × 166 | 6–8 | Medium / high |
+| **[Zynq](#t-zynq) module** | 1 | Controls the experiment, collects data, communicates with the PC | 60 × 113.5 | 8 | High |
+| **[Mainboard](#t-mainboard)** | 1 | [Slots](#t-slots) and connections between boards | 181.5 × 166 | 6 | Medium / high |
 | **[Forming](#t-forming)** | 1 | Pulses up to ±10 V with current limiting | 133 × ≈ 60 | 4 | Medium |
 | **Power** | 1 | Converts 24 V to ±18, 5 and 3.3 V; power sequencing and protection | 133 × 40 | 4 | Medium |
 | **[Crossbar](#t-crossbar)** | 1 per crossbar type | [Socket](#t-socket), line mapping, forming switches | ≈ 60 × 60 | 4 | Medium |
@@ -64,7 +64,7 @@ For details of each board, including functional blocks, currents and design rule
 
 - **AFE.** About 1300 parts on two sides, an [FPGA](#t-fpga) in [BGA](#t-bga)-256, fast [ADCs](#t-adc) next to nanoampere-level current measurement. The hardest board in the project.
 - **Zynq module.** A processor with FPGA fabric in a BGA package, [DDR3](#t-ddr3) memory, a PC link faster than 20 Gbit/s and more than 40 high-speed [differential pairs](#t-differential-pairs) on a small board.
-- **Mainboard.** Few parts, but a large board: 6 slots, 64 sensitive low-[leakage](#t-leakage) lines, length-matched pairs to all AFE cards.
+- **Mainboard.** Few parts, but a large board: 6 slots, 64 sensitive low-[leakage](#t-leakage) lines, clock and trigger of equal length to all AFE cards.
 - **Forming.** Accurate and fast current limiting, so that the cell is not burnt out.
 - **Power.** [Switching converters](#t-switching-converters) rated at several amperes, heat and noise.
 - **Crossbar.** A simple circuit, but very low leakage is required. Depends on the chosen socket.
@@ -75,9 +75,10 @@ For details of each board, including functional blocks, currents and design rule
 |---|---|
 | [AFE](#t-afe) | [Schematic](#t-schematic) and [layout](#t-layout) complete |
 | Power | Schematic and layout done; a fab for 70 µm copper is needed before ordering |
-| Board-to-board interfaces | Agreed in draft |
-| [Mainboard](#t-mainboard), [forming](#t-forming), [Crossbar](#t-crossbar), indicator | Schematics not started |
-| [Zynq](#t-zynq) module | To be developed after the main boards |
+| Board-to-board interfaces | Agreed and checked on the mainboard and module schematics |
+| [Mainboard](#t-mainboard) | Schematic and layout 0.1.0 done on 25 December, waiting for review |
+| [Zynq](#t-zynq) module | Schematic and layout 0.1.0 done on 25 December, waiting for review |
+| [Forming](#t-forming), [Crossbar](#t-crossbar), indicator | Schematics not started |
 | [Firmware](#t-firmware) and PC software | Separate specification required |
 
 Order of schematic and layout work: AFE → power → mainboard → the rest, forming last (decided 23 December). The mainboard comes right after power because it sets the connectors and contacts for the other boards. Space and contacts for the forming card are reserved on it from the start.
