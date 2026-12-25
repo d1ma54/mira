@@ -31,7 +31,6 @@ rails,afe=card(True)
 OTHER={
  'AFE ×4':{s:(4*a,4*b) for s,(a,b) in afe.items()},
  'Forming':{'+18V':(30,120),'-18V':(30,120),'+5V':(60,200),'+3V3':(20,50)},      # driver, compliance, relays
- 'Zynq module':{'+5V':(700,1100)},                                                   # Zynq-7020 + DDR3 + USB 3 bridge via bucks: ≈ 3.5 / 5.5 W
  'Mainboard':{'+3V3':(60,120)},                                                      # clock fan-out, LVDS, slot ID, I2C
  'Crossbar':{'+3V3':(5,20)},                                                         # ID EEPROM only, passive lines
  'Indicator board':{'+5V':(30,60)},
@@ -50,5 +49,9 @@ for s,(a,m) in tot.items():
         po=x*V[s]/1000;pin[i]+=po/EFF[s]
     print(f'  {s:7} {a/1000:5.2f}/{m/1000:5.2f} A  {a*V[s]/1e6*1000:5.1f}/{m*V[s]/1e6*1000:5.1f} W out')
 fans=(4*1.4,4*2.4)  # 4 × 80 mm fans on 24 V
+card24=tuple(pin)                                                                    # what the power card takes from 24 V
+ZYNQ=(11.0,21.0)                                                                     # Zynq module 0.1.0: own converters straight from 24 V (docs/Zynq-модуль.md), estimate typ / design limit
+pin=[pin[0]+ZYNQ[0],pin[1]+ZYNQ[1]]
+print('power card from 24 V: %.1f / %.1f W, at 18 V %.2f A'%(*card24,card24[1]/18))
 print('electronics from 24 V: %.1f / %.1f W; fans %.1f / %.1f W'%(pin[0],pin[1],*fans))
 P=[pin[0]+fans[0],pin[1]+fans[1]];print('TOTAL %.1f / %.1f W; 24 V input %.2f / %.2f A; at 18 V %.2f A'%(P[0],P[1],P[0]/24,P[1]/24,P[1]/18))
