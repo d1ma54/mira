@@ -118,13 +118,38 @@ def number(ref, shift):
     return f"{m[1]}{int(m[2]) + shift}{m[3]}" if m else ref
 
 
-def book(root, nl, tmp):
+def book(root, nl, tmp, src, recv):
     """sheets for the viewer: one drawing per file, and per page the nets of its wires and the shift of its part numbers"""
+    import flow
     import sheets
     files, pgs = sheets.pages(root); got, wide, bad, lost = sheets.solve(files, pgs, nl)
     assert not bad and not lost, (bad[:5], lost[:5])
     svg = sheets.export(root, tmp); top = Path(root).stem; index = {}; nets = sorted({n for d in nl.values() for n in d.values() if not n.startswith("unconnected-")}); index = {n: i for i, n in enumerate(nets)}
-    draw, out, texts0 = {}, [], {}
+    draw, out, texts0, sides0 = {}, [], {}, {}; own_refs = [{s["refs"][p["path"]][0] for s in files[p["file"]].symbols} for p in pgs]
+
+    def below(i):
+        """parts of a page and of all pages under it"""
+        return own_refs[i].union(*(below(k) for k in pgs[i]["kids"].values()))
+
+    def sides(i):
+        """points of the pins on page i that feed and take every joined piece of wires"""
+        f = files[pgs[i]["file"]]; S, T = collections.defaultdict(list), collections.defaultdict(list)
+        for s in f.symbols:
+            ref, unit = s["refs"][pgs[i]["path"]]
+            for p in s["pins"][unit] if not s["power"] else []:
+                n = got[i].get(f.cluster("w", p["at"]), ""); q = (ref, p["num"])
+                if q in src.get(n, []):
+                    S[f.cluster("w", p["at"])].append((src[n].index(q), p["at"]))
+                elif q in recv.get(n, []):
+                    T[f.cluster("w", p["at"])].append((recv[n].index(q), p["at"]))
+        return tuple({c: [p for _, p in sorted(v)] for c, v in d.items()} for d in (S, T))
+
+    def inner(i):
+        f = files[pgs[i]["file"]]; at = {p: (pgs[i]["kids"][s["uuid"]], name) for s in f.sheets for name, p in s["pins"]}; under = {k: below(k) for k in pgs[i]["kids"].values()}
+        def look(kind, c, p):
+            k, _ = at[p]; ns = wide[i].get(c, ()) if kind == "b" else [got[i].get(c, "")]
+            return "s" if any(a in under[k] for n in ns for a, _ in src.get(n, [])) else "t" if any(a in under[k] for n in ns for a, _ in recv.get(n, [])) else ""
+        return look
     for i, pg in enumerate(pgs):
         f = files[pg["file"]]; shapes, texts = sheets.plot(svg["-".join([top, *pg["names"]])].read_text()); refs = [s["refs"][pg["path"]][0] for s in f.symbols]
         if pg["file"] not in draw:
@@ -155,18 +180,18 @@ def book(root, nl, tmp):
             ranks = sorted(range(len(shapes)), key=lambda j: (-1 if owner[j] is None else owner[j], j)); span = {}
             for new, j in enumerate(ranks):
                 span.setdefault(owner[j], [new, new])[1] = new + 1
-            tag = []
-            for kind, name, p, _ in f.labels:
-                q = min(((math.hypot(t[1] - p[0], t[2] - p[1]), j) for j, t in enumerate(texts) if t[6] == name), default=(99, 0)); tag += [[f.cluster("b" if sheets.expand(name) else "w", p), q[1]]] if q[0] < 12 else []
-            for s in f.sheets:
-                for name, p in s["pins"]:
-                    q = min(((math.hypot(t[1] - p[0], t[2] - p[1]), j) for j, t in enumerate(texts) if t[6] == name), default=(99, 0)); tag += [[f.cluster("b" if sheets.expand(name) else "w", p), q[1]]] if q[0] < 12 else []
+            sides0[pg["file"]] = sides(i); look = inner(i); wires, buses, island = flow.sheet(f, *sides0[pg["file"]], look); tag = []       # tag: a written name of a net [cluster, text, island, what is behind a sheet pin]
+            for name, p, port in [(l[1], l[2], 0) for l in f.labels] + [(n, p, 1) for s in f.sheets for n, p in s["pins"]]:
+                q = min(((math.hypot(t[1] - p[0], t[2] - p[1]), j) for j, t in enumerate(texts) if t[6] == name), default=(99, 0)); kind = "b" if sheets.expand(name) else "w"
+                if q[0] < 12:
+                    tag.append([f.cluster(kind, p), q[1], island(kind, p), look(kind, f.cluster(kind, p), p) if port else ""])
+            tag += [[f.cluster("w", s["pins"][units[k]][0]["at"]), own[k][0], island("w", s["pins"][units[k]][0]["at"]), ""] for k, s in enumerate(f.symbols) if s["power"] and s["value"] != "PWR_FLAG" and own[k]]
             known = {q for q in refs if not q.startswith("#")}
-            line = lambda kind, ws: [[f.cluster(kind, w[0]), *[v for p in w for v in p]] for w in ws]
             bare = [refs[k] for k, s in enumerate(f.symbols) if not s["power"] and (k not in span or not own[k])]; assert not bare, f"{pg['file']}: symbols without a drawing or a number {bare}"
-            draw[pg["file"]] = dict(w=float(size[1]), h=float(size[2]), shapes=[[*shapes[j][:4], *shapes[j][4]] for j in ranks], texts=texts, wires=line("w", f.wires), buses=line("b", f.buses), entries=[[*a, *b] for a, b in f.entries],
+            draw[pg["file"]] = dict(w=float(size[1]), h=float(size[2]), shapes=[[*shapes[j][:4], *shapes[j][4]] for j in ranks], texts=texts, wires=wires, buses=buses,
                                     reft=[j for j, t in enumerate(texts) if re.sub(r"(?<=\d)[A-Z]$", "", t[6]) in known], dots=[[f.cluster("w", p) if ("w", p) in f.u.up else -1, *p] for p in f.dots], tags=tag, boxes=[[round(v, 1) for v in s["box"]] + [s["name"], s["file"]] for s in f.sheets],
-                                    syms=[[*[round(v, 1) for v in s["box"]], int(s["power"]), *span.get(k, [0, 0]), own[k], [[p["num"], f.cluster("w", p["at"]), *p["at"], *[round(v, 2) for v in p["end"]]] for p in s["pins"][units[k]]]] for k, s in enumerate(f.symbols)])
+                                    syms=[[*[round(v, 1) for v in s["box"]], int(s["power"]), *span.get(k, [0, 0]), own[k], [[p["num"], f.cluster("w", p["at"]), *p["at"], *[round(v, 2) for v in p["end"]], island("w", p["at"])] for p in s["pins"][units[k]]]] for k, s in enumerate(f.symbols)])
+        assert sides(i) == sides0[pg["file"]], (pg["names"], "the current does not run as on the first page of this file")
         first, refs1 = texts0[pg["file"]]; m = [(int(re.sub(r"\D", "", a)), int(re.sub(r"\D", "", b))) for a, b in zip(refs1, refs) if not a.startswith("#")]; shift = m[0][1] - m[0][0] if m else 0
         assert all(b - a == shift for a, b in m), "part numbers of the pages do not follow one shift"
         known = {r for r in refs1 if not r.startswith("#")}; plain = lambda t: re.sub(r"[A-Z]$", "", t)
@@ -181,12 +206,21 @@ def book(root, nl, tmp):
     return dict(files=draw, pages=out), nets
 
 
-def pack(xml, root=AFE / "MIRA_AFE.kicad_sch", board=AFE / "MIRA_AFE.kicad_pcb"):
-    """all data as text for the page: json, deflate, base64"""
-    pins, nets = netlist(xml)
+def short(routes, index):
+    """walks for the page: every step keeps its different copies once and a string that says which copy belongs to which channel"""
+    def once(v):
+        u = []; [u.append(x) for x in v if x not in u]; return u, "".join(f"{u.index(x):x}" for x in v)
+    return {k: [[*once([[index[n] for n, _, _ in v] for v in s["v"]]), *once(s["x"])] for s in w["steps"]] for k, w in routes.items()}
+
+
+def pack(xml, walk, value, root=AFE / "MIRA_AFE.kicad_sch", board=AFE / "MIRA_AFE.kicad_pcb"):
+    """all data as text for the page (json, deflate, base64), the names of the nets and the drawn map. walk: what walks.build returned"""
+    import flow, links
+    pins, nets = netlist(xml); routes, src, main = walk; supply = {n for n in src if n in NAMES or n.endswith(("AVCC_A", "AVCC_B")) or n in ("Net-(D410-K2)", "Net-(D510-K2)", "Net-(C468-Pad1)", "Net-(C568-Pad1)", "Net-(C210-Pad1)")}
+    recv = {n: flow.ends(n, src[n], main.get(n), pins, nets, value, supply) if src[n] else [] for n in src}
     with tempfile.TemporaryDirectory() as tmp, concurrent.futures.ThreadPoolExecutor(1) as pool:
         job = pool.submit(subprocess.run, ["/usr/bin/python3", __file__, "--copper", str(board), tmp + "/copper.json"], check=True, capture_output=True)
-        bk, names = book(root, pins, tmp); job.result(); c = json.loads(Path(tmp, "copper.json").read_text())
+        bk, names = book(root, pins, tmp, src, recv); job.result(); c = json.loads(Path(tmp, "copper.json").read_text())
     assert set(NAMES) <= set(names), set(NAMES) - set(names)
     plain = lambda n: n.replace("{slash}", "/"); real = lambda n: plain(n) if n and not n.startswith("unconnected-") else ""
     pads = {}
@@ -203,9 +237,12 @@ def pack(xml, root=AFE / "MIRA_AFE.kicad_sch", board=AFE / "MIRA_AFE.kicad_pcb")
     c["pads"] = pads
     for k in ("tracks", "vias", "areas", "drops", "length"):
         c[k] = {plain(n): v for n, v in c[k].items() if plain(n) in set(names)}
-    raw = json.dumps(dict(book=bk, nets=names, names=NAMES, copper=c), separators=(",", ":"), ensure_ascii=False).encode(); z = base64.b64encode(zlib.compress(raw, 9)).decode()
+    c["tracks"] = {n: flow.copper(n, t, c["vias"].get(n, []), pads[n], c["areas"].get(n, []), c["parts"], len(c["layers"]) - 1, src[n], recv[n]) if n != "GND" else [[l, w, -1, p] for l, w, p in t] for n, t in c["tracks"].items()}
+    index = {n: i for i, n in enumerate(names)}; ends = {index[n]: [[".".join(p) for p in q[n]] for q in (src, recv)] for n in names}
+    sig, feed, parts = links.build(nets, src, recv, supply)
+    raw = json.dumps(dict(book=bk, nets=names, names=NAMES, copper=c, ends=[ends[i] for i in range(len(names))], walks=short(routes, index), map=links.data(sig, feed, parts, index, routes)), separators=(",", ":"), ensure_ascii=False).encode(); z = base64.b64encode(zlib.compress(raw, 9)).decode()
     print(f"viewer: {len(bk['pages'])} sheets, {len(names)} nets, {len(c['parts'])} parts, sheets and board agree with the netlist, {len(z) / 1024:.0f} KB")
-    return z, set(names)
+    return z, set(names), links.figure(sig, feed)
 
 
 if __name__ == "__main__" and sys.argv[1:2] == ["--copper"]:
