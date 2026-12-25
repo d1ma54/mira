@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Как работает AFE</title>
-<meta name="claude:search" content="Подробное объяснение карты AFE проекта MIRA версии 1.0.0: что подать на карту, как код становится напряжением на линии кроссбара, как измеряется ток и что выходит наружу. Для каждой из 1309 деталей написано, что она делает и почему выбрана именно такая. Есть схемы, живой расчёт канала и поиск по номеру детали. По виду это учебник по схемотехнике на светлом фоне с чёрно-красными схемами.">
+<meta name="claude:search" content="Подробное объяснение карты AFE проекта MIRA версии 1.0.0: что подать на карту, как код становится напряжением на линии кроссбара, как измеряется ток и что выходит наружу. Для каждой из 1309 деталей написано, что она делает и почему выбрана именно такая. Есть карта связей, десять пошаговых проходов по всем 863 проводам на настоящей схеме и плате, живой расчёт канала и поиск по номеру детали. По виду это учебник по схемотехнике на светлом фоне с чёрно-красными схемами.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;600&display=swap">
@@ -65,20 +65,33 @@ summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}.gl{displa
 .num.len td:nth-child(n+5){white-space:normal}.len a{white-space:nowrap}.fix td:first-child{width:16%;font-weight:600}
 .tr{fill:none;stroke:var(--ink);stroke-width:1.15;stroke-linejoin:round;stroke-linecap:round}.tr.hot{stroke:var(--red);stroke-width:1.3}.tr.lv{stroke:var(--lv)}.tr.fat{stroke-width:2.6}.tr.dash{stroke-dasharray:7 5}.chip{fill:var(--bg);stroke:var(--ink);stroke-width:1.6}.chip0{fill:none;stroke:var(--ink);stroke-width:1.6}.pl{opacity:.75}#fig-traceline .f0{fill:var(--bg)}#fig-traceline path{fill-rule:evenodd}
 .hit{fill:none;stroke:transparent;stroke-width:13px;pointer-events:stroke;cursor:pointer}.hit.z{fill:transparent;stroke:none;pointer-events:fill}.hit:hover,.hit.on{stroke:var(--red);stroke-opacity:.3}.hit.z:hover,.hit.z.on{fill:var(--red);fill-opacity:.17;stroke:none}
-#nvo{position:fixed;right:16px;bottom:16px;z-index:4;background:var(--ink);color:var(--bg);border-color:var(--ink)}body.nvo #nvo{display:none}
+#nvo{position:fixed;right:16px;bottom:16px;z-index:4;background:var(--ink);color:var(--bg);border-color:var(--ink)}body.nvo #nvo,body.wv #nvo{display:none}
 .try{display:flex;flex-wrap:wrap;gap:6px}.look{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.look span{flex:1 0 100%;font-size:14px;color:var(--mut)}.see[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.see.nm{display:block;min-height:0;padding:0;border:0;background:none;color:inherit;font-weight:600;text-align:left;text-decoration:underline dotted 1px;text-underline-offset:4px}.see.nm:hover{color:var(--red)}.see.nm[aria-pressed=true]{background:none;color:var(--red)}@media(pointer:coarse){.see.nm{min-height:44px}}
 body.nvo main{padding-bottom:min(52vh,600px)}
-#nv{position:fixed;inset:auto 0 0;height:min(52vh,600px);z-index:5;display:flex;flex-direction:column;background:var(--bg);border-top:2px solid var(--ink)}#nv[hidden]{display:none}#nv:focus{outline:0}@media print{#nv,#nvo,.look{display:none!important}}#nv.full{inset:0;width:auto;height:auto}
-#nv button{min-height:44px;padding:0 12px;font-size:15px;white-space:nowrap}#nv button:disabled{opacity:.4;cursor:default}#nv button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#nv{position:fixed;inset:auto 0 0;height:min(52vh,600px);z-index:5;display:flex;flex-direction:column;background:var(--bg);border-top:2px solid var(--ink)}#nv[hidden]{display:none}#nv:focus{outline:0}@media print{#nv,#nvo,.look,.nvp,.wn{display:none!important}}#nv.full{inset:0;width:auto;height:auto}
+#nv button,.nvtb button{min-height:44px;padding:0 12px;font-size:15px;white-space:nowrap}#nv button:disabled,.wn button:disabled{opacity:.4;cursor:default}#nv button[aria-pressed=true],.nvtb button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #nv header{display:flex;gap:8px;align-items:center;padding:6px 12px;border-bottom:1px solid var(--line)}.nvh{flex:1;display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline;overflow:hidden;max-height:44px;padding-left:6px}#nvt{font:600 20px/1.2 "Inter Tight",Inter,Arial,sans-serif}#nvq{width:12em;height:44px;font:inherit;padding:0 10px;border:1px solid var(--mid);background:var(--bg);color:var(--ink)}#nvv{display:none}
-.nvg{flex:1;min-height:0;display:grid;grid-template-columns:minmax(270px,2fr) 3fr 3fr}.nvp{display:flex;flex-direction:column;border-left:1px solid var(--line);overflow:hidden}.nvc{flex:1;position:relative;min-height:0}.nvc canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}.nvc canvas:focus-visible{outline-offset:-3px}
-.nvtb{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 8px;min-height:44px}.nvz,#nvs{display:flex;gap:4px}.nvz{flex:none}#nvs{overflow-x:auto;min-width:0}#nvs button{flex:none}#nv .nvz button{min-width:44px}#nvs select{min-width:0;height:44px;border:1px solid var(--mid);font:inherit;background:var(--bg);color:var(--ink);max-width:12em}
-#nvk{margin:0!important;display:flex;flex-wrap:wrap;gap:0 12px;font-size:14px;line-height:1.3;color:var(--mut)}#nvk i{display:inline-block;width:20px;margin-right:6px;vertical-align:4px;border-top:4px solid var(--red)}#nvk .in{opacity:.6}#nvk .bk{border-top-style:dashed}
-@media(pointer:fine){#nv button,#nvq,#nvs select{min-height:34px;height:34px}#nv .nvz button{min-width:34px}#nvl button{height:auto;min-height:30px;padding:2px 9px}.nvtb{min-height:0}}
-#nvl{overflow:auto;overscroll-behavior:contain;padding:10px 16px 20px}#nvl h4{font:600 17px/1.25 "Inter Tight",Inter,Arial,sans-serif;margin:10px 0 4px}#nvl p{font-size:15px;margin:0 0 8px}#nvl ul{list-style:none;padding:0;margin:0 0 14px}#nvl li{border-top:1px solid var(--line);padding:8px 0;margin:0;font-size:15px}#nvl em{font-style:normal}#nvl small{display:block;margin-top:2px}#nvl li>span{display:block;margin-top:4px}#nvl li button{font-weight:600}#nvl li>span button{font-weight:400;white-space:normal;text-align:left}#nvl .more{font-weight:400!important}
-#nvtip{position:absolute;z-index:2;margin:0;padding:4px 9px;background:var(--deep);color:#f4f6f7;font-size:14px;line-height:1.4;pointer-events:none;white-space:nowrap;max-width:none}
-@media(min-width:1700px){body.nvo{padding-right:700px}body.nvo main{padding-bottom:0}#nv:not(.full){inset:0 0 0 auto;width:700px;height:auto;border-top:0;border-left:2px solid var(--ink)}#nv:not(.full) .nvg{grid-template:minmax(0,5fr) minmax(0,4fr) minmax(0,4fr)/1fr}#nv:not(.full) #nvl{order:3;border-top:1px solid var(--line)}#nv:not(.full) .nvp{border-left:0}#nv:not(.full) #nvp2{border-top:1px solid var(--line)}}
-@media(max-width:900px){body.nvo main{padding-bottom:66vh}#nv{height:66vh}#nv header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px}#nvf{display:none}#nvv{display:flex;gap:4px;grid-area:2/1/3/3}#nvv button{flex:1}#nvq{grid-area:2/3/3/4;width:8.2em}#nvb{grid-area:1/1}.nvh{grid-area:1/2}#nvx{grid-area:1/3;justify-self:end}.nvg{display:block;position:relative}.nvg>div{position:absolute;inset:0;border:0;visibility:hidden}#nv[data-v=p1] #nvp1,#nv[data-v=p2] #nvp2,#nv[data-v=l] #nvl{visibility:visible}}
+.nvg{flex:1;min-height:0;display:grid;grid-template-columns:minmax(270px,2fr) 3fr 3fr}.nvp{display:flex;flex-direction:column;border-left:1px solid var(--line);overflow:hidden}.nvc{flex:1;position:relative;min-height:0;background:var(--pan)}.nvc canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}.nvc .fl{pointer-events:none}.nvc canvas:focus-visible{outline-offset:-3px}
+.nvtb{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 8px;min-height:44px}.nvz,.nvs{display:flex;gap:4px}.nvz{flex:none}.nvs{overflow:hidden;min-width:0;flex:1}.nvs button{flex:none}.nvs button small{margin-left:6px;color:inherit;opacity:.75}.nvtb .nvz button{min-width:44px}.nvs select{min-width:0;height:44px;border:1px solid var(--mid);font:inherit;font-size:15px;background:var(--bg);color:var(--ink);max-width:15em}.nvs .sm{flex:none;width:3.4em}
+.nvk{margin:0!important;display:flex;flex-wrap:wrap;gap:0 8px;font-size:13px;line-height:1.3;color:var(--mut)}.nvk span{white-space:nowrap}.nvk i{display:inline-block;width:14px;height:4px;margin-right:4px;vertical-align:3px;background:var(--red)}.nvk .in{opacity:.6}.nvk .bk{background:repeating-linear-gradient(90deg,var(--red) 0 4px,transparent 4px 6px)}.nvk b{padding:0 4px;margin-right:4px;background:var(--red);color:var(--bg);font-size:13px}
+@media(pointer:fine){#nv button,.nvtb button,#nvq,.nvs select{min-height:34px;height:34px}.nvtb .nvz button{min-width:34px}.nvl button,#nv .nvl button{height:auto;min-height:28px;padding:1px 8px}.nvtb{min-height:0}}
+.nvl{overflow:auto;overscroll-behavior:contain;padding:10px 16px 20px}.nvl h4{font:600 19px/1.25 "Inter Tight",Inter,Arial,sans-serif;margin:10px 0 6px}.nvl h5{font:600 15px/1.3 Inter,Arial,sans-serif;margin:16px 0 4px}.nvl p{font-size:15px;margin:0 0 8px}.nvl ul{list-style:none;padding:0;margin:0 0 10px}.nvl li{border-top:1px solid var(--line);padding:7px 0;margin:0;font-size:15px}.nvl em{font-style:normal}.nvl li small{display:block;margin-top:2px}.nvl button,.wd button{white-space:normal;text-align:left;font-size:15px}.nvl .more,.wd .more{font-weight:400}
+.pt{min-height:0;padding:0 6px;border-color:var(--mid);font-weight:600;font-size:inherit;line-height:1.35}@media(pointer:coarse){.nvl button{min-height:44px;margin:2px 0}}
+.nvtip{position:absolute;z-index:2;margin:0;padding:4px 9px;background:var(--deep);color:#f4f6f7;font-size:14px;line-height:1.4;pointer-events:none;white-space:nowrap;max-width:none}
+.walk{position:relative;display:flex;flex-direction:column;height:clamp(500px,calc(100vh - 130px),780px);margin:30px calc((min(100vw - 40px,1560px) - 100%)/-2);background:var(--bg);border:2px solid var(--deep);scroll-margin-top:0}
+.walk>header{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px 14px;background:var(--deep);color:#f4f6f7}.walk>header h3{flex:1;margin:0;font-size:20px;min-width:10em}.walk>header label{display:flex;gap:8px;align-items:center;font-size:15px}.walk>header select,.walk>header button{height:40px;min-height:40px;border:1px solid #6a757e;background:#23282d;color:#f4f6f7;font:inherit;font-size:15px;padding:0 10px}.walk>header button:hover{border-color:#f4f6f7}.walk .wq{display:none}
+.wg{flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr) auto/minmax(300px,3fr) 4fr 4fr}.wg>.nvp{grid-row:1/3}.wn{display:flex;gap:8px;align-items:center;padding:8px 14px;border-top:1px solid var(--line);grid-area:2/1}.wn button{font-weight:600}.wk{flex:1;white-space:nowrap;text-align:center;font-size:15px;color:var(--mut);font-variant-numeric:tabular-nums}.wf{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ws,.wl{grid-area:1/1;overflow:auto;overscroll-behavior:contain;padding:6px 14px 14px;position:relative}.wl{display:none}.free .ws{visibility:hidden}.free .wl{display:block}.ws h4{font:600 14px/1.3 Inter,Arial,sans-serif;color:var(--mut);margin:16px 0 4px}.ws details{border-top:1px solid var(--line)}.ws summary{min-height:36px;padding:7px 0;font-weight:400;font-size:15px;line-height:1.35;list-style:none}.ws summary::-webkit-details-marker{display:none}.ws summary::before{content:attr(data-i);display:inline-block;min-width:1.9em;color:var(--mut);font-variant-numeric:tabular-nums}.ws summary:hover{text-decoration:underline}.ws [open]{border-top:2px solid var(--red)}.ws [open] summary{font:600 19px/1.25 "Inter Tight",Inter,Arial,sans-serif}.ws [open] summary::before{color:var(--red)}.ws p{font-size:15px;margin:0 0 8px}
+.wd{margin:2px 0 12px;font-size:15px}.wd dt{margin-top:9px;font-size:14px;color:var(--mut)}.wd dd{margin:0}.wd ul{list-style:none;margin:0;padding:0}.wd li{margin:4px 0 0}.wd p{margin:0 0 4px}.wd span{display:inline}.wd button{min-height:26px;padding:1px 7px}@media(pointer:coarse){.wd button{min-height:34px;margin:2px 0}.walk>header select,.walk>header button{height:44px}.ws summary{min-height:44px;padding:11px 0}}
+.walk.full{position:fixed;inset:0;z-index:7;margin:0;height:auto;border:0}.walk.full .wq{display:block}body.wfull{overflow:hidden}.walk:not(.full) canvas{touch-action:pan-y}
+.mapg{display:grid;grid-template-columns:minmax(0,1fr) 312px;gap:0 24px}#mi{border-left:2px solid var(--ink);padding:0 0 0 18px;font-size:15px;max-height:600px;overflow:auto}#mi h3{margin:0 0 6px}#mi h4{font:600 14px/1.3 Inter,Arial,sans-serif;color:var(--mut);margin:14px 0 4px}#mi p{margin:0 0 8px}#mi ul{list-style:none;padding:0;margin:0}#mi li{margin:0 0 9px}#mi li span{display:block;color:var(--mut);font-size:14px;line-height:1.4}#mi button{min-height:32px;padding:2px 9px;text-align:left}#mi .mw button,#mi .mw .more{margin:0 2px 5px 0}@media(pointer:coarse){#mi button{min-height:44px}}#mi .mb{margin:10px 0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+#map text{font-weight:600}#map .n{font:13px Inter,Arial,sans-serif;fill:var(--ink)}#map .way .w{stroke-width:2.2}#map .aux .w,#map .sup .w{stroke:var(--lv);stroke-width:1.5}#map .sup .w{stroke-dasharray:5 4}#map .hl{fill:none;stroke:transparent;stroke-width:16;pointer-events:stroke}#map .ln,#map .bk{cursor:pointer}#map .bk rect{fill:var(--bg);stroke:var(--ink);stroke-width:1.6}#map .ln:hover .hl{stroke:var(--red);stroke-opacity:.25}#map .bk:hover rect{stroke:var(--red)}#map .bk:focus-visible{outline:none}#map .bk:focus-visible rect{stroke:var(--red);stroke-width:3}
+#map .ar path{fill:var(--ink)}#map .ar.aux path,#map .ar.sup path{fill:var(--lv)}#map .ar.on path{fill:var(--red)}#map .bk.on rect{fill:var(--ink)}#map .bk.on text{fill:var(--bg)}#map .bk.to rect{stroke:var(--red);stroke-width:2.6}#map .ln.on .w{stroke:var(--red);stroke-width:2.6;stroke-dasharray:9 5;marker-end:url(#ar-on)}#map .ln.on .n{font-weight:600;fill:var(--red)}
+@media(prefers-reduced-motion:no-preference){#map .ln.on .w{animation:run .9s linear 7}}@keyframes run{to{stroke-dashoffset:-14}}
+@media(min-width:1700px){body.nvo{padding-right:700px}body.nvo main{padding-bottom:0}body.nvo .walk:not(.full){margin-inline:0}#nv:not(.full){inset:0 0 0 auto;width:700px;height:auto;border-top:0;border-left:2px solid var(--ink)}#nv:not(.full) .nvg{grid-template:minmax(0,5fr) minmax(0,4fr) minmax(0,4fr)/1fr}#nv:not(.full) .nvl{order:3;border-top:1px solid var(--line)}#nv:not(.full) .nvp{border-left:0}#nv:not(.full) .p2{border-top:1px solid var(--line)}}
+@media(max-width:1180px){.wg{grid-template:minmax(0,1fr) minmax(0,1fr) auto/minmax(290px,2fr) 3fr}.wg>.p1{grid-area:1/2}.wg>.p2{grid-area:2/2/4/3;border-top:1px solid var(--line)}.ws,.wl{grid-area:1/1/3/2}.wn{grid-area:3/1}.mapg{grid-template-columns:1fr}#mi{border-left:0;border-top:2px solid var(--ink);padding:14px 0 0;margin-top:16px;max-height:none}}
+@media(max-width:900px){body.nvo main{padding-bottom:66vh}#nv{height:66vh}#nv header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px}#nvf{display:none}#nvv{display:flex;gap:4px;grid-area:2/1/3/3}#nvv button{flex:1}#nvq{grid-area:2/3/3/4;width:8.2em}#nvb{grid-area:1/1}.nvh{grid-area:1/2}#nvx{grid-area:1/3;justify-self:end}#nv .nvg{display:block;position:relative}#nv .nvg>div{position:absolute;inset:0;border:0;visibility:hidden}#nv[data-v=p1] .p1,#nv[data-v=p2] .p2,#nv[data-v=l] .nvl{visibility:visible}}
+@media(max-width:760px){.walk{height:auto;margin-inline:-6px;scroll-margin-top:8px}.walk>header h3{flex:1 0 100%;font-size:19px}.walk>header .wx{margin-left:auto}.wg{display:flex;flex-direction:column}.wg>.nvp{height:min(31vh,300px);flex:none;border:0;border-bottom:1px solid var(--line)}.ws,.wl{order:3;overflow:visible;min-height:22em}.wn{order:4;position:sticky;bottom:0;z-index:1;background:var(--bg)}.free .ws{display:none}.ws h4,.ws details:not([open]){display:none}.walk.full .wg{overflow:auto}.walk.full .nvp{height:31vh}}
 .num td:nth-child(n+2){font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:900px){.sig{grid-template-columns:1fr}.rows p,.rows .lt{display:block;position:relative;padding-top:20px}.rows p span,.rows .lt span{position:absolute;left:0;top:0;width:auto;padding:0}.rows em{padding:0 6px 0 0}.rows .lt i,.rows p i{display:block;margin-left:var(--a);height:12px}.hero,.hero header,.find,.two,.hd{grid-template-columns:1fr}.roles div{grid-template-columns:minmax(0,2fr) minmax(0,1fr) 3em}.roles span{grid-column:1/-1}.facts{grid-template-columns:repeat(2,1fr)}.open{columns:1}.gl{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.sig dl{grid-template-columns:1fr;gap:2px}.sig dd{margin-bottom:10px}.fix td:first-child{width:auto}.rows{grid-template-columns:1fr}.rows>div{height:auto}.rows>b{padding-top:12px}.rows>b:empty{display:none}#fig-wait .ax span:nth-child(even){display:none}.strips a{grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0}.strips i{grid-column:1/-1;grid-row:2;margin:6px 0}.steps li{grid-template-columns:1fr}.bars div{grid-template-columns:1fr;gap:2px}.bars i{max-width:calc(100% - 7em)}.gl{grid-template-columns:1fr}figure{padding:12px 10px}.parts td:first-child,.parts td:nth-child(2),.io td:first-child,.io td:nth-child(2){width:auto}
@@ -101,12 +114,14 @@ body.nvo main{padding-bottom:min(52vh,600px)}
 <section class="band" id="card"><div class="in">
 <h2>Карта целиком: команда туда, ток обратно</h2>
 <p>Zynq присылает команду. ПЛИС превращает её в код, ЦАП — в напряжение, усилитель переносит это напряжение на линию кроссбара. Ток линии проходит через резистор известной величины. Напряжение на этом резисторе измеряют два разных АЦП: медленный точный и быстрый, который видит форму импульса. Числа уходят обратно в Zynq.</p>
-{{fig:block|Красным показан путь сигнала: из Zynq до линии и обратно. Остальные стрелки — управление ключами и питание.}}
+<p>Нажмите на блок: справа появится, что в него приходит и что уходит. Нажмите на стрелку: увидите все её провода.</p>
+<figure id="fig-map"><div class="mapg"><div class="scroll">{{map}}</div><div id="mi" aria-live="polite"><h3>Как всё связано</h3><p>Команда идёт из слота в ПЛИС, оттуда кодом в ЦАП и дальше вправо, до линии кроссбара. Ток линии возвращается нижними рядами через два вида АЦП обратно в ПЛИС и в слот.</p><p>На карте 863 провода. Все они разобраны в десяти проходах ниже: откуда провод, что по нему идёт и куда.</p><p class="mb"><button type="button" class="wf" data-walk="power" data-i="0" data-full>Пройти всю карту по шагам</button></p></div></div><figcaption>Толстые стрелки — путь сигнала, тонкие — управление, пунктир — питание. Цифра у стрелки — сколько в ней проводов, сосчитано по схеме.</figcaption></figure>
 <dl class="facts"><div><dt>16 каналов</dt><dd>одинаковые, по 48 деталей</dd></div><div><dt>±2,5 В</dt><dd>рабочее напряжение линии</dd></div><div><dt>5 нА … 5 мА</dt><dd>четыре предела тока</dd></div><div><dt>5,6 Гбит/с</dt><dd>выход данных с карты</dd></div><div><dt>6,6 Вт</dt><dd>обычно, до 11,2 Вт в максимуме</dd></div></dl>
 <div class="two"><div><h3>Все каналы равны</h3><p>Ни один канал не привязан к роли BL, WL или NL. Кто из них кем станет, решает плата кроссбара. Поэтому разбирать достаточно один канал: остальные пятнадцать — точные копии.</p></div>
 <div><h3>Как читать номера</h3><p>Канал n занимает номера от 700 + 100·n. Резистор R704 канала 0 в канале 8 называется R1504. Осциллограф A (400-е номера) и точный АЦП U301 обслуживают каналы 0–3 и 8–11, осциллограф B (500-е) и U302 — каналы 4–7 и 12–15. На схемах ниже показан канал 0.</p></div></div>
-<h3>Как посмотреть цепь на схеме и на плате</h3>
-<p>Нажмите на провод или деталь на рисунке, на номер детали в таблице или на кнопку с именем цепи. Откроется окно с тремя частями: эта цепь на настоящей схеме KiCad, её дорожки на плате и список того, с чем она соединена. Внутри окна всё тоже нажимается, так можно идти по схеме от детали к детали.</p>
+<h3>Как смотреть схему и плату</h3>
+<p>В каждом разделе ниже есть проход: слева шаги, справа настоящий лист KiCad и настоящая плата. Кнопка «Дальше» ведёт от провода к проводу. Стрелки бегут по проводу от того, кто его держит, к тому, кто слушает. Красная плашка с номером показывает, откуда идёт провод. Белая — куда он уходит дальше, если продолжение нарисовано в другом месте. Уже пройденный путь остаётся тёмно-серым.</p>
+<p>На листе и на плате нажимается всё: любой провод и любая деталь. Масштаб — кнопками или колесом с Ctrl, на весь экран — просто колесом. Нажать можно и на провод или деталь на рисунках, на номер детали в таблице или на кнопку с именем цепи: откроется отдельное окно с тем же самым.</p>
 <p class="try"><button type="button" class="see" data-t="+18 В" data-see="Net-(FB101-Pad1)|Net-(D101-K)">+18 В</button><button type="button" class="see" data-t="LINK_CLK" data-see="LINK_CLK_P|LINK_CLK_N">Такт LINK_CLK</button><button type="button" class="see" data-t="LINE8" data-see="LINE8">Линия LINE8</button><button type="button" class="see" data-part="U201">ПЛИС U201</button></p>
 <h3>Зачем столько мелких деталей</h3>
 <p>На карте 1309 деталей, из них 548 конденсаторов и 581 резистор, если считать каждый резистор в сборках отдельно. У всех одна из шестнадцати работ. Запомнив эту таблицу, можно читать любую схему ниже.</p>
@@ -176,6 +191,7 @@ body.nvo main{padding-bottom:min(52vh,600px)}
 <h2>Питание: из четырёх напряжений девять</h2>
 <p>У каждого узла свои требования, поэтому общего питания нет. Каналам нужен большой размах и тишина, ядру ПЛИС — низкое напряжение и большой ток, ЦАП — отдельная чистая шина. Правило простое: где важна тишина, стоит линейный стабилизатор и часть мощности уходит в тепло. Где важен ток, стоит импульсный преобразователь, а за ним фильтр.</p>
 {{fig:tree|<span><i class="f2"></i>обычный режим</span><span><i class="f1"></i>максимум: все 16 каналов отдают по 5 мА</span> Числа из бюджета мощности проекта, для ПЛИС это оценка.}}
+{{walk:power}}
 <h3>Вход: четыре фильтра</h3>
 <p>Каждая шина со слота проходит одинаковый путь: бусина, диод, конденсаторы. На двух шинах он виден слева на следующей схеме.</p>
 {{rows:pin}}
@@ -196,6 +212,7 @@ body.nvo main{padding-bottom:min(52vh,600px)}
 <h2>Запуск: ПЛИС загружает сама себя</h2>
 <p>Появились питания — ПЛИС смотрит на три вывода CFG. Там 010, это значит «читай прошивку из флеша». Она сама даёт такт, вытягивает прошивку, проверяет её и поднимает DONE. Почти все резисторы вокруг нужны для одного: чтобы ни один вывод не висел в воздухе в те доли секунды, когда им ещё никто не управляет.</p>
 {{fig:boot|Красным — чтение прошивки из флеша, такт 25 МГц для медленной логики и линия перезапуска RESET_N. Такт загрузки ПЛИС делает сама.}}
+{{walk:fpga}}
 {{rows:fpga}}
 </div></section>
 
@@ -204,6 +221,7 @@ body.nvo main{padding-bottom:min(52vh,600px)}
 <p>У каждого канала пять ключевых линий: три предела, подключение и разряд. ПЛИС вдвигает биты цепочкой, как вагоны, а потом одним фронтом выдаёт их все сразу. Поэтому предел, подключение и разряд меняются в один момент.</p>
 {{fig:regs|Регистр канала 0. Сдвиг идёт по SRL_SCK, а на ключи биты попадают только по фронту SRL_RCK.}}
 {{fig:chain|Шестнадцать регистров собраны в две цепочки по восемь. Свободные биты нескольких регистров управляют сбросом точных АЦП, их синхронизацией и сном осциллографа.}}
+{{walk:regs}}
 <h3>Почему карта не навредит сразу после включения</h3>
 <ol><li>Пока ПЛИС загружается, резисторы R231 и R237 держат сброс регистров. На всех выходах 0.</li><li>CONN = 0 значит, что линия отключена. BLEED = 0 — разряд выключен. Кроссбар видит обрыв.</li><li>RNG = 0 замыкает все три ключа пределов. Кроссбару это не вредит: линия отключена. Но усилитель в таком положении может раскачаться (раздел <a href="#line">«Линия»</a>), поэтому первая же запись прошивки ставит предел 5 нА.</li><li>Сброс отпускается только при ARM_OK = 1. В ПЛИС это должна быть прямая логическая связь, а не программа: пропало разрешение — линии отключились в ту же микросекунду.</li></ol>
 {{rows:regs}}
@@ -212,6 +230,7 @@ body.nvo main{padding-bottom:min(52vh,600px)}
 <section class="band" id="dac"><div class="in">
 <h2>Код становится напряжением</h2>
 <p>Здесь два шага. Сначала код добирается до своего ЦАП, потом два тока ЦАП превращаются в напряжение VSET. Именно его усилитель потом повторит на линии.</p>
+{{walk:dac}}
 <h3>Восемь ЦАП на одной шине</h3>
 <p>Кормить 16 ЦАП отдельными проводами — это 224 вывода, а у ПЛИС в таком корпусе их всего 197. Поэтому шин две, по 14 линий, и на каждой восемь ЦАП. ПЛИС выставляет код для первого и даёт такт только ему, потом код для второго, и так по кругу. Полный круг — 100 нс, то есть каждый канал получает новое напряжение 10 млн раз в секунду. Каналы одной шины сдвинуты друг относительно друга не больше чем на 87,5 нс, и этот сдвиг всегда одинаков.</p>
 {{fig:bus|Шина A. Код меняется каждые 12,5 нс, ЦАП запоминает его по красному фронту своего такта. Порядок каналов на рисунке условный, его задаёт прошивка.}}
@@ -231,6 +250,7 @@ body.nvo main{padding-bottom:min(52vh,600px)}
 {{fig:amp|Включён предел 50 мкА. Красным — путь тока: из усилителя через ключ и резистор в узел F и дальше в линию. По проводу SENSE внизу усилитель видит настоящее напряжение линии.}}
 <p class="eq">Ток линии = (OUT − F) / сопротивление предела</p>
 <p>Резистор и ключи стоят внутри петли, поэтому напряжение на линии от них не зависит. Усилитель сам добавит столько, сколько на них упало.</p>
+{{walk:amp}}
 <h3>Почему не проще</h3>
 <ul><li><b>Резистор в разрыве линии и готовый измерительный усилитель.</b> Нужна редкая и дорогая микросхема: малый входной ток, высокая скорость и работа вокруг любого напряжения линии.</li><li><b>Обычный преобразователь тока в напряжение.</b> Он держит вход около нуля, а у нас линия должна стоять на заданном напряжении.</li><li><b>Предел 25 мА.</b> Мощные ключи добавляют 145 пФ и 60 пКл заряда. Линия прыгала бы на 0,8 В при каждом отключении.</li></ul>
 <h3>Четыре предела</h3>
@@ -243,6 +263,7 @@ body.nvo main{padding-bottom:min(52vh,600px)}
 <h2>Четыре состояния линии</h2>
 <p>Ключи рядом с выходом решают, что делать с линией. Их три, состояний четыре, и переключаются они вместе с сигналом, без участия компьютера.</p>
 {{fig:states|Красным показано, что в этот момент держит линию.}}
+{{walk:line}}
 <h3>Как карта читает напряжение без ошибки</h3>
 <p>Ток до линии идёт через секцию A. На её 120 Ом при 5 мА теряется 0,6 В. Если измерять напряжение до ключа, ошибка была бы огромной. Поэтому усилитель смотрит на линию отдельным ключом B, по которому ток почти не идёт. Тот же приём, что в четырёхпроводном измерении сопротивления: один провод ведёт ток, другой только смотрит напряжение.</p>
 {{rows:line}}
@@ -254,6 +275,7 @@ body.nvo main{padding-bottom:min(52vh,600px)}
 <p>Ток линии уже превратился в напряжение на резисторе предела. Осталось его снять, не взяв с узла F ни капли лишнего. Для этого стоит повторитель U706, а за ним U707 вычитает одно напряжение из другого.</p>
 {{fig:cur|Верхний вход — напряжение после резистора, нижний — до него. Разница и есть ток, умноженный на сопротивление предела.}}
 <p>Дальше сигнал раздваивается. Напрямую он идёт в осциллограф, чтобы видеть быстрые изменения. Через фильтр R718 и C708 — в точный АЦП, которому скорость не нужна, зато важна тишина.</p>
+{{walk:cur-m}}
 {{rows:cur}}
 </div></section>
 
@@ -263,12 +285,14 @@ body.nvo main{padding-bottom:min(52vh,600px)}
 {{fig:precise|Канал 0 на входе V1. На второй микросхеме, U302, всё то же: номера конденсаторов на 20 больше, резисторов — на 10.}}
 <p>Семь выводов микросхемы жёстко подключены к 3,3 В. Они включают управление по проводам SPI вместо параллельной шины, внутреннюю опору и постоянную работу. Настройки, в том числе диапазон каждого канала, ПЛИС записывает сама.</p>
 <p>Одно чтение — 64 такта на каждом из двух проводов. Чтобы успевать 800 тысяч раз в секунду, такт чтения должен быть не меньше 51,2 МГц (расчёт), микросхема держит до 60.</p>
+{{walk:precise}}
 {{rows:precise}}
 </div></section>
 
 <section class="band steel" id="scope"><div class="in">
 <h2>Осциллограф: форма тока на всех линиях сразу</h2>
 <p>Точный АЦП видит только итог. Чтобы увидеть, как ток меняется во время импульса, стоит второй тракт: 12 бит, 20–40 млн отсчётов в секунду на каждом канале. Его места разведены всегда, но сами детали можно не запаивать: без него карта берёт 4,6 Вт вместо 6,6 и дешевле примерно на $104 (оценка).</p>
+{{walk:scope}}
 <h3>Вход: из ±6 В в 1,8 В</h3>
 <p>На входе до ±6 В вокруг нуля. АЦП питается от 1,8 В и понимает только разность двух проводов вокруг 0,9 В. Первый каскад ослабляет сигнал в 12,1 раза и ставит его на 0,9 В, второй делает зеркальную копию. Один провод идёт вверх, другой вниз, АЦП измеряет расстояние между ними.</p>
 {{fig:scope|Канал 0. Сверху прямой провод, снизу зеркальный. Диоды справа срезают всё, что выходит за 0…1,8 В.}}
@@ -287,6 +311,7 @@ body.nvo main{padding-bottom:min(52vh,600px)}
 <div><span>Осциллограф, 20 млн/с</span><i style="width:36%"><span>3,84 Гбит/с</span></i></div><div><span>Осциллограф, 28 млн/с</span><i style="width:50.4%"><span>5,38 Гбит/с</span></i></div><div><span>Проходит наружу</span><i style="width:52.5%;background:var(--mid)"><span>5,6 Гбит/с</span></i></div><div class="over"><span>Осциллограф, 40 млн/с</span><i style="width:72%"><span>7,68 Гбит/с</span></i></div></div>
 <p>Примерно до 28 млн отсчётов в секунду все 16 каналов можно писать без остановки. Это почти весь канал связи, на метки времени остаются доли процента, поэтому на деле частоту возьмут чуть ниже. На 40 млн поток больше, чем проходит, поэтому пишут окнами: 10 мкс записи занимают 76,8 кбит в памяти ПЛИС и уходят наружу за 14 мкс.</p>
 <p>Отдельных деталей у этого узла нет: передатчики и приёмники LVDS с резисторами 100 Ом находятся внутри ПЛИС. Их нужно включить в прошивке, по умолчанию резисторы выключены.</p>
+{{walk:out}}
 </div></section>
 
 <section class="band steel" id="shot"><div class="in">
@@ -348,10 +373,8 @@ body.nvo main{padding-bottom:min(52vh,600px)}
 <button type="button" id="nvo">Схема и плата</button>
 <aside id="nv" hidden tabindex="-1" data-v="p1" aria-label="Цепь на схеме и на плате">
 <header><button type="button" id="nvb" disabled>Назад</button><div class="nvh"><b id="nvt" aria-live="polite"></b><small id="nvm"></small></div><input id="nvq" type="search" placeholder="Поиск" aria-label="Найти цепь или деталь" autocomplete="off" spellcheck="false" maxlength="24"><div id="nvv" role="group" aria-label="Что показать"><button type="button" data-v="p1" aria-pressed="true">Схема</button><button type="button" data-v="p2" aria-pressed="false">Плата</button><button type="button" data-v="l" aria-pressed="false">Связи</button></div><button type="button" id="nvf">Развернуть</button><button type="button" id="nvx">Закрыть</button></header>
-<div class="nvg"><div id="nvl" tabindex="0" role="region" aria-label="С чем соединена"></div>
-<div class="nvp" id="nvp1"><div class="nvtb"><div id="nvs"></div><div class="nvz"><button type="button" data-a="out" aria-label="Мельче">−</button><button type="button" data-a="in" aria-label="Крупнее">+</button><button type="button" data-a="fit" data-all="Весь лист">Весь лист</button></div></div><div class="nvc"><canvas tabindex="0" role="img" aria-label="Лист схемы, выбранное показано красным"></canvas></div></div>
-<div class="nvp" id="nvp2"><div class="nvtb"><p id="nvk"></p><div class="nvz"><button type="button" data-a="out" aria-label="Мельче">−</button><button type="button" data-a="in" aria-label="Крупнее">+</button><button type="button" data-a="fit" data-all="Вся плата">Вся плата</button></div></div><div class="nvc"><canvas tabindex="0" role="img" aria-label="Плата, вид спереди, выбранное показано красным"></canvas></div></div></div>
-<p id="nvtip" hidden></p></aside>
+<div class="nvg"><div id="nvl" class="nvl" tabindex="0" role="region" aria-label="С чем соединена"></div>{{panes}}</div>
+<p class="nvtip" hidden></p></aside>
 <!--nvd-->
 <script>
 {
@@ -386,6 +409,7 @@ function find(){
   $('hit').innerHTML=`<h3>${esc(q)}</h3><p><b>${esc(V[0])}</b>, ${/контакт|шаг/.test(V[1])?'':'корпус '}${esc(V[1])}${V[2]?`, LCSC ${esc(V[2])}`:''}. ${same} Раздел <a href="#${G[0]}">${esc(G[1])}</a>.</p><p>${esc(G[2])}</p><p>${esc(G[3])}</p>${pins?`<p><small>Выводы: ${esc(pins)}</small></p>`:''}<button type="button" class="see" data-part="${esc(q)}">Показать на схеме и плате</button>`;
 }
 const wide=new ResizeObserver(L=>{for(const e of L)e.target.closest('figure').classList.toggle('wide',e.target.scrollWidth>e.target.clientWidth+4)});document.querySelectorAll('figure .scroll').forEach(e=>wide.observe(e));
+const TOUR={{tour}};
 {{viewer}}
 $('ref').addEventListener('input',find);$('ex').addEventListener('click',e=>{if(e.target.tagName==='BUTTON'){$('ref').value=e.target.textContent;find()}});find();
 }
