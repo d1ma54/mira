@@ -2141,7 +2141,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(duplicate_pin_numbers_are_jumpers no)
-		(property "MPN" "1N4148W" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C81598" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Reference" "D"
+		(property "MPN" "1N4148W" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Manufacturer" "ST (Semtech)" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C81598" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Reference" "D"
 			(at 0 2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3027,6 +3028,8 @@
 		)
 		(embedded_fonts no)
 	)
+
+
 
 
 )
