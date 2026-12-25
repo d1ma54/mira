@@ -103,8 +103,8 @@ def build(nets, src, recv, supply):
         if n == "GND":
             continue
         A = {owner(a, b, name[a, b]) for a, b in s}; B = {owner(a, b, name[a, b]) for a, b in recv[n]}
-        for a in A:
-            for b in B - {a}:
+        for a in sorted(A):
+            for b in sorted(B - {a}):
                 got[a, b].append(n)
     drawn = {q[:2] for q in LINKS}; feed = {k: [n for n in v if n in supply] for k, v in got.items() if set(v) & supply}; sig = {k: [n for n in v if n not in supply] for k, v in got.items() if set(v) - supply}
     assert set(sig) == drawn, ("arrows and wires disagree", set(sig) ^ drawn); assert {q[:2] for q in SUPPLY} <= set(feed), set(feed)
