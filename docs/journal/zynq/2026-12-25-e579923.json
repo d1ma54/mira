@@ -1,0 +1,390 @@
+{
+ "hash": "e579923",
+ "full": "e57992389c66c2335452a9d31e31486f12e0188a",
+ "date": "2026-12-25",
+ "subject": "Zynq: сверка с описаниями микросхем — диод на входе, разъём вентилятора, опорное напряжение памяти",
+ "body": "Прошёл по выводам всех микросхем модуля с описаниями изготовителей. Три правки:\n- D501 (SMBJ33A, однонаправленный) стоял катодом к земле и замкнул бы +24 В при\n  первом включении. Повёрнут, на схеме обычный знак стабилитрона с полярностью.\n- J103: контакты вентилятора в обычном порядке — земля, +5 В, тахометр. Раньше\n  стандартный вентилятор подал бы +5 В на вывод чипа.\n- VREF_DDR: у TPS51200 сумма конденсаторов на выходе опоры не больше 470 нФ, было\n  500. Теперь 5 × 47 нФ у выводов и 100 нФ (C339) у самой микросхемы.\nДеталей стало 334. ERC 0, DRC 0, неподключённых 0, расхождений со схемой 0.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+ "theme": "zynq-e579923",
+ "files": [
+  [
+   281028,
+   280805,
+   "hardware/Zynq/MIRA_Zynq.kicad_pcb"
+  ],
+  [
+   1,
+   1,
+   "hardware/Zynq/MIRA_Zynq.kicad_sch"
+  ],
+  [
+   1,
+   1,
+   "hardware/Zynq/links.kicad_sch"
+  ],
+  [
+   1,
+   1,
+   "hardware/Zynq/memory.kicad_sch"
+  ],
+  [
+   14,
+   14,
+   "hardware/Zynq/power.kicad_sch"
+  ],
+  [
+   1,
+   1,
+   "hardware/Zynq/processor.kicad_sch"
+  ],
+  [
+   1,
+   1,
+   "hardware/Zynq/qsfp.kicad_sch"
+  ],
+  [
+   1,
+   1,
+   "hardware/Zynq/supplies.kicad_sch"
+  ]
+ ],
+ "changelog_added": "",
+ "images": {
+  "pcb_before": "2026-12-25-zynq-e579923-before.svg",
+  "pcb_after": "2026-12-25-zynq-e579923-after.svg",
+  "sch_before": "2026-12-25-zynq-e579923-sch-before.svg",
+  "sch_after": "2026-12-25-zynq-e579923-sch-after.svg"
+ },
+ "board": {
+  "tracks_added": 5,
+  "tracks_removed": 10,
+  "vias": {
+   "+via:through": 5,
+   "-via:through": 5
+  },
+  "len_added_mm": 25.1,
+  "len_removed_mm": 25.3,
+  "layers": {
+   "F.Cu": 18,
+   "B.Cu": 17,
+   "In1.Cu": 10,
+   "In2.Cu": 10,
+   "In3.Cu": 10,
+   "In4.Cu": 10,
+   "In5.Cu": 10,
+   "In6.Cu": 10
+  },
+  "new_track_widths_mm": {
+   "0.1": 5
+  },
+  "nets": [
+   [
+    "FAN_TACH",
+    17
+   ],
+   [
+    "GND",
+    8
+   ]
+  ],
+  "n_nets": 2,
+  "fp_moved_count": 1,
+  "fp_moved": [
+   {
+    "ref": "D501",
+    "val": "SMBJ33A",
+    "d": [
+     0.0,
+     0.0
+    ],
+    "rot": [
+     90.0,
+     -90.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   }
+  ],
+  "fp_added": [
+   {
+    "ref": "C339",
+    "val": "100n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     176.42,
+     138.2,
+     0.0,
+     "B.Cu"
+    ]
+   }
+  ],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [
+   {
+    "ref": "C334",
+    "before": [
+     "100n",
+     "MIRA:C_0402_1005Metric"
+    ],
+    "after": [
+     "47n",
+     "MIRA:C_0402_1005Metric"
+    ]
+   },
+   {
+    "ref": "C335",
+    "before": [
+     "100n",
+     "MIRA:C_0402_1005Metric"
+    ],
+    "after": [
+     "47n",
+     "MIRA:C_0402_1005Metric"
+    ]
+   },
+   {
+    "ref": "C336",
+    "before": [
+     "100n",
+     "MIRA:C_0402_1005Metric"
+    ],
+    "after": [
+     "47n",
+     "MIRA:C_0402_1005Metric"
+    ]
+   },
+   {
+    "ref": "C337",
+    "before": [
+     "100n",
+     "MIRA:C_0402_1005Metric"
+    ],
+    "after": [
+     "47n",
+     "MIRA:C_0402_1005Metric"
+    ]
+   },
+   {
+    "ref": "C338",
+    "before": [
+     "100n",
+     "MIRA:C_0402_1005Metric"
+    ],
+    "after": [
+     "47n",
+     "MIRA:C_0402_1005Metric"
+    ]
+   }
+  ],
+  "zones_added": [
+   {
+    "net": "VREF_DDR",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.12,
+    "rule_area": false
+   }
+  ],
+  "zones_removed": [
+   {
+    "net": "/Connectors and links/FAN_TACH",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.07,
+    "rule_area": false
+   }
+  ],
+  "zone_layers": {
+   "B.Cu": 1,
+   "F.Cu": 1
+  },
+  "board_before": {
+   "edges": [
+    117.95,
+    44.95,
+    178.05,
+    158.55
+   ],
+   "copper_layers": 8,
+   "thickness": 1.552,
+   "unrouted": 0,
+   "footprints": 333,
+   "track_items": 9469
+  },
+  "board_after": {
+   "edges": [
+    117.95,
+    44.95,
+    178.05,
+    158.55
+   ],
+   "copper_layers": 8,
+   "thickness": 1.552,
+   "unrouted": 0,
+   "footprints": 334,
+   "track_items": 9464
+  },
+  "svg_layers": [
+   "F.Cu",
+   "In1.Cu",
+   "In3.Cu",
+   "B.Cu"
+  ],
+  "crop_mm": [
+   117.45,
+   44.45,
+   178.55,
+   159.05
+  ],
+  "crop_full_board": true
+ },
+ "schematic": {
+  "components_added": [
+   [
+    "C339",
+    "100n",
+    "MIRA:C_0402_1005Metric"
+   ]
+  ],
+  "n_added": 1,
+  "components_removed": [],
+  "n_removed": 0,
+  "value_or_footprint_changed": [
+   {
+    "ref": "C334",
+    "before": [
+     "100n",
+     "MIRA:C_0402_1005Metric"
+    ],
+    "after": [
+     "47n",
+     "MIRA:C_0402_1005Metric"
+    ]
+   },
+   {
+    "ref": "C335",
+    "before": [
+     "100n",
+     "MIRA:C_0402_1005Metric"
+    ],
+    "after": [
+     "47n",
+     "MIRA:C_0402_1005Metric"
+    ]
+   },
+   {
+    "ref": "C336",
+    "before": [
+     "100n",
+     "MIRA:C_0402_1005Metric"
+    ],
+    "after": [
+     "47n",
+     "MIRA:C_0402_1005Metric"
+    ]
+   },
+   {
+    "ref": "C337",
+    "before": [
+     "100n",
+     "MIRA:C_0402_1005Metric"
+    ],
+    "after": [
+     "47n",
+     "MIRA:C_0402_1005Metric"
+    ]
+   },
+   {
+    "ref": "C338",
+    "before": [
+     "100n",
+     "MIRA:C_0402_1005Metric"
+    ],
+    "after": [
+     "47n",
+     "MIRA:C_0402_1005Metric"
+    ]
+   }
+  ],
+  "n_changed": 5,
+  "pin_net_changes": 5,
+  "pin_net_changes_by_ref": [
+   [
+    "J103",
+    3
+   ],
+   [
+    "D501",
+    2
+   ]
+  ],
+  "pin_net_examples": [
+   [
+    "D501",
+    "1",
+    "GND",
+    "+24V"
+   ],
+   [
+    "D501",
+    "2",
+    "+24V",
+    "GND"
+   ],
+   [
+    "J103",
+    "1",
+    "+5V",
+    "GND"
+   ],
+   [
+    "J103",
+    "2",
+    "/Connectors and links/FAN_TACH",
+    "+5V"
+   ],
+   [
+    "J103",
+    "3",
+    "GND",
+    "/Connectors and links/FAN_TACH"
+   ]
+  ],
+  "nets_added": [],
+  "nets_removed": []
+ },
+ "schematic_files": [
+  [
+   2,
+   "MIRA_Zynq.kicad_sch"
+  ],
+  [
+   2,
+   "links.kicad_sch"
+  ],
+  [
+   2,
+   "memory.kicad_sch"
+  ],
+  [
+   28,
+   "power.kicad_sch"
+  ],
+  [
+   2,
+   "processor.kicad_sch"
+  ],
+  [
+   2,
+   "qsfp.kicad_sch"
+  ],
+  [
+   2,
+   "supplies.kicad_sch"
+  ]
+ ],
+ "sch_image_sheet": "power.kicad_sch"
+}

@@ -1,0 +1,700 @@
+{
+ "hash": "ed24e2b",
+ "full": "ed24e2bc1bbbf536a7f0a642de7b5593bf4911b7",
+ "date": "2026-12-25",
+ "subject": "Zynq 0.1.0: схема модуля (7 листов) и детали в библиотеке",
+ "body": "XC7Z035-2FFG900I, QSFP+ 40 Гбит/с, 2 x DDR3L, питание от +24 В.\nERC без замечаний, контакты разъёмов сверены с моделью материнской платы.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+ "theme": "zynq-0.1.0",
+ "files": [
+  [
+   8,
+   0,
+   "hardware/Zynq/CHANGELOG.md"
+  ],
+  [
+   1,
+   1,
+   "hardware/Zynq/MIRA_Zynq.kicad_pro"
+  ],
+  [
+   1,
+   18,
+   "hardware/Zynq/MIRA_Zynq.kicad_sch"
+  ],
+  [
+   1136,
+   0,
+   "hardware/Zynq/links.kicad_sch"
+  ],
+  [
+   1074,
+   0,
+   "hardware/Zynq/memory.kicad_sch"
+  ],
+  [
+   2206,
+   0,
+   "hardware/Zynq/power.kicad_sch"
+  ],
+  [
+   1164,
+   0,
+   "hardware/Zynq/processor.kicad_sch"
+  ],
+  [
+   1693,
+   0,
+   "hardware/Zynq/qsfp.kicad_sch"
+  ],
+  [
+   1653,
+   0,
+   "hardware/Zynq/supplies.kicad_sch"
+  ],
+  [
+   0,
+   0,
+   "hardware/libraries/3d/CP_EIA-7343-20_Kemet-V.step"
+  ],
+  [
+   0,
+   0,
+   "hardware/libraries/3d/L_Changjiang_FXL0630.step"
+  ],
+  [
+   0,
+   0,
+   "hardware/libraries/3d/PinHeader_1x03_P2.54mm_Vertical.step"
+  ],
+  [
+   0,
+   0,
+   "hardware/libraries/3d/SOIC-16W_7.5x10.3mm_P1.27mm.step"
+  ],
+  [
+   0,
+   0,
+   "hardware/libraries/3d/SW_DIP_SPSTx02_Slide_KingTek_DSHP02TS_W7.62mm_P1.27mm.step"
+  ],
+  [
+   0,
+   0,
+   "hardware/libraries/3d/SW_SPST_B3U-1000P.step"
+  ],
+  [
+   0,
+   0,
+   "hardware/libraries/3d/VSON-10-1EP_3x3mm_P0.5mm_EP1.65x2.4mm.step"
+  ],
+  [
+   0,
+   0,
+   "hardware/libraries/3d/microSD_HC_Hirose_DM3AT-SF-PEJM5.step"
+  ],
+  [
+   718,
+   0,
+   "hardware/libraries/MIRA.kicad_sym"
+  ],
+  [
+   141,
+   0,
+   "hardware/libraries/MIRA.pretty/Amphenol_BergStak_61083-12x4xx_2x60_P0.8mm_Plug.kicad_mod"
+  ],
+  [
+   156,
+   0,
+   "hardware/libraries/MIRA.pretty/CP_EIA-7343-20_Kemet-V.kicad_mod"
+  ],
+  [
+   731,
+   0,
+   "hardware/libraries/MIRA.pretty/FBGA-96_7.5x13.5mm_Layout9x16_P0.8mm.kicad_mod"
+  ],
+  [
+   26,
+   0,
+   "hardware/libraries/MIRA.pretty/IDC-Header_2x07_P2.00mm_Vertical.kicad_mod"
+  ],
+  [
+   246,
+   0,
+   "hardware/libraries/MIRA.pretty/L_Changjiang_FXL0630.kicad_mod"
+  ],
+  [
+   79,
+   0,
+   "hardware/libraries/MIRA.pretty/MountingHole_2.7mm_M2.5_Pad.kicad_mod"
+  ],
+  [
+   290,
+   0,
+   "hardware/libraries/MIRA.pretty/Oscillator_SMD_SiTime_SiT9121-6Pin_3.2x2.5mm.kicad_mod"
+  ],
+  [
+   192,
+   0,
+   "hardware/libraries/MIRA.pretty/PinHeader_1x03_P2.54mm_Vertical.kicad_mod"
+  ],
+  [
+   52,
+   0,
+   "hardware/libraries/MIRA.pretty/QSFP_38_SFF-8436.kicad_mod"
+  ],
+  [
+   24,
+   0,
+   "hardware/libraries/MIRA.pretty/QSFP_Cage_1x1_SFF-8436.kicad_mod"
+  ],
+  [
+   348,
+   0,
+   "hardware/libraries/MIRA.pretty/SOIC-16W_7.5x10.3mm_P1.27mm.kicad_mod"
+  ],
+  [
+   277,
+   0,
+   "hardware/libraries/MIRA.pretty/SW_DIP_SPSTx02_Slide_KingTek_DSHP02TS_W7.62mm_P1.27mm.kicad_mod"
+  ],
+  [
+   244,
+   0,
+   "hardware/libraries/MIRA.pretty/SW_SPST_B3U-1000P.kicad_mod"
+  ],
+  [
+   425,
+   0,
+   "hardware/libraries/MIRA.pretty/Texas_RNN0018A.kicad_mod"
+  ],
+  [
+   216,
+   0,
+   "hardware/libraries/MIRA.pretty/Texas_SIL0008D_MicroSiP-8-1EP_2.8x3mm_P0.65mm_EP1.1x1.9mm.kicad_mod"
+  ],
+  [
+   389,
+   0,
+   "hardware/libraries/MIRA.pretty/VSON-10-1EP_3x3mm_P0.5mm_EP1.65x2.4mm.kicad_mod"
+  ],
+  [
+   5556,
+   0,
+   "hardware/libraries/MIRA.pretty/Xilinx_FFG900_FFG901.kicad_mod"
+  ],
+  [
+   763,
+   0,
+   "hardware/libraries/MIRA.pretty/microSD_HC_Hirose_DM3AT-SF-PEJM5.kicad_mod"
+  ]
+ ],
+ "changelog_added": "## 0.1.0 — 2026-12-25\n\n- Схема модуля: 7 листов, 332 детали, 316 цепей, проверка KiCad без замечаний. Все 240 контактов двух разъёмов сверены с моделью материнской платы, все 900 шариков чипа — с файлом корпуса AMD.\n- Чип XC7Z035-2FFG900I. Принимает 32 пары от четырёх карт AFE (22,4 Гбит/с), отдаёт по 2 пары на карту, общий такт 125 МГц и TRIG.\n- Связь с компьютером: QSFP+, 4 линии по 10,3125 Гбит/с (40 Гбит/с). В компьютере нужна сетевая карта 40G с портом QSFP+.\n- Память 2 × DDR3L 4 Гбит, 32 бита (1 ГБ, 34 Гбит/с пик). Загрузка с флеш-памяти 32 МБ или с карты microSD.\n- Питание только от +24 В материнской платы: +5 В, +1,0 В 12 А, +1,8 В, +1,35 В, +3,3 В, +2,5 В и отдельные +1,0 и +1,2 В для быстрых приёмопередатчиков. Стабилизаторы включаются по очереди, сброс снимается последним.\n",
+ "images": {
+  "sch_after": "2026-12-25-zynq-0.1.0-sch-after.svg"
+ },
+ "schematic": {
+  "components_added": [
+   [
+    "C101",
+    "100n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C102",
+    "4.7u",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C201",
+    "100n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C202",
+    "100n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C203",
+    "100n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C204",
+    "10u",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C205",
+    "100n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C206",
+    "100n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C207",
+    "4.7u",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C301",
+    "47u",
+    "MIRA:C_0805_2012Metric"
+   ],
+   [
+    "C302",
+    "4.7u",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C303",
+    "4.7u",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C304",
+    "470n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C305",
+    "470n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C306",
+    "470n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C307",
+    "470n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C308",
+    "470n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C309",
+    "470n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C310",
+    "470n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C311",
+    "47u",
+    "MIRA:C_0805_2012Metric"
+   ],
+   [
+    "C312",
+    "4.7u",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C313",
+    "4.7u",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C314",
+    "470n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C315",
+    "470n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C316",
+    "470n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C317",
+    "470n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C318",
+    "470n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C319",
+    "470n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C320",
+    "470n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C321",
+    "1u",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C322",
+    "1u",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C323",
+    "1u",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C324",
+    "1u",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C325",
+    "1u",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C326",
+    "1u",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C327",
+    "4.7u",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C328",
+    "1n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C329",
+    "10u",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C330",
+    "10u",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C331",
+    "10u",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C332",
+    "10u",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C333",
+    "10u",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C334",
+    "100n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C335",
+    "100n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C336",
+    "100n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C337",
+    "100n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C338",
+    "100n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C401",
+    "100n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C402",
+    "100n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C403",
+    "100n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C404",
+    "100n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C405",
+    "22u",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C406",
+    "100n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C407",
+    "22u",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C408",
+    "100n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C409",
+    "22u",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C410",
+    "22u",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C411",
+    "100n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C412",
+    "10u",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C413",
+    "1u",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C414",
+    "1n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C415",
+    "10u",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C416",
+    "10u",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C417",
+    "10u",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C418",
+    "1u",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C419",
+    "10n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C420",
+    "10u",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C421",
+    "10u",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C422",
+    "4.7u",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C423",
+    "100n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C501",
+    "100u 35V",
+    "MIRA:CP_Elec_6.3x7.7"
+   ],
+   [
+    "C502",
+    "10u 50V",
+    "MIRA:C_1210_3225Metric"
+   ],
+   [
+    "C503",
+    "10u 50V",
+    "MIRA:C_1210_3225Metric"
+   ],
+   [
+    "C504",
+    "100n 50V",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C505",
+    "2.2u",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C506",
+    "22n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C507",
+    "470n 25V",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C508",
+    "150p",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C509",
+    "47u 10V",
+    "MIRA:C_1206_3216Metric"
+   ],
+   [
+    "C510",
+    "47u 10V",
+    "MIRA:C_1206_3216Metric"
+   ]
+  ],
+  "n_added": 332,
+  "components_removed": [],
+  "n_removed": 0,
+  "value_or_footprint_changed": [],
+  "n_changed": 0,
+  "pin_net_changes": 0,
+  "pin_net_changes_by_ref": [],
+  "pin_net_examples": [],
+  "nets_added": [
+   "+1V0",
+   "+1V0_MGT",
+   "+1V2_MGT",
+   "+1V35",
+   "+1V8",
+   "+1V8_MGT",
+   "+24V",
+   "+2V5",
+   "+3V3",
+   "+5V",
+   "/Chip supplies/VCCPLL",
+   "/Connectors and links/AFE0_PRESENT_N",
+   "/Connectors and links/AFE0_RESET_N",
+   "/Connectors and links/AFE0_RX0_N",
+   "/Connectors and links/AFE0_RX0_P",
+   "/Connectors and links/AFE0_RX1_N",
+   "/Connectors and links/AFE0_RX1_P",
+   "/Connectors and links/AFE0_TX0_N",
+   "/Connectors and links/AFE0_TX0_P",
+   "/Connectors and links/AFE0_TX1_N",
+   "/Connectors and links/AFE0_TX1_P",
+   "/Connectors and links/AFE0_TX2_N",
+   "/Connectors and links/AFE0_TX2_P",
+   "/Connectors and links/AFE0_TX3_N",
+   "/Connectors and links/AFE0_TX3_P",
+   "/Connectors and links/AFE0_TX4_N",
+   "/Connectors and links/AFE0_TX4_P",
+   "/Connectors and links/AFE0_TX5_N",
+   "/Connectors and links/AFE0_TX5_P",
+   "/Connectors and links/AFE0_TX6_N",
+   "/Connectors and links/AFE0_TX6_P",
+   "/Connectors and links/AFE0_TX7_N",
+   "/Connectors and links/AFE0_TX7_P",
+   "/Connectors and links/AFE1_PRESENT_N",
+   "/Connectors and links/AFE1_RESET_N",
+   "/Connectors and links/AFE1_RX0_N",
+   "/Connectors and links/AFE1_RX0_P",
+   "/Connectors and links/AFE1_RX1_N",
+   "/Connectors and links/AFE1_RX1_P",
+   "/Connectors and links/AFE1_TX0_N",
+   "/Connectors and links/AFE1_TX0_P",
+   "/Connectors and links/AFE1_TX1_N",
+   "/Connectors and links/AFE1_TX1_P",
+   "/Connectors and links/AFE1_TX2_N",
+   "/Connectors and links/AFE1_TX2_P",
+   "/Connectors and links/AFE1_TX3_N",
+   "/Connectors and links/AFE1_TX3_P",
+   "/Connectors and links/AFE1_TX4_N",
+   "/Connectors and links/AFE1_TX4_P",
+   "/Connectors and links/AFE1_TX5_N",
+   "/Connectors and links/AFE1_TX5_P",
+   "/Connectors and links/AFE1_TX6_N",
+   "/Connectors and links/AFE1_TX6_P",
+   "/Connectors and links/AFE1_TX7_N",
+   "/Connectors and links/AFE1_TX7_P",
+   "/Connectors and links/AFE2_PRESENT_N",
+   "/Connectors and links/AFE2_RESET_N",
+   "/Connectors and links/AFE2_RX0_N",
+   "/Connectors and links/AFE2_RX0_P",
+   "/Connectors and links/AFE2_RX1_N"
+  ],
+  "nets_removed": []
+ },
+ "schematic_files": [
+  [
+   19,
+   "MIRA_Zynq.kicad_sch"
+  ],
+  [
+   1136,
+   "links.kicad_sch"
+  ],
+  [
+   1074,
+   "memory.kicad_sch"
+  ],
+  [
+   2206,
+   "power.kicad_sch"
+  ],
+  [
+   1164,
+   "processor.kicad_sch"
+  ],
+  [
+   1693,
+   "qsfp.kicad_sch"
+  ],
+  [
+   1653,
+   "supplies.kicad_sch"
+  ]
+ ],
+ "sch_image_sheet": "power.kicad_sch"
+}

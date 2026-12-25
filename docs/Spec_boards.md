@@ -13,8 +13,8 @@ New to electronics? Abbreviations and terms are explained in [section 11](#terms
 | Board | Size, mm | [Layers](#t-layers) | Parts | Most complex package | Min. [track / gap](#t-track-gap), mm | [Vias](#t-vias), mm |
 |---|---|---|---|---|---|---|
 | [AFE](#t-afe) | 133.35 × 66.75 | 8, [HDI](#t-hdi) [1+6+1](#t-stack) | 1309, two-sided | [BGA](#t-bga)-256, 0.8 mm pitch | 0.09 / 0.1 | laser 0.10 / 0.25 and through-hole from 0.3 / 0.4 |
-| [Zynq](#t-zynq) module | ≈ 60 × 60 | ≈ 8–10 | ≈ 250–350, two-sided | BGA-400 or 484, 0.8 mm pitch | ≈ 0.09 / 0.09 | ≈ 0.2 / 0.4, possibly HDI |
-| [Mainboard](#t-mainboard) | ≈ 182 × 166 | ≈ 6–8 | ≈ 80–150 | 288-contact [slots](#t-slots) | ≈ 0.1 / 0.1 | ≈ 0.3 / 0.5 |
+| [Zynq](#t-zynq) module | 60 × 113.5 | 8 | 334, two-sided | [BGA](#t-bga)-900, 1.0 mm pitch | 0.1 / 0.1 | 0.2 / 0.45 in the ball pads, 0.3 / 0.5 |
+| [Mainboard](#t-mainboard) | 181.5 × 166 | 6, 1.6 mm thick | 156, two-sided (only the 2 module connectors at the bottom) | 288-contact [slots](#t-slots); QFN-16 | 0.11 / 0.15 | 0.3 / 0.45 |
 | [Forming](#t-forming) | 133.4 × ≈ 60 | ≈ 4 | ≈ 100–200 | [QFN](#t-packages) / TSSOP | ≈ 0.15 / 0.15 | ≈ 0.3 / 0.6 |
 | Power | 133.35 × 40 | 4, 70 µm copper on every layer | 210, two-sided | QFN with thermal pad | 0.2 / 0.2 | 0.3 / 0.6 |
 | [Crossbar](#t-crossbar) | ≈ 60 × 60 | ≈ 4 | ≈ 30–60 | crossbar [socket](#t-socket) | ≈ 0.15 / 0.15 | ≈ 0.3 / 0.6 |
@@ -58,24 +58,24 @@ Vias are given as hole / pad. One instrument needs 4 AFE cards and one of each o
 
 **Purpose.** Controls the experiment, sets pulse timing, collects data from the cards and sends it to the PC.
 
-**Main blocks:** [Zynq](#t-zynq)-7020, [DDR3](#t-ddr3) memory, USB 3 bridge (FX20 class), boot memory, on-board regulators, [JTAG](#t-jtag) and [UART](#t-serial).
+**Main blocks:** [Zynq](#t-zynq) XC7Z035-2FFG900I, 1 GB of [DDR3](#t-ddr3)L memory, a QSFP+ port, boot flash and microSD, on-board converters, [JTAG](#t-jtag) and [UART](#t-serial). Version 0.1.0 was laid out on 25 December 2026 and awaits the project manager's review.
 
 | Parameter | Value |
 |---|---|
-| Power | 5 V, ≈ 3.5 W typical, up to ≈ 5.5 W |
-| [AFE](#t-afe) connection | 24 [LVDS](#t-lvds) pairs, 6 per card |
-| PC connection | USB 3: 2 [SuperSpeed](#t-superspeed) pairs and one USB 2 pair |
-| Other | ≈ 25 signals: SPI, I2C, UART, reset, protection |
-| Connectors | 2 board-to-board connectors, 100 contacts each, 0.8 mm pitch |
+| Power | 24 V from the mainboard, ≈ 11 W typical, up to ≈ 21 W (estimate) |
+| [AFE](#t-afe) connection | 42 [LVDS](#t-lvds) pairs: 8 from each card and 2 to it, a common clock and trigger |
+| PC connection | QSFP+ port on the module itself, 4 lanes of 10.3 Gbit/s, 40 Gbit/s in total |
+| Other | 39 signals: SPI, I2C, UART, reset, protection, 8 of them spare |
+| Connectors | 2 board-to-board connectors, 120 contacts each, 0.8 mm pitch, 8 mm between the boards |
 
 **Challenges:**
 
 - [BGA](#t-bga) fan-out and length-matched DDR3 routing;
-- USB 3 through a board-to-board connector plus ≈ 90 mm across the [mainboard](#t-mainboard);
-- density on a 60 × 60 mm board and heat removal under the [socket](#t-socket);
-- the 400-ball package may not have enough [FPGA](#t-fpga) pins; this must be checked before [schematic](#t-schematic) design starts.
+- 10 Gbit/s lines to the QSFP+ port: losses and reflections at the vias have not been simulated;
+- removing up to 21 W under the [socket](#t-socket): the heatsink and airflow are not designed yet;
+- vias in the ball pads must be filled and capped.
 
-**Not yet defined:** DDR3 capacity, LVDS data rate, USB mode (5 or 10 Gbit/s).
+**Not yet defined:** heatsink and airflow, power estimate with the logic design, delays inside the chip package.
 
 ## 4. Mainboard (qty 1)
 
@@ -85,16 +85,15 @@ Vias are given as hole / pad. One instrument needs 4 AFE cards and one of each o
 
 - 6 DDR4 DIMM-288 [slots](#t-slots): 4 for [AFE](#t-afe) cards, 1 for power, 1 for [forming](#t-forming);
 - [Crossbar](#t-crossbar) connectors: 2 with 80 contacts and 1 with 40;
-- 2 [Zynq](#t-zynq) module connectors, 100 contacts each;
-- clock fan-out buffer, dual-[channel](#t-channel) bias [DAC](#t-dac) with buffer;
-- 24 V input with fuse, USB 3, 4 fans, indicator cable.
+- 2 [Zynq](#t-zynq) module connectors with 120 contacts each, on the bottom side;
+- clock and trigger fan-out buffers, ±10 V bias [DAC](#t-dac) for the crossbar body and substrate with amplifier and relay;
+- 24 V input with fuse, 4 fans, indicator cable, header with the spare lines of the module.
 
 | Parameter | Value |
 |---|---|
-| Channel lines | 64, each routed between grounds, ≈ 20–70 mm |
-| [LVDS](#t-lvds) | 24 pairs, [100 Ω](#t-impedance), equal length to all AFE cards |
-| USB 3 | ≈ 90 mm from the module to the board edge |
-| Currents | 24 V up to 4.1 A, 5 V up to 5 A, 3.3 V up to 2.5 A, ±18 V up to 1.2 A |
+| Channel lines | 64, on a layer of their own between two ground planes, 15–85 mm |
+| [LVDS](#t-lvds) | 40 data pairs, 8 clock and trigger pairs to the cards, 2 pairs from the module to the fan-out buffers, [100 Ω](#t-impedance); clock and trigger have equal length to all cards |
+| Currents | 24 V up to 3.7 A for the power card and the module together (up to 4.9 A at 18 V), 5 V up to 5 A, 3.3 V up to 2.5 A, ±18 V up to 1.2 A |
 
 **Challenges:**
 
@@ -102,7 +101,11 @@ Vias are given as hole / pad. One instrument needs 4 AFE cards and one of each o
 - high-speed pairs and sensitive lines converge at the centre of the board;
 - the large board carries vertical cards, so it must be rigid.
 
-**Not yet defined:** LVDS length-matching tolerance, board-to-board connector models.
+Contacts of every connector and the floor plan: [`Разъёмы_материнской.md`](Разъёмы_материнской.md) (in Russian).
+
+**Status.** The [schematic](#t-schematic) and the [layout](#t-layout) are done in KiCad (version 0.1.0, December 2026). A review is needed before ordering.
+
+**Not yet defined:** whether the data pairs of different cards are matched in length or the input delay is adjusted. At present the outer cards are 24–29 mm farther from the module.
 
 ## 5. Forming card (qty 1)
 

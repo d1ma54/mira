@@ -1,0 +1,1526 @@
+{
+ "hash": "4e105ba",
+ "full": "4e105bab53cdf7fb069fad39665ab2ed38c0a65c",
+ "date": "2026-12-25",
+ "subject": "Zynq: разводка платы — 8 слоёв, 60 × 113,5 мм, все 333 детали и 316 цепей подключены",
+ "body": "Плата модуля собрана целиком: чип, две микросхемы памяти, порт QSFP+ на заднем\nкрае, два разъёма к материнской плате, восемь преобразователей питания.\n- 247 сигнальных линий: 32 + 8 пар к картам AFE, такт и запуск, 8 пар порта ПК,\n  2 опорных такта, 32-битная память, 112 медленных линий.\n- 1975 переходов: 0,45/0,20 и 0,50/0,30 мм, зазор от отверстия до чужой меди\n  не меньше 0,20 мм.\n- ERC 0, DRC 0, неподключённых 0, расхождений со схемой 0.\nСхема: у корневого листа исправлен идентификатор (в подлистах был записан\nдругой), крепёжные отверстия убраны из списка покупок.\nБиблиотека: вырезы в контуре клетки QSFP+ под штыри разъёма, подписи контактов\n119 и 120 у разъёма к материнской плате отодвинуты.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+ "theme": "zynq-4e105ba",
+ "files": [
+  [
+   9,
+   0,
+   "hardware/Zynq/MIRA_Zynq.kicad_dru"
+  ],
+  [
+   375673,
+   3,
+   "hardware/Zynq/MIRA_Zynq.kicad_pcb"
+  ],
+  [
+   462,
+   0,
+   "hardware/Zynq/MIRA_Zynq.kicad_pro"
+  ],
+  [
+   1,
+   1,
+   "hardware/Zynq/MIRA_Zynq.kicad_sch"
+  ],
+  [
+   2,
+   2,
+   "hardware/Zynq/links.kicad_sch"
+  ],
+  [
+   1,
+   1,
+   "hardware/libraries/MIRA.kicad_sym"
+  ],
+  [
+   2,
+   2,
+   "hardware/libraries/MIRA.pretty/Amphenol_BergStak_61083-12x4xx_2x60_P0.8mm_Plug.kicad_mod"
+  ],
+  [
+   12,
+   1,
+   "hardware/libraries/MIRA.pretty/QSFP_Cage_1x1_SFF-8436.kicad_mod"
+  ]
+ ],
+ "changelog_added": "",
+ "images": {
+  "pcb_before": "2026-12-25-zynq-4e105ba-before.svg",
+  "pcb_after": "2026-12-25-zynq-4e105ba-after.svg"
+ },
+ "board": {
+  "tracks_added": 7494,
+  "tracks_removed": 0,
+  "vias": {
+   "+via:through": 1975
+  },
+  "len_added_mm": 7065.6,
+  "len_removed_mm": 0.0,
+  "layers": {
+   "F.Cu": 4372,
+   "B.Cu": 3919,
+   "In2.Cu": 3562,
+   "In5.Cu": 3541,
+   "In1.Cu": 1975,
+   "In3.Cu": 1975,
+   "In4.Cu": 1975,
+   "In6.Cu": 1975
+  },
+  "new_track_widths_mm": {
+   "0.1": 5607,
+   "0.2": 1314,
+   "0.15": 207,
+   "0.4": 143,
+   "0.25": 132,
+   "0.3": 63
+  },
+  "nets": [
+   [
+    "GND",
+    1164
+   ],
+   [
+    "+3V3",
+    120
+   ],
+   [
+    "DDR_DQ20",
+    114
+   ],
+   [
+    "DDR_CK_P",
+    103
+   ],
+   [
+    "+1V0",
+    92
+   ],
+   [
+    "+1V35",
+    91
+   ],
+   [
+    "DDR_CK_N",
+    86
+   ],
+   [
+    "VREF_DDR",
+    84
+   ],
+   [
+    "+5V",
+    84
+   ],
+   [
+    "DDR_DQS2_P",
+    80
+   ],
+   [
+    "PG_ALL",
+    79
+   ],
+   [
+    "DDR_DQ19",
+    78
+   ],
+   [
+    "+1V8",
+    74
+   ],
+   [
+    "DDR_DM2",
+    73
+   ],
+   [
+    "DDR_DQ21",
+    69
+   ],
+   [
+    "DDR_DQ22",
+    67
+   ],
+   [
+    "DDR_DQ23",
+    67
+   ],
+   [
+    "DDR_DQ26",
+    63
+   ],
+   [
+    "DDR_A3",
+    60
+   ],
+   [
+    "DDR_DQS3_N",
+    60
+   ],
+   [
+    "AFE0_RX1_N",
+    60
+   ],
+   [
+    "AFE1_TX5_N",
+    59
+   ],
+   [
+    "DDR_BA2",
+    59
+   ],
+   [
+    "DDR_A5",
+    57
+   ],
+   [
+    "PG_1V0",
+    57
+   ],
+   [
+    "DDR_DQ30",
+    54
+   ],
+   [
+    "AFE1_TX6_N",
+    53
+   ],
+   [
+    "DDR_DQ27",
+    53
+   ],
+   [
+    "DDR_A8",
+    53
+   ],
+   [
+    "DDR_A7",
+    52
+   ],
+   [
+    "QSFP_RX4_P",
+    51
+   ],
+   [
+    "DDR_DQ29",
+    50
+   ],
+   [
+    "DDR_DQ5",
+    49
+   ],
+   [
+    "DDR_A1",
+    49
+   ],
+   [
+    "DDR_WE_N",
+    48
+   ],
+   [
+    "REFCLK_N",
+    48
+   ],
+   [
+    "DDR_A9",
+    47
+   ],
+   [
+    "QSPI_IO3",
+    47
+   ],
+   [
+    "DDR_DQ31",
+    47
+   ],
+   [
+    "DDR_BA0",
+    46
+   ]
+  ],
+  "n_nets": 316,
+  "fp_moved_count": 0,
+  "fp_moved": [],
+  "fp_added": [
+   {
+    "ref": "C101",
+    "val": "100n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     166.0,
+     99.2,
+     180.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C102",
+    "val": "4.7u",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     168.2,
+     99.2,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C201",
+    "val": "100n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     168.8,
+     115.3,
+     180.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C202",
+    "val": "100n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     175.2,
+     57.4,
+     -90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C203",
+    "val": "100n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     164.92,
+     118.7,
+     90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C204",
+    "val": "10u",
+    "fp": "MIRA:C_0603_1608Metric",
+    "at": [
+     154.2,
+     64.8,
+     90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C205",
+    "val": "100n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     155.6,
+     64.6,
+     90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C206",
+    "val": "100n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     150.0,
+     111.5,
+     0.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C207",
+    "val": "4.7u",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     152.5,
+     111.0,
+     90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C301",
+    "val": "47u",
+    "fp": "MIRA:C_0805_2012Metric",
+    "at": [
+     161.4,
+     149.0,
+     0.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C302",
+    "val": "4.7u",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     158.5,
+     147.2,
+     0.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C303",
+    "val": "4.7u",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     164.3,
+     147.2,
+     0.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C304",
+    "val": "470n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     164.1,
+     133.6,
+     0.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C305",
+    "val": "470n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     158.2,
+     134.8,
+     90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C306",
+    "val": "470n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     164.1,
+     136.0,
+     180.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C307",
+    "val": "470n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     158.2,
+     137.2,
+     90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C308",
+    "val": "470n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     163.4,
+     138.4,
+     0.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C309",
+    "val": "470n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     163.8,
+     140.4,
+     90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C310",
+    "val": "470n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     161.4,
+     147.2,
+     0.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C311",
+    "val": "47u",
+    "fp": "MIRA:C_0805_2012Metric",
+    "at": [
+     151.8,
+     149.0,
+     0.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C312",
+    "val": "4.7u",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     148.9,
+     147.2,
+     0.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C313",
+    "val": "4.7u",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     154.7,
+     147.2,
+     0.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C314",
+    "val": "470n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     154.6,
+     133.6,
+     0.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C315",
+    "val": "470n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     148.6,
+     134.8,
+     90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C316",
+    "val": "470n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     154.6,
+     136.0,
+     180.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C317",
+    "val": "470n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     148.6,
+     137.2,
+     90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C318",
+    "val": "470n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     153.8,
+     138.4,
+     0.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C319",
+    "val": "470n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     154.2,
+     140.4,
+     90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C320",
+    "val": "470n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     151.8,
+     147.2,
+     0.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C321",
+    "val": "1u",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     161.25,
+     148.9,
+     90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C322",
+    "val": "1u",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     165.15,
+     148.9,
+     90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C323",
+    "val": "1u",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     170.65,
+     139.7,
+     90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C324",
+    "val": "1u",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     170.65,
+     142.3,
+     90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C325",
+    "val": "1u",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     170.65,
+     144.9,
+     90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C326",
+    "val": "1u",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     170.65,
+     147.5,
+     90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C327",
+    "val": "4.7u",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     176.3,
+     133.0,
+     90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C328",
+    "val": "1n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     174.0,
+     133.9,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C329",
+    "val": "10u",
+    "fp": "MIRA:C_0603_1608Metric",
+    "at": [
+     172.05,
+     139.3,
+     90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C330",
+    "val": "10u",
+    "fp": "MIRA:C_0603_1608Metric",
+    "at": [
+     173.9,
+     140.5,
+     -90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C331",
+    "val": "10u",
+    "fp": "MIRA:C_0603_1608Metric",
+    "at": [
+     175.5,
+     140.5,
+     -90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C332",
+    "val": "10u",
+    "fp": "MIRA:C_0603_1608Metric",
+    "at": [
+     172.05,
+     135.0,
+     90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C333",
+    "val": "10u",
+    "fp": "MIRA:C_0603_1608Metric",
+    "at": [
+     172.05,
+     131.7,
+     90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C334",
+    "val": "100n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     153.0,
+     120.5,
+     0.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C335",
+    "val": "100n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     164.2,
+     142.4,
+     0.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C336",
+    "val": "100n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     158.2,
+     139.6,
+     -90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C337",
+    "val": "100n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     154.6,
+     142.4,
+     0.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C338",
+    "val": "100n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     148.6,
+     139.6,
+     -90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C401",
+    "val": "100n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     160.7,
+     88.38,
+     180.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C402",
+    "val": "100n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     160.7,
+     89.5,
+     180.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C403",
+    "val": "100n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     163.4,
+     92.3,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C404",
+    "val": "100n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     148.0,
+     85.95,
+     -90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C405",
+    "val": "22u",
+    "fp": "MIRA:C_0603_1608Metric",
+    "at": [
+     148.0,
+     83.4,
+     90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C406",
+    "val": "100n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     150.2,
+     85.95,
+     -90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C407",
+    "val": "22u",
+    "fp": "MIRA:C_0603_1608Metric",
+    "at": [
+     150.2,
+     83.4,
+     90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C408",
+    "val": "100n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     145.8,
+     85.95,
+     -90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C409",
+    "val": "22u",
+    "fp": "MIRA:C_0603_1608Metric",
+    "at": [
+     145.8,
+     83.4,
+     90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C410",
+    "val": "22u",
+    "fp": "MIRA:C_0603_1608Metric",
+    "at": [
+     166.6,
+     81.4,
+     -90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C411",
+    "val": "100n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     166.6,
+     78.4,
+     90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C412",
+    "val": "10u",
+    "fp": "MIRA:C_0603_1608Metric",
+    "at": [
+     122.4,
+     109.8,
+     90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C413",
+    "val": "1u",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     123.6,
+     113.3,
+     180.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C414",
+    "val": "1n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     128.4,
+     113.4,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C415",
+    "val": "10u",
+    "fp": "MIRA:C_0603_1608Metric",
+    "at": [
+     129.26,
+     109.3,
+     90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C416",
+    "val": "10u",
+    "fp": "MIRA:C_0603_1608Metric",
+    "at": [
+     130.76,
+     109.3,
+     90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C417",
+    "val": "10u",
+    "fp": "MIRA:C_0603_1608Metric",
+    "at": [
+     122.4,
+     100.6,
+     90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C418",
+    "val": "1u",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     123.6,
+     104.1,
+     180.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C419",
+    "val": "10n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     128.4,
+     104.2,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C420",
+    "val": "10u",
+    "fp": "MIRA:C_0603_1608Metric",
+    "at": [
+     129.26,
+     100.1,
+     90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C421",
+    "val": "10u",
+    "fp": "MIRA:C_0603_1608Metric",
+    "at": [
+     130.76,
+     100.1,
+     90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C422",
+    "val": "4.7u",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     145.5,
+     104.0,
+     -90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C423",
+    "val": "100n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     147.5,
+     104.0,
+     -90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C501",
+    "val": "100u 35V",
+    "fp": "MIRA:CP_Elec_6.3x7.7",
+    "at": [
+     130.6,
+     56.8,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C502",
+    "val": "10u 50V",
+    "fp": "MIRA:C_1210_3225Metric",
+    "at": [
+     121.2,
+     63.3,
+     180.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C503",
+    "val": "10u 50V",
+    "fp": "MIRA:C_1210_3225Metric",
+    "at": [
+     125.85,
+     63.3,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C504",
+    "val": "100n 50V",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     121.6,
+     65.65,
+     180.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C505",
+    "val": "2.2u",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     124.35,
+     72.55,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C506",
+    "val": "22n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     127.8,
+     71.02,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C507",
+    "val": "470n 25V",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     121.25,
+     72.55,
+     180.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C508",
+    "val": "150p",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     131.0,
+     68.92,
+     180.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C509",
+    "val": "47u 10V",
+    "fp": "MIRA:C_1206_3216Metric",
+    "at": [
+     120.55,
+     87.4,
+     -90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C510",
+    "val": "47u 10V",
+    "fp": "MIRA:C_1206_3216Metric",
+    "at": [
+     122.85,
+     87.4,
+     -90.0,
+     "F.Cu"
+    ]
+   }
+  ],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [
+   {
+    "net": "",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.05,
+    "rule_area": true
+   },
+   {
+    "net": "",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.05,
+    "rule_area": true
+   },
+   {
+    "net": "",
+    "layers": [
+     "In6.Cu"
+    ],
+    "area_mm2": 0.05,
+    "rule_area": true
+   },
+   {
+    "net": "+1V0",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.21,
+    "rule_area": false
+   },
+   {
+    "net": "+1V0",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "+1V0",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.12,
+    "rule_area": false
+   },
+   {
+    "net": "+1V0",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.13,
+    "rule_area": false
+   },
+   {
+    "net": "+1V0",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.21,
+    "rule_area": false
+   },
+   {
+    "net": "+1V0",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 75.12,
+    "rule_area": false
+   },
+   {
+    "net": "+1V0",
+    "layers": [
+     "In2.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "+1V0",
+    "layers": [
+     "In3.Cu"
+    ],
+    "area_mm2": 176.88,
+    "rule_area": false
+   },
+   {
+    "net": "+1V0",
+    "layers": [
+     "In4.Cu"
+    ],
+    "area_mm2": 398.29,
+    "rule_area": false
+   },
+   {
+    "net": "+1V0_MGT",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.11,
+    "rule_area": false
+   },
+   {
+    "net": "+1V0_MGT",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.2,
+    "rule_area": false
+   },
+   {
+    "net": "+1V0_MGT",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 12.19,
+    "rule_area": false
+   },
+   {
+    "net": "+1V0_MGT",
+    "layers": [
+     "In4.Cu"
+    ],
+    "area_mm2": 124.53,
+    "rule_area": false
+   },
+   {
+    "net": "+1V2_MGT",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "+1V2_MGT",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.11,
+    "rule_area": false
+   },
+   {
+    "net": "+1V2_MGT",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.16,
+    "rule_area": false
+   },
+   {
+    "net": "+1V2_MGT",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 12.19,
+    "rule_area": false
+   },
+   {
+    "net": "+1V2_MGT",
+    "layers": [
+     "In3.Cu"
+    ],
+    "area_mm2": 190.93,
+    "rule_area": false
+   },
+   {
+    "net": "+1V35",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "+1V35",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.21,
+    "rule_area": false
+   },
+   {
+    "net": "+1V35",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.22,
+    "rule_area": false
+   },
+   {
+    "net": "+1V35",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.11,
+    "rule_area": false
+   },
+   {
+    "net": "+1V35",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.12,
+    "rule_area": false
+   },
+   {
+    "net": "+1V35",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.21,
+    "rule_area": false
+   },
+   {
+    "net": "+1V35",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.25,
+    "rule_area": false
+   },
+   {
+    "net": "+1V35",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 1.5,
+    "rule_area": false
+   },
+   {
+    "net": "+1V35",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 16.5,
+    "rule_area": false
+   },
+   {
+    "net": "+1V35",
+    "layers": [
+     "In3.Cu"
+    ],
+    "area_mm2": 766.91,
+    "rule_area": false
+   },
+   {
+    "net": "+1V35",
+    "layers": [
+     "In4.Cu"
+    ],
+    "area_mm2": 648.47,
+    "rule_area": false
+   },
+   {
+    "net": "+1V8",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.12,
+    "rule_area": false
+   },
+   {
+    "net": "+1V8",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.23,
+    "rule_area": false
+   },
+   {
+    "net": "+1V8",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "+1V8",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.11,
+    "rule_area": false
+   },
+   {
+    "net": "+1V8",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.12,
+    "rule_area": false
+   },
+   {
+    "net": "+1V8",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.15,
+    "rule_area": false
+   },
+   {
+    "net": "+1V8",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.18,
+    "rule_area": false
+   },
+   {
+    "net": "+1V8",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.21,
+    "rule_area": false
+   }
+  ],
+  "zones_removed": [],
+  "zone_layers": {
+   "B.Cu": 289,
+   "In5.Cu": 123,
+   "F.Cu": 461,
+   "In2.Cu": 133,
+   "In3.Cu": 10,
+   "In4.Cu": 6,
+   "In6.Cu": 2,
+   "In1.Cu": 2
+  },
+  "board_before": {
+   "edges": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copper_layers": 2,
+   "thickness": 1.6,
+   "unrouted": 0,
+   "footprints": 0,
+   "track_items": 0
+  },
+  "board_after": {
+   "edges": [
+    117.95,
+    44.95,
+    178.05,
+    158.55
+   ],
+   "copper_layers": 8,
+   "thickness": 1.552,
+   "unrouted": 0,
+   "footprints": 333,
+   "track_items": 9469
+  },
+  "svg_layers": [
+   "F.Cu",
+   "In3.Cu",
+   "In4.Cu",
+   "B.Cu"
+  ],
+  "crop_mm": [
+   116.03,
+   37.92,
+   178.55,
+   159.05
+  ],
+  "crop_full_board": false
+ },
+ "schematic": {
+  "components_added": [],
+  "n_added": 0,
+  "components_removed": [],
+  "n_removed": 0,
+  "value_or_footprint_changed": [],
+  "n_changed": 0,
+  "pin_net_changes": 0,
+  "pin_net_changes_by_ref": [],
+  "pin_net_examples": [],
+  "nets_added": [],
+  "nets_removed": []
+ },
+ "schematic_files": [
+  [
+   2,
+   "MIRA_Zynq.kicad_sch"
+  ],
+  [
+   4,
+   "links.kicad_sch"
+  ]
+ ]
+}
