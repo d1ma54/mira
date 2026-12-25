@@ -1,0 +1,95 @@
+{
+ "hash": "998b2fe",
+ "full": "998b2fef108ec3d6d349e15da6072fb8686b4ad6",
+ "date": "2026-12-25",
+ "subject": "Zynq: листы схемы — подписи без наложений, в примечаниях измеренные задержки памяти",
+ "body": "Цепи, детали и связь с платой те же: нетлист совпадает, ERC 0, DRC 0.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+ "theme": "zynq-998b2fe",
+ "files": [
+  [
+   1,
+   1,
+   "hardware/Zynq/MIRA_Zynq.kicad_sch"
+  ],
+  [
+   2,
+   2,
+   "hardware/Zynq/links.kicad_sch"
+  ],
+  [
+   1,
+   1,
+   "hardware/Zynq/memory.kicad_sch"
+  ],
+  [
+   1,
+   1,
+   "hardware/Zynq/power.kicad_sch"
+  ],
+  [
+   1,
+   1,
+   "hardware/Zynq/processor.kicad_sch"
+  ],
+  [
+   1,
+   1,
+   "hardware/Zynq/qsfp.kicad_sch"
+  ],
+  [
+   1,
+   1,
+   "hardware/Zynq/supplies.kicad_sch"
+  ],
+  [
+   3,
+   3,
+   "hardware/libraries/MIRA.kicad_sym"
+  ]
+ ],
+ "changelog_added": "",
+ "images": {},
+ "schematic": {
+  "components_added": [],
+  "n_added": 0,
+  "components_removed": [],
+  "n_removed": 0,
+  "value_or_footprint_changed": [],
+  "n_changed": 0,
+  "pin_net_changes": 0,
+  "pin_net_changes_by_ref": [],
+  "pin_net_examples": [],
+  "nets_added": [],
+  "nets_removed": []
+ },
+ "schematic_files": [
+  [
+   2,
+   "MIRA_Zynq.kicad_sch"
+  ],
+  [
+   4,
+   "links.kicad_sch"
+  ],
+  [
+   2,
+   "memory.kicad_sch"
+  ],
+  [
+   2,
+   "power.kicad_sch"
+  ],
+  [
+   2,
+   "processor.kicad_sch"
+  ],
+  [
+   2,
+   "qsfp.kicad_sch"
+  ],
+  [
+   2,
+   "supplies.kicad_sch"
+  ]
+ ]
+}
