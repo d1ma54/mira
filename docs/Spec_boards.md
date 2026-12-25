@@ -14,7 +14,7 @@ New to electronics? Abbreviations and terms are explained in [section 11](#terms
 |---|---|---|---|---|---|---|
 | [AFE](#t-afe) | 133.35 × 66.75 | 8, [HDI](#t-hdi) [1+6+1](#t-stack) | 1309, two-sided | [BGA](#t-bga)-256, 0.8 mm pitch | 0.09 / 0.1 | laser 0.10 / 0.25 and through-hole from 0.3 / 0.4 |
 | [Zynq](#t-zynq) module | ≈ 60 × 60 | ≈ 8–10 | ≈ 250–350, two-sided | BGA-400 or 484, 0.8 mm pitch | ≈ 0.09 / 0.09 | ≈ 0.2 / 0.4, possibly HDI |
-| [Mainboard](#t-mainboard) | ≈ 182 × 166 | ≈ 6–8 | ≈ 80–150 | 288-contact [slots](#t-slots) | ≈ 0.1 / 0.1 | ≈ 0.3 / 0.5 |
+| [Mainboard](#t-mainboard) | 181.5 × 166 | 6, 1.6 mm thick | 130, two-sided (only the 2 module connectors at the bottom) | 288-contact [slots](#t-slots); QFN-16 | 0.11 / 0.15 | 0.3 / 0.45 |
 | [Forming](#t-forming) | 133.4 × ≈ 60 | ≈ 4 | ≈ 100–200 | [QFN](#t-packages) / TSSOP | ≈ 0.15 / 0.15 | ≈ 0.3 / 0.6 |
 | Power | 133.35 × 40 | 4, 70 µm copper on every layer | 210, two-sided | QFN with thermal pad | 0.2 / 0.2 | 0.3 / 0.6 |
 | [Crossbar](#t-crossbar) | ≈ 60 × 60 | ≈ 4 | ≈ 30–60 | crossbar [socket](#t-socket) | ≈ 0.15 / 0.15 | ≈ 0.3 / 0.6 |
@@ -85,16 +85,15 @@ Vias are given as hole / pad. One instrument needs 4 AFE cards and one of each o
 
 - 6 DDR4 DIMM-288 [slots](#t-slots): 4 for [AFE](#t-afe) cards, 1 for power, 1 for [forming](#t-forming);
 - [Crossbar](#t-crossbar) connectors: 2 with 80 contacts and 1 with 40;
-- 2 [Zynq](#t-zynq) module connectors, 100 and 80 contacts;
-- clock and trigger fan-out buffers, dual-[channel](#t-channel) bias [DAC](#t-dac) with buffer;
-- 24 V input with fuse, USB 3, 4 fans, indicator cable.
+- 2 [Zynq](#t-zynq) module connectors with 120 contacts each, on the bottom side;
+- clock and trigger fan-out buffers, ±10 V bias [DAC](#t-dac) for the crossbar body and substrate with amplifier and relay;
+- 24 V input with fuse, 4 fans, indicator cable, header with the spare lines of the module.
 
 | Parameter | Value |
 |---|---|
-| Channel lines | 64, each routed between grounds, ≈ 20–70 mm |
-| [LVDS](#t-lvds) | 24 pairs to the cards and 2 from the module to the fan-out buffers, [100 Ω](#t-impedance), equal length to all AFE cards |
-| USB 3 | ≈ 90 mm from the module to the board edge |
-| Currents | 24 V up to 4.1 A, 5 V up to 5 A, 3.3 V up to 2.5 A, ±18 V up to 1.2 A |
+| Channel lines | 64, on a layer of their own between two ground planes, 15–85 mm |
+| [LVDS](#t-lvds) | 40 data pairs, 8 clock and trigger pairs to the cards, 2 pairs from the module to the fan-out buffers, [100 Ω](#t-impedance); clock and trigger have equal length to all cards |
+| Currents | 24 V up to 5 A (power card and module), 5 V up to 5 A, 3.3 V up to 2.5 A, ±18 V up to 1.2 A |
 
 **Challenges:**
 
@@ -104,7 +103,9 @@ Vias are given as hole / pad. One instrument needs 4 AFE cards and one of each o
 
 Contacts of every connector and the floor plan: [`Разъёмы_материнской.md`](Разъёмы_материнской.md) (in Russian).
 
-**Not yet defined:** LVDS length-matching tolerance.
+**Status.** The [schematic](#t-schematic) and the [layout](#t-layout) are done in KiCad (version 0.1.0, December 2026). A review is needed before ordering.
+
+**Not yet defined:** whether the data pairs of different cards are matched in length or the input delay is adjusted. At present the outer cards are 24–29 mm farther from the module.
 
 ## 5. Forming card (qty 1)
 
