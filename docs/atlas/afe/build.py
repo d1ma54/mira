@@ -8,13 +8,13 @@ import re
 import subprocess
 import sys
 import tempfile
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE))
-import calc, circuits, graphics, parts, signals           # noqa: E402
+import calc, circuits, graphics, nets, parts, signals     # noqa: E402
 from sch import Netlist, rus                              # noqa: E402
 
 HOT = """<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>"""
@@ -44,7 +44,8 @@ def table(nl, sec):
             if t not in vals:
                 vals.append(t)
         n = f", {len(refs)} шт." if len(refs) > 1 else ""
-        out.append(f"<tr><td><b>{name}</b><small>{escape('; '.join(vals))}{n}</small></td><td>{escape(what)}</td><td>{escape(why)}</td></tr>")
+        eye = f'<button type="button" class="see nm" data-part="{refs[0]}" title="Показать {refs[0]} на схеме и плате">{name}</button>'
+        out.append(f"<tr><td>{eye}<small>{escape('; '.join(vals))}{n}</small></td><td>{escape(what)}</td><td>{escape(why)}</td></tr>")
     return ('<table class="stack parts"><thead><tr><th>Деталь</th><th>Что делает</th><th>Почему такая</th></tr></thead><tbody>' + "\n".join(out) + "</tbody></table>")
 
 
@@ -76,6 +77,7 @@ def main():
     figs |= {n: (lambda cap, n=n: getattr(graphics, n)().svg(cap)) for n in ("block", "slot", "tree", "bus", "chain", "states", "stack")}
     figs |= {n: (lambda cap, n=n: getattr(graphics, n)(cr, cap)) for n in ("ranges", "wait")}
     signals.check()
+    blob, names = nets.pack(xml)
     figs |= {n: (lambda cap, n=n: getattr(signals, n)().svg(cap)) for n in ("origin", "tracepower", "tracepairs", "traceslow", "traceline", "clock", "arm")}
 
     ohm = lambda v: si(v, "Ом") if v < 1e3 else (f"{v / 1e3:.4g} кОм" if v < 1e6 else f"{v / 1e6:.4g} МОм").replace(".", ",")
@@ -116,7 +118,7 @@ def main():
     roles = "".join(f'<div><b>{a}</b><i style="width:{n / top * 100:.1f}%"></i><strong>{n}</strong><span>{escape(b)}</span></div>' for a, b, n in sorted(parts.roles(), key=lambda t: -t[2]))
 
     page = heads((HERE / "page.html").read_text())
-    page = re.sub(r"\{\{sig:(\w+)\}\}", lambda m: signals.blocks(m[1], tx), page).replace("{{lengths}}", signals.lengths()).replace("{{fixes}}", signals.fixes())
+    page = re.sub(r"\{\{sig:(\w+)\}\}", lambda m: signals.blocks(m[1], tx, names), page).replace("{{lengths}}", signals.lengths()).replace("{{fixes}}", signals.fixes())
     page = re.sub(r"\{\{fig:(\w+)\|(.*?)\}\}", lambda m: figs.pop(m[1])(m[2]), page)
     used = set()
     page = re.sub(r"\{\{rows:(\w+)\}\}", lambda m: (used.add(m[1]), table(nl, m[1]))[1], page)
@@ -124,10 +126,15 @@ def main():
     assert not figs, f"unused figures {list(figs)}"
     for k, v in dict(roles=roles, tx=tx, ranges=rows, shot=shot, bom=brow, nbom=len(bom)).items():
         page = page.replace("{{" + k + "}}", str(v))
+    full = {n.split("/")[-1]: n for n in names if not re.match(r"/Channels/CH\d+/", n)} | {n: n for n in names}                    # every net and part a button or a figure offers must exist
+    page = re.sub(r'data-see="([^"]+)"', lambda m: 'data-see="' + escape("|".join(full[n] for n in unescape(m[1]).split("|"))) + '"', page)
+    offered = re.findall(r'data-part="([^"$]+)"', page); assert set(offered) <= set(plist), set(offered) - set(plist)
+    print(f"viewer: {page.count('data-see=')} places open a net, {len(offered)} open a part")
     head, body = page.split("<body>", 1); body, script = body.split("\n<script>\n", 1)
     body = "".join(x if x.startswith("<") else nb(x) for x in re.split(r"(<[^>]*>)", body))
-    page = head + "<body>" + body + "\n<script>\n" + script.replace("{{data}}", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("],", "],\n", 0)).replace("{{hot}}", HOT)
+    page = head + "<body>" + body + "\n<script>\n" + script.replace("{{data}}", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("],", "],\n", 0)).replace("{{viewer}}", (HERE / "viewer.js").read_text().rstrip()).replace("{{hot}}", HOT)
     assert "{{" not in page, re.findall(r"\{\{.{0,30}", page)[:5]
+    page = page.replace("<!--nvd-->", f'<script type="text/plain" id="nvd">{blob}</script>')
     dst = HERE.parent / "afe.html"
     dst.write_text(page)
     print(dst, f"{len(page.encode()) / 1024:.0f} KB,", len(groups), "explanations,", len(bom), "lines in the parts list")

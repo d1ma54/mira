@@ -11,7 +11,7 @@ BOARD = json.loads(Path(__file__).with_name("board.json").read_text())
 
 class G:
     def __init__(self, name, w, h, label):
-        self.name, self.w, self.h, self.label, self.o = name, w, h, label, []
+        self.name, self.w, self.h, self.label, self.o, self.over = name, w, h, label, [], []
 
     def a(self, s):
         self.o.append(s)
@@ -26,6 +26,10 @@ class G:
     def l(self, d, c="w", arrow=False):
         self.a(f'<path class="{c}" d="{d}"' + (f' marker-end="url(#ar-{self.name}{"h" if "hot" in c else ""})"' if arrow else "") + "/>")
 
+    def hit(self, d, net="", part="", area=False):
+        """invisible area that opens the viewer on a net or on a part"""
+        self.over.append(f'<path class="hit{" z" if area else ""}" data-{"see" if net else "part"}="{escape(net or part)}" d="{d}"/>')
+
     def box(self, x, y, w, h, title, *sub, c="b"):
         self.r(x, y, w, h, c)
         n = len(sub)
@@ -37,7 +41,7 @@ class G:
     def svg(self, cap):
         m = "".join(f'<marker id="ar-{self.name}{k}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="{c}" d="M0 0 8 4 0 8z"/></marker>' for k, c in (("", "j"), ("h", "ah")))
         print(f"{self.name}: drawn")
-        return figure(self.name, self.o, self.label, cap, f"<defs>{m}</defs>")
+        return figure(self.name, self.o, self.label, cap, f"<defs>{m}</defs>", self.over)
 
 
 def block():

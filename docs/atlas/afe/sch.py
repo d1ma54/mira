@@ -63,10 +63,11 @@ def extent(parts):
     return min(xs) - 10, min(ys) - 8, max(xs) + 10, max(ys) + 8
 
 
-def figure(name, parts, label, cap, defs=""):
+def figure(name, parts, label, cap, defs="", over=()):
+    """over: invisible areas that open the net viewer (data-see: net, data-part: part)"""
     x0, y0, x1, y1 = extent(parts)
     return (f'<figure id="fig-{name}"><div class="scroll"><svg viewBox="{x0:.0f} {y0:.0f} {x1 - x0:.0f} {y1 - y0:.0f}" style="--w:{x1 - x0:.0f}px" role="img" aria-label="{escape(label, quote=True)}">'
-            + defs + "".join(parts) + f"</svg></div><figcaption>{cap}</figcaption></figure>")
+            + defs + "".join(parts) + "".join(over) + f"</svg></div><figcaption>{cap}</figcaption></figure>")
 
 
 def on(p, a, b):
@@ -81,6 +82,7 @@ class Sheet:
     def __init__(self, name, w, h, nl, label):
         self.name, self.w, self.h, self.nl, self.label = name, w, h, nl, label
         self.out, self.pin, self.lab, self.seg, self.drawn, self.top = [], [], [], [], set(), 0
+        self.body, self.over = [], []
 
     # ---- primitives -------------------------------------------------------------------------------------------------
     def add(self, s):
@@ -113,6 +115,16 @@ class Sheet:
             self.pin.append(((x, y), ref, str(pin)))
             self.drawn.add(ref)
 
+    def zone(self, ref, x0, y0, x1, y1, net=False):
+        """area of a part (or of a power symbol, a label) that opens the viewer"""
+        if ref and not ref.startswith("unconnected"):
+            self.body.append(f'<rect class="hit z" data-{"see" if net else "part"}="{escape(ref)}" x="{x0 * U:g}" y="{y0 * U:g}" width="{(x1 - x0) * U:g}" height="{(y1 - y0) * U:g}"/>')
+
+    def beside(self, ref, x, y, h, w, side, *words):
+        """zone of an upright part with its two lines of text on one side"""
+        t = 1.4 + .82 * max(len(str(s)) for s in words)
+        self.zone(ref, x - t if side == "l" else x - w, y - h, x + w if side == "l" else x + t, y + h)
+
     def val(self, ref, val):
         return val if val is not None else rus(self.nl.comp[ref]["value"]) if ref else ""
 
@@ -123,13 +135,13 @@ class Sheet:
             self.rect(x - 1.7, y - .65, 3.4, 1.3, "b" + h)
             self.line((x - 3, y), (x - 1.7, y), cls="w" + h); self.line((x + 1.7, y), (x + 3, y), cls="w" + h)
             self.P(ref, pins[0], x - 3, y); self.P(ref, pins[1], x + 3, y)
-            self.text(x, y - 1.15, name or ref, "r", "middle"); self.text(x, y + 2.05, self.val(ref, val), "v", "middle")
+            self.text(x, y - 1.15, name or ref, "r", "middle"); self.text(x, y + 2.05, self.val(ref, val), "v", "middle"); self.zone(ref, x - 1.9, y - 2.3, x + 1.9, y + 2.2)
         else:
             self.rect(x - .65, y - 1.7, 1.3, 3.4, "b" + h)
             self.line((x, y - 3), (x, y - 1.7), cls="w" + h); self.line((x, y + 1.7), (x, y + 3), cls="w" + h)
             self.P(ref, pins[0], x, y - 3); self.P(ref, pins[1], x, y + 3)
             tx, a = (x - 1.2, "end") if side == "l" else (x + 1.2, "start")
-            self.text(tx, y - .15, name or ref, "r", a); self.text(tx, y + 1.35, self.val(ref, val), "v", a)
+            self.text(tx, y - .15, name or ref, "r", a); self.text(tx, y + 1.35, self.val(ref, val), "v", a); self.beside(ref, x, y, 1.8, .9, side, name or ref, self.val(ref, val))
 
     def C(self, ref, x, y, d="v", pins="12", val=None, side=None, pol=False, name=None):
         if d == "v":
@@ -137,13 +149,14 @@ class Sheet:
             self.line((x, y - 2), (x, y - .3), cls="w"); self.line((x, y + .3), (x, y + 2), cls="w")
             self.P(ref, pins[0], x, y - 2); self.P(ref, pins[1], x, y + 2)
             tx, a = (x - 1.6, "end") if side == "l" else (x + 1.6, "start")
-            self.text(tx, y - .1, name or ref, "r", a); self.text(tx, y + 1.4, self.val(ref, val), "v", a)
+            self.text(tx, y - .1, name or ref, "r", a); self.text(tx, y + 1.4, self.val(ref, val), "v", a); self.beside(ref, x, y, 1.7, 1.3, side, name or ref, self.val(ref, val))
             if pol:
                 self.text(x + .5, y - .8, "+", "v")
         else:
             self.line((x - .3, y - 1.2), (x - .3, y + 1.2), cls="k"); self.line((x + .3, y - 1.2), (x + .3, y + 1.2), cls="k")
             self.line((x - 2, y), (x - .3, y), cls="w"); self.line((x + .3, y), (x + 2, y), cls="w")
             self.P(ref, pins[0], x - 2, y); self.P(ref, pins[1], x + 2, y)
+            t = max(1.4, .4 * len(f"{name or ref}  {self.val(ref, val)}")); self.zone(ref, x - t, y - (1.3 if side == "b" else 2.8), x + t, y + (3.1 if side == "b" else 1.3))
             if side == "b":
                 self.text(x, y + 2.7, f"{name or ref}  {self.val(ref, val)}", "v", "middle")
             else:
@@ -153,13 +166,13 @@ class Sheet:
         d = f"M{(x - 3) * U:g} {y * U:g}h12" + "a4.5 4.5 0 0 1 9 0" * 4 + "h12"
         self.add(f'<path class="w" d="{d}"/>')
         self.P(ref, 1, x - 3, y); self.P(ref, 2, x + 3, y)
-        self.text(x, y - 1.15, ref, "r", "middle"); self.text(x, y + 1.7, self.val(ref, val), "v", "middle")
+        self.text(x, y - 1.15, ref, "r", "middle"); self.text(x, y + 1.7, self.val(ref, val), "v", "middle"); self.zone(ref, x - 1.9, y - 2.3, x + 1.9, y + 2)
 
     def FB(self, ref, x, y, pins="12", val="120 Ом на 100 МГц"):
         self.rect(x - 1.7, y - .55, 3.4, 1.1, "fill")
         self.line((x - 3, y), (x + 3, y), cls="w")
         self.P(ref, pins[0], x - 3, y); self.P(ref, pins[1], x + 3, y)
-        self.text(x, y - 1.15, ref, "r", "middle")
+        self.text(x, y - 1.15, ref, "r", "middle"); self.zone(ref, x - 1.9, y - 2.3, x + 1.9, y + (2.2 if val else .8))
         if val:
             self.text(x, y + 1.95, val, "v", "middle")
 
@@ -171,7 +184,7 @@ class Sheet:
         self.line((x, y - 2.2), (x, y + 2.2), cls="w")
         self.P(ref, k, x, y - 2.2 * s); self.P(ref, a, x, y + 2.2 * s)
         tx, an = (x - 1.6, "end") if side == "l" else (x + 1.6, "start")
-        self.text(tx, y - .1, ref, "r", an); self.text(tx, y + 1.4, self.val(ref, val), "v", an)
+        self.text(tx, y - .1, ref, "r", an); self.text(tx, y + 1.4, self.val(ref, val), "v", an); self.beside(ref, x, y, 1.7, 1.3, side, ref, self.val(ref, val))
 
     def opamp(self, ref, x, y, plus, minus, out, top="+", name=None, val=None, vp=None, vn=None, hot=""):
         """Triangle: inputs at (x, y-1.5) and (x, y+1.5), output at (x+7, y). top: which input is above."""
@@ -182,7 +195,7 @@ class Sheet:
         self.text(x + 1.4, yp + .45, "+", "pm"); self.text(x + 1.4, ym + .45, "−", "pm")
         self.P(ref, plus, x, yp); self.P(ref, minus, x, ym); self.P(ref, out, x + 7, y)
         self.text(x + 4.4, y - 2.6, name or ref, "r")
-        self.text(x + 4.4, y + 3.4, self.val(ref, val), "v")
+        self.text(x + 4.4, y + 3.4, self.val(ref, val), "v"); self.zone(ref, x + 1, y - 2.4, x + 6, y + 2.4)
         if vp:
             self.line((x + 2.5, y - 2.1), (x + 2.5, y - 3.3), cls="w"); self.P(ref, vp, x + 2.5, y - 3.3); self.rail(x + 2.5, y - 3.3, self.nl.net[(ref, vp)])
         if vn:
@@ -198,17 +211,17 @@ class Sheet:
             self.line((x - 1.3, y), (x + 1.3, y) if closed else (x + 1.1, y - 1.25), cls="k" + h)
             self.circle(x - 1.3, y, 2.6, "dotc"); self.circle(x + 1.3, y, 2.6, "dotc")
             self.P(ref, p1, x - 3, y); self.P(ref, p2, x + 3, y)
-            self.text(x, y - 1.9, name, "r", "middle"); self.text(x, y + 1.9, ctl, "v", "middle")
+            self.text(x, y - 1.9, name, "r", "middle"); self.text(x, y + 1.9, ctl, "v", "middle"); self.zone(ref, x - 1.8, y - 3, x + 1.8, y + 2.1)
         else:
             self.line((x, y - 3), (x, y - 1.3), cls="w" + h); self.line((x, y + 1.3), (x, y + 3), cls="w" + h)
             self.line((x, y + 1.3), (x, y - 1.3) if closed else (x - 1.25, y - 1.1), cls="k" + h)
             self.circle(x, y - 1.3, 2.6, "dotc"); self.circle(x, y + 1.3, 2.6, "dotc")
             self.P(ref, p1, x, y - 3); self.P(ref, p2, x, y + 3)
-            self.text(x + 1.2, y - .15, name, "r"); self.text(x + 1.2, y + 1.35, ctl, "v")
+            self.text(x + 1.2, y - .15, name, "r"); self.text(x + 1.2, y + 1.35, ctl, "v"); self.beside(ref, x, y, 1.7, 1.4, "", name, ctl)
 
     def box(self, ref, x, y, w, h, title, sub="", pins=(), ty=None):
         """IC body. pins: (side, offset, number, name[, label]) — side l/r/t/b, offset from the corner; the pin end is 2 units outside."""
-        self.rect(x, y, w, h, "b")
+        self.rect(x, y, w, h, "b"); self.zone(ref, x, y, x + w, y + h)
         ty = ty if ty is not None else h / 2
         self.text(x + w / 2, y + ty, title, "r", "middle")
         for i, s in enumerate(sub.split("|") if sub else []):
@@ -233,12 +246,12 @@ class Sheet:
         self.line((x, y), (x, y + .8), cls="w")
         for i, w in enumerate((1.1, .7, .3)):
             self.line((x - w, y + .8 + i * .45), (x + w, y + .8 + i * .45), cls="k")
-        self.lab.append(((x, y), "GND"))
+        self.lab.append(((x, y), "GND")); self.zone("GND", x - 1.4, y, x + 1.4, y + 2.2, True)
 
     def rail(self, x, y, net, down=False, name=None):
         s = 1 if down else -1
         self.line((x, y), (x, y + .9 * s), cls="w"); self.line((x - 1, y + .9 * s), (x + 1, y + .9 * s), cls="k")
-        self.text(x, y + (2.3 if down else -1.4), name or SHOW.get(net, net), "p", "middle")
+        self.text(x, y + (2.3 if down else -1.4), name or SHOW.get(net, net), "p", "middle"); self.zone(net, x - 2.6, y - (0 if down else 2.6), x + 2.6, y + (2.6 if down else 0), True)
         self.lab.append(((x, y), net))
 
     def port(self, x, y, name, net, d="r", sub="", hot=False):
@@ -249,7 +262,7 @@ class Sheet:
         if sub:
             for i, s in enumerate(sub.split("|")):
                 self.text(tx, y + 1.95 + 1.5 * i, s, "v", a)
-        self.lab.append(((x, y), net))
+        self.lab.append(((x, y), net)); w = .8 + .83 * len(name); self.zone(net, x if d == "r" else x - w, y - 1, x + w if d == "r" else x, y + 1, True)
 
     # ---- result -----------------------------------------------------------------------------------------------------
     def check(self):
@@ -289,6 +302,15 @@ class Sheet:
                 err.append(f"net {n} is drawn in {len(gs)} pieces without labels: {[g['pins'] for g in gs if not g['labs']]}")
         if err:
             raise SystemExit(f"{self.name}: " + "\n  ".join(err))
+        # areas that open the viewer: parts, then every wire with its net
+        by = {}
+        for a, b in self.seg:
+            by.setdefault(find(idx[(round(a[0], 3), round(a[1], 3))]), []).append((a, b))
+        self.over = list(self.body)
+        for g, segs in by.items():
+            net = next(iter({self.nl.net.get(p) for p in groups.get(g, dict(pins=[]))["pins"]} | set(groups.get(g, dict(labs=[]))["labs"])), "")
+            if net and not net.startswith("unconnected"):
+                self.over.append(f'<path class="hit" data-see="{escape(net)}" d="' + "".join(f"M{a[0] * U:g} {a[1] * U:g}L{b[0] * U:g} {b[1] * U:g}" for a, b in segs) + '"/>')
         # junction dots
         dots, ends = [], {}
         for a, b in self.seg:
@@ -307,7 +329,7 @@ class Sheet:
     def svg(self, cap):
         n = self.check()
         print(f"{self.name}: {n} pins match the netlist")
-        return figure(self.name, self.out, self.label, cap)
+        return figure(self.name, self.out, self.label, cap, over=self.over)
 
 
 UNIT = {"p": "пФ", "n": "нФ", "u": "мкФ"}
