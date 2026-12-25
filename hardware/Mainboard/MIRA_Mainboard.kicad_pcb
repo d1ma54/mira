@@ -55901,6 +55901,17 @@
 			)
 		)
 	)
+	(gr_text "CUSTOM PINOUT, NOT DDR4"
+		(at 200 65.4 0)
+		(layer "F.SilkS")
+		(uuid "12276a42-4083-4d1a-a344-453573c57d5f")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.24)
+			)
+		)
+	)
 	(gr_text "CROSSBAR BOARD"
 		(at 200 137.5 0)
 		(layer "F.SilkS")
