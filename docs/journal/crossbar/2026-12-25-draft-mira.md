@@ -3,8 +3,8 @@ board: Crossbar
 date: '2026-12-25'
 status: draft
 title: Чем проверять платы MIRA
-kind: []
-reason: []
+kind: [project]
+reason: [start]
 area: проверочная плата на месте кроссбара (J601–J603) или отдельный прибор
 source: live
 decisions:
