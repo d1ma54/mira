@@ -14,7 +14,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE))
-import calc, circuits, graphics, parts                    # noqa: E402
+import calc, circuits, graphics, parts, signals           # noqa: E402
 from sch import Netlist, rus                              # noqa: E402
 
 HOT = """<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>"""
@@ -29,7 +29,7 @@ def value(v):
 
 def nb(s):
     """Non-breaking space between a number and its unit, in text only."""
-    unit = r"(мВт|мкФ|мкГн|нФ|пФ|фА|пА|нА|мкА|мА|А|мВ|В|кОм|МОм|ГОм|Ом|МГц|кГц|нс|мкс|мс|с|мм|Вт|млн|тысяч|Гбит/с|Мбит/с|Мбит|кбит|бит|дБ|%|°C|пКл|ppm/°C)"
+    unit = r"(мВт|мкФ|мкГн|нФ|пФ|фА|пА|нА|мкА|мА|А|мВ|В|кОм|МОм|ГОм|мОм|Ом|МГц|кГц|нс|мкс|мс|с|мм|Вт|млн|тысяч|Гбит/с|Мбит/с|Мбит|кбит|бит|дБ|%|°C|пКл|ppm/°C)"
     s = re.sub(rf"(?<=\d) (?={unit}(?![А-Яа-яA-Za-z]))", "\u00a0", s)
     s = re.sub(r"(?<=\d) × (?=[\d])", "\u00a0×\u00a0", s).replace(" шт.", "\u00a0шт.")
     return re.sub(r"(?<=\d)–(?=\d)", "–\u2060", s)
@@ -75,6 +75,8 @@ def main():
     figs = {f.__name__: (lambda cap, f=f: f(nl).svg(cap)) for f in circuits.ALL}
     figs |= {n: (lambda cap, n=n: getattr(graphics, n)().svg(cap)) for n in ("block", "slot", "tree", "bus", "chain", "states", "stack")}
     figs |= {n: (lambda cap, n=n: getattr(graphics, n)(cr, cap)) for n in ("ranges", "wait")}
+    signals.check()
+    figs |= {n: (lambda cap, n=n: getattr(signals, n)().svg(cap)) for n in ("origin", "tracepower", "tracepairs", "traceslow", "traceline", "clock", "arm")}
 
     ohm = lambda v: si(v, "Ом") if v < 1e3 else (f"{v / 1e3:.4g} кОм" if v < 1e6 else f"{v / 1e6:.4g} МОм").replace(".", ",")
     rows = "".join(f"<tr><td>{r['n']}</td><td>{ohm(r['re'])}</td><td>{r['ufs']:.2f} В</td><td>{si(r['tau'], 'с')}</td><td>{si(float(f'{r['short']:.2g}'))}</td></tr>".replace(".", ",") for r in c["ranges"])
@@ -114,6 +116,7 @@ def main():
     roles = "".join(f'<div><b>{a}</b><i style="width:{n / top * 100:.1f}%"></i><strong>{n}</strong><span>{escape(b)}</span></div>' for a, b, n in sorted(parts.roles(), key=lambda t: -t[2]))
 
     page = heads((HERE / "page.html").read_text())
+    page = re.sub(r"\{\{sig:(\w+)\}\}", lambda m: signals.blocks(m[1], tx), page).replace("{{lengths}}", signals.lengths()).replace("{{fixes}}", signals.fixes())
     page = re.sub(r"\{\{fig:(\w+)\|(.*?)\}\}", lambda m: figs.pop(m[1])(m[2]), page)
     used = set()
     page = re.sub(r"\{\{rows:(\w+)\}\}", lambda m: (used.add(m[1]), table(nl, m[1]))[1], page)
