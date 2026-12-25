@@ -1,0 +1,9 @@
+(version 1)
+# Limits of JLCPCB for 8 layers: track and gap 0.09 mm, hole to copper 0.2 mm. Everything below keeps some reserve.
+(rule "narrow in the ball fields"
+  (condition "A.intersectsCourtyard('U1') || A.intersectsCourtyard('U301') || A.intersectsCourtyard('U302')")
+  (constraint clearance (min 0.09mm))
+  (constraint track_width (min 0.1mm)))
+(rule "zones away from tracks"
+  (condition "A.Type == 'Zone' && B.Type != 'Zone' && A.NetClass != B.NetClass")
+  (constraint clearance (min 0.12mm)))
