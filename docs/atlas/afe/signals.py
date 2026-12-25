@@ -87,7 +87,7 @@ class Card(G):
 
     def part(self, r, t, side, c="chip0"):
         x, y, w, h, _ = D["parts"][r]; x0, y0 = self.px(x - w / 2), self.py(y - h / 2); w, h = w * self.K, h * self.K
-        self.r(x0, y0, w, h, c); self.t(*{"top": (x0, y0 - 8, t, "r"), "left": (x0 - 8, y0 + h / 2 + 5, t, "r", "e"), "right": (x0 + w + 8, y0 + h / 2 + 5, t, "r")}[side])
+        self.r(x0, y0, w, h, c); self.hit(f"M{x0:.1f} {y0:.1f}h{w:.1f}v{h:.1f}h{-w:.1f}z", part=r, area=True); self.t(*{"top": (x0, y0 - 8, t, "r"), "left": (x0 - 8, y0 + h / 2 + 5, t, "r", "e"), "right": (x0 + w + 8, y0 + h / 2 + 5, t, "r")}[side])
 
     def px(self, x): return self.x + x * self.K
     def py(self, y): return self.y + y * self.K
@@ -95,11 +95,12 @@ class Card(G):
     def net(self, n, c):
         for l, w, *p in D["draw"][n]:
             self.l(poly(p, self.K, self.x, self.y), "tr " + c)
+        self.hit("".join(poly(p, self.K, self.x, self.y) for _, _, *p in D["draw"][n]), n)
 
     def area(self, n, c):
         for l, *p in D["planes"][n]:
             if l.startswith("In"):
-                self.l(poly(p, self.K, self.x, self.y, True), c)
+                self.l(poly(p, self.K, self.x, self.y, True), c); self.hit(poly(p, self.K, self.x, self.y, True), n, area=True)
 
     def fan(self, labels, y=None):
         """labels under the card, each joined to its contact by a thin line: (text, contact, class)"""
@@ -155,7 +156,9 @@ def traceline():
     g.r(x0, y0, S["w"] * k, S["h"] * k, "card")
     cls = lambda n: "fr" if n.startswith("LINE") else "f1" if n == "GND" else "f2" if n == "+15V" else "f3" if n == "-15V" else "f0"
     for n, *rings in S["copper"]:
-        g.l("".join(poly(p, k, x0, y0, True) for p in rings), cls(n))
+        d = "".join(poly(p, k, x0, y0, True) for p in rings); g.l(d, cls(n))
+        if n.startswith(("LINE", "GND", "+15V", "-15V")):
+            g.hit(d, n, area=True)
     def at(pad):
         x, y, top = S["pads"][pad]
         return x0 + x * k, y0 + y * k, y0 + top * k
@@ -308,12 +311,26 @@ FIX = (("AFE, все 16 каналов", "Дорожка +15 В проходит
        ("Материнская плата, I2C", "Резисторы 4,7 кОм.", "Шина работает на 100 кГц, но не на 400 кГц.", "Если понадобится 400 кГц, поставить 1,5 кОм."))
 
 
-def blocks(group, tx):
+pair = lambda n: (n, [n + "_P", n + "_N"])
+SEE = {"s-18": [("+18 В", ["Net-(FB101-Pad1)", "Net-(D101-K)"]), ("−18 В", ["Net-(FB102-Pad1)", "Net-(D102-A)"])], "s-5": [("+5 В", ["Net-(FB103-Pad1)", "+5V"])], "s-3": [("+3,3 В", ["Net-(FB104-Pad1)", "+3V3"])],
+       "s-clk": [pair("LINK_CLK")], "s-trig": [pair("TRIG")], "s-rx": [pair("RX0"), pair("RX1")], "s-arm": [("ARM_OK", ["ARM_OK"])], "s-rst": [("RESET_N", ["RESET_N"])], "s-id": [(f"SLOT_ID{i}", [f"SLOT_ID{i}"]) for i in range(3)],
+       "s-i2c": [("SDA", ["I2C_SDA"]), ("SCL", ["I2C_SCL"])], "s-line": [(f"LINE{i}", [f"LINE{i}"]) for i in range(16)], "s-tx": [pair(f"TX{i}") for i in range(8)], "s-fault": [("FAULT_N", ["FAULT_N"])], "s-pres": [("PRESENT_N", ["GND"], "J101.259")]}
+
+
+def look(i, nets):
+    """buttons that open the net in the viewer"""
+    full = {n.split("/")[-1]: n for n in nets if not re.match(r"/Channels/CH\d+/", n)}; out = []
+    for t, ns, *at in SEE[i]:
+        out.append(f'<button type="button" class="see" data-t="{t}" data-see="{escape("|".join(full[n] for n in ns))}"' + (f' data-at="{at[0]}"' if at else "") + f">{t}</button>")
+    return '<div class="look"><span>На схеме и плате</span>' + "".join(out) + "</div>"
+
+
+def blocks(group, tx, nets):
     out = []
     for i, name, pins, (c, v), src, what, then, trace in SIG[group]:
         s2 = "Что выходит" if group == "out" else "Что приходит"
         rows = "".join(f"<dt>{a}</dt><dd>{escape(b)}</dd>" for a, b in (("Откуда", src), (s2, what), ("Что дальше", then), ("Дорожка", trace)))
-        out.append(f'<article class="sig" id="{i}"><div><h3>{escape(name)}</h3><p class="v {c}">{escape(v)}</p><small>Контакты: {escape(pins.replace("{{tx}}", tx))}</small></div><dl>{rows}</dl></article>')
+        out.append(f'<article class="sig" id="{i}"><div><h3>{escape(name)}</h3><p class="v {c}">{escape(v)}</p><small>Контакты: {escape(pins.replace("{{tx}}", tx))}</small>{look(i, nets)}</div><dl>{rows}</dl></article>')
     return "".join(out)
 
 
