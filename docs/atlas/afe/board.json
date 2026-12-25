@@ -1,0 +1,1605 @@
+{
+"w": 133.4,
+"h": 66.8,
+"thick": 1.4,
+"layers": 8,
+"parts": 1309,
+"vias": 3090,
+"micro": 2127,
+"tracks": 19593,
+"sides": {
+"front": 581,
+"back": 728
+},
+"stack": [
+{
+"name": "F.SilkS",
+"type": "Top Silk Screen",
+"mm": null,
+"mat": "",
+"er": null
+},
+{
+"name": "F.Paste",
+"type": "Top Solder Paste",
+"mm": null,
+"mat": "",
+"er": null
+},
+{
+"name": "F.Mask",
+"type": "Top Solder Mask",
+"mm": 0.01,
+"mat": "",
+"er": null
+},
+{
+"name": "F.Cu",
+"type": "copper",
+"mm": 0.035,
+"mat": "",
+"er": null
+},
+{
+"name": "dielectric 1",
+"type": "prepreg",
+"mm": 0.1,
+"mat": "2116",
+"er": 4.16
+},
+{
+"name": "In1.Cu",
+"type": "copper",
+"mm": 0.0175,
+"mat": "",
+"er": null
+},
+{
+"name": "dielectric 2",
+"type": "core",
+"mm": 0.15,
+"mat": "FR4 core",
+"er": 4.6
+},
+{
+"name": "In2.Cu",
+"type": "copper",
+"mm": 0.0175,
+"mat": "",
+"er": null
+},
+{
+"name": "dielectric 3",
+"type": "prepreg",
+"mm": 0.1,
+"mat": "2116",
+"er": 4.16
+},
+{
+"name": "In3.Cu",
+"type": "copper",
+"mm": 0.0175,
+"mat": "",
+"er": null
+},
+{
+"name": "dielectric 4",
+"type": "core",
+"mm": 0.5,
+"mat": "FR4 core",
+"er": 4.6
+},
+{
+"name": "In4.Cu",
+"type": "copper",
+"mm": 0.0175,
+"mat": "",
+"er": null
+},
+{
+"name": "dielectric 5",
+"type": "prepreg",
+"mm": 0.1,
+"mat": "2116",
+"er": 4.16
+},
+{
+"name": "In5.Cu",
+"type": "copper",
+"mm": 0.0175,
+"mat": "",
+"er": null
+},
+{
+"name": "dielectric 6",
+"type": "core",
+"mm": 0.15,
+"mat": "FR4 core",
+"er": 4.6
+},
+{
+"name": "In6.Cu",
+"type": "copper",
+"mm": 0.0175,
+"mat": "",
+"er": null
+},
+{
+"name": "dielectric 7",
+"type": "prepreg",
+"mm": 0.1,
+"mat": "2116",
+"er": 4.16
+},
+{
+"name": "B.Cu",
+"type": "copper",
+"mm": 0.035,
+"mat": "",
+"er": null
+},
+{
+"name": "B.Mask",
+"type": "Bottom Solder Mask",
+"mm": 0.01,
+"mat": "",
+"er": null
+},
+{
+"name": "B.Paste",
+"type": "Bottom Solder Paste",
+"mm": null,
+"mat": "",
+"er": null
+},
+{
+"name": "B.SilkS",
+"type": "Bottom Silk Screen",
+"mm": null,
+"mat": "",
+"er": null
+}
+],
+"pads": [
+{
+"n": 1,
+"x": 3.375,
+"net": "GND"
+},
+{
+"n": 2,
+"x": 4.225,
+"net": "GND"
+},
+{
+"n": 3,
+"x": 5.075,
+"net": "unconnected-(J101-RSVD-Pad3)"
+},
+{
+"n": 4,
+"x": 5.925,
+"net": "GND"
+},
+{
+"n": 5,
+"x": 6.775,
+"net": "GND"
+},
+{
+"n": 6,
+"x": 7.625,
+"net": "GND"
+},
+{
+"n": 7,
+"x": 8.475,
+"net": "/Channels/LINE8"
+},
+{
+"n": 8,
+"x": 9.325,
+"net": "GND"
+},
+{
+"n": 9,
+"x": 10.175,
+"net": "GND"
+},
+{
+"n": 10,
+"x": 11.025,
+"net": "GND"
+},
+{
+"n": 11,
+"x": 11.875,
+"net": "unconnected-(J101-RSVD-Pad11)"
+},
+{
+"n": 12,
+"x": 12.725,
+"net": "GND"
+},
+{
+"n": 13,
+"x": 13.575,
+"net": "unconnected-(J101-RSVD-Pad13)"
+},
+{
+"n": 14,
+"x": 14.425,
+"net": "GND"
+},
+{
+"n": 15,
+"x": 15.275,
+"net": "GND"
+},
+{
+"n": 16,
+"x": 16.125,
+"net": "GND"
+},
+{
+"n": 17,
+"x": 16.975,
+"net": "unconnected-(J101-RSVD-Pad17)"
+},
+{
+"n": 18,
+"x": 17.825,
+"net": "GND"
+},
+{
+"n": 19,
+"x": 18.675,
+"net": "unconnected-(J101-RSVD-Pad19)"
+},
+{
+"n": 20,
+"x": 19.525,
+"net": "GND"
+},
+{
+"n": 21,
+"x": 20.375,
+"net": "GND"
+},
+{
+"n": 22,
+"x": 21.225,
+"net": "GND"
+},
+{
+"n": 23,
+"x": 22.075,
+"net": "unconnected-(J101-RSVD-Pad23)"
+},
+{
+"n": 24,
+"x": 22.925,
+"net": "GND"
+},
+{
+"n": 25,
+"x": 23.775,
+"net": "GND"
+},
+{
+"n": 26,
+"x": 24.625,
+"net": "GND"
+},
+{
+"n": 27,
+"x": 25.475,
+"net": "/Channels/LINE9"
+},
+{
+"n": 28,
+"x": 26.325,
+"net": "GND"
+},
+{
+"n": 29,
+"x": 27.175,
+"net": "GND"
+},
+{
+"n": 30,
+"x": 28.025,
+"net": "GND"
+},
+{
+"n": 31,
+"x": 28.875,
+"net": "unconnected-(J101-RSVD-Pad31)"
+},
+{
+"n": 32,
+"x": 29.725,
+"net": "GND"
+},
+{
+"n": 33,
+"x": 30.575,
+"net": "GND"
+},
+{
+"n": 34,
+"x": 31.425,
+"net": "GND"
+},
+{
+"n": 35,
+"x": 32.275,
+"net": "unconnected-(J101-RSVD-Pad35)"
+},
+{
+"n": 36,
+"x": 33.125,
+"net": "GND"
+},
+{
+"n": 37,
+"x": 33.975,
+"net": "unconnected-(J101-RSVD-Pad37)"
+},
+{
+"n": 38,
+"x": 34.825,
+"net": "GND"
+},
+{
+"n": 39,
+"x": 35.675,
+"net": "unconnected-(J101-RSVD-Pad39)"
+},
+{
+"n": 40,
+"x": 36.525,
+"net": "GND"
+},
+{
+"n": 41,
+"x": 37.375,
+"net": "GND"
+},
+{
+"n": 42,
+"x": 38.225,
+"net": "GND"
+},
+{
+"n": 43,
+"x": 39.075,
+"net": "GND"
+},
+{
+"n": 44,
+"x": 39.925,
+"net": "GND"
+},
+{
+"n": 45,
+"x": 40.775,
+"net": "GND"
+},
+{
+"n": 46,
+"x": 41.625,
+"net": "/Channels/LINE10"
+},
+{
+"n": 47,
+"x": 42.475,
+"net": "GND"
+},
+{
+"n": 48,
+"x": 43.325,
+"net": "GND"
+},
+{
+"n": 49,
+"x": 44.175,
+"net": "GND"
+},
+{
+"n": 50,
+"x": 45.025,
+"net": "GND"
+},
+{
+"n": 51,
+"x": 45.875,
+"net": "unconnected-(J101-RSVD-Pad51)"
+},
+{
+"n": 52,
+"x": 46.725,
+"net": "GND"
+},
+{
+"n": 53,
+"x": 47.575,
+"net": "unconnected-(J101-RSVD-Pad53)"
+},
+{
+"n": 54,
+"x": 48.425,
+"net": "GND"
+},
+{
+"n": 55,
+"x": 49.275,
+"net": "GND"
+},
+{
+"n": 56,
+"x": 50.125,
+"net": "GND"
+},
+{
+"n": 57,
+"x": 50.975,
+"net": "unconnected-(J101-RSVD-Pad57)"
+},
+{
+"n": 58,
+"x": 51.825,
+"net": "GND"
+},
+{
+"n": 59,
+"x": 52.675,
+"net": "unconnected-(J101-RSVD-Pad59)"
+},
+{
+"n": 60,
+"x": 53.525,
+"net": "GND"
+},
+{
+"n": 61,
+"x": 54.375,
+"net": "GND"
+},
+{
+"n": 62,
+"x": 55.225,
+"net": "GND"
+},
+{
+"n": 63,
+"x": 56.075,
+"net": "GND"
+},
+{
+"n": 64,
+"x": 56.925,
+"net": "GND"
+},
+{
+"n": 65,
+"x": 57.775,
+"net": "GND"
+},
+{
+"n": 66,
+"x": 58.625,
+"net": "/Channels/LINE11"
+},
+{
+"n": 67,
+"x": 59.475,
+"net": "GND"
+},
+{
+"n": 68,
+"x": 60.325,
+"net": "GND"
+},
+{
+"n": 69,
+"x": 61.175,
+"net": "GND"
+},
+{
+"n": 70,
+"x": 62.025,
+"net": "GND"
+},
+{
+"n": 71,
+"x": 62.875,
+"net": "unconnected-(J101-RSVD-Pad71)"
+},
+{
+"n": 72,
+"x": 63.725,
+"net": "GND"
+},
+{
+"n": 73,
+"x": 64.575,
+"net": "unconnected-(J101-RSVD-Pad73)"
+},
+{
+"n": 74,
+"x": 65.425,
+"net": "GND"
+},
+{
+"n": 75,
+"x": 66.275,
+"net": "unconnected-(J101-RSVD-Pad75)"
+},
+{
+"n": 76,
+"x": 67.125,
+"net": "GND"
+},
+{
+"n": 77,
+"x": 67.975,
+"net": "GND"
+},
+{
+"n": 78,
+"x": 73.925,
+"net": "GND"
+},
+{
+"n": 79,
+"x": 74.775,
+"net": "/Channels/LINE12"
+},
+{
+"n": 80,
+"x": 75.625,
+"net": "GND"
+},
+{
+"n": 81,
+"x": 76.475,
+"net": "GND"
+},
+{
+"n": 82,
+"x": 77.325,
+"net": "/FPGA, configuration, range registers/TX0_P"
+},
+{
+"n": 83,
+"x": 78.175,
+"net": "/FPGA, configuration, range registers/TX0_N"
+},
+{
+"n": 84,
+"x": 79.025,
+"net": "GND"
+},
+{
+"n": 85,
+"x": 79.875,
+"net": "/FPGA, configuration, range registers/TX2_P"
+},
+{
+"n": 86,
+"x": 80.725,
+"net": "/FPGA, configuration, range registers/TX2_N"
+},
+{
+"n": 87,
+"x": 81.575,
+"net": "GND"
+},
+{
+"n": 88,
+"x": 82.425,
+"net": "/FPGA, configuration, range registers/RX0_P"
+},
+{
+"n": 89,
+"x": 83.275,
+"net": "/FPGA, configuration, range registers/RX0_N"
+},
+{
+"n": 90,
+"x": 84.125,
+"net": "GND"
+},
+{
+"n": 91,
+"x": 84.975,
+"net": "/FPGA, configuration, range registers/TRIG_P"
+},
+{
+"n": 92,
+"x": 85.825,
+"net": "/FPGA, configuration, range registers/TRIG_N"
+},
+{
+"n": 93,
+"x": 86.675,
+"net": "GND"
+},
+{
+"n": 94,
+"x": 87.525,
+"net": "/FPGA, configuration, range registers/TX5_P"
+},
+{
+"n": 95,
+"x": 88.375,
+"net": "/FPGA, configuration, range registers/TX5_N"
+},
+{
+"n": 96,
+"x": 89.225,
+"net": "GND"
+},
+{
+"n": 97,
+"x": 90.075,
+"net": "GND"
+},
+{
+"n": 98,
+"x": 90.925,
+"net": "GND"
+},
+{
+"n": 99,
+"x": 91.775,
+"net": "/Channels/LINE13"
+},
+{
+"n": 100,
+"x": 92.625,
+"net": "GND"
+},
+{
+"n": 101,
+"x": 93.475,
+"net": "GND"
+},
+{
+"n": 102,
+"x": 94.325,
+"net": "GND"
+},
+{
+"n": 103,
+"x": 95.175,
+"net": "unconnected-(J101-RSVD-Pad103)"
+},
+{
+"n": 104,
+"x": 96.025,
+"net": "GND"
+},
+{
+"n": 105,
+"x": 96.875,
+"net": "unconnected-(J101-RSVD-Pad105)"
+},
+{
+"n": 106,
+"x": 97.725,
+"net": "GND"
+},
+{
+"n": 107,
+"x": 98.575,
+"net": "unconnected-(J101-RSVD-Pad107)"
+},
+{
+"n": 108,
+"x": 99.425,
+"net": "GND"
+},
+{
+"n": 109,
+"x": 100.275,
+"net": "GND"
+},
+{
+"n": 110,
+"x": 101.125,
+"net": "GND"
+},
+{
+"n": 111,
+"x": 101.975,
+"net": "unconnected-(J101-RSVD-Pad111)"
+},
+{
+"n": 112,
+"x": 102.825,
+"net": "GND"
+},
+{
+"n": 113,
+"x": 103.675,
+"net": "unconnected-(J101-RSVD-Pad113)"
+},
+{
+"n": 114,
+"x": 104.525,
+"net": "GND"
+},
+{
+"n": 115,
+"x": 105.375,
+"net": "GND"
+},
+{
+"n": 116,
+"x": 106.225,
+"net": "GND"
+},
+{
+"n": 117,
+"x": 107.075,
+"net": "GND"
+},
+{
+"n": 118,
+"x": 107.925,
+"net": "/Channels/LINE14"
+},
+{
+"n": 119,
+"x": 108.775,
+"net": "GND"
+},
+{
+"n": 120,
+"x": 109.625,
+"net": "GND"
+},
+{
+"n": 121,
+"x": 110.475,
+"net": "GND"
+},
+{
+"n": 122,
+"x": 111.325,
+"net": "Net-(FB101-Pad1)"
+},
+{
+"n": 123,
+"x": 112.175,
+"net": "Net-(FB101-Pad1)"
+},
+{
+"n": 124,
+"x": 113.025,
+"net": "GND"
+},
+{
+"n": 125,
+"x": 113.875,
+"net": "Net-(FB102-Pad1)"
+},
+{
+"n": 126,
+"x": 114.725,
+"net": "Net-(FB102-Pad1)"
+},
+{
+"n": 127,
+"x": 115.575,
+"net": "GND"
+},
+{
+"n": 128,
+"x": 116.425,
+"net": "Net-(FB103-Pad1)"
+},
+{
+"n": 129,
+"x": 117.275,
+"net": "Net-(FB103-Pad1)"
+},
+{
+"n": 130,
+"x": 118.125,
+"net": "Net-(FB103-Pad1)"
+},
+{
+"n": 131,
+"x": 118.975,
+"net": "GND"
+},
+{
+"n": 132,
+"x": 119.825,
+"net": "Net-(FB104-Pad1)"
+},
+{
+"n": 133,
+"x": 120.675,
+"net": "Net-(FB104-Pad1)"
+},
+{
+"n": 134,
+"x": 121.525,
+"net": "Net-(FB104-Pad1)"
+},
+{
+"n": 135,
+"x": 122.375,
+"net": "GND"
+},
+{
+"n": 136,
+"x": 123.225,
+"net": "GND"
+},
+{
+"n": 137,
+"x": 124.075,
+"net": "GND"
+},
+{
+"n": 138,
+"x": 124.925,
+"net": "/Channels/LINE15"
+},
+{
+"n": 139,
+"x": 125.775,
+"net": "GND"
+},
+{
+"n": 140,
+"x": 126.625,
+"net": "GND"
+},
+{
+"n": 141,
+"x": 127.475,
+"net": "GND"
+},
+{
+"n": 142,
+"x": 128.325,
+"net": "GND"
+},
+{
+"n": 143,
+"x": 129.175,
+"net": "GND"
+},
+{
+"n": 144,
+"x": 130.025,
+"net": "GND"
+},
+{
+"n": 145,
+"x": 3.375,
+"net": "GND"
+},
+{
+"n": 146,
+"x": 4.225,
+"net": "GND"
+},
+{
+"n": 147,
+"x": 5.075,
+"net": "unconnected-(J101-RSVD-Pad147)"
+},
+{
+"n": 148,
+"x": 5.925,
+"net": "GND"
+},
+{
+"n": 149,
+"x": 6.775,
+"net": "GND"
+},
+{
+"n": 150,
+"x": 7.625,
+"net": "GND"
+},
+{
+"n": 151,
+"x": 8.475,
+"net": "/Channels/LINE0"
+},
+{
+"n": 152,
+"x": 9.325,
+"net": "GND"
+},
+{
+"n": 153,
+"x": 10.175,
+"net": "GND"
+},
+{
+"n": 154,
+"x": 11.025,
+"net": "GND"
+},
+{
+"n": 155,
+"x": 11.875,
+"net": "unconnected-(J101-RSVD-Pad155)"
+},
+{
+"n": 156,
+"x": 12.725,
+"net": "GND"
+},
+{
+"n": 157,
+"x": 13.575,
+"net": "GND"
+},
+{
+"n": 158,
+"x": 14.425,
+"net": "GND"
+},
+{
+"n": 159,
+"x": 15.275,
+"net": "unconnected-(J101-RSVD-Pad159)"
+},
+{
+"n": 160,
+"x": 16.125,
+"net": "GND"
+},
+{
+"n": 161,
+"x": 16.975,
+"net": "unconnected-(J101-RSVD-Pad161)"
+},
+{
+"n": 162,
+"x": 17.825,
+"net": "GND"
+},
+{
+"n": 163,
+"x": 18.675,
+"net": "unconnected-(J101-RSVD-Pad163)"
+},
+{
+"n": 164,
+"x": 19.525,
+"net": "GND"
+},
+{
+"n": 165,
+"x": 20.375,
+"net": "GND"
+},
+{
+"n": 166,
+"x": 21.225,
+"net": "GND"
+},
+{
+"n": 167,
+"x": 22.075,
+"net": "unconnected-(J101-RSVD-Pad167)"
+},
+{
+"n": 168,
+"x": 22.925,
+"net": "GND"
+},
+{
+"n": 169,
+"x": 23.775,
+"net": "GND"
+},
+{
+"n": 170,
+"x": 24.625,
+"net": "GND"
+},
+{
+"n": 171,
+"x": 25.475,
+"net": "/Channels/LINE1"
+},
+{
+"n": 172,
+"x": 26.325,
+"net": "GND"
+},
+{
+"n": 173,
+"x": 27.175,
+"net": "GND"
+},
+{
+"n": 174,
+"x": 28.025,
+"net": "GND"
+},
+{
+"n": 175,
+"x": 28.875,
+"net": "unconnected-(J101-RSVD-Pad175)"
+},
+{
+"n": 176,
+"x": 29.725,
+"net": "GND"
+},
+{
+"n": 177,
+"x": 30.575,
+"net": "GND"
+},
+{
+"n": 178,
+"x": 31.425,
+"net": "GND"
+},
+{
+"n": 179,
+"x": 32.275,
+"net": "unconnected-(J101-RSVD-Pad179)"
+},
+{
+"n": 180,
+"x": 33.125,
+"net": "GND"
+},
+{
+"n": 181,
+"x": 33.975,
+"net": "unconnected-(J101-RSVD-Pad181)"
+},
+{
+"n": 182,
+"x": 34.825,
+"net": "GND"
+},
+{
+"n": 183,
+"x": 35.675,
+"net": "GND"
+},
+{
+"n": 184,
+"x": 36.525,
+"net": "GND"
+},
+{
+"n": 185,
+"x": 37.375,
+"net": "unconnected-(J101-RSVD-Pad185)"
+},
+{
+"n": 186,
+"x": 38.225,
+"net": "GND"
+},
+{
+"n": 187,
+"x": 39.075,
+"net": "GND"
+},
+{
+"n": 188,
+"x": 39.925,
+"net": "GND"
+},
+{
+"n": 189,
+"x": 40.775,
+"net": "GND"
+},
+{
+"n": 190,
+"x": 41.625,
+"net": "/Channels/LINE2"
+},
+{
+"n": 191,
+"x": 42.475,
+"net": "GND"
+},
+{
+"n": 192,
+"x": 43.325,
+"net": "GND"
+},
+{
+"n": 193,
+"x": 44.175,
+"net": "GND"
+},
+{
+"n": 194,
+"x": 45.025,
+"net": "GND"
+},
+{
+"n": 195,
+"x": 45.875,
+"net": "unconnected-(J101-RSVD-Pad195)"
+},
+{
+"n": 196,
+"x": 46.725,
+"net": "GND"
+},
+{
+"n": 197,
+"x": 47.575,
+"net": "unconnected-(J101-RSVD-Pad197)"
+},
+{
+"n": 198,
+"x": 48.425,
+"net": "GND"
+},
+{
+"n": 199,
+"x": 49.275,
+"net": "GND"
+},
+{
+"n": 200,
+"x": 50.125,
+"net": "GND"
+},
+{
+"n": 201,
+"x": 50.975,
+"net": "unconnected-(J101-RSVD-Pad201)"
+},
+{
+"n": 202,
+"x": 51.825,
+"net": "GND"
+},
+{
+"n": 203,
+"x": 52.675,
+"net": "unconnected-(J101-RSVD-Pad203)"
+},
+{
+"n": 204,
+"x": 53.525,
+"net": "GND"
+},
+{
+"n": 205,
+"x": 54.375,
+"net": "GND"
+},
+{
+"n": 206,
+"x": 55.225,
+"net": "GND"
+},
+{
+"n": 207,
+"x": 56.075,
+"net": "GND"
+},
+{
+"n": 208,
+"x": 56.925,
+"net": "GND"
+},
+{
+"n": 209,
+"x": 57.775,
+"net": "GND"
+},
+{
+"n": 210,
+"x": 58.625,
+"net": "/Channels/LINE3"
+},
+{
+"n": 211,
+"x": 59.475,
+"net": "GND"
+},
+{
+"n": 212,
+"x": 60.325,
+"net": "GND"
+},
+{
+"n": 213,
+"x": 61.175,
+"net": "GND"
+},
+{
+"n": 214,
+"x": 62.025,
+"net": "/FPGA, configuration, range registers/ARM_OK"
+},
+{
+"n": 215,
+"x": 62.875,
+"net": "GND"
+},
+{
+"n": 216,
+"x": 63.725,
+"net": "/FPGA, configuration, range registers/FAULT_N"
+},
+{
+"n": 217,
+"x": 64.575,
+"net": "GND"
+},
+{
+"n": 218,
+"x": 65.425,
+"net": "GND"
+},
+{
+"n": 219,
+"x": 66.275,
+"net": "unconnected-(J101-RSVD-Pad219)"
+},
+{
+"n": 220,
+"x": 67.125,
+"net": "GND"
+},
+{
+"n": 221,
+"x": 67.975,
+"net": "GND"
+},
+{
+"n": 222,
+"x": 73.925,
+"net": "GND"
+},
+{
+"n": 223,
+"x": 74.775,
+"net": "/Channels/LINE4"
+},
+{
+"n": 224,
+"x": 75.625,
+"net": "GND"
+},
+{
+"n": 225,
+"x": 76.475,
+"net": "GND"
+},
+{
+"n": 226,
+"x": 77.325,
+"net": "GND"
+},
+{
+"n": 227,
+"x": 78.175,
+"net": "/FPGA, configuration, range registers/TX1_P"
+},
+{
+"n": 228,
+"x": 79.025,
+"net": "/FPGA, configuration, range registers/TX1_N"
+},
+{
+"n": 229,
+"x": 79.875,
+"net": "GND"
+},
+{
+"n": 230,
+"x": 80.725,
+"net": "/FPGA, configuration, range registers/TX3_P"
+},
+{
+"n": 231,
+"x": 81.575,
+"net": "/FPGA, configuration, range registers/TX3_N"
+},
+{
+"n": 232,
+"x": 82.425,
+"net": "GND"
+},
+{
+"n": 233,
+"x": 83.275,
+"net": "/FPGA, configuration, range registers/RX1_P"
+},
+{
+"n": 234,
+"x": 84.125,
+"net": "/FPGA, configuration, range registers/RX1_N"
+},
+{
+"n": 235,
+"x": 84.975,
+"net": "GND"
+},
+{
+"n": 236,
+"x": 85.825,
+"net": "/FPGA, configuration, range registers/TX4_P"
+},
+{
+"n": 237,
+"x": 86.675,
+"net": "/FPGA, configuration, range registers/TX4_N"
+},
+{
+"n": 238,
+"x": 87.525,
+"net": "GND"
+},
+{
+"n": 239,
+"x": 88.375,
+"net": "/FPGA, configuration, range registers/TX6_P"
+},
+{
+"n": 240,
+"x": 89.225,
+"net": "/FPGA, configuration, range registers/TX6_N"
+},
+{
+"n": 241,
+"x": 90.075,
+"net": "GND"
+},
+{
+"n": 242,
+"x": 90.925,
+"net": "GND"
+},
+{
+"n": 243,
+"x": 91.775,
+"net": "/Channels/LINE5"
+},
+{
+"n": 244,
+"x": 92.625,
+"net": "GND"
+},
+{
+"n": 245,
+"x": 93.475,
+"net": "GND"
+},
+{
+"n": 246,
+"x": 94.325,
+"net": "GND"
+},
+{
+"n": 247,
+"x": 95.175,
+"net": "/FPGA, configuration, range registers/TX7_P"
+},
+{
+"n": 248,
+"x": 96.025,
+"net": "/FPGA, configuration, range registers/TX7_N"
+},
+{
+"n": 249,
+"x": 96.875,
+"net": "GND"
+},
+{
+"n": 250,
+"x": 97.725,
+"net": "/FPGA, configuration, range registers/LINK_CLK_P"
+},
+{
+"n": 251,
+"x": 98.575,
+"net": "/FPGA, configuration, range registers/LINK_CLK_N"
+},
+{
+"n": 252,
+"x": 99.425,
+"net": "GND"
+},
+{
+"n": 253,
+"x": 100.275,
+"net": "/FPGA, configuration, range registers/I2C_SDA"
+},
+{
+"n": 254,
+"x": 101.125,
+"net": "/FPGA, configuration, range registers/I2C_SCL"
+},
+{
+"n": 255,
+"x": 101.975,
+"net": "/FPGA, configuration, range registers/SLOT_ID0"
+},
+{
+"n": 256,
+"x": 102.825,
+"net": "/FPGA, configuration, range registers/SLOT_ID1"
+},
+{
+"n": 257,
+"x": 103.675,
+"net": "/FPGA, configuration, range registers/SLOT_ID2"
+},
+{
+"n": 258,
+"x": 104.525,
+"net": "/FPGA, configuration, range registers/RESET_N"
+},
+{
+"n": 259,
+"x": 105.375,
+"net": "GND"
+},
+{
+"n": 260,
+"x": 106.225,
+"net": "GND"
+},
+{
+"n": 261,
+"x": 107.075,
+"net": "GND"
+},
+{
+"n": 262,
+"x": 107.925,
+"net": "/Channels/LINE6"
+},
+{
+"n": 263,
+"x": 108.775,
+"net": "GND"
+},
+{
+"n": 264,
+"x": 109.625,
+"net": "GND"
+},
+{
+"n": 265,
+"x": 110.475,
+"net": "GND"
+},
+{
+"n": 266,
+"x": 111.325,
+"net": "Net-(FB101-Pad1)"
+},
+{
+"n": 267,
+"x": 112.175,
+"net": "Net-(FB101-Pad1)"
+},
+{
+"n": 268,
+"x": 113.025,
+"net": "GND"
+},
+{
+"n": 269,
+"x": 113.875,
+"net": "Net-(FB102-Pad1)"
+},
+{
+"n": 270,
+"x": 114.725,
+"net": "Net-(FB102-Pad1)"
+},
+{
+"n": 271,
+"x": 115.575,
+"net": "GND"
+},
+{
+"n": 272,
+"x": 116.425,
+"net": "Net-(FB103-Pad1)"
+},
+{
+"n": 273,
+"x": 117.275,
+"net": "Net-(FB103-Pad1)"
+},
+{
+"n": 274,
+"x": 118.125,
+"net": "Net-(FB103-Pad1)"
+},
+{
+"n": 275,
+"x": 118.975,
+"net": "GND"
+},
+{
+"n": 276,
+"x": 119.825,
+"net": "Net-(FB104-Pad1)"
+},
+{
+"n": 277,
+"x": 120.675,
+"net": "Net-(FB104-Pad1)"
+},
+{
+"n": 278,
+"x": 121.525,
+"net": "Net-(FB104-Pad1)"
+},
+{
+"n": 279,
+"x": 122.375,
+"net": "GND"
+},
+{
+"n": 280,
+"x": 123.225,
+"net": "GND"
+},
+{
+"n": 281,
+"x": 124.075,
+"net": "GND"
+},
+{
+"n": 282,
+"x": 124.925,
+"net": "/Channels/LINE7"
+},
+{
+"n": 283,
+"x": 125.775,
+"net": "GND"
+},
+{
+"n": 284,
+"x": 126.625,
+"net": "GND"
+},
+{
+"n": 285,
+"x": 127.475,
+"net": "GND"
+},
+{
+"n": 286,
+"x": 128.325,
+"net": "GND"
+},
+{
+"n": 287,
+"x": 129.175,
+"net": "GND"
+},
+{
+"n": 288,
+"x": 130.025,
+"net": "GND"
+}
+]
+}
