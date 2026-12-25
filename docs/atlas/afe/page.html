@@ -60,9 +60,13 @@ table{width:100%;border-collapse:collapse;margin:14px 0 26px;font-size:15px;line
 .find{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px}.find input{width:100%;height:52px;font:600 22px "Inter Tight",Inter,Arial,sans-serif;padding:0 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);text-transform:uppercase}
 .find label{display:block;margin-bottom:6px}.card2{border-top:2px solid var(--ink);padding-top:12px}.card2 h3{margin:0 0 6px;font-size:28px}.ex{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}button{font:inherit;color:inherit;background:none;border:1px solid var(--mid);min-height:44px;padding:0 14px;cursor:pointer}button:hover{border-color:var(--ink)}
 summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}.gl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 36px}.gl p{border-top:1px solid var(--line);padding-top:10px;font-size:15px}
+.sig{display:grid;grid-template-columns:2fr 5fr;gap:10px 36px;border-top:2px solid var(--ink);padding:16px 0 22px}.sig h3{margin:0 0 6px}.sig>div small{display:block;margin-top:8px;max-width:34ch}.sig dl{display:grid;grid-template-columns:8em 1fr;gap:10px 18px;margin:0}.sig dt{color:var(--mut);font-size:15px;padding-top:1px}.sig dd{margin:0;max-width:72ch}
+.v{margin:0}.v::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;border:2px solid var(--ink);background:var(--ink);border-radius:50%}.v.so::before{background:none}.v.weak::before{background:var(--red);border-color:var(--red);border-radius:0;transform:rotate(45deg)}p.v{font-weight:600;font-size:15px}
+.num.len td:nth-child(n+5){white-space:normal}.len a{white-space:nowrap}.fix td:first-child{width:16%;font-weight:600}
+.tr{fill:none;stroke:var(--ink);stroke-width:1.15;stroke-linejoin:round;stroke-linecap:round}.tr.hot{stroke:var(--red);stroke-width:1.3}.tr.lv{stroke:var(--lv)}.tr.fat{stroke-width:2.6}.tr.dash{stroke-dasharray:7 5}.chip{fill:var(--bg);stroke:var(--ink);stroke-width:1.6}.chip0{fill:none;stroke:var(--ink);stroke-width:1.6}.pl{opacity:.75}#fig-traceline .f0{fill:var(--bg)}#fig-traceline path{fill-rule:evenodd}
 .num td:nth-child(n+2){font-variant-numeric:tabular-nums;white-space:nowrap}
-@media(max-width:900px){.rows p,.rows .lt{display:block;position:relative;padding-top:20px}.rows p span,.rows .lt span{position:absolute;left:0;top:0;width:auto;padding:0}.rows em{padding:0 6px 0 0}.rows .lt i,.rows p i{display:block;margin-left:var(--a);height:12px}.hero,.hero header,.find,.two,.hd{grid-template-columns:1fr}.roles div{grid-template-columns:minmax(0,2fr) minmax(0,1fr) 3em}.roles span{grid-column:1/-1}.facts{grid-template-columns:repeat(2,1fr)}.open{columns:1}.gl{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.rows{grid-template-columns:1fr}.rows>div{height:auto}.rows>b{padding-top:12px}.rows>b:empty{display:none}#fig-wait .ax span:nth-child(even){display:none}.strips a{grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0}.strips i{grid-column:1/-1;grid-row:2;margin:6px 0}.steps li{grid-template-columns:1fr}.bars div{grid-template-columns:1fr;gap:2px}.bars i{max-width:calc(100% - 7em)}.gl{grid-template-columns:1fr}figure{padding:12px 10px}.parts td:first-child,.parts td:nth-child(2),.io td:first-child,.io td:nth-child(2){width:auto}
+@media(max-width:900px){.sig{grid-template-columns:1fr}.rows p,.rows .lt{display:block;position:relative;padding-top:20px}.rows p span,.rows .lt span{position:absolute;left:0;top:0;width:auto;padding:0}.rows em{padding:0 6px 0 0}.rows .lt i,.rows p i{display:block;margin-left:var(--a);height:12px}.hero,.hero header,.find,.two,.hd{grid-template-columns:1fr}.roles div{grid-template-columns:minmax(0,2fr) minmax(0,1fr) 3em}.roles span{grid-column:1/-1}.facts{grid-template-columns:repeat(2,1fr)}.open{columns:1}.gl{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.sig dl{grid-template-columns:1fr;gap:2px}.sig dd{margin-bottom:10px}.fix td:first-child{width:auto}.rows{grid-template-columns:1fr}.rows>div{height:auto}.rows>b{padding-top:12px}.rows>b:empty{display:none}#fig-wait .ax span:nth-child(even){display:none}.strips a{grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0}.strips i{grid-column:1/-1;grid-row:2;margin:6px 0}.steps li{grid-template-columns:1fr}.bars div{grid-template-columns:1fr;gap:2px}.bars i{max-width:calc(100% - 7em)}.gl{grid-template-columns:1fr}figure{padding:12px 10px}.parts td:first-child,.parts td:nth-child(2),.io td:first-child,.io td:nth-child(2){width:auto}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.strips i b{transition:left .15s}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
@@ -76,7 +80,7 @@ summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}.gl{displa
 <label><input type="radio" name="rc" id="rc1" value="1e3">1 кОм</label><label><input type="radio" name="rc" id="rc2" value="1e4">10 кОм</label><label><input type="radio" name="rc" id="rc3" value="1e5" checked>100 кОм</label><label><input type="radio" name="rc" id="rc4" value="1e6">1 МОм</label><label><input type="radio" name="rc" id="rc5" value="1e8">100 МОм</label><label><input type="radio" name="rc" id="rc6" value="1e9">1 ГОм</label></div></fieldset></div>
 <div class="strips" id="strips" aria-label="Что происходит в канале по порядку"></div>
 </div></div>
-<nav aria-label="Разделы"><div class="scroll"><a href="#card">Карта</a><a href="#io">Входы</a><a href="#power">Питание</a><a href="#fpga">Запуск</a><a href="#regs">Регистры</a><a href="#dac">ЦАП</a><a href="#amp">Усилитель</a><a href="#line">Линия</a><a href="#cur-m">Ток</a><a href="#precise">Точный АЦП</a><a href="#scope">Осциллограф</a><a href="#out">Наружу</a><a href="#shot">Опыт</a><a href="#accuracy">Точность</a><a href="#board">Плата</a><a href="#open">Риски</a><a href="#find">Поиск</a></div></nav>
+<nav aria-label="Разделы"><div class="scroll"><a href="#card">Карта</a><a href="#io">Входы</a><a href="#pins">Сигналы</a><a href="#power">Питание</a><a href="#fpga">Запуск</a><a href="#regs">Регистры</a><a href="#dac">ЦАП</a><a href="#amp">Усилитель</a><a href="#line">Линия</a><a href="#cur-m">Ток</a><a href="#precise">Точный АЦП</a><a href="#scope">Осциллограф</a><a href="#out">Наружу</a><a href="#shot">Опыт</a><a href="#accuracy">Точность</a><a href="#board">Плата</a><a href="#open">Риски</a><a href="#find">Поиск</a></div></nav>
 <main>
 
 <section class="band" id="card"><div class="in">
@@ -95,36 +99,62 @@ summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}.gl{displa
 
 <section class="band steel" id="io"><div class="in">
 <h2>Что подать на карту и что она отдаёт</h2>
-<p>Всё идёт через один край с 288 контактами. Четыре питания, один общий такт, старт, команды и разрешение на работу. Назад карта отдаёт 16 линий и восемь быстрых пар с данными.</p>
+<p>Всё идёт через один край с 288 контактами. Четыре питания, один общий такт, старт, команды и разрешение на работу. Назад карта отдаёт 16 линий и восемь быстрых пар с данными. Здесь коротко, а каждый сигнал подробно разобран в <a href="#pins">следующем разделе</a>.</p>
 {{fig:slot|<span><i class="fr"></i>16 линий кроссбара</span><span><i class="f2"></i>питание</span><span><i class="f3"></i>быстрые пары LVDS</span><span><i class="f4"></i>служебные</span><span><i class="f1"></i>земля</span><span><i class="f0"></i>резерв</span> Положение контактов взято с платы.}}
 {{rows:io}}
 <h3>На вход</h3>
 <table class="stack io"><thead><tr><th>Сигнал</th><th>Контакты</th><th>Сколько</th><th>Зачем</th></tr></thead><tbody>
-<tr><td>+18 В и −18 В</td><td>122, 123, 266, 267 и 125, 126, 269, 270</td><td>по 76 мА, до 172 мА</td><td>Из них карта делает свои чистые ±15 В для каналов. 3 В разницы нужны стабилизаторам.</td></tr>
-<tr><td>+5 В</td><td>128–130, 272–274</td><td>553 мА, до 696 мА</td><td>Точные АЦП, питание ЦАП, ядро ПЛИС, АЦП осциллографа.</td></tr>
-<tr><td>+3,3 В</td><td>132–134, 276–278</td><td>330 мА, до 470 мА</td><td>ПЛИС, регистры, усилители осциллографа.</td></tr>
-<tr><td>LINK_CLK</td><td>250, 251</td><td>125 МГц, LVDS</td><td>Общий такт всех карт. Из него ПЛИС получает такты ЦАП, АЦП и связи, поэтому карты идут в ногу.</td></tr>
-<tr><td>TRIG</td><td>91, 92</td><td>LVDS</td><td>Общий старт: все карты начинают опыт в один момент.</td></tr>
-<tr><td>RX0, RX1</td><td>88, 89 и 233, 234</td><td>LVDS</td><td>Команды и формы импульсов от Zynq.</td></tr>
-<tr><td>ARM_OK</td><td>214</td><td>3,3 В — можно</td><td>Общее разрешение от карты питания. Пропало — ПЛИС сбрасывает регистры, и линии отключаются.</td></tr>
-<tr><td>RESET_N</td><td>258</td><td>0 В — перезапуск</td><td>Zynq перезагружает ПЛИС именно этой карты.</td></tr>
-<tr><td>SLOT_ID0…2</td><td>255–257</td><td>земля или обрыв</td><td>Номер слота. Он же адрес EEPROM.</td></tr>
-<tr><td>I2C</td><td>253, 254</td><td>3,3 В</td><td>Чтение и запись калибровки в EEPROM.</td></tr></tbody></table>
+<tr><td><a href="#s-18">+18 В и −18 В</a></td><td>122, 123, 266, 267 и 125, 126, 269, 270</td><td>по 76 мА, до 172 мА</td><td>Из них карта делает свои чистые ±15 В для каналов. 3 В разницы нужны стабилизаторам.</td></tr>
+<tr><td><a href="#s-5">+5 В</a></td><td>128–130, 272–274</td><td>553 мА, до 696 мА</td><td>Точные АЦП, питание ЦАП, ядро ПЛИС, АЦП осциллографа.</td></tr>
+<tr><td><a href="#s-3">+3,3 В</a></td><td>132–134, 276–278</td><td>330 мА, до 470 мА</td><td>ПЛИС, регистры, усилители осциллографа.</td></tr>
+<tr><td><a href="#s-clk">LINK_CLK</a></td><td>250, 251</td><td>125 МГц, LVDS</td><td>Общий такт всех карт от генератора на модуле Zynq. Из него ПЛИС делает такты ЦАП, осциллографа и связи, поэтому карты идут в ногу.</td></tr>
+<tr><td><a href="#s-trig">TRIG</a></td><td>91, 92</td><td>один перепад, LVDS</td><td>Общий старт от Zynq: все карты начинают опыт на одном такте. По нему же карты один раз после включения выравнивают свои такты.</td></tr>
+<tr><td><a href="#s-rx">RX0, RX1</a></td><td>88, 89 и 233, 234</td><td>LVDS</td><td>Команды и формы импульсов от Zynq.</td></tr>
+<tr><td><a href="#s-arm">ARM_OK</a></td><td>214</td><td>3,3 В — можно</td><td>Общее разрешение от карты питания. Пропало — ПЛИС сбрасывает регистры, и линии отключаются.</td></tr>
+<tr><td><a href="#s-rst">RESET_N</a></td><td>258</td><td>0 В — перезапуск</td><td>Zynq перезагружает ПЛИС именно этой карты.</td></tr>
+<tr><td><a href="#s-id">SLOT_ID0…2</a></td><td>255–257</td><td>земля или обрыв</td><td>Номер слота. Он же адрес EEPROM.</td></tr>
+<tr><td><a href="#s-i2c">I2C</a></td><td>253, 254</td><td>3,3 В</td><td>Чтение и запись калибровки в EEPROM.</td></tr></tbody></table>
 <h3>На выход</h3>
 <table class="stack io"><thead><tr><th>Сигнал</th><th>Контакты</th><th>Сколько</th><th>Зачем</th></tr></thead><tbody>
-<tr><td>LINE0…LINE7</td><td>151, 171, 190, 210, 223, 243, 262, 282</td><td>±2,5 В, до ±5 мА</td><td>Линии кроссбара, каналы на обратной стороне карты.</td></tr>
-<tr><td>LINE8…LINE15</td><td>7, 27, 46, 66, 79, 99, 118, 138</td><td>±2,5 В, до ±5 мА</td><td>То же, каналы на лицевой стороне.</td></tr>
-<tr><td>TX0…TX7</td><td>{{tx}}</td><td>8 пар по 700 Мбит/с</td><td>Данные обоих видов АЦП в Zynq.</td></tr>
-<tr><td>FAULT_N</td><td>216</td><td>0 В — отказ</td><td>Карта сообщает о слишком большом токе. Линия общая: опустить её может любая карта.</td></tr>
-<tr><td>PRESENT_N</td><td>259</td><td>всегда земля</td><td>Материнская плата видит, что карта вставлена.</td></tr></tbody></table>
+<tr><td><a href="#s-line">LINE0…LINE7</a></td><td>151, 171, 190, 210, 223, 243, 262, 282</td><td>±2,5 В, до ±5 мА</td><td>Линии кроссбара, каналы на обратной стороне карты.</td></tr>
+<tr><td><a href="#s-line">LINE8…LINE15</a></td><td>7, 27, 46, 66, 79, 99, 118, 138</td><td>±2,5 В, до ±5 мА</td><td>То же, каналы на лицевой стороне.</td></tr>
+<tr><td><a href="#s-tx">TX0…TX7</a></td><td>{{tx}}</td><td>8 пар по 700 Мбит/с</td><td>Данные обоих видов АЦП в Zynq.</td></tr>
+<tr><td><a href="#s-fault">FAULT_N</a></td><td>216</td><td>0 В — отказ</td><td>Карта сообщает о слишком большом токе. Линия общая: опустить её может любая карта.</td></tr>
+<tr><td><a href="#s-pres">PRESENT_N</a></td><td>259</td><td>всегда земля</td><td>Материнская плата видит, что карта вставлена.</td></tr></tbody></table>
 <p>Допуск питаний: +5 В — от 4,75 до 5,25 В, так требует AD7606B. +3,3 В — от 3,14 до 3,46 В, так требует ПЛИС. ±18 В — не меньше 17,5 В, иначе LM337 не хватит запаса до 15 В.</p>
 <h3>В каком порядке</h3>
-<ol><li>Вставить карту при выключенном питании: схемы горячей вставки на ней нет.</li><li>Подать питания. Их включает карта питания, на AFE от перекоса шин защищают диоды D101–D106.</li><li>ПЛИС сама читает прошивку из флеша. На стартовой частоте 2,4 МГц это около 2,3 с (расчёт), прошивка может поднять частоту.</li><li>Подать такт LINK_CLK 125 МГц. ПЛИС подстраивает под него свои такты.</li><li>Приходит ARM_OK. До этого все выходы регистров стоят в нуле и линии отключены.</li><li>Прошивка первой записью ставит предел 5 нА, линии пока не подключает. Потом сбрасывает точные АЦП и настраивает оба вида АЦП.</li><li>Zynq загружает формы импульсов и даёт TRIG.</li></ol>
+<ol><li>Вставить карту при выключенном питании: схемы горячей вставки на ней нет.</li><li>Подать питания. Их включает карта питания, на AFE от перекоса шин защищают диоды D101–D106.</li><li>ПЛИС сама читает прошивку из флеша. На стартовой частоте 2,4 МГц это около 2,3 с (расчёт), прошивка может поднять частоту.</li><li>Подать такт LINK_CLK 125 МГц. ПЛИС подстраивает под него свои такты.</li><li>Приходит ARM_OK. До этого все выходы регистров стоят в нуле и линии отключены.</li><li>Прошивка первой записью ставит предел 5 нА, линии пока не подключает. Потом сбрасывает точные АЦП и настраивает оба вида АЦП.</li><li>Zynq даёт первый TRIG, по нему карты выравнивают свои такты.</li><li>Zynq загружает формы импульсов и даёт TRIG начала опыта.</li></ol>
 <h3>Минимум, чтобы проверить карту на столе</h3>
 <p>Четыре питания с ограничением тока: ±18 В по 0,2 А, +5 В 0,8 А, +3,3 В 0,6 А. Программатор в разъём J201. ARM_OK на +3,3 В, иначе линии не подключатся. Без LINK_CLK работает только медленная логика от генератора 25 МГц. Чтобы читать EEPROM, нужно запаять R235 и R236: на материнской плате эти подтяжки есть, на столе их нет.</p>
 </div></section>
 
-<section class="band" id="power"><div class="in">
+<section class="band" id="pins"><div class="in">
+<h2>Каждый сигнал подробно</h2>
+<p>Здесь каждый сигнал из двух таблиц выше прослежен целиком: где он рождается, как выглядит, что с ним делает карта и как проведена его дорожка. Длины измерены по файлам плат: AFE 1.0.0, материнская плата 0.1.0, модуль Zynq 0.1.0, карта питания 0.2.0. Измерений приборами нет, ни одна плата ещё не изготовлена.</p>
+{{fig:origin|Красная рамка — место, где сигнал рождается. Стрелка показывает, куда он идёт.}}
+<h3>Хорошо ли лежат дорожки</h3>
+<p>Да, на самой AFE ошибок, из-за которых карта не заработает, нет. Половины каждой быстрой пары равны до сотых миллиметра и лежат над землёй, линии каналов короткие, питания почти не теряют напряжение. Есть одно отступление от ТЗ, одинаковое во всех каналах, и четыре замечания к материнской плате. Они разобраны <a href="#fix">в конце раздела</a>.</p>
+{{lengths}}
+<h3>Питания</h3>
+{{fig:tracepower|<span><i class="fr"></i>+18 В, спереди</span><span><i class="f2"></i>−18 В, сзади</span><span><i class="f4"></i>+5 В, участок меди</span><span><i class="f1"></i>+3,3 В, участок меди</span> Вид спереди, дорожки взяты с платы 1.0.0.}}
+{{sig:power}}
+<h3>Такт, запуск и команды</h3>
+{{fig:clock|<span><i class="fr"></i>LINK_CLK</span><span><i class="f2"></i>TRIG</span> Снизу показано, зачем нужен первый TRIG: такт 80 МГц каждая карта делает сама, и после включения он может стоять со сдвигом. Сдвиг 8 нс взят для примера.}}
+{{fig:tracepairs|<span><i class="fr"></i>LINK_CLK и TRIG (пунктир)</span><span><i class="f2"></i>RX0, RX1</span><span><i class="f3"></i>TX0…TX7</span> Каждая линия здесь — это две дорожки рядом. Все идут в одном слое над сплошной землёй.}}
+{{sig:fast}}
+<h3>Разрешение и служебные линии</h3>
+{{fig:arm|Нужны все пять условий сразу. Пропало одно — разрешение снимается без программы. FAULT_N может опустить любая карта.}}
+{{fig:traceslow|<span><i class="fr"></i>ARM_OK и FAULT_N (пунктир)</span><span><i class="f2"></i>I2C и RESET_N (пунктир)</span><span><i class="f3"></i>SLOT_ID0…2</span> По этим проводам уровень меняется редко или медленно, поэтому длина им не вредит.}}
+{{sig:slow}}
+<h3>Что выходит с карты</h3>
+{{fig:traceline|<span><i class="fr"></i>LINE8</span><span><i class="f1"></i>земля</span><span><i class="f2"></i>+15 В</span><span><i class="f3"></i>−15 В</span><span><i class="f0"></i>остальное</span> Канал 8, лицевая сторона, сильно увеличено. В других каналах то же самое.}}
+{{sig:out}}
+<h3 id="fix">Что стоит поправить</h3>
+<p>Ничего из этого не мешает карте работать. Материнская плата пока версии 0.1.0, там правки ничего не стоят до заказа.</p>
+{{fixes}}
+</div></section>
+
+<section class="band steel" id="power"><div class="in">
 <h2>Питание: из четырёх напряжений девять</h2>
 <p>У каждого узла свои требования, поэтому общего питания нет. Каналам нужен большой размах и тишина, ядру ПЛИС — низкое напряжение и большой ток, ЦАП — отдельная чистая шина. Правило простое: где важна тишина, стоит линейный стабилизатор и часть мощности уходит в тепло. Где важен ток, стоит импульсный преобразователь, а за ним фильтр.</p>
 {{fig:tree|<span><i class="f2"></i>обычный режим</span><span><i class="f1"></i>максимум: все 16 каналов отдают по 5 мА</span> Числа из бюджета мощности проекта, для ПЛИС это оценка.}}
@@ -144,14 +174,14 @@ summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}.gl{displa
 {{rows:ldo}}
 </div></section>
 
-<section class="band steel" id="fpga"><div class="in">
+<section class="band" id="fpga"><div class="in">
 <h2>Запуск: ПЛИС загружает сама себя</h2>
 <p>Появились питания — ПЛИС смотрит на три вывода CFG. Там 010, это значит «читай прошивку из флеша». Она сама даёт такт, вытягивает прошивку, проверяет её и поднимает DONE. Почти все резисторы вокруг нужны для одного: чтобы ни один вывод не висел в воздухе в те доли секунды, когда им ещё никто не управляет.</p>
 {{fig:boot|Красным — чтение прошивки из флеша, такт 25 МГц для медленной логики и линия перезапуска RESET_N. Такт загрузки ПЛИС делает сама.}}
 {{rows:fpga}}
 </div></section>
 
-<section class="band" id="regs"><div class="in">
+<section class="band steel" id="regs"><div class="in">
 <h2>Регистры: пять битов на канал и безопасное начало</h2>
 <p>У каждого канала пять ключевых линий: три предела, подключение и разряд. ПЛИС вдвигает биты цепочкой, как вагоны, а потом одним фронтом выдаёт их все сразу. Поэтому предел, подключение и разряд меняются в один момент.</p>
 {{fig:regs|Регистр канала 0. Сдвиг идёт по SRL_SCK, а на ключи биты попадают только по фронту SRL_RCK.}}
@@ -161,7 +191,7 @@ summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}.gl{displa
 {{rows:regs}}
 </div></section>
 
-<section class="band steel" id="dac"><div class="in">
+<section class="band" id="dac"><div class="in">
 <h2>Код становится напряжением</h2>
 <p>Здесь два шага. Сначала код добирается до своего ЦАП, потом два тока ЦАП превращаются в напряжение VSET. Именно его усилитель потом повторит на линии.</p>
 <h3>Восемь ЦАП на одной шине</h3>
@@ -177,7 +207,7 @@ summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}.gl{displa
 {{rows:dac}}
 </div></section>
 
-<section class="band" id="amp"><div class="in">
+<section class="band steel" id="amp"><div class="in">
 <h2>Усилитель держит линию, резистор показывает ток</h2>
 <p>Это сердце карты. U703 сравнивает две вещи: сколько просили (VSET) и сколько на линии на самом деле (SENSE). Мало — поднимает свой выход OUT, много — опускает. Весь ток линии при этом проходит через один из резисторов предела. Значит, по напряжению на нём ток известен.</p>
 {{fig:amp|Включён предел 50 мкА. Красным — путь тока: из усилителя через ключ и резистор в узел F и дальше в линию. По проводу SENSE внизу усилитель видит настоящее напряжение линии.}}
@@ -191,7 +221,7 @@ summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}.gl{displa
 {{rows:amp}}
 </div></section>
 
-<section class="band steel" id="line"><div class="in">
+<section class="band" id="line"><div class="in">
 <h2>Четыре состояния линии</h2>
 <p>Ключи рядом с выходом решают, что делать с линией. Их три, состояний четыре, и переключаются они вместе с сигналом, без участия компьютера.</p>
 {{fig:states|Красным показано, что в этот момент держит линию.}}
@@ -201,7 +231,7 @@ summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}.gl{displa
 <div class="note"><p><b>Найдено 25.12.2026, пока готовилась эта страница.</b> Отключённую линию раньше не моделировали. В этом состоянии усилитель видит свой выход только через 10 МОм, а ёмкость входа запаздывает. На пределах 5 мА, 50 мкА и 500 нА модель раскачивается почти до питаний: около 28–30 В от пика до пика на 60–110 кГц.</p><p>Паразитной ёмкости 0,05 пФ параллельно R712 хватает, чтобы раскачка исчезла. На настоящей плате столько, скорее всего, есть, но полагаться на это нельзя. На пределе 5 нА раскачки нет и без неё. Отсюда правило для прошивки: отключая или разряжая линию, той же записью включать предел 5 нА. Выход успокаивается за 3–4 мс (модель). Плату менять не нужно. Расчёт повторяется проверкой <code>afe_channel_hiz</code> из папки моделирования.</p></div>
 </div></section>
 
-<section class="band" id="cur-m"><div class="in">
+<section class="band steel" id="cur-m"><div class="in">
 <h2>Ток становится напряжением</h2>
 <p>Ток линии уже превратился в напряжение на резисторе предела. Осталось его снять, не взяв с узла F ни капли лишнего. Для этого стоит повторитель U706, а за ним U707 вычитает одно напряжение из другого.</p>
 {{fig:cur|Верхний вход — напряжение после резистора, нижний — до него. Разница и есть ток, умноженный на сопротивление предела.}}
@@ -209,7 +239,7 @@ summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}.gl{displa
 {{rows:cur}}
 </div></section>
 
-<section class="band steel" id="precise"><div class="in">
+<section class="band" id="precise"><div class="in">
 <h2>Точный АЦП: медленно, но до 0,4 пА на ступеньку</h2>
 <p>AD7606B запоминает все восемь каналов в один момент и отдаёт 16-битные числа по двум проводам. Внутри у него свой фильтр, поэтому после ступеньки ему нужно 70–130 мкс, чтобы показать ток с точностью 0,01 %.</p>
 {{fig:precise|Канал 0 на входе V1. На второй микросхеме, U302, всё то же: номера конденсаторов на 20 больше, резисторов — на 10.}}
@@ -218,7 +248,7 @@ summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}.gl{displa
 {{rows:precise}}
 </div></section>
 
-<section class="band" id="scope"><div class="in">
+<section class="band steel" id="scope"><div class="in">
 <h2>Осциллограф: форма тока на всех линиях сразу</h2>
 <p>Точный АЦП видит только итог. Чтобы увидеть, как ток меняется во время импульса, стоит второй тракт: 12 бит, 20–40 млн отсчётов в секунду на каждом канале. Его места разведены всегда, но сами детали можно не запаивать: без него карта берёт 4,6 Вт вместо 6,6 и дешевле примерно на $104 (оценка).</p>
 <h3>Вход: из ±6 В в 1,8 В</h3>
@@ -232,7 +262,7 @@ summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}.gl{displa
 {{rows:scope}}
 </div></section>
 
-<section class="band steel" id="out"><div class="in">
+<section class="band" id="out"><div class="in">
 <h2>Наружу: восемь пар по 700 Мбит/с</h2>
 <p>ПЛИС собирает оба потока, добавляет метки времени и отдаёт в Zynq по восьми парам. Вместе это 5,6 Гбит/с с карты и 22,4 Гбит/с с четырёх. Точные АЦП занимают из них всего 0,2 Гбит/с, остальное — осциллограф.</p>
 <div class="bars" role="img" aria-label="Поток осциллографа против 5,6 гигабита в секунду, которые проходят наружу">
@@ -241,7 +271,7 @@ summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}.gl{displa
 <p>Отдельных деталей у этого узла нет: передатчики и приёмники LVDS с резисторами 100 Ом находятся внутри ПЛИС. Их нужно включить в прошивке, по умолчанию резисторы выключены.</p>
 </div></section>
 
-<section class="band" id="shot"><div class="in">
+<section class="band steel" id="shot"><div class="in">
 <h2>Одно измерение от начала до конца</h2>
 <p>Возьмём ячейку 100 кОм и подадим 1 В. Все числа — расчёт по номиналам схемы для идеальных деталей.</p>
 <ol class="steps">{{shot}}</ol>
@@ -250,7 +280,7 @@ summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}.gl{displa
 <p>Отсюда главное правило опыта. Быстрые импульсы смотрят на пределах 5 мА и 50 мкА. Малые токи требуют терпения: на пределе 5 нА один отсчёт — это миллисекунда.</p>
 </div></section>
 
-<section class="band steel" id="accuracy"><div class="in">
+<section class="band" id="accuracy"><div class="in">
 <h2>Точность: что мешает и как это убрать</h2>
 <p>Сначала — какие токи вообще видны. Левый край полосы — одна ступенька АЦП, правый — полный предел. Меньше ступеньки АЦП не различит ничего. За правым краем у него остаётся запас: на трёх нижних пределах до 2,5 раза.</p>
 {{fig:ranges|Шкала логарифмическая: каждая вертикальная черта в десять раз больше предыдущей. Соседние пределы перекрываются, поэтому между пикоамперами и 5 мА нет пробелов (расчёт).}}
@@ -267,14 +297,14 @@ summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}.gl{displa
 <p>Требуемая точность прибора в ТЗ пока открыта (пункт 3.9). Поэтому здесь сказано, что получается, а не «проходит» или «не проходит».</p>
 </div></section>
 
-<section class="band" id="board"><div class="in">
+<section class="band steel" id="board"><div class="in">
 <h2>Плата: как малые токи прячут от больших</h2>
 <p>133,35 × 66,75 мм, толщина 1,4 мм, восемь слоёв. На лицевой стороне 581 деталь, на обратной 728, между слоями 3090 переходов, из них 2127 микроотверстий. Каналы 0–7 стоят на обратной стороне, каналы 8–15 — на лицевой, зеркально, спина к спине. Каждая пара делит переходы питания.</p>
 {{fig:stack|Каждый слой с сигналами каналов прикрыт сплошной землёй. Между половинами карты самый толстый слой изоляции.}}
-<div class="two"><div><h3>Полмиллиметра пустоты</h3><p>Узлы F, SENSE и LINE и цепь разряда держат 0,5 мм от любой другой меди. Через поверхность платы и влагу на ней всегда течёт крошечный ток, а на пределе 5 нА заметны даже пикоамперы. Во внутренних слоях нет ни влаги, ни грязи, там к земле, питанию и выходу своего усилителя разрешено 0,2 мм.</p></div><div><h3>Короткий путь до конца</h3><p>Каналы стоят в ряд у нижнего края, прямо над своими контактами слота. Чем короче линия, тем меньше её ёмкость и тем быстрее фронт. На самом слоте каждая линия закрыта с обеих сторон двумя контактами земли.</p></div></div>
+<div class="two"><div><h3>Полмиллиметра пустоты</h3><p>Дорожки узлов F, SENSE и LINE и цепи разряда держат 0,5 мм от любой другой меди. Через поверхность платы и влагу на ней всегда течёт крошечный ток, а на пределе 5 нА заметны даже пикоамперы. Во внутренних слоях нет ни влаги, ни грязи, там к земле, питанию и выходу своего усилителя разрешено 0,2 мм. У площадок деталей соседи ближе: у ножек микросхем 0,25 мм, а у R713 дорожка +15 В всего в 0,2 мм (<a href="#fix">разбор</a>).</p></div><div><h3>Короткий путь до конца</h3><p>Каналы стоят в ряд у нижнего края, прямо над своими контактами слота. Чем короче линия, тем меньше её ёмкость и тем быстрее фронт. На самом слоте каждая линия закрыта с обеих сторон двумя контактами земли.</p></div></div>
 </div></section>
 
-<section class="band steel" id="open"><div class="in">
+<section class="band" id="open"><div class="in">
 <h2>Что ещё не доказано</h2>
 <p>Здесь собрано то, в чём пока нет уверенности. Проверять будем на первом прототипе.</p>
 <ul class="open">
@@ -283,11 +313,12 @@ summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}.gl{displa
 <li><b>Верх шкалы ЦАП</b>На выходах ЦАП до 1,12 В, в худшем случае 1,24 В при разрешённых 1,25 В. У похожего AD9708 при токе шкалы 2 мА предел, судя по копиям его описания, ниже: около 1,0 В. Описание MS9714 об этом молчит. Если так же и здесь, линейность испортится за ±2,1…2,3 В. Лечится номиналами: R702 и R703 меньше, R705 и R707 больше.</li>
 <li><b>Перегрузка входа осциллографа</b>Если усилитель канала упёрся в −15 В, диоды держат вход АЦП на 2,05–2,10 В при абсолютном пределе 2,0 В. Ток в микросхему на этом уровне не идёт, риск мал. Проверить на прототипе.</li>
 <li><b>Защита по току</b>Отдельного сравнивающего узла нет: превышение считает ПЛИС по данным АЦП и опускает FAULT_N. Насколько быстро, покажет прошивка.</li>
+<li><b>Дорожка +15 В у линии</b>В каждом канале она проходит в 0,2 мм от площадки R713, а ТЗ просит 0,5 мм. По расчёту это десятки пикоампер, их убирает измерение нуля. На прототипе измерить утечку на пределе 5 нА до и после отмывки. Подробнее — в разделе <a href="#fix">«Сигналы»</a>.</li>
 <li><b>Запасы на складе</b>TMUX6111 нет у обычного поставщика, 64 штуки на прибор нужно брать отдельно. Запасной вариант — ADG1211.</li>
 </ul>
 </div></section>
 
-<section class="band" id="find"><div class="in">
+<section class="band steel" id="find"><div class="in">
 <h2>Найти любую деталь</h2>
 <div class="find"><div><label for="ref">Номер со схемы или платы, например R1504</label><input id="ref" type="search" value="R1504" autocomplete="off" spellcheck="false" maxlength="8"><div class="ex" id="ex"><button type="button">C707</button><button type="button">R713</button><button type="button">U220</button><button type="button">D411</button><button type="button">C142</button><button type="button">RN205</button></div></div><div class="card2" id="hit" aria-live="polite"></div></div>
 <details><summary>Все номиналы карты: {{nbom}} позиций, 1309 деталей</summary><table class="stack"><thead><tr><th>Номинал</th><th>Корпус</th><th>Штук</th><th>Номер LCSC</th><th>Где стоит</th></tr></thead><tbody>{{bom}}</tbody></table></details>
