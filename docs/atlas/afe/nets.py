@@ -19,7 +19,8 @@ HERE = Path(__file__).resolve().parent
 AFE = HERE.parents[2] / "hardware/AFE"
 NAMES = {"Net-(FB101-Pad1)": "+18 В из слота", "Net-(D101-K)": "+18 В после фильтра", "Net-(FB102-Pad1)": "−18 В из слота", "Net-(D102-A)": "−18 В после фильтра", "Net-(FB103-Pad1)": "+5 В из слота", "+5V": "+5 В после фильтра",
          "Net-(FB104-Pad1)": "+3,3 В из слота", "+3V3": "+3,3 В после фильтра", "+15V": "+15 В", "-15V": "−15 В", "GND": "Земля", "+1V1": "1,1 В, ядро ПЛИС", "+1V8": "1,8 В, АЦП осциллографа", "+2V5": "2,5 В, быстрые пары ПЛИС",
-         "+2V8": "2,8 В, усилители осциллографа", "+3.3VA": "3,3 В для ЦАП"}
+         "+2V8": "2,8 В, усилители осциллографа", "+3.3VA": "3,3 В для ЦАП", "Net-(C210-Pad1)": "2,5 В, ФАПЧ ПЛИС", "/Precise ADCs/AVCC_A": "5 В, точный АЦП A", "/Precise ADCs/AVCC_B": "5 В, точный АЦП B",
+         "Net-(D410-K2)": "1,8 В, осциллограф A, вход", "Net-(C468-Pad1)": "1,8 В, осциллограф A, данные", "Net-(D510-K2)": "1,8 В, осциллограф B, вход", "Net-(C568-Pad1)": "1,8 В, осциллограф B, данные"}
 TITLE = {"MIRA_AFE.kicad_sch": "Вся карта", "fpga.kicad_sch": "ПЛИС и регистры", "power.kicad_sch": "Слот и питание", "channels.kicad_sch": "Каналы", "precise_adc.kicad_sch": "Точные АЦП"}
 
 
@@ -210,13 +211,13 @@ def short(routes, index):
     """walks for the page: every step keeps its different copies once and a string that says which copy belongs to which channel"""
     def once(v):
         u = []; [u.append(x) for x in v if x not in u]; return u, "".join(f"{u.index(x):x}" for x in v)
-    return {k: [[*once([[index[n] for n, _, _ in v] for v in s["v"]]), *once(s["x"])] for s in w["steps"]] for k, w in routes.items()}
+    return {k: [[*once([[index[n] for n, _, _ in v] for v in s["v"]]), *once(s["x"]), s["t"], s["g"]] for s in w["steps"]] for k, w in routes.items()}
 
 
 def pack(xml, walk, value, root=AFE / "MIRA_AFE.kicad_sch", board=AFE / "MIRA_AFE.kicad_pcb"):
     """all data as text for the page (json, deflate, base64), the names of the nets and the drawn map. walk: what walks.build returned"""
-    import flow, links
-    pins, nets = netlist(xml); routes, src, main = walk; supply = {n for n in src if n in NAMES or n.endswith(("AVCC_A", "AVCC_B")) or n in ("Net-(D410-K2)", "Net-(D510-K2)", "Net-(C468-Pad1)", "Net-(C568-Pad1)", "Net-(C210-Pad1)")}
+    import flow, links, rails
+    pins, nets = netlist(xml); routes, src, main = walk; supply = set(NAMES)
     recv = {n: flow.ends(n, src[n], main.get(n), pins, nets, value, supply) if src[n] else [] for n in src}
     with tempfile.TemporaryDirectory() as tmp, concurrent.futures.ThreadPoolExecutor(1) as pool:
         job = pool.submit(subprocess.run, ["/usr/bin/python3", __file__, "--copper", str(board), tmp + "/copper.json"], check=True, capture_output=True)
@@ -240,7 +241,7 @@ def pack(xml, walk, value, root=AFE / "MIRA_AFE.kicad_sch", board=AFE / "MIRA_AF
     c["tracks"] = {n: flow.copper(n, t, c["vias"].get(n, []), pads[n], c["areas"].get(n, []), c["parts"], len(c["layers"]) - 1, src[n], recv[n]) if n != "GND" else [[l, w, -1, p] for l, w, p in t] for n, t in c["tracks"].items()}
     index = {n: i for i, n in enumerate(names)}; ends = {index[n]: [[".".join(p) for p in q[n]] for q in (src, recv)] for n in names}
     sig, feed, parts = links.build(nets, src, recv, supply)
-    raw = json.dumps(dict(book=bk, nets=names, names=NAMES, copper=c, ends=[ends[i] for i in range(len(names))], walks=short(routes, index), map=links.data(sig, feed, parts, index, routes)), separators=(",", ":"), ensure_ascii=False).encode(); z = base64.b64encode(zlib.compress(raw, 9)).decode()
+    raw = json.dumps(dict(book=bk, nets=names, names=NAMES, copper=c, ends=[ends[i] for i in range(len(names))], walks=short(routes, index), map=links.data(sig, feed, parts, index, routes), rails=rails.data(nets, src, supply, index)), separators=(",", ":"), ensure_ascii=False).encode(); z = base64.b64encode(zlib.compress(raw, 9)).decode()
     print(f"viewer: {len(bk['pages'])} sheets, {len(names)} nets, {len(c['parts'])} parts, sheets and board agree with the netlist, {len(z) / 1024:.0f} KB")
     return z, set(names), links.figure(sig, feed)
 

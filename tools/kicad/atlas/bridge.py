@@ -1,10 +1,12 @@
 """Commands of the atlas page to the board through the KiCad API. bridge.py SOCKET, one JSON message a line on stdin.
 
-show    highlight the nets or select the part, open the layers of its face, go there if `zoom`
-layers  only the visible layers;  fit  go to the choice;  restore  the layers and the highlight as they were
+show     what the board shows: visible layers, highlighted nets, marked (selected) parts. go: '' = the board stays; 'look' = the panel moves it
+         if none of the places `at` can be seen (stdout {"look": ...}); 'fit', 'centre' = the goal is selected here, the panel moves the view to it
+         (stdout {"fit": ...}, stdin {"t": "fitted"}) and the selection goes back to the marks
+hover    parts or wires selected on top of what is selected, until the next message: nothing else changes
+restore  the layers and the highlight as they were
 """
 import json
-import math
 import queue
 import sys
 import threading
@@ -15,8 +17,8 @@ from kipy.proto.board.board_types_pb2 import BoardLayer
 from kipy.proto.common.commands import editor_commands_pb2 as ed
 
 HIGHLIGHT, CLEAR = "pcbnew.EditorControl.highlightNetSelection", "pcbnew.EditorControl.clearHighlight"
-ZOOM, OUT = "common.Control.zoomFitSelection", "common.Control.zoomOutCenter"
-FACE = [["F_Cu", "F_SilkS", "F_Fab"], ["B_Cu", "B_SilkS", "B_Fab"]]
+ZOOM = "common.Control.zoomFitSelection"
+fitted, moved = threading.Event(), []
 layer = lambda n: BoardLayer.Value("BL_" + n.replace(".", "_"))
 
 
@@ -26,16 +28,26 @@ def out(**m):
 
 class Board:
     def __init__(self, path):
-        self.k = KiCad(socket_path="ipc://" + path, client_name="mira-atlas", timeout_ms=8000); self.saved = None
+        self.k = KiCad(socket_path="ipc://" + path, client_name="mira-atlas", timeout_ms=8000); self.saved = self.lit = None; self.over = []
 
-    def select(self, ids):
-        """the selection is these items and nothing else"""
-        b = self.b; b.clear_selection()
+    def change(self, c, ids):
         if ids:
-            c = ed.AddToSelection(); c.header.document.CopyFrom(b.document)
+            c.header.document.CopyFrom(self.b.document)
             for i in ids:
                 c.items.add().value = i
             self.k._client.send(c, ed.SelectionResponse)
+
+    def chosen(self):
+        return {i.id.value for i in self.b.get_selection()}
+
+    def select(self, ids, now):
+        """the selection `now` becomes these items. Only the difference is sent: every command is a new picture, and what stays selected must not blink"""
+        ids = set(ids); self.change(ed.AddToSelection(), sorted(ids - now)); self.change(ed.RemoveFromSelection(), sorted(now - ids)); return ids
+
+    def hover(self, ids):
+        """these items on top of the selection instead of the last ones"""
+        old, now = self.over, self.chosen(); self.over = [i for i in ids if i not in now or i in old]
+        self.select((now - set(old)) | set(self.over), now)
 
     def items(self, names, one):
         """ids of the copper of the nets; `one`: a single item of each, enough to highlight the whole net"""
@@ -61,48 +73,43 @@ class Board:
     def layers(self, m):
         if self.saved is None:
             self.saved = (list(self.b.get_visible_layers()), self.b.get_active_layer())
-        if m["side"] is None:
-            want = self.saved[0]
-        else:
-            want = [layer(n) for n in FACE[m["side"]] + ["Edge_Cuts"] + m["inner"]]
-        if set(want) != set(self.b.get_visible_layers()):                   # всякая команда — новый кадр, лишних не надо
+        want, top = self.saved if m["layers"] is None else ([layer(n) for n in m["layers"]], layer(m["top"]))
+        if m.get("sync") or set(want) != set(self.b.get_visible_layers()):      # всякая команда — новый кадр, лишних не надо
             self.b.set_visible_layers(want)
-        top = self.saved[1] if m["side"] is None else layer(FACE[m["side"]][0])
         if top != self.b.get_active_layer():
             self.b.set_active_layer(top)
 
-    def zoom(self, m):
-        """fit the selection, but not closer than `mm[2]` millimetres of the board"""
-        self.k.run_action(ZOOM); w, h, least = m["mm"]; f = min(least / max(w, .1), least * .6 / max(h, .1))
-        for _ in range(min(6, round(math.log(f, 1.4))) if f > 1 else 0):
-            self.k.run_action(OUT)
-
     def do(self, m):
-        self.b = self.k.get_board(); t = m["t"]
-        if t == "restore":
-            self.k.run_action(CLEAR)
+        self.b = self.k.get_board()
+        if m["t"] == "hover":
+            self.hover(m["parts"] or (self.items(m["nets"], False) if m["nets"] else [])); return
+        self.over = []; now = self.chosen()
+        if m["t"] == "restore":
+            self.select([], now); self.k.run_action(CLEAR); self.lit = None
             if self.saved:
                 self.b.set_visible_layers(self.saved[0]); self.b.set_active_layer(self.saved[1])
-            self.saved = None; return
+            self.saved = None; out(redraw=1); return
+        nets, parts, go = m["nets"], m["parts"], m["go"]; anew = set(nets) != (self.lit or set()) or go == "fit"
+        kept = set(parts); one = self.items(nets, True) if anew and nets else []
+        # everything is read: from here on only commands, one right after another, so that the board changes as if at once
+        # the light goes on before the other layers go away and goes out after they are back: no bright picture in between
+        if one:
+            now = self.select(kept | set(one), now); self.k.run_action(HIGHLIGHT)
         self.layers(m)
-        if t == "layers":
-            return
-        near = t == "fit" or m["zoom"]
-        if m["part"]:
-            if t == "show":
-                self.k.run_action(CLEAR)
-            if near:
-                self.select([m["part"]]); self.zoom(m)
-            return
-        kept = [i.id.value for i in self.b.get_selection()] if t == "show" and not near else []
-        big = set(m["nets"]) >= {"GND"}
-        ids = self.items(m["nets"], not near or big)
-        if not ids:
-            return
-        self.select(ids); self.k.run_action(HIGHLIGHT)
-        if near and not big:
-            self.zoom(m)
-        self.select(kept)
+        if anew and not one and self.lit:
+            self.k.run_action(CLEAR)
+        self.lit = set(nets); goal = m["goal"] or m
+        if go in ("fit", "centre"):
+            target = goal["parts"] or (self.items(goal["nets"], False) if "GND" not in goal["nets"] else [])
+            if target:
+                now = self.select(target, now); fitted.clear(); moved.clear(); out(fit=dict(go=go, least=m["least"], part=bool(goal["parts"])))
+                if not fitted.wait(3) or not moved[0]:
+                    self.k.run_action(ZOOM)
+        self.select(kept, now)
+        if go == "look" and m.get("at"):
+            out(look=m["at"])
+        elif not one:
+            out(redraw=1)                                                   # the board itself does not notice that the highlight is off
 
 
 def main():
@@ -110,21 +117,29 @@ def main():
 
     def feed():
         for line in sys.stdin:
-            q.put(json.loads(line))
+            m = json.loads(line)
+            if m["t"] == "fitted":
+                moved.append(m["ok"]); fitted.set()
+            else:
+                q.put(m)
         q.put(None)
 
     threading.Thread(target=feed, daemon=True).start()
     while True:
         m = q.get()
+        while m and m["t"] == "hover" and not q.empty():
+            m = q.get()                                                     # the mouse is already elsewhere
         while m and m["t"] == "show" and not q.empty() and (q.queue[0] or {}).get("t") == "show":
-            m = q.get()                                                     # only the last of several quick steps
+            go = m["go"]; m = q.get()                                       # only the last of several quick steps
+            m["go"] = m["go"] or go
         if m is None:
             return
         out(busy=1)
         try:
             board.do(m)
         except Exception as e:
-            out(err="Плата занята: закончите действие на ней и нажмите «Показать»" if "busy" in str(e).lower() else f"Плата не отвечает: {str(e)[:160]}")
+            if m["t"] != "hover":
+                out(err="Плата занята: закончите действие на ней и нажмите «Показать»" if "busy" in str(e).lower() else f"Плата не отвечает: {str(e)[:160]}")
         if q.empty():
             out(busy=0)
 

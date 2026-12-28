@@ -20,6 +20,8 @@ from sch import Netlist, rus                              # noqa: E402
 HOT = """<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>"""
 SECT = {"io": ("io", "Что подать"), "pin": ("power", "Питание"), "pm15": ("power", "Питание"), "buck": ("power", "Питание"), "ldo": ("power", "Питание"), "fpga": ("fpga", "Запуск"), "regs": ("regs", "Регистры"),
         "bus": ("dac", "ЦАП"), "dac": ("dac", "ЦАП"), "amp": ("amp", "Усилитель"), "line": ("line", "Линия"), "cur": ("cur-m", "Ток"), "precise": ("precise", "Точный АЦП"), "scope": ("scope", "Осциллограф")}
+LIST = {"io": "Слот", "pin": "Питание: вход", "pm15": "Питание: ±15 В", "buck": "Питание: 1,1 и 1,8 В", "ldo": "Питание: 2,5 · 2,8 · 3,3 В", "fpga": "ПЛИС и запуск", "regs": "Регистры", "bus": "Шина ЦАП", "dac": "ЦАП, канал",
+        "amp": "Усилитель и пределы, канал", "line": "Ключи линии, канал", "cur": "Измерение тока, канал", "precise": "Точные АЦП", "scope": "Осциллограф"}          # sections of the tab «Детали»
 RU = {"DIMM-288 card edge": "край карты под слот DIMM", "green": "зелёный светодиод", "36R x4": "4 × 36 Ом", "JTAG_1x6": "разъём 1 × 6"}
 
 
@@ -54,28 +56,18 @@ def heads(page):
     return re.sub(r"^(<h([23])>.*?</h\2>)\n((?:<(p|ul|ol)>[^\n]*</\4>\n)+)", lambda m: f'<div class="hd">{m[1]}<div>{m[3]}</div></div>\n', page, flags=re.M)
 
 
-PANE = """<div class="nvp {0}"><div class="nvtb">{1}<div class="nvz"><button type="button" data-a="out" aria-label="Мельче">−</button><button type="button" data-a="in" aria-label="Крупнее">+</button><button type="button" data-a="fit" data-all="{2}">{2}</button></div></div><div class="nvc"><canvas tabindex="0" role="img" aria-label="{3}, выбранное показано красным"></canvas><canvas class="fl" aria-hidden="true"></canvas><canvas class="fl" aria-hidden="true"></canvas></div>{4}</div>"""
-PANES = PANE.format("p1", '<div class="nvs"></div>', "Весь лист", "Лист схемы", "") + "\n" + PANE.format("p2", '<div class="nvd" role="group" aria-label="Сторона платы"><button type="button" data-f="0" aria-pressed="true">Лицевая<small></small></button><button type="button" data-f="1" aria-pressed="false">Обратная<small></small></button></div>', "Вся плата", "Плата", '<p class="nvk"></p>')
 SHORT = {"power": "Питание", "fpga": "Запуск", "regs": "Регистры", "dac": "ЦАП", "amp": "Усилитель", "line": "Линия", "cur-m": "Ток", "precise": "Точный АЦП", "scope": "Осциллограф", "out": "Наружу"}
 
 
 def walk(wid, w):
-    """a walk: the steps with the texts of channel 0 (tour.js fills in the rest), the sheet and the board"""
-    o, g, k = [], None, -1
+    """a walk in the article: its steps as a list; the pictures are in the tab «Проходы» (app.js)"""
+    o, g = [], None
     for i, s in enumerate(w["steps"]):
         if s["g"] != g:
-            g = s["g"]; k += 1; o.append(f"<h4>{g}</h4>" if g else "")
-        what, then = s["x"][0]; o.append(f'<details name="w-{wid}" data-g="{k}"{" open" if not i else ""}><summary data-i="{i + 1}">{s["t"]}</summary><div><p>{what}</p><p>{then}</p></div></details>')
-    ch = '<label>Канал <select class="wc">' + "".join(f"<option>{n}</option>" for n in range(16)) + "</select></label>" if w["ch"] else ""
-    which = '<select class="wq" aria-label="Проход">' + "".join(f'<option value="{i}">{i + 1}. {t}</option>' for i, t in enumerate(SHORT.values())) + "</select>"
-    return (f'<div class="walk" id="w-{wid}" data-w="{wid}" data-n="{SHORT[wid]}"><header><h3>{w["title"]}</h3>{which}{ch}<button type="button" class="wx">На весь экран</button></header>\n<div class="wg"><div class="ws">' + "\n".join(o)
-            + f'</div><div class="wl nvl" aria-live="polite"></div><div class="wn"><button type="button" class="wb" disabled>Назад</button><span class="wk">1 из {len(w["steps"])}</span><button type="button" class="wf">Дальше</button></div>\n{PANES}</div><p class="nvtip" hidden></p></div>')
-
-
-def net(n):
-    n = n.split("/")[-1] if n.startswith("/") else n
-    m = re.match(r"Net-\((\w+?)-", n)
-    return "земля" if n == "GND" else "не подключён" if n.startswith("unconnected") else f"внутренний узел у {m[1]}" if m else n
+            g = s["g"]; o.append(f"<h4>{g}</h4>" if g else "")
+        what, then = s["x"][0]
+        o.append(f'<details><summary>{i + 1}. {s["t"]}</summary><p>{what}</p><p>{then}</p><button type="button" data-walk="{wid}" data-i="{i}">Показать на схеме и плате</button></details>')
+    return f'<div class="walk" id="w-{wid}"><header><h3>{w["title"]}</h3><button type="button" class="go" data-walk="{wid}" data-i="0">Открыть проход</button></header><div class="wg2">' + "\n".join(o) + "</div></div>"
 
 
 def main():
@@ -116,22 +108,21 @@ def main():
     shot = "".join(f"<li><b>{a}</b><span>{escape(b)}</span></li>" for a, b in shot)
     tx = ", ".join(f"{a}–{b}" for a, b in sorted(tuple(sorted(p["n"] for p in graphics.BOARD["pads"] if re.search(rf"/TX{k}_[PN]$", p["net"]))) for k in range(8)))
 
-    groups, plist, vals, bom = [], {}, [], {}
+    groups, plist, vals, bom, gid = [], {}, [], {}, {}
     for sec, rs in parts.ROWS.items():
         for name, refs, what, why in rs:
-            groups.append([*SECT[sec], nb(what), nb(why)])
+            gid[name] = len(groups); groups.append([*SECT[sec], nb(what), nb(why), name, LIST[sec]])
             for ref in refs:
                 k = nl.comp[ref]; val = [nb(value(k["value"])), nb(parts.package(k["fp"])), k["lcsc"]]
                 if val not in vals:
                     vals.append(val)
-                pins = nl.pins.get(ref, {})
-                plist[ref] = [len(groups) - 1, vals.index(val), ", ".join(f"{p} — {net(x)}" for p, x in sorted(pins.items(), key=lambda t: int(t[0]) if t[0].isdigit() else 0)) if len(pins) <= 6 else 0]
+                plist[ref] = [len(groups) - 1, vals.index(val)]
                 b = bom.setdefault(tuple(val), [0, []]); b[0] += 1
                 if SECT[sec][1] not in b[1]:
                     b[1].append(SECT[sec][1])
     brow = "".join(f"<tr><td>{escape(v)}</td><td>{escape(p)}</td><td>{x[0]}</td><td>{l or 'нет'}</td><td>{', '.join(x[1])}</td></tr>" for (v, p, l), x in sorted(bom.items(), key=lambda t: -t[1][0]))
     assert sum(x[0] for x in bom.values()) == len(nl.comp)
-    data = dict(vfs=c["vfs"], ifs=c["ifs"], slsb=c["slsb"], ronl=calc.RON_LINE, ranges=[{k: r[k] for k in ("n", "fs", "re", "lsb", "tau", "ta")} for r in c["ranges"]], groups=groups, values=vals, parts=plist)
+    data = dict(vfs=c["vfs"], ifs=c["ifs"], slsb=c["slsb"], ronl=calc.RON_LINE, ranges=[{k: r[k] for k in ("n", "fs", "re", "lsb", "tau", "ta")} for r in c["ranges"]], groups=groups, values=vals, parts=plist, roles=[[t, nb(w), [gid[n] for n in names.split("|")]] for t, w, names in parts.ROLES])
 
     top = max(n for *_, n in parts.roles())
     roles = "".join(f'<div><b>{a}</b><i style="width:{n / top * 100:.1f}%"></i><strong>{n}</strong><span>{escape(b)}</span></div>' for a, b, n in sorted(parts.roles(), key=lambda t: -t[2]))
@@ -139,7 +130,7 @@ def main():
     page = heads((HERE / "page.html").read_text()); left = dict(routes[0])
     page = re.sub(r"\{\{sig:(\w+)\}\}", lambda m: signals.blocks(m[1], tx, names), page).replace("{{lengths}}", signals.lengths()).replace("{{fixes}}", signals.fixes())
     page = re.sub(r"\{\{fig:(\w+)\|(.*?)\}\}", lambda m: figs.pop(m[1])(m[2]), page)
-    page = re.sub(r"\{\{walk:([\w-]+)\}\}", lambda m: walk(m[1], left.pop(m[1])), page).replace("{{map}}", atlas).replace("{{panes}}", PANES)
+    page = re.sub(r"\{\{walk:([\w-]+)\}\}", lambda m: walk(m[1], left.pop(m[1])), page).replace("{{map}}", atlas)
     assert not left, f"walks without a place {list(left)}"; assert re.findall(r'id="w-([\w-]+)"', page) == list(SHORT) == list(routes[0]), "the order of the walks"
     used = set()
     page = re.sub(r"\{\{rows:(\w+)\}\}", lambda m: (used.add(m[1]), table(nl, m[1]))[1], page)
@@ -151,9 +142,9 @@ def main():
     page = re.sub(r'data-see="([^"]+)"', lambda m: 'data-see="' + escape("|".join(full[n] for n in unescape(m[1]).split("|"))) + '"', page)
     offered = re.findall(r'data-part="([^"$]+)"', page); assert set(offered) <= set(plist), set(offered) - set(plist)
     print(f"viewer: {page.count('data-see=')} places open a net, {len(offered)} open a part")
-    head, body = page.split("<body>", 1); body, script = body.split("\n<script>\n", 1)
-    body = "".join(x if x.startswith("<") else nb(x) for x in re.split(r"(<[^>]*>)", body))
-    page = head + "<body>" + body + "\n<script>\n" + script.replace("{{data}}", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("],", "],\n", 0)).replace("{{tour}}", json.dumps(SHORT, ensure_ascii=False)).replace("{{viewer}}", (HERE / "viewer.js").read_text().rstrip() + "\n\n" + (HERE / "tour.js").read_text().rstrip() + "\n\n" + (HERE / "kicad.js").read_text().rstrip()).replace("{{hot}}", HOT)
+    head, body = page.split("<body", 1); body, script = body.split("\n<script>\n", 1)
+    body = "".join(x if x.startswith("<") else nb(x) for x in re.split(r"(<[^>]*>)", "<body" + body))[5:]
+    page = head + "<body" + body + "\n<script>\n" + script.replace("{{data}}", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("],", "],\n", 0)).replace("{{tour}}", json.dumps({k: [t, routes[0][k]["title"], int(bool(routes[0][k]["ch"]))] for k, t in SHORT.items()}, ensure_ascii=False)).replace("{{viewer}}", "\n\n".join((HERE / f).read_text().rstrip() for f in ("viewer.js", "pages.js", "app.js", "kicad.js"))).replace("{{hot}}", HOT)
     assert "{{" not in page, re.findall(r"\{\{.{0,30}", page)[:5]
     page = page.replace("<!--nvd-->", f'<script type="text/plain" id="nvd">{blob}</script>')
     dst = HERE.parent / "afe.html"
