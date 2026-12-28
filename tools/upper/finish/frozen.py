@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""frozen.py BASE NEW : the channels (y > 44.72) must stay as they were: tracks, vias, teardrops, parts. Prints what differs, by net."""
+"""frozen.py BASE NEW : what changed in the channels (y > 44.72): tracks, vias, teardrops, parts, by net. A report, not a ban: the channels may be changed (28.12.2026)."""
 import sys, collections, pcbnew
 Y = pcbnew.FromMM(44.72); r = lambda v: (round(v.x / 1000), round(v.y / 1000))
 def items(fn):

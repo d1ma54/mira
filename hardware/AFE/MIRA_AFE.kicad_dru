@@ -40,7 +40,7 @@
 # Inside its courtyard use 0.2 mm, the same as pin-to-pin of the IC itself (decided 24.11). Outside 0.5 mm applies.
 # Since 06.12 (AFE 0.18.2) both items must touch the courtyard: before, a long LowCurrent track that only ended at the switch
 # was exempt along its whole length.
-# The LINE arc in the frozen channel cell passes the CONN pads of its own switch at 0.492 mm, just outside the courtyard.
+# The LINE arc in the channel cell passes the CONN pads of its own switch at 0.492 mm, just outside the courtyard.
 (rule "LowCurrent to the pads of its own switch"
 	(constraint clearance (min 0.49mm))
 	(condition "A.NetClass == 'LowCurrent' && B.NetClass != 'LowCurrent' && A.Type != 'Pad' && B.Type == 'Pad' && B.memberOfFootprint('U*05') && (A.Layer == 'F.Cu' || A.Layer == 'B.Cu')"))
