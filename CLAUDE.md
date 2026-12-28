@@ -27,6 +27,7 @@ The user is the project manager and works in Russian. Write user-facing docs (RE
 - `hardware/libraries` holds the shared `MIRA` symbol library, `MIRA.pretty` and `3d/`. Projects use them through `${KIPRJMOD}/../libraries/...`.
 - `docs/ТЗ.md` holds the requirements, and `docs/concept-3d.html` the standalone 3D layout concept (three.js).
 - `docs/journal/<board>/` holds the board change journal, one entry per file; `docs/pcb-changelog.md` is built from it by `tools/journal/journal.py` (see the `/journal` skill).
+- `tools/kicad/atlas/` holds the «Атлас» panel for the KiCad board editor (the page `docs/atlas/afe.html?kicad` beside the real board).
 - `tools/journal/` holds the journal tools: `journal.py` (new, draft, attach, build, check, stats, risk) and `pcb_journal.py` (facts and before/after pictures of a commit).
 
 Schematics use hierarchical sheets with pins, and repeated blocks reuse one sheet. For example, the AFE channel sheet is instantiated for all 16 channels.

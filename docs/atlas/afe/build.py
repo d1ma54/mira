@@ -153,7 +153,7 @@ def main():
     print(f"viewer: {page.count('data-see=')} places open a net, {len(offered)} open a part")
     head, body = page.split("<body>", 1); body, script = body.split("\n<script>\n", 1)
     body = "".join(x if x.startswith("<") else nb(x) for x in re.split(r"(<[^>]*>)", body))
-    page = head + "<body>" + body + "\n<script>\n" + script.replace("{{data}}", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("],", "],\n", 0)).replace("{{tour}}", json.dumps(SHORT, ensure_ascii=False)).replace("{{viewer}}", (HERE / "viewer.js").read_text().rstrip() + "\n\n" + (HERE / "tour.js").read_text().rstrip()).replace("{{hot}}", HOT)
+    page = head + "<body>" + body + "\n<script>\n" + script.replace("{{data}}", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("],", "],\n", 0)).replace("{{tour}}", json.dumps(SHORT, ensure_ascii=False)).replace("{{viewer}}", (HERE / "viewer.js").read_text().rstrip() + "\n\n" + (HERE / "tour.js").read_text().rstrip() + "\n\n" + (HERE / "kicad.js").read_text().rstrip()).replace("{{hot}}", HOT)
     assert "{{" not in page, re.findall(r"\{\{.{0,30}", page)[:5]
     page = page.replace("<!--nvd-->", f'<script type="text/plain" id="nvd">{blob}</script>')
     dst = HERE.parent / "afe.html"
