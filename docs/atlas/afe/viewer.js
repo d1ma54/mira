@@ -1,7 +1,9 @@
-/* The viewer: a net or a part on the KiCad sheet, on the board and in words. A Desk is a sheet and a board that show the same choice. The window (#nv)
-   holds one, every walk of tour.js holds one. The data come from nets.py, packed into #nvd. */
-const NV=$('nv'),$$=(q,e=document)=>[...e.querySelectorAll(q)],calm=matchMedia('(prefers-reduced-motion:reduce)'),desks=new Set(),ink={};
+/* The drawings: a KiCad sheet and the two faces of the board, all with one choice (Desk). The data come from nets.py, packed into #nvd.
+   Red is what is open, blue is what is under the mouse or marked by a click. A click never moves a picture. */
+const $$=(q,e=document)=>[...e.querySelectorAll(q)],calm=matchMedia('(prefers-reduced-motion:reduce)'),ink={},uniq=L=>[...new Set(L)];
 let B,B0,beatOn=0,KC=null; /* KC: the page is a panel of KiCad, see kicad.js */
+/* the functions of the card in the order of the signal; every block of the map belongs to one */
+const ZONES=[['Слот и линии','slot line'],['Управление','fpga reg eep flash osc jtag led'],['Задаёт напряжение','dac sub'],['Держит линию','amp rng sw'],['Измеряет ток','cur prec'],['Осциллограф','sin sadc'],['Питание','filt pm15 buck ldo']].map(([t,b])=>[t,b.split(' ')]);
 const load=()=>B0||=(async()=>B=prep(await new Response(new Blob([Uint8Array.from(atob($('nvd').textContent),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('deflate'))).json()))();
 function prep(d){
   const C=d.copper;d.at=new Map(d.nets.map((n,i)=>[n,i]));d.ref=new Map(C.parts.map((p,i)=>[p[0],i]));d.pins=C.parts.map(()=>[]);
@@ -15,46 +17,69 @@ function prep(d){
     p[3].forEach(n=>{if(n>=0&&!seen.has(n))seen.set(n,0)});Object.values(p[4]).forEach(b=>b.forEach(n=>{if(!seen.has(n))seen.set(n,-1)}));
     for(const [n,c] of seen)d.where[n].push([k,c])});
   d.steps=d.nets.map(()=>[]);for(const [w,S] of Object.entries(d.walks))S.forEach(([U,pu],i)=>U.forEach((v,u)=>v.forEach(n=>d.steps[n].push([w,i,[...pu].findIndex(c=>parseInt(c,16)===u)]))));
+  d.block=new Map(d.map.blocks.map((b,i)=>[b[0],i]));d.zone=d.map.blocks.map(b=>ZONES.findIndex(z=>z[1].includes(b[0])));
+  d.blockOf=C.parts.map(()=>-1);d.map.blocks.forEach((b,i)=>{b[5]=b[4].map(r=>d.ref.get(r));if(b[0]!=='line')for(const p of b[5])d.blockOf[p]=i});
+  d.rail=new Map(d.rails.map((r,i)=>[r[0],i]));
   return d;
 }
 const shiftRef=(r,s)=>s?r.replace(/^([A-Z]+)(\d+)/,(m,a,b)=>a+(+b+s)):r;
-const PIN={'+':'вход +','-':'вход −','~':'выход'},nick=i=>{const n=B.nets[i];if(B.names[n])return B.names[n];const c=n.match(/^\/Channels\/CH(\d+)\/(.+)$/);if(c)return `${c[2]}, канал ${c[1]}`;const u=n.match(/^Net-\((.+)-(.+)\)$/);return u?`узел у ${u[1]}, ${PIN[u[2]]||'вывод '+u[2].replace(/^Pad/,'')}`:n.split('/').pop()};
-/* one drawing area: pan, zoom, picking, and the arrows that run along the chosen wires */
+const eq=(a,b)=>!!a&&!!b&&a.every((v,i)=>v===b[i]);
+const PIN={'+':'вход +','-':'вход −','~':'выход'},nick=i=>{const n=B.nets[i];if(B.names[n])return B.names[n];if(/^Net-/.test(n)&&B.steps[i][0])return (B.nk||=[])[i]||=byWork(i);const c=n.match(/^\/Channels\/CH(\d+)\/(.+)$/);if(c)return `${c[2]}, канал ${c[1]}`;const u=n.match(/^Net-\((.+)-(.+)\)$/);return u?`узел у ${u[1]}, ${PIN[u[2]]||'вывод '+u[2].replace(/^Pad/,'')}`:n.split('/').pop()};
+/* a wire without a name in the schematic is called by its work, the title of its step in a walk; several of one step differ by a pin or a part,
+   the same wires of the channels by the channel, those common to eight channels by their chip */
+function byWork(i){const [w,k,c]=B.steps[i][0],[U,pu,,,t]=B.walks[w][k],u=pu[c],each=TOUR[w][2],one=each&&[...pu].filter(x=>x===u).length===1,of=n=>B.nets[n].match(/^Net-\((.+?)[A-Z]?-(.+)\)$/)?.[1],M=uniq(each?U[parseInt(u,16)]:U.flat()).filter(n=>/^Net-/.test(B.nets[n])&&!B.names[B.nets[n]]);
+  const chip=n=>(B.copper.pads[B.nets[n]]||[]).find(p=>/^[UJ]/.test(refAt(p[0]))),pin=p=>(p[9]||'вывод '+p[1]).replace(/^P[A-Z]\d+[A-Z]\//,'').replace(/^D\d_/,'').replace(/^VIN([+-]).*$/,'$1').replace(/^(.*?)-$/,'$1−'),both=n=>{const p=chip(n);return p&&`${refAt(p[0])} ${pin(p)}`};
+  const by=[n=>chip(n)&&pin(chip(n)),n=>chip(n)&&refAt(chip(n)[0]),both,n=>both(n)||of(n),of].find(f=>M.every(f)&&new Set(M.map(f)).size===M.length)||of,own=M.length>1?by(i):'',at=one?`канал ${c}`:each&&chip(i)?refAt(chip(i)[0]):'';
+  return [t.replace(/<[^>]+>/g,''),own,own.includes(at)?'':at].filter(Boolean).join(', ')}
+const refAt=i=>B.copper.parts[i][0],chanOf=r=>{const n=+r.match(/\d+/)?.[0];return n>=700?Math.floor(n/100)-7:-1};
+/* a choice: some nets, or some parts */
+const keyOf=s=>s.parts?.length?'p'+s.parts:'n'+(s.nets||[]);
+
+/* one drawing area: pan, zoom, picking, and small arrows along the chosen wires */
 class View{
-  constructor(desk,box,kind){Object.assign(this,{desk,box,kind,k:1,x:0,y:0,w:0,h:0,want:null,phase:9,run:[],skip:[]});[this.cv,this.fc,this.hc]=box.querySelectorAll('canvas');this.g=this.cv.getContext('2d');this.f=this.fc.getContext('2d');this.o=this.hc.getContext('2d');const P=new Map(),cv=this.cv;let moved=0;
+  constructor(desk,box,kind,face=0){Object.assign(this,{desk,box,kind,face,k:1,x:0,y:0,w:0,h:0,want:null,phase:9,run:[],skip:[]});[this.cv,this.fc,this.hc]=box.querySelectorAll('canvas');this.g=this.cv.getContext('2d');this.f=this.fc.getContext('2d');this.o=this.hc.getContext('2d');const P=new Map(),cv=this.cv;let moved=0;
     new ResizeObserver(()=>this.size()).observe(cv);
-    cv.addEventListener('wheel',e=>{if(!e.ctrlKey&&!desk.free()){desk.advise(e);return}e.preventDefault();this.zoom(Math.exp(-e.deltaY*(e.deltaMode?.05:e.ctrlKey&&Math.abs(e.deltaY)<40?.01:.0016)),e.offsetX,e.offsetY)},{passive:false});
+    cv.addEventListener('wheel',e=>{e.preventDefault();if(!this.still)this.zoom(Math.exp(-e.deltaY*(e.deltaMode?.05:e.ctrlKey&&Math.abs(e.deltaY)<40?.01:.0016)),e.offsetX,e.offsetY)},{passive:false});
     cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.offsetX,e.offsetY]);if(P.size===1)moved=0});
     cv.addEventListener('pointermove',e=>{const p=P.get(e.pointerId);if(!p){this.hint(e);return}const q=[e.offsetX,e.offsetY];
-      if(P.size===2){const o=[...P].find(([i])=>i!==e.pointerId)[1],a=Math.hypot(p[0]-o[0],p[1]-o[1]),b=Math.hypot(q[0]-o[0],q[1]-o[1]);if(a>5)this.zoom(b/a,(q[0]+o[0])/2,(q[1]+o[1])/2);moved=9}
-      else{moved+=Math.hypot(q[0]-p[0],q[1]-p[1]);if(moved>4){this.hold();this.x-=(q[0]-p[0])/this.k;this.y-=(q[1]-p[1])/this.k;this.paint();desk.say();desk.light()}}P.set(e.pointerId,q)});
-    const up=e=>{if(P.delete(e.pointerId)&&e.type==='pointerup'&&moved<=4&&!P.size){const h=desk['pick'+kind](this.x+e.offsetX/this.k,this.y+e.offsetY/this.k,(e.pointerType==='touch'?14:7)/this.k);if(h){desk.say();desk.take(h.part>=0?{part:h.part}:{nets:[h.net]})}}};
-    cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',()=>{desk.say();desk.light()});
-    cv.addEventListener('keydown',e=>{const s=60/this.k,m={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]}[e.key];if(m){e.preventDefault();this.hold();this.x+=m[0];this.y+=m[1];this.paint()}else if(e.key==='+'||e.key==='=')this.zoom(1.4);else if(e.key==='-')this.zoom(1/1.4)});
-    box.addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a;if(a==='in')this.zoom(1.6);if(a==='out')this.zoom(1/1.6);if(a==='fit'&&KC&&kind==='Board')KC.fit(desk);else if(a==='fit')this.near()?this.fit(this.all,0,1):this.fit(this.net,this.min,1)});
-    for(const t of ['pointerenter','pointerleave'])cv.addEventListener(t,e=>{desk.over=t==='pointerenter'&&e.pointerType==='mouse';desk.kick(0)})}
-  size(){const r=this.cv.getBoundingClientRect(),d=devicePixelRatio||1;if(!r.width||!r.height||this.desk.asleep)return;this.w=r.width;this.h=r.height;for(const c of [this.cv,this.fc,this.hc]){c.width=Math.round(r.width*d);c.height=Math.round(r.height*d)}this.d=d;this.want?this.fit(...this.want):this.paint()}
+      if(P.size===2&&!this.still){const o=[...P].find(([i])=>i!==e.pointerId)[1],a=Math.hypot(p[0]-o[0],p[1]-o[1]),b=Math.hypot(q[0]-o[0],q[1]-o[1]);if(a>5)this.zoom(b/a,(q[0]+o[0])/2,(q[1]+o[1])/2);moved=9}
+      else{moved+=Math.hypot(q[0]-p[0],q[1]-p[1]);if(moved>4&&!this.still){this.hold();this.x-=(q[0]-p[0])/this.k;this.y-=(q[1]-p[1])/this.k;this.paint();desk.app.over(null)}}P.set(e.pointerId,q)});
+    const up=e=>{if(P.delete(e.pointerId)&&e.type==='pointerup'&&moved<=4&&!P.size)desk.app.press(this.pick(e,e.pointerType==='touch'?14:7),e,this)};
+    cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',()=>desk.app.over(null));
+    cv.addEventListener('keydown',e=>{const s=60/this.k,m={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]}[e.key];if(this.still)return;if(m){e.preventDefault();this.hold();this.x+=m[0];this.y+=m[1];this.paint()}else if(e.key==='+'||e.key==='=')this.zoom(1.4);else if(e.key==='-')this.zoom(1/1.4)})}
+  pick(e,r){if(!this.w)return null;const t=this.tags?.find(q=>e.offsetX>q[0]&&e.offsetX<q[2]&&e.offsetY>q[1]&&e.offsetY<q[3]);if(t)return {nets:[],parts:[],zone:t[4]};this.desk.side=this.face;return this.desk['pick'+this.kind](this.x+e.offsetX/this.k,this.y+e.offsetY/this.k,r/this.k)}
+  hint(e){if(e.pointerType!=='mouse')return;const h=this.pick(e,6);this.cv.style.cursor=h?'pointer':this.still?'default':'grab';this.desk.app.over(h,this)}
+  size(){const r=this.cv.getBoundingClientRect(),d=devicePixelRatio||1;if(!r.width||!r.height){this.w=0;return}const [w,h]=this.was||[r.width,r.height];this.was=[r.width,r.height];this.w=r.width;this.h=r.height;for(const c of [this.cv,this.fc,this.hc]){c.width=Math.round(r.width*d);c.height=Math.round(r.height*d)}this.d=d;this.now=1;if(this.still&&this.all)this.fit(this.all);else if(this.want)this.fit(...this.want);else{this.x+=(w-r.width)/2/this.k;this.y+=(h-r.height)/2/this.k;this.paint()}this.now=0}
   hold(){this.want=null;cancelAnimationFrame(this.move)}
-  near(){return !!this.want&&this.want[0]===this.net}
+  near(){return eq(this.want?.[0],this.net)}
+  whole(){return eq(this.want?.[0],this.all)}
+  /* a picture as it was left. It stood by a box: by the same box again, the window may have another size since */
+  back([x,y,k,want]){if(want)this.fit(...want);else{this.hold();this.x=x;this.y=y;this.k=k;this.paint()}}
+  sees(b){const m=8/this.k;return !!this.w&&b[0]>this.x+m&&b[1]>this.y+m&&b[2]<this.x+this.w/this.k-m&&b[3]<this.y+this.h/this.k-m}
+  /* bring a box to the middle at the same scale; smaller only if it does not fit, larger only if it is hardly seen */
+  centre(b){if(!this.w||this.still)return;const s=Math.max(b[2]-b[0],b[3]-b[1]),k=Math.max(this.k,Math.min(this.max,30/Math.max(s,1e-6))),w=Math.max(b[2]-b[0],(this.w-52)/k),h=Math.max(b[3]-b[1],(this.h-52)/k),x=(b[0]+b[2])/2,y=(b[1]+b[3])/2;this.fit([x-w/2,y-h/2,x+w/2,y+h/2],0,1)}
   zoom(f,cx=this.w/2,cy=this.h/2){this.hold();const k=Math.min(this.max,Math.max(this.lo||0,this.k*f));this.x+=cx/this.k-cx/k;this.y+=cy/this.k-cy/k;this.k=k;this.paint()}
-  fit(b,min=0,glide=0){if(!b)return;cancelAnimationFrame(this.move);this.want=[b,min];if(!this.w)return;const [x0,y0,x1,y1]=b,w=Math.max(x1-x0,min),h=Math.max(y1-y0,min*.6),p=26,a=this.all;this.lo=Math.min((this.w-16)/(a[2]-a[0]),(this.h-16)/(a[3]-a[1]))*.8;
-    const k=Math.min((this.w-2*p)/w,(this.h-2*p)/h,this.max),X=(x0+x1)/2,Y=(y0+y1)/2,put=(q,u,v)=>{this.k=q;this.x=u-this.w/2/q;this.y=v-this.h/2/q;this.paint()};
+  fit(b,min=0,glide=0){if(!b)return;cancelAnimationFrame(this.move);this.want=[b,min];if(!this.w)return;const [x0,y0,x1,y1]=b,w=Math.max(x1-x0,min),h=Math.max(y1-y0,min*.6),p=this.still?7:26,t=this.still?14:0,a=this.all;this.lo=Math.min((this.w-16)/(a[2]-a[0]),(this.h-16)/(a[3]-a[1]))*.8;
+    const k=Math.min((this.w-2*p)/w,(this.h-2*p-t)/h,this.max),X=(x0+x1)/2,Y=(y0+y1)/2,put=(q,u,v)=>{this.k=q;this.x=u-this.w/2/q;this.y=v-(this.h+t)/2/q;this.paint()};
     if(!glide||calm.matches||!this.shown){this.shown=1;put(k,X,Y);return}
-    const k0=this.k,X0=this.x+this.w/2/k0,Y0=this.y+this.h/2/k0,t0=performance.now(),go=t=>{const u=Math.max(0,Math.min(1,(t-t0)/340)),e=u*u*(3-2*u),q=k0*(k/k0)**e,s=Math.abs(k/k0-1)<.02?e:(1/k0-1/q)/(1/k0-1/k);put(q,X0+(X-X0)*s,Y0+(Y-Y0)*s);if(u<1)this.move=requestAnimationFrame(go)};this.move=requestAnimationFrame(go)}
-  paint(){if(KC&&this.kind==='Board')return;const f=this.box.querySelector('[data-a=fit]'),t=this.near()?f.dataset.all:this.desk.sel.part>=0?'К детали':'К цепи';if(f.textContent!==t)f.textContent=t;if(!this.w||this.due||this.desk.sheet<0)return;this.due=requestAnimationFrame(()=>{this.due=0;if(this.desk.asleep)return;const g=this.g,k=this.k*this.d;g.setTransform(1,0,0,1,0,0);g.fillStyle=ink.pan;g.fillRect(0,0,this.cv.width,this.cv.height);g.setTransform(k,0,0,k,-this.x*k,-this.y*k);g.lineCap=g.lineJoin='round';this.desk['draw'+this.kind](g,this.k,[this.x,this.y,this.x+this.w/this.k,this.y+this.h/this.k],this.d);this.arrows();this.glow()})}
-  hint(e){const h=e.pointerType==='mouse'&&this.desk['pick'+this.kind](this.x+e.offsetX/this.k,this.y+e.offsetY/this.k,6/this.k);this.cv.style.cursor=h?'pointer':'grab';const r=h&&h.own>=0?B.copper.parts[h.own][0]:'';this.desk.say(h?(r&&!h.say.startsWith(r)?r+'. ':'')+h.say:'',e);this.desk.light(h?{nets:h.net>=0?[h.net]:[],part:h.part>=0?h.part:h.own??-1,from:this}:null)}
-  /* what is under the mouse, in blue, on its own layer: the sheet and the board show the same */
-  glow(){const g=this.o,k=this.k*this.d,h=this.desk.hov;if(!h&&!this.lit)return;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,this.hc.width,this.hc.height);this.lit=!!h;if(!h||!this.w)return;g.setTransform(k,0,0,k,-this.x*k,-this.y*k);g.lineCap=g.lineJoin='round';g.strokeStyle=g.fillStyle=ink.hov;this.desk['glow'+this.kind](g,this.k,[this.x,this.y,this.x+this.w/this.k,this.y+this.h/this.k])}
+    const k0=this.k,X0=this.x+this.w/2/k0,Y0=this.y+this.h/2/k0,t0=performance.now(),go=t=>{const u=Math.max(0,Math.min(1,(t-t0)/300)),e=u*u*(3-2*u),q=k0*(k/k0)**e,s=Math.abs(k/k0-1)<.02?e:(1/k0-1/q)/(1/k0-1/k);put(q,X0+(X-X0)*s,Y0+(Y-Y0)*s);if(u<1)this.move=requestAnimationFrame(go)};this.move=requestAnimationFrame(go)}
+  /* the other face shows the same place at the same scale */
+  link(){const t=this.twin;if(!t||this.still||t.k===this.k&&t.x===this.x&&t.y===this.y||t.w!==this.w)return;t.k=this.k;t.x=this.x;t.y=this.y;t.want=this.want;t.shown=1;t.paint()}
+  paint(){this.link();this.desk.app.zoomed(this);if(!this.w||this.kind==='Sheet'&&this.desk.sheet<0)return;if(this.now){cancelAnimationFrame(this.due);this.draw();return}this.due||=requestAnimationFrame(()=>this.draw())}
+  draw(){this.due=0;if(!this.w||!this.cv.width)return;const g=this.g,k=this.k*this.d;this.desk.side=this.face;g.setTransform(1,0,0,1,0,0);g.fillStyle=ink.pan;g.fillRect(0,0,this.cv.width,this.cv.height);g.setTransform(k,0,0,k,-this.x*k,-this.y*k);g.lineCap=g.lineJoin='round';this.skip=[];this.desk['draw'+this.kind](g,this.k,[this.x,this.y,this.x+this.w/this.k,this.y+this.h/this.k],this.d,this);this.arrows();this.glow()}
+  /* what is under the mouse and what is marked, in blue, on its own layer. An empty layer is hidden: the web view of KiCad keeps showing its last picture */
+  glow(){const g=this.o,k=this.k*this.d,D=this.desk,h=D.hov,M=D.marks,on=h||M.length;if(!on&&!this.lit)return;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,this.hc.width,this.hc.height);this.lit=!!on;this.hc.style.visibility=on?'':'hidden';if(!on||!this.w||this.kind==='Sheet'&&D.sheet<0)return;D.side=this.face;this.said=new Map();this.lit2=[];g.setTransform(k,0,0,k,-this.x*k,-this.y*k);g.lineCap=g.lineJoin='round';g.strokeStyle=g.fillStyle=ink.hov;for(const q of h?[...M,h]:M){D.hov=q;D['glow'+this.kind](g,this.k,[this.x,this.y,this.x+this.w/this.k,this.y+this.h/this.k],this)}D.hov=h;if(this.said.size)names(g,this.k,[this.x,this.y,this.x+this.w/this.k,this.y+this.h/this.k],this.d,[...this.said.values()].reverse(),this.lit2)}
   /* boxes [[x0,y0,x1,y1],...] of one thing: outlined if `line`, named if in view, otherwise a pointer at the edge */
-  mark(g,B,name,line,dash){const k=this.k,W=this.w,H=this.h,v=[this.x,this.y,this.x+W/k,this.y+H/k],own=this.desk.hov.from===this;if(!B.length)return;
-    if(line)for(const b of B){const e=Math.max(2/k,(15/k-Math.min(b[2]-b[0],b[3]-b[1]))/2),q=[b[0]-e,b[1]-e,b[2]-b[0]+2*e,b[3]-b[1]+2*e];g.globalAlpha=.26;g.fillRect(...q);g.globalAlpha=1;g.lineWidth=2.4/k;g.setLineDash(dash?[6/k,4/k]:[]);g.strokeRect(...q);g.setLineDash([])}
-    const seen=B.filter(b=>b[2]>v[0]&&b[0]<v[2]&&b[3]>v[1]&&b[1]<v[3]);if(seen.length){if(line&&!own)names(g,k,v,this.d,[[name,...seen[0].map((c,i)=>c+(i<2?-3:3)/k),3]]);return}
-    const cx=(v[0]+v[2])/2,cy=(v[1]+v[3])/2,D=B.map(b=>[(b[0]+b[2])/2-cx,(b[1]+b[3])/2-cy]).sort((a,b)=>Math.hypot(...a)-Math.hypot(...b))[0],t=Math.min((W/2-12)/Math.max(1e-6,Math.abs(D[0])),(H/2-20)/Math.max(1e-6,Math.abs(D[1])));
+  mark(g,L,name,line){const k=this.k,W=this.w,H=this.h,v=[this.x,this.y,this.x+W/k,this.y+H/k],own=this.desk.hov.from===this;if(!L.length)return;
+    if(line)for(const b of L){const e=Math.max(2/k,((this.still?11:15)/k-Math.min(b[2]-b[0],b[3]-b[1]))/2),q=[b[0]-e,b[1]-e,b[2]-b[0]+2*e,b[3]-b[1]+2*e];g.globalAlpha=.26;g.fillRect(...q);g.globalAlpha=1;g.lineWidth=2.4/k;g.strokeRect(...q)}
+    const seen=L.filter(b=>b[2]>v[0]&&b[0]<v[2]&&b[3]>v[1]&&b[1]<v[3]);if(seen.length){if(line){this.lit2.push(...seen);if(!own)this.said.set(name,[name,...seen[0].map((c,i)=>c+(i<2?-3:3)/k),3]);else this.said.delete(name)}return}
+    if(this.desk.hov.quiet)return;
+    const cx=(v[0]+v[2])/2,cy=(v[1]+v[3])/2,D=L.map(b=>[(b[0]+b[2])/2-cx,(b[1]+b[3])/2-cy]).sort((a,b)=>Math.hypot(...a)-Math.hypot(...b))[0],t=Math.min((W/2-12)/Math.max(1e-6,Math.abs(D[0])),(H/2-20)/Math.max(1e-6,Math.abs(D[1])));
     this.pill(g,`${name} ${'→↘↓↙←↖↑↗'[(Math.round(Math.atan2(D[1],D[0])/(Math.PI/4))+8)%8]}`,W/2+D[0]*t,H/2+D[1]*t)}
   pill(g,t,x,y){g.save();g.setTransform(this.d,0,0,this.d,0,0);g.font='600 13px Inter,Arial,sans-serif';g.textAlign='left';const w=g.measureText(t).width+14;x=Math.max(6,Math.min(this.w-w-6,x-w/2));y=Math.max(18,Math.min(this.h-18,y));g.fillStyle=ink.hov;g.fillRect(x,y-12,w,24);g.fillStyle=ink.bg;g.fillText(t,x+7,y+4.5);g.restore()}
-  /* run: [points, distance of the start from the source, width]. Small arrowheads move away from the source */
+  /* run: [points, distance of the start from the source, width]. Small arrowheads look away from the source */
   aim(run){this.lots=new Set(run.map(q=>q[3])).size;this.run=run.map(([p,d,w,i])=>{let l=0;const b=none(),L=[];for(let i=0;i<p.length;i+=2){grow(b,p[i],p[i+1]);if(i){const s=Math.hypot(p[i]-p[i-2],p[i+1]-p[i-1]);L.push(s);l+=s}}return {p,d,w,l,b,L,i}});this.far=Math.max(0,...this.run.map(q=>q.d+q.l))}
-  arrows(){const g=this.f,k=this.k,W=this.w,H=this.h;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,this.fc.width,this.fc.height);if(!this.run.length)return;g.setTransform(this.d,0,0,this.d,0,0);const S=Math.min(46,Math.max(15,this.far*k/2.3)),thin=new Path2D(),fat=new Path2D(),part=this.lots>4?Math.max(1,Math.ceil(14/(k*(this.kind==='Board'?30:2.54)))):1;let n=0;
+  arrows(){const g=this.f,k=this.k,W=this.w,H=this.h;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,this.fc.width,this.fc.height);const on=this.run.length&&!this.still;this.fc.style.visibility=on?'':'hidden';if(!on)return;g.setTransform(this.d,0,0,this.d,0,0);const S=Math.min(46,Math.max(15,this.far*k/2.3)),thin=new Path2D(),fat=new Path2D(),part=this.lots>4?Math.max(1,Math.ceil(14/(k*(this.kind==='Board'?30:2.54)))):1;let n=0;
     for(const {p,d,w,l,b,L,i:who} of this.run){if(who%part||(b[2]-this.x)*k<-9||(b[0]-this.x)*k>W+9||(b[3]-this.y)*k<-9||(b[1]-this.y)*k>H+9)continue;let s=((this.phase-d*k)%S+S)%S,a=0;if(n>2500)break;
       for(let i=0;i<L.length&&s<l*k;i++){const q=L[i]*k;if(q>0&&s<a+q){const ux=(p[2*i+2]-p[2*i])*k/q,uy=(p[2*i+3]-p[2*i+1])*k/q,x0=(p[2*i]-this.x)*k,y0=(p[2*i+1]-this.y)*k,T=w*k>12?fat:thin,h=w*k>12?Math.min(6,w*k*.3):4.4;for(;s<a+q;s+=S){const x=x0+ux*(s-a),y=y0+uy*(s-a);if(this.skip.some(r=>x>r[0]-6&&x<r[2]+6&&y>r[1]-6&&y<r[3]+6))continue;n++;T.moveTo(x+ux*h*1.3,y+uy*h*1.3);T.lineTo(x-ux*h-uy*h,y-uy*h+ux*h);T.lineTo(x-ux*h+uy*h,y-uy*h-ux*h);T.closePath()}}a+=q}}
     g.strokeStyle=ink.bg;g.lineWidth=1.5;g.stroke(thin);g.fillStyle=ink.red;g.fill(thin);g.fillStyle=ink.bg;g.fill(fat)}
@@ -77,190 +102,161 @@ function names(g,k,v,d,L,full=[]){const used=[],badge=[],same=[],at=q=>[(q[0]-v[
       if(hot){badge.push(r);g.fillStyle=hot===1?ink.red:hot===3?ink.hov:ink.bg;g.fillRect(r[0],r[1],r[2]-r[0],r[3]-r[1]);if(hot===2){g.strokeStyle=ink.ink;g.lineWidth=1;g.strokeRect(r[0],r[1],r[2]-r[0],r[3]-r[1])}g.fillStyle=hot===2?ink.ink:ink.bg}
       else{g.strokeStyle=ink.bg;g.lineWidth=4;g.globalAlpha=.85;g.strokeText(t,x,y);g.globalAlpha=1;g.fillStyle=ink.ink}g.fillText(t,x,y)}}g.restore();return badge}
 
-/* a sheet and a board that show the same choice */
+/* the sheet and the two faces of the board with one choice. app: over(h,view), press(h,event,view), zoomed(view) */
 class Desk{
-  constructor(root,take,free){Object.assign(this,{root,take,free,sel:{nets:[],part:-1},trail:new Set(),src:new Set(),sheet:-1,side:0,until:0,over:false,live:true,asleep:false,hints:0});const q=s=>root.querySelector(s);this.tabs=q('.nvs');this.key=q('.nvk');this.faces=[...q('.nvd').children];q('.nvd').addEventListener('click',e=>{const b=e.target.closest('button');if(b)this.flip(+b.dataset.f)});this.tip=q('.nvtip');
-    this.S=new View(this,q('.p1'),'Sheet');this.P=new View(this,q('.p2'),'Board');this.S.max=26;this.P.max=1.6;
-    this.tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)this.turn(+b.dataset.s,1)});this.tabs.addEventListener('change',e=>this.turn(+e.target.value,1));desks.add(this)}
+  constructor(root,app){Object.assign(this,{root,app,sel:{nets:[],parts:[]},trail:new Set(),src:new Set(),srcPin:new Set(),sheet:-1,side:0,marks:[],hov:null,zones:false,until:0});const q=s=>root.querySelector(s),C=B.copper;
+    this.tabs=q('.nvs');this.S=new View(this,q('.p1'),'Sheet');this.F=[0,1].map(f=>new View(this,q('.f'+f),'Board',f));this.S.max=26;this.views=[this.S,...this.F];for(const v of this.F){v.max=1.6;v.twin=this.F[1-v.face];v.all=v.net=[0,0,C.w,C.h];v.want=[v.all,0]}
+    const go=k=>{this.app.leave?.();this.turn(k,{go:1})};this.tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.s)});this.tabs.addEventListener('change',e=>go(+e.target.value));let w=0;new ResizeObserver(()=>{if(this.tabs.clientWidth===w)return;w=this.tabs.clientWidth;if(this.sheet>=0){this.bar(this.pages());this.press()}}).observe(this.tabs)}
   get page(){return B.book.pages[this.sheet]}
   get file(){return B.book.files[this.page[1]]}
+  get outer(){return this.side?B.copper.layers.length-1:0}
   on(c){return this.sel.nets.includes(this.page[3][c])}
   onBus(c){return (this.page[4][c]||[]).some(n=>this.sel.nets.includes(n))}
-  say(t='',e){const p=this.tip;clearTimeout(this.tt);if(!t){p.hidden=true;return}p.textContent=t;p.hidden=false;const r=this.root.getBoundingClientRect(),w=p.offsetWidth;p.style.left=Math.max(4,Math.min(e.clientX-r.left+14,r.width-w-8))+'px';p.style.top=Math.max(4,e.clientY-r.top-38)+'px'}
-  advise(e){if(this.hints>1)return;this.say('Крупнее и мельче: Ctrl и колесо или кнопки + и −',e);clearTimeout(this.tt);this.tt=setTimeout(()=>{this.say();this.hints++},1600)}
-  sleep(on){if(this.asleep===on)return;this.asleep=on;for(const v of [this.S,this.P]){if(on){for(const c of [v.cv,v.fc,v.hc])c.width=c.height=1;v.w=0}else v.size()}}
-  /* the arrows run for six seconds after a change and while the mouse is over a picture, then stay where they are */
-  kick(ms=6000){this.until=Math.max(this.until,performance.now()+ms);if(!beatOn&&!calm.matches){this.last=0;beatOn=requestAnimationFrame(beat)}}
-  beat(t){const run=this.live&&!this.asleep&&(t<this.until||this.over);if(run&&(this.S.run.length||this.P.run.length)){const dt=Math.min(60,t-(this.last||t))*.036;for(const v of [this.S,this.P])if(v.w){v.phase+=dt;v.arrows()}}this.last=t;return run}
-  /* ---- under the mouse: the part and the wire there, on both pictures ---- */
-  light(h){const s=this.sel,C=B.copper;if(h){let N=h.nets.filter(n=>!s.nets.includes(n)||s.nets.length>1);if(h.part>=0&&h.from)N=N.filter(n=>(C.pads[B.nets[n]]||[]).length<=150);h={...h,nets:N,part:h.part===s.part?-1:h.part};if(!N.length&&h.part<0)h=null}
-    const key=h?`${h.part}|${h.nets}|${h.from?.kind}`:'';if(key===(this.hkey||''))return;this.hkey=key;this.hov=h;this.S.glow();this.P.glow()}
-  glowSheet(g,k,v){const f=this.file,p=this.page,h=this.hov,px=1/k,V=this.S,on=c=>h.nets.includes(p[3][c]);
-    if(h.nets.length){const a=new Path2D(),X=[],put=(w,o)=>{poly(a,w,o);const b=none();for(let i=o;i<w.length;i+=2)grow(b,w[i],w[i+1]);X.push(b)};f.wires.forEach(w=>{if(on(w[0]))put(w,3)});for(const s of f.syms)for(const q of s[8])if(on(q[1]))put(q.slice(2,6),0);g.lineWidth=Math.max(.5,px*3);g.stroke(a);
-      if(h.part<0){if(X.length)V.mark(g,X,nick(h.nets[0]));else{const L=uniq(h.nets.flatMap(n=>B.where[n].filter(q=>q[1]>0).map(q=>q[0])));if(L.length)this.elsewhere(g,nick(h.nets[0]),L)}}}
-    if(h.part>=0){const R=B.copper.parts[h.part][0],X=f.syms.filter((s,j)=>f.refs[j]&&shiftRef(f.refs[j],p[2])===R).map(s=>s.slice(0,4));if(X.length)V.mark(g,X,R,1);else if(B.home.has(R))this.elsewhere(g,R,[B.home.get(R)])}}
-  elsewhere(g,t,L){this.S.pill(g,`${t}: лист «${B.book.pages[L[0]][0]}»${L.length>1?` и ещё ${L.length-1}`:''}`,this.S.w/2,this.S.h)}
-  glowBoard(g,k){const C=B.copper,h=this.hov;
-    for(const n of h.nets)this.metal(g,n,1/k);
-    if(h.nets.length&&h.part<0)this.P.mark(g,h.nets.flatMap(n=>[...(C.pads[B.nets[n]]||[]).map(q=>[q[2]-q[4]/2,q[3]-q[5]/2,q[2]+q[4]/2,q[3]+q[5]/2]),...(C.tracks[B.nets[n]]||[]).map(t=>{const b=none();for(let i=0;i<t[3].length;i+=2)grow(b,t[3][i],t[3][i+1]);return b})]),nick(h.nets[0]));
-    if(h.part>=0){const p=C.parts[h.part],o=!this.faced(h.part);this.P.mark(g,[p.slice(2,6)],p[0]+(o?`, ${FACE[p[1]]}`:''),1,o)}}
-  /* ---- choosing ---- */
-  pages(){const M=new Map(),s=this.sel;if(s.part>=0){const k=B.home.get(B.copper.parts[s.part][0]);if(k!==undefined)M.set(k,1)}else for(const n of s.nets)for(const [k,c] of B.where[n])M.set(k,(M.get(k)||0)+(c>0?c+1e4+(B.names[B.nets[n]]&&B.book.pages[k][1]==='power.kicad_sch'?5e3:0):c*1e-3));return [...M].sort((a,b)=>b[1]-a[1]||a[0]-b[0])}
-  show(s,o={}){this.light();this.sel={nets:s.nets||[],part:s.part??-1,title:s.title,at:s.at};this.trail=o.trail||new Set();const C=B.copper,{nets,part,at}=this.sel,E=nets.map(n=>B.ends[n]),P=this.pages();this.src=new Set(E.flatMap(e=>e[0].map(refOf)));this.srcPin=new Set(E.flatMap(e=>e[0]));this.from=new Set(E.flatMap(e=>e[0].map(q=>B.pinOn.get(q))));this.to=new Set(E.flatMap(e=>e[1].map(q=>B.pinOn.get(q))));
-    const home=o.home&&P.filter(([k,c])=>c>0&&B.book.pages[k][1]===o.home),mine=home&&(home.find(([k])=>B.book.pages[k][0]===o.name)||home[0]),keep=!o.best&&P.some(([k,c])=>k===this.sheet&&c>0),was=this.sheet;
-    this.bar(P);this.turn(o.page??(mine?mine[0]:keep?this.sheet:P[0]?.[0]??0),o.glide);
-    const b=none();if(part>=0){const p=C.parts[part];grow(b,p[2],p[3],p[4],p[5])}else if(at){const [a,n]=at.split('.');for(const N of nets)for(const p of C.pads[B.nets[N]])if(C.parts[p[0]][0]===a&&p[1]===n)grow(b,p[2]-p[4]/2,p[3]-p[5]/2,p[2]+p[4]/2,p[3]+p[5]/2)}
-    else for(const n of nets){const N=B.nets[n];for(const p of C.pads[N]||[])grow(b,p[2]-p[4]/2,p[3]-p[5]/2,p[2]+p[4]/2,p[3]+p[5]/2);for(const t of C.tracks[N]||[])for(let i=0;i<t[3].length;i+=2)grow(b,t[3][i],t[3][i+1]);for(const a of C.areas[N]||[])for(let i=0;i<a[1].length;i+=2)grow(b,a[1][i],a[1][i+1])}
-    const v=this.P;v.all=[0,0,C.w,C.h];v.net=b;v.min=at||part>=0?1600:1100;v.phase=9;v.aim(nets.flatMap(n=>(C.tracks[B.nets[n]]||[]).filter(t=>t[2]>=0).map(t=>[t[3],t[2],t[1],nets.indexOf(n)])));v.fit(b,v.min,o.glide);
-    this.count();this.flip(this.face());KC?.show(this);this.kick()}
-  /* ---- the two faces of the board: one is on the screen, seen from the front as if the board were glass ---- */
-  get outer(){return this.side?B.copper.layers.length-1:0}
   faced(i){return B.copper.on[i]&1<<this.side}
-  count(){const C=B.copper,P=new Set(this.sel.nets.flatMap(n=>(C.pads[B.nets[n]]||[]).map(p=>p[0]))),N=[0,0];for(const i of P)for(const f of [0,1])if(C.on[i]&1<<f)N[f]++;this.faces.forEach((b,f)=>{b.querySelector('small').textContent=this.sel.part>=0||!P.size?'':N[f]?`${N[f]} дет.`:'нет'})}
-  /* the face to open for a choice: that of the part or the contact, for a wire the one with more of its parts */
-  face(){const C=B.copper,{nets,part,at}=this.sel,L=C.layers.length-1;if(part>=0)return C.on[part]===3?this.side:C.parts[part][1];const P=nets.flatMap(n=>C.pads[B.nets[n]]||[]);
-    if(at){const [a,n]=at.split('.'),p=P.find(p=>C.parts[p[0]][0]===a&&p[1]===n);if(p&&p[8]>=0)return p[8]===L?1:0}
-    const w=[0,0];for(const i of new Set(P.map(p=>p[0])))if(C.on[i]!==3)w[C.parts[i][1]]+=this.src.has(C.parts[i][0])?1.5:1;if(w[0]!==w[1])return +(w[1]>w[0]);for(const p of P)if(p[8]>=0)w[p[8]===L?1:0]++;return w[0]===w[1]?this.side:+(w[1]>w[0])}
-  flip(f){const C=B.copper,L=C.layers.length-1;this.side=f;this.faces.forEach((b,i)=>b.setAttribute('aria-pressed',i===f));this.P.cv.setAttribute('aria-label',`Плата, ${FACE[f]}, выбранное показано красным`);
-    const l=new Set(this.sel.nets.flatMap(n=>(C.tracks[B.nets[n]]||[]).map(t=>t[0]===this.outer?0:t[0]===0||t[0]===L?2:1)));
-    this.key.innerHTML=[['','на этой стороне'],['in','внутри'],['bk','на другой стороне']].map(([c,t],i)=>l.has(i)?`<span><i class="${c}"></i>${t}</span>`:'').join('')+(this.src.size?'<span><b>U1</b> откуда</span>':'')+`<span class="nt">${f?'Плата как стеклянная: лево и право те же, что спереди':'Вид спереди'}</span>`;this.light();this.P.paint();this.P.glow()}
-  /* tabs: the sheets with this net, first the one it comes from; then a list of all sheets */
-  bar(P){const W=k=>B.book.pages[k][0],tag=k=>this.sel.part>=0||P.length<2?'':this.from.has(k)&&!this.to.has(k)?'откуда':this.to.has(k)&&!this.from.has(k)?'куда':'',Q=P.map(p=>p[0]).sort((a,b)=>(tag(b)==='откуда')-(tag(a)==='откуда')||(tag(b)==='куда')-(tag(a)==='куда')),opt=k=>`<option value="${k}">${W(k)}${tag(k)?`, ${tag(k)}`:''}</option>`,all=B.book.pages.map((_,k)=>`<option value="${k}">${W(k)}</option>`).join(''),
-      full=`<select aria-label="Лист схемы">${Q.length?`<optgroup label="Здесь есть это">${Q.map(opt).join('')}</optgroup>`:''}<optgroup label="Все листы">${all}</optgroup></select>`;
-    if(Q.length&&Q.length<4){this.tabs.innerHTML=Q.map(k=>`<button type="button" data-s="${k}">${W(k)}${tag(k)?`<small>${tag(k)}</small>`:''}</button>`).join('')+`<select class="sm" aria-label="Другой лист"><option value="-1" hidden>…</option>${all}</select>`;if(this.tabs.scrollWidth<=this.tabs.clientWidth+1)return}this.tabs.innerHTML=full}
-  turn(k,glide){this.light();const same=this.sheet===k,s=this.sel;this.sheet=k;const f=this.file,v=this.S;this.mark();v.all=[0,0,f.w,f.h];v.net=this.mk.box[0]<1e8?this.focus():v.all;v.min=this.wide||46;v.phase=9;let hit=0;for(const b of this.tabs.querySelectorAll('button')){const on=+b.dataset.s===k;hit|=on;b.setAttribute('aria-pressed',on)}const L=this.tabs.querySelector('select');if(L)L.value=L.classList.contains('sm')&&hit?-1:k;
-    v.aim([...f.wires.filter(w=>w[1]>=0&&this.on(w[0])),...f.buses.filter(w=>w[1]>=0&&this.onBus(w[0]))].map(w=>[w.slice(3),w[1],0,s.nets.indexOf(this.page[3][w[0]])]));v.fit(v.net,v.min,glide&&same);this.kick()}
+  /* the arrows run for a moment after a step of a walk, otherwise they stand */
+  kick(ms){this.until=performance.now()+ms;if(!beatOn&&!calm.matches){this.last=0;beatOn=requestAnimationFrame(t=>this.beat(t))}}
+  beat(t){if(t>this.until){beatOn=0;return}const dt=Math.min(60,t-(this.last||t))*.036;for(const v of this.views)if(v.w&&v.run.length&&!v.still){v.phase+=dt;v.arrows()}this.last=t;beatOn=requestAnimationFrame(t=>this.beat(t))}
+  /* ---- under the mouse: the same on every picture. h: nets, parts, zone (a block of the map), from (the view under the mouse) ---- */
+  light(h){const s=this.sel,C=B.copper;if(h){let N=(h.nets||[]).filter(n=>!s.nets.includes(n)||s.nets.length>1),P=h.parts||[];if(P.length&&(h.from||h.board))N=N.filter(n=>(C.pads[B.nets[n]]||[]).length<=150);if(P.length&&String(P)===String(s.parts))P=[];h={zone:-1,...h,nets:N,parts:P};if(!N.length&&!P.length&&h.zone<0)h=null}
+    const key=h?`${h.parts}|${h.nets}|${h.zone}|${h.from?this.views.indexOf(h.from):''}`:'';if(key===(this.hkey||''))return;this.hkey=key;this.hov=h;for(const v of this.views)v.glow();KC?.hover(this)}
+  glowSheet(g,k,v,V){const f=this.file,p=this.page,h=this.hov,px=1/k,on=c=>h.nets.includes(p[3][c]);
+    if(h.nets.length){const a=new Path2D(),X=[],put=(w,o)=>{poly(a,w,o);const b=none();for(let i=o;i<w.length;i+=2)grow(b,w[i],w[i+1]);X.push(b)};f.wires.forEach(w=>{if(on(w[0]))put(w,3)});for(const s of f.syms)for(const q of s[8])if(on(q[1]))put(q.slice(2,6),0);g.lineWidth=Math.max(.5,px*3);g.stroke(a);
+      if(!h.parts.length){if(X.length)V.mark(g,X,nick(h.nets[0]));else{const L=uniq(h.nets.flatMap(n=>B.where[n].filter(q=>q[1]>0).map(q=>q[0])));if(L.length)this.elsewhere(g,nick(h.nets[0]),L)}}}
+    if(h.parts.length){const R=new Set(h.parts.map(refAt)),X=f.syms.filter((s,j)=>f.refs[j]&&R.has(shiftRef(f.refs[j],p[2]))).map(s=>s.slice(0,4)),r=R.values().next().value;if(X.length&&R.size===1)V.mark(g,X,r,1);else if(X.length){g.globalAlpha=.22;for(const b of X)g.fillRect(b[0]-1,b[1]-1,b[2]-b[0]+2,b[3]-b[1]+2);g.globalAlpha=1;g.lineWidth=2*px;for(const b of X)g.strokeRect(b[0]-1,b[1]-1,b[2]-b[0]+2,b[3]-b[1]+2)}else if(R.size===1&&B.home.has(r))this.elsewhere(g,r,[B.home.get(r)])}}
+  elsewhere(g,t,L){if(!this.hov.quiet)this.S.pill(g,`${t}: лист «${B.book.pages[L[0]][0]}»${L.length>1?` и ещё ${L.length-1}`:''}`,this.S.w/2,this.S.h)}
+  glowBoard(g,k,v,V){const C=B.copper,h=this.hov,f=this.side,px=1/k,L=C.layers.length-1,P=h.parts.filter(i=>this.faced(i)),box=(x,y,w,h)=>[x-w/2,y-h/2,x+w/2,y+h/2];
+    if(h.zone>=0){const z=this.zoned()[f][h.zone];if(z){g.globalAlpha=.3;g.fill(z[0]);g.globalAlpha=1;g.lineWidth=2.2*px;g.stroke(z[0]);return}}
+    if((h.from||h.board)&&h.nets.length&&h.nets.every(isGnd))return;
+    for(const n of h.nets)this.metal(g,n,px);
+    if(h.nets.length&&!h.parts.length&&!V.still)V.mark(g,h.nets.flatMap(n=>[...(C.pads[B.nets[n]]||[]).filter(q=>q[8]<0||q[8]===this.outer).map(q=>box(q[2],q[3],q[4],q[5])),...(C.tracks[B.nets[n]]||[]).filter(t=>!this.far(t[0])).map(t=>{const b=none();for(let i=0;i<t[3].length;i+=2)grow(b,t[3][i],t[3][i+1]);return b})]),nick(h.nets[0]));
+    if(P.length>3){const a=new Path2D(),e=Math.max(20,1.5*px);for(const i of P){const p=C.parts[i];a.rect(p[2]-e,p[3]-e,p[4]-p[2]+2*e,p[5]-p[3]+2*e)}g.globalAlpha=.4;g.fill(a);g.globalAlpha=1;g.lineWidth=1.6*px;g.stroke(a)}
+    else for(const i of P)V.mark(g,[C.parts[i].slice(2,6)],refAt(i),1)}
+  /* ---- choosing ---- */
+  pages(){const M=new Map(),s=this.sel;for(const i of s.parts){const k=B.home.get(refAt(i));if(k!==undefined)M.set(k,(M.get(k)||0)+1)}if(!s.parts.length)for(const n of s.nets)for(const [k,c] of B.where[n])M.set(k,(M.get(k)||0)+(c>0?c+1e4+(B.names[B.nets[n]]&&B.book.pages[k][1]==='power.kicad_sch'?5e3:0):c*1e-3));return [...M].sort((a,b)=>b[1]-a[1]||a[0]-b[0])}
+  /* the place of a choice on the board */
+  box(s){const C=B.copper,b=none(),[a,n]=s.at?s.at.split('.'):[],put=p=>grow(b,p[2]-p[4]/2,p[3]-p[5]/2,p[2]+p[4]/2,p[3]+p[5]/2);for(const i of s.parts||[])grow(b,...C.parts[i].slice(2,6));
+    for(const i of s.nets||[]){const N=B.nets[i];for(const p of C.pads[N]||[])if(!a||refAt(p[0])===a&&p[1]===n)put(p);if(a)continue;for(const t of C.tracks[N]||[])for(let i=0;i<t[3].length;i+=2)grow(b,t[3][i],t[3][i+1]);for(const q of C.areas[N]||[])for(let i=0;i<q[1].length;i+=2)grow(b,q[1][i],q[1][i+1])}
+    return b[0]<1e8?b:null}
+  /* open: the pictures move only if this cannot be seen. o.go: all of it in the window; o.at: exactly this view */
+  show(s,o={}){this.light();this.marks=[];this.sel={...s,nets:s.nets||[],parts:s.parts||[]};this.trail=o.trail||new Set();const C=B.copper,{nets,parts}=this.sel,E=nets.map(n=>B.ends[n]),P=this.pages(),pin=q=>B.pinOn.get(q);
+    this.srcPin=new Set(E.flatMap(e=>e[0]));this.src=new Set([...this.srcPin].map(refOf));this.from=new Set([...this.srcPin].map(pin));this.to=new Set(E.flatMap(e=>e[1].map(pin)));
+    const home=o.home&&P.filter(([k,c])=>c>0&&B.book.pages[k][1]===o.home),mine=home?.find(([k])=>B.book.pages[k][0]===o.name)||home?.[0]||P.find(([k])=>B.book.pages[k][0]===o.name),keep=P.some(([k,c])=>k===this.sheet&&c>0);
+    this.bar(P);const page=o.page??(keep&&!o.home?this.sheet:(mine||P[0])?.[0]??Math.max(this.sheet,0));this.turn(page,o);
+    const b=this.box(this.sel);for(const v of this.F){v.net=b||v.all;v.min=s.at||parts.length?1600:1100;v.aim(nets.flatMap(n=>(C.tracks[B.nets[n]]||[]).filter(t=>t[2]>=0&&(t[0]===(v.face?C.layers.length-1:0)||t[0]>0&&t[0]<C.layers.length-1)).map(t=>[t[3],t[2],t[1],nets.indexOf(n)])));if(v.still)v.fit(v.all);else v.paint()}
+    const v=this.F[0];if(!v.still){if(o.board){for(const q of this.F)q.back(o.board)}else if(o.go)v.fit(v.net,v.min,1);else if(b&&!v.sees(b)&&!v.whole())v.fit(v.net,v.min,1)}
+    this.app.sides?.()}
+  /* how many parts of the choice each face has, and the face to turn to: the one in front of you, if anything is there */
+  count(s=this.sel){const C=B.copper,N=[0,0];for(const i of new Set(s.parts?.length?s.parts:(s.nets||[]).flatMap(n=>(C.pads[B.nets[n]]||[]).map(p=>p[0]))))for(const f of [0,1])if(C.on[i]&1<<f)N[f]++;return N}
+  facing(now,s=this.sel){const N=this.count(s);if(s.at){const [a,n]=s.at.split('.'),p=B.pins[B.ref.get(a)].find(q=>q[0]===n)?.[3];if(p&&p[8]>=0)return +(p[8]>0)}return N[now]||!N[1-now]?now:1-now}
+  /* tabs: the sheets with this choice, first the one it comes from; then a list of all sheets */
+  bar(P){const W=k=>B.book.pages[k][0],tag=k=>this.sel.parts.length||P.length<2?'':this.from.has(k)&&!this.to.has(k)?'откуда':this.to.has(k)&&!this.from.has(k)?'куда':'',Q=P.map(p=>p[0]).sort((a,b)=>(tag(b)==='откуда')-(tag(a)==='откуда')||(tag(b)==='куда')-(tag(a)==='куда')),opt=k=>`<option value="${k}">${W(k)}${tag(k)?`, ${tag(k)}`:''}</option>`,all=B.book.pages.map((_,k)=>`<option value="${k}">${W(k)}</option>`).join('');
+    if(Q.length&&Q.length<4){this.tabs.innerHTML=Q.map(k=>`<button type="button" data-s="${k}">${W(k)}${tag(k)?`<small>${tag(k)}</small>`:''}</button>`).join('')+`<select class="sm" aria-label="Другой лист"><option value="-1" hidden>…</option>${all}</select>`;if(this.tabs.scrollWidth<=this.tabs.clientWidth+1)return}
+    this.tabs.innerHTML=`<select aria-label="Лист схемы">${Q.length?`<optgroup label="Здесь есть это">${Q.map(opt).join('')}</optgroup>`:''}<optgroup label="Все листы">${all}</optgroup></select>`}
+  press(){const k=this.sheet;let hit=0;for(const b of this.tabs.querySelectorAll('button')){const on=+b.dataset.s===k;hit|=on;b.setAttribute('aria-pressed',on)}const L=this.tabs.querySelector('select');if(L)L.value=L.classList.contains('sm')&&hit?-1:k}
+  turn(k,o={}){this.light();const same=this.sheet===k,s=this.sel,v=this.S;if(!same)this.fade();this.sheet=k;const f=this.file;this.mark();v.all=[0,0,f.w,f.h];v.net=this.mk.box[0]<1e8?this.focus():v.all;v.min=46;v.phase=9;this.press();
+    v.aim([...f.wires.filter(w=>w[1]>=0&&this.on(w[0])),...f.buses.filter(w=>w[1]>=0&&this.onBus(w[0]))].map(w=>[w.slice(3),w[1],0,s.nets.indexOf(this.page[3][w[0]])]));
+    if(o.at){v.back(o.at);v.shown=1;return}
+    const b=v.net,best=Math.min((v.w-52)/Math.max(46,b[2]-b[0]),(v.h-52)/Math.max(28,b[3]-b[1]));if(same&&!o.go&&v.sees(b)&&v.k>=Math.min(3,best*.8)){if(!v.whole())v.hold();v.paint()}else v.fit(b,v.min,same)}
+  /* the old sheet melts into the new one */
+  fade(){const v=this.S,c=v.cv;if(calm.matches||!v.w||this.sheet<0)return;const o=document.createElement('canvas');o.width=c.width;o.height=c.height;o.className='ghost';o.getContext('2d').drawImage(c,0,0);c.parentNode.append(o);requestAnimationFrame(()=>requestAnimationFrame(()=>o.style.opacity=0));setTimeout(()=>o.remove(),300)}
+  /* marked: lit until unmarked, nothing moves */
+  tag(L){this.marks=L.map(s=>({zone:-1,...s,nets:s.nets||[],parts:s.parts||[],quiet:L.length>1}));for(const v of this.views)v.glow()}
+  /* where a choice is on the open sheet */
+  spot(s){if(this.sheet<0)return null;const f=this.file,p=this.page,b=none();if(s.parts?.length){const R=new Set(s.parts.map(refAt));f.syms.forEach((q,j)=>{if(f.refs[j]&&R.has(shiftRef(f.refs[j],p[2])))grow(b,...q.slice(0,4))})}else{const on=c=>s.nets.includes(p[3][c]);for(const w of f.wires)if(on(w[0]))for(let i=3;i<w.length;i+=2)grow(b,w[i],w[i+1]);for(const q of f.syms)for(const x of q[8])if(on(x[1]))grow(b,...x.slice(2,6))}return b[0]<1e8?b:null}
+  /* go there: the sheet and the board bring it to the middle */
+  reach(s){let b=this.spot(s);if(!b){const k=s.parts?.length?B.home.get(refAt(s.parts[0])):B.where[s.nets[0]]?.filter(q=>q[1]>0).sort((x,y)=>y[1]-x[1])[0]?.[0];if(k!==undefined){this.turn(k);b=this.spot(s)}}if(b)this.S.centre(b);const c=this.box(s);if(c)this.F[0].centre(c)}
   /* ---- schematic ---- */
-  mark(){const f=this.file,p=this.page,s=this.sel,m={syms:new Set(),box:none(),isle:new Map(),pin:new Map(),say:new Map(),ref:new Set(),big:[]},[atR,atN]=s.at?s.at.split('.'):[],add=(i,...b)=>{grow(m.box,...b);let q=m.isle.get(i);if(!q)m.isle.set(i,q=none());grow(q,...b)};let spot;
-    f.syms.forEach((q0,j)=>{const R=f.refs[j]&&shiftRef(f.refs[j],p[2]);if(s.part>=0){if(R===B.copper.parts[s.part][0]){m.syms.add(j);grow(m.box,...q0)}}else{const big=q0[2]-q0[0]>30||q0[3]-q0[1]>30;for(const q of q0[8])if(this.on(q[1])){m.syms.add(j);if(R){const id=`${R}.${q[0]}`,t=q0[7].find(i=>{const t=f.texts[i][6];return t.startsWith(f.refs[j])&&t.length<=f.refs[j].length+1});m.pin.set(id,q[6]);if(t!==undefined){m.say.set(id,shiftRef(f.texts[t][6],p[2]));if(this.srcPin.has(id))big?m.big.push([j,t,q]):m.ref.add(t)}}if(R===atR&&q[0]===atN)spot=q;big?add(q[6],q[2]-3,q[3]-3,q[4]+3,q[5]+3):add(q[6],...q0.slice(0,4))}}});
-    if(s.part<0){for(const w of f.wires)if(this.on(w[0]))for(let i=3;i<w.length;i+=2)add(w[2],w[i],w[i+1]);if(m.box[0]>1e8)for(const w of f.buses)if(this.onBus(w[0]))for(let i=3;i<w.length;i+=2)add(w[2],w[i],w[i+1]);for(const [c,t,i] of f.tags)if(this.on(c)&&m.isle.has(i))add(i,f.texts[t][1]-6,f.texts[t][2]-2,f.texts[t][1]+6,f.texts[t][2]+1)}
+  mark(){const f=this.file,p=this.page,s=this.sel,own=new Set(s.parts.map(refAt)),m={syms:new Set(),box:none(),isle:new Map(),pin:new Map(),say:new Map(),ref:new Set(),big:[]},[atR,atN]=s.at?s.at.split('.'):[],add=(i,...b)=>{grow(m.box,...b);let q=m.isle.get(i);if(!q)m.isle.set(i,q=none());grow(q,...b)};let spot;
+    f.syms.forEach((q0,j)=>{const R=f.refs[j]&&shiftRef(f.refs[j],p[2]);if(own.size){if(own.has(R)){m.syms.add(j);grow(m.box,...q0)}}else{const big=q0[2]-q0[0]>30||q0[3]-q0[1]>30;for(const q of q0[8])if(this.on(q[1])){m.syms.add(j);if(R){const id=`${R}.${q[0]}`,t=q0[7].find(i=>{const t=f.texts[i][6];return t.startsWith(f.refs[j])&&t.length<=f.refs[j].length+1});m.pin.set(id,q[6]);if(t!==undefined){m.say.set(id,shiftRef(f.texts[t][6],p[2]));if(this.srcPin.has(id))big?m.big.push([j,t,q]):m.ref.add(t)}}if(R===atR&&q[0]===atN)spot=q;big?add(q[6],q[2]-3,q[3]-3,q[4]+3,q[5]+3):add(q[6],...q0.slice(0,4))}}});
+    if(!own.size){for(const w of f.wires)if(this.on(w[0]))for(let i=3;i<w.length;i+=2)add(w[2],w[i],w[i+1]);if(m.box[0]>1e8)for(const w of f.buses)if(this.onBus(w[0]))for(let i=3;i<w.length;i+=2)add(w[2],w[i],w[i+1]);for(const [c,t,i] of f.tags)if(this.on(c)&&m.isle.has(i))add(i,f.texts[t][1]-6,f.texts[t][2]-2,f.texts[t][1]+6,f.texts[t][2]+1)}
     if(spot){const [,,x,y,u,w]=spot;m.box=grow(none(),Math.min(x,u)-14,Math.min(y,w)-10,Math.max(x,u)+14,Math.max(y,w)+10);m.isle.clear()}
-    this.mk=m;m.away=s.part>=0?[]:this.away();return m}
+    this.mk=m;m.away=own.size?[]:this.away();return m}
   /* a wire drawn in several places of a sheet: show the place of its source large enough to read, with the neighbours that still fit */
-  focus(){const m=this.mk,v=this.S,W=(v.w||480)-60,H=(v.h||560)-60,k=b=>Math.min(W/Math.max(1,b[2]-b[0]),H/Math.max(1,b[3]-b[1])),E=this.sel.nets.map(n=>B.ends[n]);if(this.sel.part>=0||m.isle.size<2||k(m.box)>=4.3)return m.box;
+  focus(){const m=this.mk,v=this.S,W=(v.w||480)-60,H=(v.h||560)-60,k=b=>Math.min(W/Math.max(1,b[2]-b[0]),H/Math.max(1,b[3]-b[1])),E=this.sel.nets.map(n=>B.ends[n]);if(this.sel.parts.length||m.isle.size<2||k(m.box)>=4.3)return m.box;
     const S=uniq(E.flatMap(e=>e[0]).map(q=>m.pin.get(q)).filter(i=>i!==undefined)),T=uniq(E.flatMap(e=>e[1]).map(q=>m.pin.get(q)).filter(i=>i!==undefined)),i=S[0]??T[0];if(i===undefined)return m.box;let b=[...m.isle.get(i)];const mid=q=>Math.hypot(q[0]+q[2]-b[0]-b[2],q[1]+q[3]-b[1]-b[3]);
     for(const [L,lim] of [[S,2.7],[T,4.3],[[...m.isle.keys()],4.6]])for(const j of [...L].sort((x,y)=>mid(m.isle.get(x))-mid(m.isle.get(y)))){const c=grow([...b],...m.isle.get(j));if(k(c)>=lim)b=c}return b}
   /* at a written name: where the wire comes from or goes to, if that is not joined here by a drawn line */
   away(){const f=this.file,p=this.page,o=[],bus=new Set(f.tags.filter(t=>this.onBus(t[0])).map(t=>t[2]));for(const [c,t,i,port] of f.tags){const wide=this.onBus(c);if(!wide&&(!this.on(c)||bus.has(i))||port==='t')continue;const N=wide?p[4][c].filter(n=>this.sel.nets.includes(n)):[p[3][c]],S=uniq(N.flatMap(n=>B.ends[n][0])),T=uniq(N.flatMap(n=>B.ends[n][1]));if(!S.length)continue;const q=f.texts[t],b=textBox(q),here=S.some(a=>this.mk.pin.get(a)===i),R=uniq((here?T:S).filter(a=>this.mk.pin.get(a)!==i).map(a=>this.mk.say.get(a)||refOf(a)));if(R.length)o.push([`${here?'в':'из'} ${R[0]}${R.length>1?` и ещё ${R.length-1}`:''}`,...b,here?2:1,q[3]===2])}return o}
-  drawSheet(g,k,v,d){const f=this.file,p=this.page,s=this.sel,mk=this.mk,px=1/k,any=s.nets.length||s.part>=0,dim=any?ink.mid:ink.ink,T=f.texts;
+  drawSheet(g,k,v,d){const f=this.file,p=this.page,s=this.sel,mk=this.mk,px=1/k,part=s.parts.length>0,any=s.nets.length||part,dim=any?ink.mid:ink.ink,T=f.texts;
     if(!f.base){f.base=new Map();f.shapes.forEach(s=>{const q=s[0]===7?`n${s[1]}`:`${s[2]}|${s[1]}`;let b=f.base.get(q);if(!b)f.base.set(q,b=new Path2D());shape(b,s)});f.wp=new Path2D();f.wires.forEach(w=>poly(f.wp,w,3));f.bp=new Path2D();f.buses.forEach(w=>poly(f.bp,w,3))}
     g.fillStyle=ink.bg;g.fillRect(0,0,f.w,f.h);
     for(const [q,b] of f.base){if(q[0]==='n'){g.strokeStyle=ink.line;g.lineWidth=Math.max(+q.slice(1),px);g.stroke(b);continue}const [full,w]=q.split('|');if(full==='1'){g.fillStyle=ink.pan;g.fill(b)}else if(full==='2'){g.fillStyle=dim;g.fill(b)}g.strokeStyle=dim;g.lineWidth=Math.max(+w,px*.8);g.stroke(b)}
     g.strokeStyle=dim;g.lineWidth=Math.max(.15,px);g.stroke(f.wp);g.lineWidth=Math.max(.4,px*1.6);g.strokeStyle=any?ink.line:ink.lv;g.stroke(f.bp);
     if(this.trail.size){const a=new Path2D();f.wires.forEach(w=>{if(this.trail.has(p[3][w[0]]))poly(a,w,3)});for(const s of f.syms)for(const q of s[8])if(this.trail.has(p[3][q[1]]))poly(a,q.slice(2,6));g.strokeStyle=ink.mut;g.lineWidth=Math.max(.3,px*1.9);g.stroke(a)}
     g.fillStyle=dim;for(const d of f.dots)if(!this.on(d[0])){g.beginPath();g.arc(d[1],d[2],.45,0,7);g.fill()}
-    for(const j of mk.syms){const q0=f.syms[j];g.strokeStyle=s.part>=0||q0[4]?ink.red:ink.ink;for(let i=q0[5];i<q0[6];i++){const q=f.shapes[i],b=new Path2D();shape(b,q);if(q[2]){g.fillStyle=q[2]===1?ink.bg:g.strokeStyle;g.fill(b)}g.lineWidth=Math.max(q[1]*1.3,px*1.3);g.stroke(b)}}
-    if(s.part<0){g.strokeStyle=g.fillStyle=ink.red;const b=new Path2D();f.buses.forEach(w=>{if(this.onBus(w[0]))poly(b,w,3)});g.globalAlpha=.45;g.lineWidth=Math.max(.7,px*2);g.stroke(b);g.globalAlpha=1;const a=new Path2D();f.wires.forEach(w=>{if(this.on(w[0]))poly(a,w,3)});for(const s of f.syms)for(const q of s[8])if(this.on(q[1]))poly(a,q.slice(2,6));g.lineWidth=Math.max(.4,px*2.4);g.stroke(a);for(const d of f.dots)if(this.on(d[0])){g.beginPath();g.arc(d[1],d[2],Math.max(.65,px*2.6),0,7);g.fill()}}
+    for(const j of mk.syms){const q0=f.syms[j];g.strokeStyle=part||q0[4]?ink.red:ink.ink;for(let i=q0[5];i<q0[6];i++){const q=f.shapes[i],b=new Path2D();shape(b,q);if(q[2]){g.fillStyle=q[2]===1?ink.bg:g.strokeStyle;g.fill(b)}g.lineWidth=Math.max(q[1]*1.3,px*1.3);g.stroke(b)}}
+    if(!part){g.strokeStyle=g.fillStyle=ink.red;const b=new Path2D();f.buses.forEach(w=>{if(this.onBus(w[0]))poly(b,w,3)});g.globalAlpha=.45;g.lineWidth=Math.max(.7,px*2);g.stroke(b);g.globalAlpha=1;const a=new Path2D();f.wires.forEach(w=>{if(this.on(w[0]))poly(a,w,3)});for(const s of f.syms)for(const q of s[8])if(this.on(q[1]))poly(a,q.slice(2,6));g.lineWidth=Math.max(.4,px*2.4);g.stroke(a);for(const d of f.dots)if(this.on(d[0])){g.beginPath();g.arc(d[1],d[2],Math.max(.65,px*2.6),0,7);g.fill()}}
     for(const b of f.boxes){g.strokeStyle=dim;g.lineWidth=Math.max(.25,px);g.strokeRect(...b.slice(0,4))}
     const far=k<4.6,red=new Set(mk.ref),named=new Set();if(!far)for(const [j,t,q] of mk.big){const b=textBox(T[t]);if(!T[t][4]&&b[0]>v[0]&&b[2]<v[2]&&b[1]>v[1]&&b[3]<v[3]&&Math.hypot(b[0]+b[2]-q[2]-q[4],b[1]+b[3]-q[3]-q[5])*k<340){named.add(j);red.add(t)}}
-    const hot=new Set(s.part<0?f.tags.filter(t=>this.on(t[0])||this.onBus(t[0])).map(t=>t[1]):[]),own=new Set([...mk.syms].flatMap(j=>f.syms[j][7]));
+    const hot=new Set(!part?f.tags.filter(t=>this.on(t[0])||this.onBus(t[0])).map(t=>t[1]):[]),own=new Set([...mk.syms].flatMap(j=>f.syms[j][7]));
     g.save();g.setTransform(d,0,0,d,0,0);
     T.forEach((t,i)=>{const s=t[5]*k,x=(t[1]-v[0])*k,y=(t[2]-v[1])*k;if(s<6.2||any&&k<4.6&&own.has(i)&&!hot.has(i)||x<-400||x>(v[2]-v[0])*k+400||y<-200||y>(v[3]-v[1])*k+200)return;const h=hot.has(i),src=red.has(i)&&!t[4];if(src){g.font=`600 ${s}px Inter,Arial,sans-serif`;const w=g.measureText(f.reft.has(i)?shiftRef(t[6],p[2]):t[6]).width,x0=x-[0,w/2,w][t[3]];g.fillStyle=ink.red;g.fillRect(x0-4,y-s*.92,w+8,s*1.25)}g.fillStyle=src?ink.bg:h?ink.red:own.has(i)?ink.ink:any?ink.fade:t[0]===7||t[0]===2?ink.mut:ink.ink;g.font=`${h||own.has(i)&&t[0]===1?600:400} ${s}px Inter,Arial,sans-serif`;g.textAlign=['left','center','right'][t[3]];const str=f.reft.has(i)?shiftRef(t[6],p[2]):t[6];if(t[4]){g.save();g.translate(x,y);g.rotate(t[4]*Math.PI/180);g.fillText(str,0,0);g.restore()}else g.fillText(str,x,y)});
     g.restore();
     this.S.skip=[];if(!any)return;const seen=new Set(),large=s=>s[2]-s[0]>30||s[3]-s[1]>30,id=j=>shiftRef(f.refs[j],p[2]);this.S.skip=names(g,k,v,d,[...[...mk.syms].filter(j=>f.refs[j]).map(j=>{const s=f.syms[j],P=s[8].filter(q=>this.on(q[1])),q=large(s)?P.find(q=>this.srcPin.has(`${id(j)}.${q[0]}`))||P[0]:0,own=s[7].map(i=>f.texts[i][6]).find(t=>t.startsWith(f.refs[j])&&t.length<=f.refs[j].length+1)||f.refs[j],R=shiftRef(own,p[2]),h=!named.has(j)&&s[8].some(q=>this.srcPin.has(`${id(j)}.${q[0]}`))?1:0;return q?[R,Math.min(q[2],q[4]),Math.min(q[3],q[5]),Math.max(q[2],q[4]),Math.max(q[3],q[5]),h]:[R,s[0],s[1],s[2],s[3],far?h:0]}).filter(q=>(far||q[5])&&!seen.has(q[0])&&seen.add(q[0])),...(k>1.7?mk.away:[])].slice(0,70),[...[...hot,...(far?[]:own)].map(i=>textBox(T[i])),...[...mk.syms].map(j=>f.syms[j]).filter(s=>!large(s)).map(s=>s.slice(0,4))])}
   symAt(x,y){const f=this.file;let best=-1,a=1e9;f.syms.forEach((s,j)=>{if(f.refs[j]&&x>=s[0]&&x<=s[2]&&y>=s[1]&&y<=s[3]&&(s[2]-s[0])*(s[3]-s[1])<a){a=(s[2]-s[0])*(s[3]-s[1]);best=j}});return best<0?-1:B.ref.get(shiftRef(f.refs[best],this.page[2]))??-1}
-  pickSheet(x,y,r){const f=this.file,p=this.page;let m=r,c=-1,own=-1;for(const w of f.wires){const d=near(x,y,w,3);if(d<m){m=d;c=w[0]}}let pin='';const at=this.symAt(x,y);f.syms.forEach((s,j)=>{for(const q of s[8]){const d=near(x,y,q,2);if(d<m&&p[3][q[1]]>=0){m=d;c=q[1];own=f.refs[j]?B.ref.get(shiftRef(f.refs[j],p[2]))??-1:-1;pin=f.refs[j]?`${shiftRef(f.refs[j],p[2])}, вывод ${q[0]}: `:''}}});
-    if(c>=0&&p[3][c]>=0)return {net:p[3][c],part:-1,own:own>=0?own:at,say:pin+nick(p[3][c])};
-    for(const [c2,t] of f.tags){const q=f.texts[t],b=textBox(q);if(!q[4]&&p[3][c2]>=0&&x>b[0]&&x<b[2]&&y<b[3]+.5&&y>b[1])return {net:p[3][c2],part:-1,say:nick(p[3][c2])}}
-    if(at>=0){const R=B.copper.parts[at][0];return {part:at,say:`${R}, ${partVal(R)}`}}return null}
-  /* ---- board ---- */
-  drawBoard(g,k,v,d){const C=B.copper,s=this.sel,f=this.side,O=this.outer,px=1/k,mm=k*100,any=s.nets.length||s.part>=0,b=n=>B.nets[n];
+  /* inside a part its body wins over its pins and the wires beside it */
+  pickSheet(x,y,r){const f=this.file,p=this.page,at=this.symAt(x,y);let m=r,c=-1,own=-1,pin='';
+    if(at>=0){const s=f.syms.find((s,j)=>f.refs[j]&&x>=s[0]&&x<=s[2]&&y>=s[1]&&y<=s[3]&&B.ref.get(shiftRef(f.refs[j],p[2]))===at),cx=(s[0]+s[2])/2,cy=(s[1]+s[3])/2;if(s[8].every(q=>{const a=Math.hypot(q[2]-cx,q[3]-cy)>Math.hypot(q[4]-cx,q[5]-cy)?0:2;return Math.hypot(x-q[2+a],y-q[3+a])>Math.hypot(q[4]-q[2],q[5]-q[3])*.5}))return {nets:[],parts:[at],own:at}}
+    for(const w of f.wires){const d=near(x,y,w,3);if(d<m){m=d;c=w[0]}}f.syms.forEach((s,j)=>{for(const q of s[8]){const d=near(x,y,q,2);if(d<m&&p[3][q[1]]>=0){m=d;c=q[1];own=f.refs[j]?B.ref.get(shiftRef(f.refs[j],p[2]))??-1:-1;pin=f.refs[j]?`${shiftRef(f.refs[j],p[2])}, вывод ${q[0]}`:''}}});
+    if(c>=0&&p[3][c]>=0)return {nets:[p[3][c]],parts:[],own:own>=0?own:at,pin};
+    for(const [c2,t] of f.tags){const q=f.texts[t],b=textBox(q);if(!q[4]&&p[3][c2]>=0&&x>b[0]&&x<b[2]&&y<b[3]+.5&&y>b[1])return {nets:[p[3][c2]],parts:[],own:-1}}
+    return at>=0?{nets:[],parts:[at],own:at}:null}
+  /* ---- board: one face, its own copper and the copper inside, never the copper of the other face ---- */
+  far(l){return l!==this.outer&&(l===0||l===B.copper.layers.length-1)}
+  drawBoard(g,k,v,d,V){const C=B.copper,s=this.sel,f=this.side,O=this.outer,px=1/k,mm=k*100,P=s.parts,any=s.nets.length||P.length,b=n=>B.nets[n];
     if(!C.base){const two=()=>[new Path2D(),new Path2D()];C.base=new Path2D();C.edge.forEach(e=>poly(C.base,e,0,1));C.pd=two();for(const q of Object.values(C.pads))for(const p of q)for(const i of [0,1])if(p[8]<0||(p[8]>0?1:0)===i)pad(C.pd[i],p);C.bd=[two(),two()];C.parts.forEach((p,n)=>{for(const i of [0,1])if(C.on[n]&1<<i)C.bd[i][size(n)>90000?0:1].rect(p[2],p[3],p[4]-p[2],p[5]-p[3])});
       const L=C.layers.length-1;C.ct=[new Map(),new Map()];for(const q of Object.values(C.tracks))for(const t of q)if(t[0]===0||t[0]===L){const M=C.ct[t[0]?1:0];let a=M.get(t[1]);if(!a)M.set(t[1],a=new Path2D());poly(a,t[3])}
       C.vd=two();for(const Q of Object.values(C.vias))for(const q of Q)for(const i of [0,1])if(i?q[4]===L:q[3]===0){C.vd[i].moveTo(q[0]+q[2]/2,q[1]);C.vd[i].arc(q[0],q[1],q[2]/2,0,7)}}
     g.fillStyle=ink.bg;g.fill(C.base);g.strokeStyle=ink.mut;g.lineWidth=px*1.2;g.stroke(C.base);
-    g.fillStyle=ink.pan;for(const q of C.bd[f])g.fill(q);
+    if(this.zones)this.drawZones(g,k);else{g.fillStyle=ink.pan;for(const q of C.bd[f])g.fill(q)}
     if(mm>7){g.strokeStyle=ink.line;for(const [w,a] of C.ct[f]){g.lineWidth=Math.max(w,px*.6);g.stroke(a)}g.fillStyle=ink.line;g.fill(C.vd[f])}
-    g.fillStyle=ink.steel;g.fill(C.pd[f]);g.strokeStyle=ink.mid;g.lineWidth=px;g.stroke(C.bd[f][0]);if(mm>5)g.stroke(C.bd[f][1]);
-    const ref=new Set();if(this.trail.size){g.strokeStyle=g.fillStyle=ink.mut;for(const n of this.trail){const p=new Path2D(),N=b(n);for(const t of C.tracks[N]||[]){const q=new Path2D();poly(q,t[3]);g.lineWidth=Math.max(Math.min(t[1],30),px*1.5);g.globalAlpha=t[0]===O?.6:.25;g.stroke(q)}g.globalAlpha=.45;for(const q of (C.pads[N]||[]).filter(q=>q[8]<0||q[8]===O).slice(0,60))pad(p,q);g.fill(p)}g.globalAlpha=1}
-    if(s.part<0)for(const n of s.nets){g.fillStyle=g.strokeStyle=ink.red;this.metal(g,n,px,ref)}
-    else ref.add(s.part);
-    const few=ref.size<=60,off=s.part>=0&&!this.faced(s.part);for(const i of ref){const p=C.parts[i],x=p[2],y=p[3],w=p[4]-x,h=p[5]-y;if(few||w*h*k*k>500){g.strokeStyle=s.part>=0?ink.red:ink.ink;g.lineWidth=px*(s.part>=0?2.4:1.4);g.setLineDash(off?[5*px,3*px]:[]);g.strokeRect(x,y,w,h);g.setLineDash([])}}
-    /* the source of the wire may stand on the other face: only its outline and where it is */
-    const back=s.part<0&&!s.at&&this.src.size<4?[...this.src].map(r=>B.ref.get(r)).filter(i=>i!==undefined&&!this.faced(i)):[];g.strokeStyle=ink.red;g.lineWidth=1.4*px;g.setLineDash([5*px,3*px]);for(const i of back){const p=C.parts[i];g.strokeRect(p[2],p[3],p[4]-p[2],p[5]-p[3])}g.setLineDash([]);
+    g.globalAlpha=this.zones?.55:1;g.fillStyle=ink.steel;g.fill(C.pd[f]);g.strokeStyle=ink.mid;g.lineWidth=px*(mm>4?1:.6);g.stroke(C.bd[f][0]);if(mm>5)g.stroke(C.bd[f][1]);g.globalAlpha=1;
+    const ref=new Set();if(this.trail.size){g.strokeStyle=g.fillStyle=ink.mut;for(const n of this.trail){const p=new Path2D(),N=b(n);for(const t of C.tracks[N]||[]){if(this.far(t[0]))continue;const q=new Path2D();poly(q,t[3]);g.lineWidth=Math.max(Math.min(t[1],30),px*1.5);g.globalAlpha=t[0]===O?.6:.25;g.stroke(q)}g.globalAlpha=.45;for(const q of (C.pads[N]||[]).filter(q=>q[8]<0||q[8]===O).slice(0,60))pad(p,q);g.fill(p)}g.globalAlpha=1}
+    if(!P.length)for(const n of s.nets){g.fillStyle=g.strokeStyle=ink.red;this.metal(g,n,px,ref)}
+    else for(const i of P)if(this.faced(i))ref.add(i);
+    const few=ref.size<=(V.still?6:60),part=P.length>0;
+    if(part&&!(this.zones&&s.block>=0)){const a=new Path2D();for(const i of ref){const p=C.parts[i],e=Math.max(0,((V.still?9:0)/k-Math.min(p[4]-p[2],p[5]-p[3]))/2);a.rect(p[2]-e,p[3]-e,p[4]-p[2]+2*e,p[5]-p[3]+2*e)}g.strokeStyle=g.fillStyle=ink.red;g.globalAlpha=.2;g.fill(a);g.globalAlpha=1;g.lineWidth=px*(ref.size>8?1.4:2.2);g.stroke(a)}
+    else if(!part)for(const i of ref){const p=C.parts[i],x=p[2],y=p[3],w=p[4]-x,h=p[5]-y;if(few&&mm>4||w*h*k*k>500){g.strokeStyle=ink.ink;g.lineWidth=px*1.4;g.strokeRect(x,y,w,h)}}
     const told=this.titles(g,k,v,d,ref,few);
-    if(s.at){const [a,n]=s.at.split('.'),q=s.nets.flatMap(i=>C.pads[b(i)]).find(p=>C.parts[p[0]][0]===a&&p[1]===n),e=3*px;g.strokeStyle=ink.ink;g.lineWidth=2.4*px;g.strokeRect(q[2]-q[4]/2-e,q[3]-q[5]/2-e,q[4]+2*e,q[5]+2*e);names(g,k,v,d,[[`контакт ${n}`,q[2]-q[4]/2-e,q[3]-q[5]/2-e,q[2]+q[4]/2+e,q[3]+q[5]/2+e]]);return}
-    this.P.skip=[];if(any)this.P.skip=names(g,k,v,d,off?[[`${C.parts[s.part][0]}, ${FACE[C.parts[s.part][1]]}`,...C.parts[s.part].slice(2,6),0]]:[...ref].filter(i=>!told.has(i)).sort((a,c)=>this.src.has(C.parts[c][0])-this.src.has(C.parts[a][0])||size(c)-size(a)).slice(0,few?60:12).map(i=>{const p=C.parts[i],h=s.part<0&&this.src.has(p[0])?1:0;if(h&&size(i)>90000){const q=s.nets.flatMap(n=>C.pads[b(n)]).find(q=>q[0]===i);return [p[0],q[2]-q[4]/2,q[3]-q[5]/2,q[2]+q[4]/2,q[3]+q[5]/2,h]}return [p[0],p[2],p[3],p[4],p[5],h]}).concat(back.map(i=>[`${C.parts[i][0]}, ${FACE[C.parts[i][1]]}`,...C.parts[i].slice(2,6),1])),few?[...ref].filter(i=>size(i)<90000).map(i=>C.parts[i].slice(2,6)):[])}
+    if(s.at){const [a,n]=s.at.split('.'),q=s.nets.flatMap(i=>C.pads[b(i)]).find(p=>refAt(p[0])===a&&p[1]===n),e=3*px;if(q[8]<0||q[8]===O){g.strokeStyle=ink.ink;g.lineWidth=2.4*px;g.strokeRect(q[2]-q[4]/2-e,q[3]-q[5]/2-e,q[4]+2*e,q[5]+2*e);names(g,k,v,d,[[`контакт ${n}`,q[2]-q[4]/2-e,q[3]-q[5]/2-e,q[2]+q[4]/2+e,q[3]+q[5]/2+e]])}V.tags=[];return}
+    if(any&&!(this.zones&&s.block>=0)&&(few||!V.still))V.skip=names(g,k,v,d,[...ref].filter(i=>!told.has(i)&&(!V.still||part||this.src.has(refAt(i)))).sort((a,c)=>this.src.has(refAt(c))-this.src.has(refAt(a))||size(c)-size(a)).slice(0,few?60:12).map(i=>{const p=C.parts[i],h=!part&&this.src.has(p[0])?1:0;if(h&&size(i)>90000){const q=s.nets.flatMap(n=>C.pads[b(n)]).find(q=>q[0]===i&&(q[8]<0||q[8]===O))||p.slice(0,2).concat(p[2],p[3],0,0);return [p[0],q[2]-q[4]/2,q[3]-q[5]/2,q[2]+q[4]/2,q[3]+q[5]/2,h]}return [p[0],p[2],p[3],p[4],p[5],h]}),few?[...ref].filter(i=>size(i)<90000).map(i=>C.parts[i].slice(2,6)):[]);
+    V.tags=[];if(this.zones)this.callouts(g,k,v,d,V)}
+  /* the map of functions: the parts of every block with the ground around them, in the colour of their function */
+  zoned(){const C=B.copper;return C.zn||=[0,1].map(f=>B.map.blocks.map((b,i)=>{const p=new Path2D(),s=new Path2D();let n=0;for(const q of b[5])if(B.blockOf[q]===i&&C.on[q]&1<<f){const [,,x,y,u,w]=C.parts[q];p.roundRect(x-55,y-55,u-x+110,w-y+110,50);s.rect(x,y,u-x,w-y);n++}return n?[p,s]:null}))}
+  drawZones(g,k){const Z=this.zoned()[this.side],open=this.sel.block??-1;Z.forEach((z,i)=>{if(!z)return;const own=open<0||open===i;g.fillStyle=ink['z'+B.zone[i]];g.globalAlpha=own?.3:.1;g.fill(z[0]);g.globalAlpha=own?.95:.22;g.fill(z[1])});g.globalAlpha=1;if(open>=0&&Z[open]){g.strokeStyle=ink.red;g.lineWidth=1.6/k;g.stroke(Z[open][0])}}
+  /* the names of the blocks beside the face, each with a line to its place. A block of all channels has a place in every one: the nearest is taken */
+  spots(){const C=B.copper;return C.sp||=[0,1].map(f=>B.map.blocks.map((b,i)=>{const P=b[5].filter(q=>B.blockOf[q]===i&&C.on[q]&1<<f).map(q=>C.parts[q]),L=[];for(const p of P.sort((a,b)=>(b[4]-b[2])*(b[5]-b[3])-(a[4]-a[2])*(a[5]-a[3]))){const x=(p[2]+p[4])/2,y=(p[3]+p[5])/2,g=L.find(q=>Math.hypot(q[0]-x,q[1]-y)<900);if(g)g[2]++;else L.push([x,y,1,...p.slice(2,6)])}return L.filter(q=>q[2]*3>=L[0][2]||q[2]>5)}))}
+  callouts(g,k,v,d,V){const C=B.copper,f=this.side,open=this.sel.block??-1,W=V.w,H=V.h,X0=-V.x*k,X1=(C.w-V.x)*k,Y0=-V.y*k,Y1=(C.h-V.y)*k,room=[X0,W-X1],fs=12.5,hov=this.hov?.zone??-1;V.tags=[];if(Math.min(...room)<96)return;
+    const S=this.spots()[f].map((L,i)=>[i,L]).filter(q=>q[1].length).map(([i,L])=>{const at=L.map(q=>[(q[0]-v[0])*k,(q[1]-v[1])*k,q]);const n=at.length;return {i,at,y:n<4?at[0][1]:at.reduce((s,q)=>s+q[1],0)/n,x:at[0][0],n}});
+    /* a single place goes to its own side, the rows of the channels fill up the shorter side */
+    const side=[[],[]],mid=(X0+X1)/2;for(const s of S.filter(s=>s.n<4))side[s.x<mid?0:1].push(s);for(const s of S.filter(s=>s.n>=4).sort((a,b)=>a.y-b.y))side[side[0].length<=side[1].length?0:1].push(s);
+    g.save();g.setTransform(d,0,0,d,0,0);g.font=`600 ${fs}px Inter,Arial,sans-serif`;g.textBaseline='middle';
+    if(Math.max(...S.map(s=>g.measureText(B.map.blocks[s.i][1]).width))+38>Math.min(...room)){g.restore();return}
+    side.forEach((L,r)=>{const h=Math.min(18,(H-8)/Math.max(1,L.length)),G=[];L.sort((a,b)=>a.y-b.y);
+      /* as near to their places as they can stand without touching */
+      L.forEach((s,i)=>{G.push([s.y-i*h,1]);while(G.length>1&&G.at(-2)[0]>G.at(-1)[0]){const [b,m]=G.pop(),[a,n]=G.pop();G.push([(a*n+b*m)/(n+m),n+m])}});const lo=4+h/2,hi=H-4+h/2-L.length*h,Y=G.flatMap(([z,n])=>Array(n).fill(Math.max(lo,Math.min(hi,z)))).map((z,i)=>z+i*h);
+      L.forEach((s,i)=>{const t=B.map.blocks[s.i][1],w=g.measureText(t).width,a=s.n<4?s.at[0]:[...s.at].sort((p,q)=>r?q[0]-p[0]:p[0]-q[0])[0],e=r?X1+16:X0-16,x=r?Math.min(e+6,W-w-20):Math.max(e-6-w-14,6),q=a[2],edge=r?Math.min((q[5]-v[0])*k,a[0]+9):Math.max((q[3]-v[0])*k,a[0]-9);
+        g.globalAlpha=open<0||open===s.i?1:.35;g.strokeStyle=ink['z'+B.zone[s.i]];g.lineWidth=1.3;g.beginPath();g.moveTo(r?x-3:x+w+17,Y[i]);g.lineTo(e,Y[i]);g.lineTo(edge,a[1]);g.stroke();g.fillStyle=g.strokeStyle;g.beginPath();g.arc(edge,a[1],2.6,0,7);g.fill();
+        g.fillRect(r?x:x+w+4,Y[i]-5,10,10);g.globalAlpha=1;g.fillStyle=open===s.i?ink.red:open<0?ink.ink:ink.mut;g.fillText(t,r?x+14:x,Y[i]+.5);V.tags.push([x-4,Y[i]-h/2,x+w+20,Y[i]+h/2,s.i])})});g.restore()}
   /* the number of every part of this face on the part itself, as soon as it fits */
-  titles(g,k,v,d,ref,few){const C=B.copper,told=new Set();g.save();g.setTransform(d,0,0,d,0,0);g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.strokeStyle=ink.bg;
+  titles(g,k,v,d,ref,few){const C=B.copper,told=new Set();if(k*100<5&&this.zones)return told;g.save();g.setTransform(d,0,0,d,0,0);g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.strokeStyle=ink.bg;
     C.parts.forEach((p,i)=>{if(!this.faced(i)||p[4]<v[0]||p[2]>v[2]||p[5]<v[1]||p[3]>v[3]||few&&ref.has(i)&&this.src.has(p[0]))return;const own=ref.has(i);const w=(p[4]-p[2])*k,h=(p[5]-p[3])*k,up=h>w*1.15,a=Math.max(w,h),b=Math.min(w,h),s=Math.min(13,b*.72,a*.94/widthOf(p[0]));if(s<7)return;if(own)told.add(i);
       g.save();g.translate(((p[2]+p[4])/2-v[0])*k,((p[3]+p[5])/2-v[1])*k);if(up)g.rotate(-Math.PI/2);g.font=`600 ${s}px Inter,Arial,sans-serif`;g.lineWidth=3;g.globalAlpha=.8;g.strokeText(p[0],0,0);g.globalAlpha=1;g.fillStyle=own?ink.ink:ink.mut;g.fillText(p[0],0,0);g.restore()});g.restore();return told}
-  /* the copper of one net in the colour that is set: this face solid, inner layers paler, the other face dashed. `ref` gets its parts on this face */
-  metal(g,n,px,ref){const C=B.copper,N=B.nets[n],L=C.layers.length-1,O=this.outer,far=l=>l!==O&&(l===0||l===L),here=q=>q[8]<0||q[8]===O;
-      for(const a of C.areas[N]||[]){const p=new Path2D();a.slice(1).forEach(r=>poly(p,r,0,1));g.globalAlpha=a[0]===O?.42:far(a[0])?.12:.22;g.fill(p,'evenodd');g.globalAlpha=1}
-      for(const a of C.drops[N]||[])if(!far(a[0])){const p=new Path2D();a.slice(1).forEach(r=>poly(p,r,0,1));g.globalAlpha=a[0]===O?1:.5;g.fill(p,'evenodd')}g.globalAlpha=1;
-      const rank=l=>l===O?2:far(l)?0:1;for(const t of [...(C.tracks[N]||[])].sort((x,y)=>rank(x[0])-rank(y[0]))){const p=new Path2D(),o=far(t[0]),w=o?Math.min(t[1],Math.max(12,px*2)):t[1];poly(p,t[3]);g.lineWidth=Math.max(w,px*(o?1.6:2.2));g.globalAlpha=[.75,.5,1][rank(t[0])];g.setLineDash(o?[px*5,px*4+w]:[]);g.stroke(p)}g.setLineDash([]);g.globalAlpha=1;
-      const many=(C.pads[N]||[]).length>150;for(const q of C.vias[N]||[]){const on=this.side?q[4]===L:q[3]===0;g.globalAlpha=on?1:.45;g.beginPath();g.arc(q[0],q[1],Math.max(q[2]/2,px*(many?1.2:on?2.4:1.6)),0,7);g.fill()}g.globalAlpha=1;
-      const p=new Path2D(),o=new Path2D();for(const q of C.pads[N]||[]){pad(here(q)?p:o,q);if(this.faced(q[0]))ref?.add(q[0])}if(!many){g.lineWidth=px;g.globalAlpha=.55;g.setLineDash([2.5*px,2*px]);g.stroke(o);g.setLineDash([]);g.globalAlpha=1}g.fill(p);g.lineWidth=px*(many?.6:1.6);g.stroke(p)}
-  /* only what is drawn can be pointed at: this face, and all the copper of the chosen wires */
-  pickBoard(x,y,r){const C=B.copper,sel=this.sel,O=this.outer,L=C.layers.length-1;let m=r,h=null;const put=(d,n,say,bonus=0,own=-1)=>{d-=sel.nets.includes(n)?r*.3:0;d-=bonus;if(d<m){m=d;h={net:n,part:-1,own,say}}};
-    B.nets.forEach((N,n)=>{const all=sel.nets.includes(n)||this.trail.has(n);for(const p of C.pads[N]||[]){if(p[8]>=0&&p[8]!==O)continue;const dx=Math.max(0,Math.abs(x-p[2])-p[4]/2),dy=Math.max(0,Math.abs(y-p[3])-p[5]/2),d=Math.hypot(dx,dy);if(d<r)put(d,n,`${C.parts[p[0]][0]}, вывод ${p[1]}: ${nick(n)}`,r*.3,p[0])}
-      for(const q of C.vias[N]||[]){if(!all&&(this.side?q[4]!==L:q[3]!==0))continue;const d=Math.max(0,Math.hypot(x-q[0],y-q[1])-q[2]/2);if(d<r)put(d,n,`${nick(n)}, переход между слоями`)}
-      for(const t of C.tracks[N]||[]){if(!all&&t[0]!==O)continue;const d=Math.max(0,near(x,y,t[3])-t[1]/2);if(d<r)put(d,n,`${nick(n)}: дорожка ${(t[1]/100).toFixed(2).replace('.',',').replace(/0$/,'')} мм, ${LAY(t[0])}`,t[0]===O?r*.1:0)}});
-    let best=-1,a=1e12;C.parts.forEach((p,i)=>{if(this.faced(i)&&x>=p[2]&&x<=p[4]&&y>=p[3]&&y<=p[5]&&size(i)<a){a=size(i);best=i}});if(h){if(h.own<0)h.own=best;return h}return best>=0?{part:best,say:`${C.parts[best][0]}, ${partVal(C.parts[best][0])}`}:null}
+  /* the copper of one net in the colour that is set: this face solid, inner layers paler. `ref` gets its parts on this face */
+  metal(g,n,px,ref){const C=B.copper,N=B.nets[n],L=C.layers.length-1,O=this.outer,here=q=>q[8]<0||q[8]===O;
+    for(const [list,a0] of [[C.areas[N]||[],.42],[C.drops[N]||[],1]])for(const a of list){if(this.far(a[0]))continue;const p=new Path2D();a.slice(1).forEach(r=>poly(p,r,0,1));g.globalAlpha=a[0]===O?a0:a0*.5;g.fill(p,'evenodd')}
+    for(const t of [...(C.tracks[N]||[])].sort((x,y)=>(x[0]===O)-(y[0]===O))){if(this.far(t[0]))continue;const p=new Path2D();poly(p,t[3]);g.lineWidth=Math.max(t[1],px*2.2);g.globalAlpha=t[0]===O?1:.5;g.stroke(p)}
+    const pads=C.pads[N]||[],many=pads.length>150;for(const q of C.vias[N]||[]){const on=this.side?q[4]===L:q[3]===0;g.globalAlpha=on?1:.45;g.beginPath();g.arc(q[0],q[1],Math.max(q[2]/2,px*(many?1.2:on?2.2:1.6)),0,7);g.fill()}g.globalAlpha=1;
+    const p=new Path2D();for(const q of pads)if(here(q)){pad(p,q);ref?.add(q[0])}g.fill(p);g.lineWidth=px*(many?.6:1.6);g.stroke(p)}
+  /* only what is drawn can be pointed at */
+  pickBoard(x,y,r,still=this.F[0].still,flat=this.zones){const C=B.copper,sel=this.sel,O=this.outer,L=C.layers.length-1;let m=r,h=null;const put=(d,n,pin,bonus=0,own=-1)=>{d-=sel.nets.includes(n)?r*.3:0;d-=bonus;if(d<m){m=d;h={nets:[n],parts:[],own,pin}}};
+    let best=-1,a=1e12;C.parts.forEach((p,i)=>{const e=still?r*.7:0;if(this.faced(i)&&x>=p[2]-e&&x<=p[4]+e&&y>=p[3]-e&&y<=p[5]+e){const q=size(i)+1e6*Math.max(0,p[2]-x,x-p[4],p[3]-y,y-p[5]);if(q<a){a=q;best=i}}});
+    if(!flat)B.nets.forEach((N,n)=>{const all=sel.nets.includes(n)||this.trail.has(n);if(still&&!all)return;for(const p of C.pads[N]||[]){if(p[8]>=0&&p[8]!==O)continue;const dx=Math.max(0,Math.abs(x-p[2])-p[4]/2),dy=Math.max(0,Math.abs(y-p[3])-p[5]/2),d=Math.hypot(dx,dy);if(d<r)put(d,n,`${refAt(p[0])}, вывод ${p[1]}`,r*.3,p[0])}
+      for(const q of C.vias[N]||[]){if(this.side?q[4]!==L&&!all:q[3]!==0&&!all)continue;const d=Math.max(0,Math.hypot(x-q[0],y-q[1])-q[2]/2);if(d<r)put(d,n,'переход между слоями')}
+      for(const t of C.tracks[N]||[]){if(t[0]!==O&&(!all||this.far(t[0])))continue;const d=Math.max(0,near(x,y,t[3])-t[1]/2);if(d<r)put(d,n,`дорожка ${(t[1]/100).toFixed(2).replace('.',',').replace(/0$/,'')} мм, ${LAY(t[0])}`,t[0]===O?r*.1:0)}});
+    if(h&&!(still&&best>=0)){if(h.own<0)h.own=best;const p=h.own;if(p>=0&&byPart(p,h.nets[0]))return {nets:[],parts:[p],own:p,pin:h.pin};if(p>=0&&B.pins[p].length>8)h.own=-1;return h}return best>=0?{nets:[],parts:[best],own:best}:null}
 }
-function beat(t){let on=0;for(const d of desks)on|=d.beat(t);beatOn=on?requestAnimationFrame(beat):0}
-function tint(){const p=document.createElement('i');NV.append(p);for(const [k,v] of Object.entries({bg:'bg',pan:'pan',ink:'ink',mut:'mut',mid:'mid',steel:'steel',line:'line',lv:'lv',red:'red',hov:'hov',fade:'lv'})){p.style.color=`var(--${v})`;ink[k]=getComputedStyle(p).color}p.remove();for(const d of desks){d.S.paint();d.P.paint()}}
-new MutationObserver(tint).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',tint);tint();document.fonts?.ready.then(()=>{spans.clear();for(const d of desks){d.S.paint();d.P.paint()}});
-
-/* the mouse over a wire or a part of a drawing or of a list: the same light in the pictures beside it */
-let lit;document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const b=e.target.closest?.('.hit,.see,button[data-p],button[data-n]'),w=b?.closest('.walk'),d=b&&(w?[...desks].find(d=>d.root===w):NV.hidden?0:W1);if(lit&&lit!==d)lit.light();lit=d;if(!d)return;
-  const q=b.dataset,r=q.part||q.p,N=q.see?q.see.split('|').map(n=>B.at.get(n)):q.n?[+q.n]:[];d.light({nets:r?[]:N.filter(n=>n>=0),part:r?B.ref.get(r)??-1:-1})});
-
-/* ---- words: where a wire comes from, what it carries, where it goes ---- */
-const partVal=r=>{const p=D.parts[r];return p?D.values[p[1]][0].replace(/\u00a0/g,' '):''},rank=r=>({J:0,U:1,Y:2,Q:2,FB:3,L:3,D:4,RN:5,R:5,C:6}[r.match(/^[A-Z]+/)[0]]??4);
-const mmT=v=>(v<10?v.toFixed(1):v.toFixed(0)).replace('.',',').replace(/,0$/,''),plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c;
-const CHIP=['','ЦАП','разность токов','усилитель канала','ключи пределов','ключи линии','повторитель','измеритель тока'],SOLO={U101:'преобразователь 1,1 В',U102:'преобразователь 1,8 В',U103:'стабилизатор 2,5 В',U104:'стабилизатор 2,8 В',U105:'стабилизатор 3,3 В',U106:'стабилизатор +15 В',U107:'стабилизатор −15 В',U201:'ПЛИС',U202:'флеш',U219:'память калибровки',U301:'точный АЦП',U302:'точный АЦП',U401:'АЦП осциллографа',U501:'АЦП осциллографа',U402:'усилитель опоры',U502:'усилитель опоры',J101:'слот',J201:'программатор',Y201:'генератор 25 МГц',D201:'светодиод',D202:'светодиод'};
-const role=r=>{if(SOLO[r])return SOLO[r];const [,a,b]=r.match(/^([A-Z]+)(\d+)/),k=+b;return a==='U'?k>=700?CHIP[k%100]:k<300?'регистр':'вход осциллографа':{D:'диод',FB:'бусина',L:'дроссель'}[a]||partVal(r).replace('4 × ','')};
-function metal(N){const C=B.copper,L=C.layers.length-1,s=[0,0,0],one=[];let v=0;const a=new Set(),o=[],pl=new Set();for(const i of N){const n=B.nets[i];let q=0;for(const k in C.length[n]||{}){s[+k===0?0:+k===L?2:1]+=C.length[n][k];q+=C.length[n][k]}one.push(q);v+=(C.vias[n]||[]).length;for(const x of C.areas[n]||[])a.add(x[0]);for(const x of C.planes[n]||[])pl.add(x)}
-  const all=s[0]+s[1]+s[2],lo=Math.min(...one),hi=Math.max(...one);if(pl.size)o.push(`Сплошные слои ${[...pl].map(k=>C.layers[k].replace('.Cu','')).join(' и ')} во всю плату.`);if(a.size)o.push(`Сплошная медь: ${[...a].sort((x,y)=>x-y).map(k=>LAY(k).replace('внутри, ','')).join(', ')}.`);
-  if(all)o.push((N.length>1?`${N.length} ${plural(N.length,'провод','провода','проводов')} по ${mmT(lo)===mmT(hi)?mmT(hi):`${mmT(lo)}–${mmT(hi)}`} мм: `:`Дорожки ${mmT(all)} мм: `)+[['спереди',s[0]],['внутри',s[1]],['сзади',s[2]]].filter(q=>q[1]>=.5||q[1]===all).map(q=>N.length>1?q[0]:`${q[0]} ${mmT(q[1])}`).join(', ')+'.');
-  o.push(v?`${v} ${plural(v,'переход','перехода','переходов')} между слоями.`:'Переходов между слоями нет.');return o.join(' ')}
-const btn=(r)=>`<button type="button" class="pt" data-p="${r}">${r}</button>`,netBtn=i=>`<button type="button" data-n="${i}">${esc(nick(i))}</button>`,more=(L,s)=>L.length>s+1?L.slice(0,s).join(' ')+` <button type="button" class="more" data-more="${esc(L.slice(s).join(' '))}">ещё ${L.length-s}</button>`:L.join(' ');
-const pinsT=(r,q)=>r==='J101'?plural(q.length,'контакт','контакты','контакты')+' '+(q.length>8?q.slice(0,7).join(', ')+` и ещё ${q.length-7}`:q.join(', ')):(q.length>1?'выводы ':'вывод ')+(q.length>6?q.slice(0,5).join(', ')+` и ещё ${q.length-5}`:q.join(', '));
-/* the net behind a part that stands in the way of the wire */
-const beyond=(r,p)=>{const Q=B.pins[B.ref.get(r)];return /^RN/.test(r)?Q.find(q=>+q[0]===9-+p)?.[1]:Q.length===2?Q.find(q=>q[0]!==p)?.[1]:undefined};
-const next=(r,p)=>{const o=beyond(r,p);return o===undefined?'':B.nets[o]==='GND'?' <span>→ земля</span>':` <span>→ ${netBtn(o)}</span>`};
-function split(P){const M=new Map();for(const q of P){const r=refOf(q);(M.get(r)||M.set(r,[]).get(r)).push(q.slice(r.length+1))}return M}
-function who(P,on){const G=new Map();for(const [r,p] of split(P)){const k=role(r);(G.get(k)||G.set(k,[]).get(k)).push([r,p])}
-  return '<ul>'+[...G].map(([k,L])=>L.length===1?`<li>${btn(L[0][0])} ${esc(k)}, ${pinsT(...L[0])}${on&&L[0][1].length===1?next(L[0][0],L[0][1][0]):''}</li>`:`<li>${more(L.map(q=>btn(q[0])),L.length>4?1:4)} ${esc(k)}, ${L.length}\u00a0шт.</li>`).join('')+'</ul>'}
-const uniq=L=>[...new Set(L)],pinsOf=n=>(B.copper.pads[B.nets[n]]||[]).map(p=>B.copper.parts[p[0]][0]+'.'+p[1]);
-function sides(N){const S=uniq(N.flatMap(n=>B.ends[n][0])),R=uniq(N.flatMap(n=>B.ends[n][1])).filter(q=>!S.includes(q)),H=uniq(N.flatMap(pinsOf)).filter(q=>!S.includes(q)&&!R.includes(q));return [S,R,H]}
-/* a step in words: source, what goes there, receivers, small parts at the wire, copper */
-function card(N,x){const [S,R,H]=sides(N),gnd=N.length===1&&B.nets[N[0]]==='GND';
-  return `<dl class="wd">${S.length?`<dt>Откуда</dt><dd>${who(S)}</dd>`:''}<dt>Что идёт</dt><dd>${x[0]}</dd><dt>Куда</dt><dd><p>${x[1]}</p>${R.length?who(R,1):''}</dd>${H.length&&!gnd?`<dt>Рядом</dt><dd>${who(H,1)}</dd>`:''}${N.length>1?`<dt>Провода</dt><dd class="ws2">${more(N.map(netBtn),6)}</dd>`:''}<dt>На плате</dt><dd>${metal(N)}</dd></dl>`}
-const words=n=>{const [w,i,c]=B.steps[n][0],[,,X,px]=B.walks[w][i];return X[parseInt(px[c],16)]};
-/* rows with an explanation of every part, for one net */
-function rowsOf(i,P){const M=split(P),refs=[...M.keys()].sort((a,b)=>rank(a)-rank(b)||a.length-b.length||(a<b?-1:1)),G=new Map(),pack=refs.length>14;
-  for(const r of refs){const p=D.parts[r],k=pack?`${p?.[0]}|${rank(r)}|${partVal(r)}`:r;(G.get(k)||G.set(k,[]).get(k)).push(r)}
-  return '<ul>'+[...G.values()].map(R=>{const r=R[0],p=D.parts[r],what=p?D.groups[p[0]][2]:'',q=M.get(r);return `<li>${more(R.map(btn),3)} <em>${esc(role(r))}, ${R.length===1?pinsT(r,q):`${R.length}\u00a0шт.`}</em>${R.length===1&&q.length===1?next(r,q[0]):''}${what?`<small>${esc(what)}</small>`:''}</li>`}).join('')+'</ul>'}
-const trips=n=>B.steps[n].map(([w,i,c])=>`<a href="#w-${w}" data-walk="${w}" data-i="${i}" data-c="${c}">${TOUR[w]}, шаг ${i+1}</a>`).join(', ');
-function listNets(sel){const N=sel.nets,one=n=>{const [S,R,H]=sides([n]),x=words(n);return `<p>${x[0]}</p>${S.length?`<h5>Откуда</h5>${rowsOf(n,S)}`:''}<h5>Куда</h5><p>${x[1]}</p>${R.length?rowsOf(n,R):''}${H.length?`<h5>${S.length?'Рядом':'Кто подключён'}</h5>${rowsOf(n,H)}`:''}<h5>На плате</h5><p>${metal([n])}</p><p>По шагам: ${trips(n)}.</p>`};
-  if(N.length>3){const [S,R]=sides(N),k=uniq(N.map(n=>B.steps[n][0].slice(0,2).join('.')));return `<section>${sel.what?`<p>${sel.what}</p>`:''}<h5>Откуда</h5>${who(S)}<h5>Куда</h5>${who(R,1)}<h5>Провода</h5><p>${N.map(netBtn).join(' ')}</p><h5>На плате</h5><p>${metal(N)}</p><p>По шагам: ${uniq(k.slice(0,4).map(q=>trips(N[k.indexOf(q)]))).join(', ')}.</p></section>`}
-  return N.map(i=>`<section>${N.length>1||sel.title?`<h4>${esc(nick(i))}</h4>`:''}${one(i)}</section>`).join('')}
-function listPart(sel){const r=B.copper.parts[sel.part][0],p=D.parts[r],G=p&&D.groups[p[0]],M=new Map();for(const q of B.pins[sel.part])(M.get(q[1])||M.set(q[1],[]).get(q[1])).push(q[0]);const side=(n,P)=>B.ends[n][0].some(q=>P.includes(q))?0:B.ends[n][1].some(q=>P.includes(q))?1:2,L=[...M].map(([n,q])=>[n,q,side(n,q.map(x=>r+'.'+x))]).sort((a,b)=>pinsOf(a[0]).length-pinsOf(b[0]).length);
-  return `<section>${G?`<p>${esc(G[2])}</p><p>${esc(G[3])} <a href="#${G[0]}">Раздел «${esc(G[1])}»</a></p>`:''}${[[1,'Приходит'],[0,'Уходит'],[2,'Ещё подключено']].map(([k,t])=>{const Q=L.filter(q=>q[2]===k);return Q.length?`<h5>${t}</h5><ul>${Q.map(([n,q])=>`<li>${netBtn(n)} <em>${pinsT(r,q)}</em></li>`).join('')}</ul>`:''}).join('')}</section>`}
-const heading=(sel,small)=>{const r=sel.part>=0?B.copper.parts[sel.part][0]:'',t=r||sel.title||nick(sel.nets[0]),one=sel.nets.length===1?B.nets[sel.nets[0]].split('/').pop():'';return [t,r?`${partVal(r)}, ${D.values[D.parts[r]?.[1]]?.[1]||''}`.replace(/\u00a0/g,' '):one&&one!==t?`в KiCad: ${one}`:'']};
-/* a button in a list: a part, a net or «ещё» */
-function pressed(b){const d=b.dataset;if(d.more){b.outerHTML=d.more;return null}return d.p?{part:B.ref.get(d.p)}:d.n?{nets:[+d.n]}:null}
-
-/* ---- the window ---- */
-let W1,hist=[],follow=null,from;
-const free=()=>!NV.hidden,sel=()=>W1?.sel;
-function go(s,o={}){const d=W1;if(o.how!=='back'&&o.how!=='scroll'&&(d.sel.nets.length||d.sel.part>=0))hist.push([d.sel,d.sheet]);if(o.how===undefined)follow=null;$('nvq').value='';d.show(s,{page:o.page,best:!!o.how||o.best,glide:!o.how||o.how==='back'});d.sel.what=s.what;const [t,m]=heading(d.sel);$('nvt').textContent=t;$('nvm').textContent=m;list();$('nvb').disabled=!hist.length}
-function list(){const s=W1.sel;$('nvl').innerHTML=s.part>=0?listPart(s):listNets(s);$('nvl').scrollTop=0}
-function seek(){const q=$('nvq').value.trim();if(!q){list();return}const n=q.toUpperCase().replace(/С/g,'C').replace(/Р/g,'R').replace(/К/g,'K').replace(/−/g,'-'),low=q.toLowerCase().replace(/−/g,'-'),P=B.copper.parts.map(p=>p[0]).filter(r=>r.startsWith(n)).sort((a,b)=>a.length-b.length||(a<b?-1:1)).slice(0,24),N=B.nets.map((x,i)=>[i,nick(i).toLowerCase().replace(/−/g,'-'),x]).filter(([,a,x])=>a.includes(low)||x.split('/').pop().toUpperCase().includes(n)).sort((a,b)=>a[1].length-b[1].length).slice(0,30);
-  $('nvl').innerHTML=P.length||N.length?`<section>${N.length?`<h5>Цепи</h5><p>${N.map(x=>netBtn(x[0])).join(' ')}</p>`:''}${P.length?`<h5>Детали</h5><p>${P.map(btn).join(' ')}</p>`:''}</section>`:'<p>Ничего не найдено. Введите имя цепи, например LINE8, или номер детали, например FB101.</p>'}
-async function open(b){if(KC&&b)await KC.mode('look');const y=b?.getBoundingClientRect().top;NV.hidden=false;document.body.classList.add('nvo');if(b){scrollBy(0,b.getBoundingClientRect().top-y);const s=b.closest('.sig,tr')?.getBoundingClientRect(),r=b.getBoundingClientRect(),low=NV.offsetWidth<innerWidth*.7?innerHeight:innerHeight-NV.offsetHeight;if(r.bottom>low-12)scrollBy({top:s?s.top-74:Math.min(r.bottom-low+60,r.top-90),behavior:calm.matches?'auto':'smooth'})}
-  if(!W1){$('nvl').textContent='Загружаю схему и плату…';await load();W1=new Desk(NV,s=>go(s),free)}}
-const press=b=>{document.querySelectorAll('.see[aria-pressed=true]').forEach(e=>e.setAttribute('aria-pressed','false'));document.querySelectorAll('.hit.on').forEach(e=>e.classList.remove('on'));if(b?.matches('.hit'))b.classList.add('on');else b?.setAttribute('aria-pressed','true')};
-function shut(){const back=NV.contains(document.activeElement);NV.hidden=true;NV.classList.remove('full');$('nvf').textContent='Развернуть';document.body.classList.remove('nvo');press();if(back)from?.focus?.({preventScroll:true})}
-async function see(b,how='page'){await open(how==='page'?b:null);press(b);follow=b.closest('.sig');const d=b.dataset;
-  if(d.part)go({part:B.ref.get(d.part)},{how});else go({nets:d.see.split('|').map(n=>B.at.get(n)),title:d.t,at:d.at},{how})}
-document.addEventListener('click',e=>{const b=e.target.closest('.see,.hit');if(b){see(b);from=b;if(!e.detail)NV.focus()}});
-$('nvo').addEventListener('click',()=>{const b=[...document.querySelectorAll('.sig .see')].find(b=>{const q=b.closest('.sig').getBoundingClientRect();return q.top<innerHeight*.6&&q.bottom>innerHeight*.2});if(b)see(b);else if(W1&&(sel().nets.length||sel().part>=0))open();else see(document.querySelector('#s-18 .see'),'open')});
-$('nvl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=pressed(b);if(s)go(s,{best:!!$('nvq').value})});
-$('nvb').addEventListener('click',()=>{const h=hist.pop();if(h)go(h[0],{how:'back',page:h[1]})});$('nvx').addEventListener('click',shut);$('nvf').addEventListener('click',()=>{const f=NV.classList.toggle('full');$('nvf').textContent=f?'Уменьшить':'Развернуть'});
-$('nvq').addEventListener('input',seek);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!KC&&!NV.hidden&&!document.body.classList.contains('wfull'))shut()});
-$('nvv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;NV.dataset.v=b.dataset.v;for(const x of $('nvv').children)x.setAttribute('aria-pressed',x===b)});
-let tick=0;addEventListener('scroll',()=>{if(NV.hidden||!follow||tick||NV.classList.contains('full'))return;tick=setTimeout(()=>{tick=0;if(NV.hidden||!follow)return;const side=NV.offsetWidth<innerWidth*.7,y=(side?innerHeight:innerHeight-NV.offsetHeight)*.45,s=[...document.querySelectorAll('.sig')].find(q=>{const r=q.getBoundingClientRect();return r.top<=y&&r.bottom>y});if(s&&s!==follow){const b=s.querySelector('.see');if(b)see(b,'scroll')}},140)},{passive:true});
+/* a pad stands for its part when the part is a small one or the pad is the ground; otherwise it stands for its wire */
+const byPart=(p,n)=>B.pins[p].length<3||isGnd(n);
+function tint(){const p=document.createElement('i');document.body.append(p);for(const k of ['bg','pan','ink','mut','mid','steel','line','lv','red','hov','z0','z1','z2','z3','z4','z5','z6']){p.style.color=`var(--${k})`;ink[k]=getComputedStyle(p).color}ink.fade=ink.lv;p.remove()}
+tint();

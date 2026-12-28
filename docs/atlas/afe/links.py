@@ -125,9 +125,9 @@ def figure(sig, feed):
         d, _, _ = path(a, b, spec); o.append(f'<g class="ln sup" data-l="{len(LINKS) + i}"><path class="hl" d="{d}"/><path class="w" d="{d}" marker-end="url(#ar-sup)"/></g>')
     for k, (t, what, _, sec, col, row, high) in BLOCKS.items():
         x, y, h = c(k), r(k), CH + (high - 1) * PY; m = y + h / 2 + 5 - 9 * (len(t) - 1)
-        o.append(f'<g class="bk" data-b="{k}" tabindex="0" role="button" aria-label="{escape(" ".join(t))}"><rect x="{x}" y="{y}" width="{CW}" height="{h}"/>' + "".join(f'<text x="{x + CW / 2:g}" y="{m + 18 * i:g}" text-anchor="middle">{escape(s)}</text>' for i, s in enumerate(t)) + "</g>")
+        o.append(f'<g class="bk" data-b="{k}" tabindex="0" role="button" aria-label="{escape(" ".join(t))}"><rect x="{x}" y="{y}" width="{CW}" height="{h}"/><rect class="tint" x="{x}" y="{y}" width="{CW}" height="{h}"/>' + "".join(f'<text x="{x + CW / 2:g}" y="{m + 18 * i:g}" text-anchor="middle">{escape(s)}</text>' for i, s in enumerate(t)) + "</g>")
     mk = "".join(f'<marker id="ar-{k}" class="ar {k}" viewBox="0 0 8 8" refX="7.4" refY="4" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 .6 8 4 0 7.4z"/></marker>' for k in ("way", "aux", "sup", "on"))
-    return f'<svg id="map" viewBox="-20 0 {W + 66} {H}" style="--w:{W + 66}px" role="group" aria-label="Карта связей: блоки карты и провода между ними"><defs>{mk}</defs>' + "".join(o) + "</svg>"
+    return f'<svg id="map" class="bkm" viewBox="-20 0 {W + 66} {H}" style="--w:{W + 66}px" role="group" aria-label="Карта связей: блоки карты и провода между ними"><defs>{mk}</defs>' + "".join(o) + "</svg>"
 
 
 def data(sig, feed, parts, index, routes):
