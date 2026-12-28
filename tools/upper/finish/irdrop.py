@@ -71,7 +71,7 @@ def solve(name, R):
                         if fp.Contains(pcbnew.VECTOR2I(pcbnew.FromMM(x0 + i * G), pcbnew.FromMM(y0 + j * G))): ins[(i, j)] = 1
                 for i, j in ins:
                     for d in ((1, 0), (0, 1)):
-                        if (i + d[0], j + d[1]) in ins: add(('z', net, l, i, j), ('z', net, l, i + d[0], j + d[1]), r)
+                        if (i + d[0], j + d[1]) in ins: add(('z', net, l, z.m_Uuid.AsString(), i, j), ('z', net, l, z.m_Uuid.AsString(), i + d[0], j + d[1]), r)
                 for k, q, rad in list(pts[l]):
                     if rad is None:                       # a pad: every zone node under it
                         bp = q.GetBoundingBox(); bx0, bx1, by0, by1 = mm(bp.GetLeft()), mm(bp.GetRight()), mm(bp.GetTop()), mm(bp.GetBottom())
@@ -80,7 +80,7 @@ def solve(name, R):
                     else:
                         c, rr = q, max(rad, .2) + G
                         near = [(i, j) for i in range(int((c[0] - rr - x0) / G), int((c[0] + rr - x0) / G) + 2) for j in range(int((c[1] - rr - y0) / G), int((c[1] + rr - y0) / G) + 2) if (i, j) in ins and math.dist(c, (x0 + i * G, y0 + j * G)) <= rr]
-                    for i, j in near: add(k, ('z', net, l, i, j), r * .5 * len(near) ** .5)
+                    for i, j in near: add(k, ('z', net, l, z.m_Uuid.AsString(), i, j), r * .5 * len(near) ** .5)
         # tracks cut at every contact
         for t in seg:
             a, e = points(t); l = t.GetLayer(); L = mm(t.GetLength()); w = mm(t.GetWidth()); cut = [(0, ('t', l, net, round(a[0], 2), round(a[1], 2))), (1, ('t', l, net, round(e[0], 2), round(e[1], 2)))]
