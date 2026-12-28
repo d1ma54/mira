@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#16191c);--ink:light-dark(#111417,#eef1f3);--mut:light-dark(#4c555d,#aab4bc);--steel:light-dark(#d5dbe0,#262b30);--mid:light-dark(#a3aeb7,#5f6b75);--lv:light-dark(#76838e,#8f9ca7);--pan:light-dark(#f3f5f6,#1d2125);--line:light-dark(#c3cbd1,#3a4249);--red:light-dark(#d91e10,#ff5b4b);--deep:light-dark(#16191c,#0b0d0f)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16191c);--ink:light-dark(#111417,#eef1f3);--mut:light-dark(#4c555d,#aab4bc);--steel:light-dark(#d5dbe0,#262b30);--mid:light-dark(#a3aeb7,#5f6b75);--lv:light-dark(#76838e,#8f9ca7);--pan:light-dark(#f3f5f6,#1d2125);--line:light-dark(#c3cbd1,#3a4249);--red:light-dark(#d91e10,#ff5b4b);--hov:light-dark(#0b5fd3,#63a9ff);--deep:light-dark(#16191c,#0b0d0f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -121,7 +121,7 @@ body.nvo main{padding-bottom:min(52vh,600px)}
 <div><h3>Как читать номера</h3><p>Канал n занимает номера от 700 + 100·n. Резистор R704 канала 0 в канале 8 называется R1504. Осциллограф A (400-е номера) и точный АЦП U301 обслуживают каналы 0–3 и 8–11, осциллограф B (500-е) и U302 — каналы 4–7 и 12–15. На схемах ниже показан канал 0.</p></div></div>
 <h3>Как смотреть схему и плату</h3>
 <p>В каждом разделе ниже есть проход: слева шаги, справа настоящий лист KiCad и настоящая плата. Кнопка «Дальше» ведёт от провода к проводу. Стрелки бегут по проводу от того, кто его держит, к тому, кто слушает. Красная плашка с номером показывает, откуда идёт провод. Белая — куда он уходит дальше, если продолжение нарисовано в другом месте. Уже пройденный путь остаётся тёмно-серым.</p>
-<p>На листе и на плате нажимается всё: любой провод и любая деталь. Масштаб — кнопками или колесом с Ctrl, на весь экран — просто колесом. Нажать можно и на провод или деталь на рисунках, на номер детали в таблице или на кнопку с именем цепи: откроется отдельное окно с тем же самым.</p>
+<p>Наведите мышь на деталь или провод на листе или на плате: они подсветятся синим на обоих рисунках. Нажать тоже можно на любой провод и любую деталь. Масштаб — кнопками или колесом с Ctrl, на весь экран — просто колесом. Нажать можно и на провод или деталь на рисунках, на номер детали в таблице или на кнопку с именем цепи: откроется отдельное окно с тем же самым.</p>
 <p class="try"><button type="button" class="see" data-t="+18 В" data-see="Net-(FB101-Pad1)|Net-(D101-K)">+18 В</button><button type="button" class="see" data-t="LINK_CLK" data-see="LINK_CLK_P|LINK_CLK_N">Такт LINK_CLK</button><button type="button" class="see" data-t="LINE8" data-see="LINE8">Линия LINE8</button><button type="button" class="see" data-part="U201">ПЛИС U201</button></p>
 <h3>Зачем столько мелких деталей</h3>
 <p>На карте 1309 деталей, из них 548 конденсаторов и 581 резистор, если считать каждый резистор в сборках отдельно. У всех одна из шестнадцати работ. Запомнив эту таблицу, можно читать любую схему ниже.</p>

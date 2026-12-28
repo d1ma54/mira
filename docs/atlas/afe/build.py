@@ -54,7 +54,7 @@ def heads(page):
     return re.sub(r"^(<h([23])>.*?</h\2>)\n((?:<(p|ul|ol)>[^\n]*</\4>\n)+)", lambda m: f'<div class="hd">{m[1]}<div>{m[3]}</div></div>\n', page, flags=re.M)
 
 
-PANE = """<div class="nvp {0}"><div class="nvtb">{1}<div class="nvz"><button type="button" data-a="out" aria-label="Мельче">−</button><button type="button" data-a="in" aria-label="Крупнее">+</button><button type="button" data-a="fit" data-all="{2}">{2}</button></div></div><div class="nvc"><canvas tabindex="0" role="img" aria-label="{3}, выбранное показано красным"></canvas><canvas class="fl" aria-hidden="true"></canvas></div></div>"""
+PANE = """<div class="nvp {0}"><div class="nvtb">{1}<div class="nvz"><button type="button" data-a="out" aria-label="Мельче">−</button><button type="button" data-a="in" aria-label="Крупнее">+</button><button type="button" data-a="fit" data-all="{2}">{2}</button></div></div><div class="nvc"><canvas tabindex="0" role="img" aria-label="{3}, выбранное показано красным"></canvas><canvas class="fl" aria-hidden="true"></canvas><canvas class="fl" aria-hidden="true"></canvas></div></div>"""
 PANES = PANE.format("p1", '<div class="nvs"></div>', "Весь лист", "Лист схемы") + "\n" + PANE.format("p2", '<p class="nvk"></p>', "Вся плата", "Плата, вид спереди")
 SHORT = {"power": "Питание", "fpga": "Запуск", "regs": "Регистры", "dac": "ЦАП", "amp": "Усилитель", "line": "Линия", "cur-m": "Ток", "precise": "Точный АЦП", "scope": "Осциллограф", "out": "Наружу"}
 
