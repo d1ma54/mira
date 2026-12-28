@@ -46,7 +46,8 @@ def path(name):
             if p.GetNetname() == net:
                 for l in pts:
                     if p.IsOnLayer(l):
-                        for q in pts[l]:
+                        mid = [q for q in pts[l] if math.dist(q, P(p.GetPosition())) < .005]           # a track that ends at the pad centre counts up to there, not to a bend inside the pad
+                        for q in mid or pts[l]:
                             if p.HitTest(V(q), FM(.03)): ln(('p', f.GetReference()), k(l, q), 0)
                 for v in T:
                     if v.Type() == pcbnew.PCB_VIA_T and p.HitTest(v.GetPosition()): ln(('p', f.GetReference()), ('v', v.m_Uuid.AsString()), 0)
