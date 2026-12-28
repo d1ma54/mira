@@ -4,11 +4,11 @@ let chNow=0;
 class Walk{
   constructor(el,k){Object.assign(this,{el,k,id:el.dataset.w,at:0,back:[],looking:false});const q=s=>el.querySelector(s);this.steps=$$('details',el);this.list=q('.ws');this.view=q('.wl');this.count=q('.wk');this.fwd=q('.wf');this.prev=q('.wb');this.max=q('.wx');this.ch=q('.wc');this.which=q('.wq');
     this.steps.forEach((d,i)=>d.querySelector('summary').addEventListener('click',e=>{e.preventDefault();this.go(i)}));
-    this.fwd.addEventListener('click',()=>{if(this.looking)this.go(this.at);else if(this.at<this.steps.length-1)this.go(this.at+1);else if(walks[this.k+1])this.leave(walks[this.k+1]);else{if(this.big)this.full(false);$('fig-map').scrollIntoView({block:'start',behavior:calm.matches?'instant':'smooth'})}});
+    this.fwd.addEventListener('click',()=>{if(this.looking)this.go(this.at);else if(this.at<this.steps.length-1)this.go(this.at+1);else if(walks[this.k+1])this.leave(walks[this.k+1]);else{if(KC)KC.mode('page');else if(this.big)this.full(false);$('fig-map').scrollIntoView({block:'start',behavior:calm.matches?'instant':'smooth'})}});
     this.prev.addEventListener('click',()=>{if(!this.looking){if(this.at)this.go(this.at-1);return}const h=this.back.pop();h?this.peek(h[0],h[1],1):this.go(this.at)});
     this.max.addEventListener('click',()=>this.full(!this.big));this.ch?.addEventListener('change',()=>setChan(+this.ch.value));this.which.addEventListener('change',()=>this.leave(walks[+this.which.value],1));
     el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.closest('.ws,.wl'))return;const s=pressed(b);if(s)this.take(s)});
-    el.addEventListener('keydown',e=>{if(e.key==='Escape'&&this.big){e.stopPropagation();this.full(false)}});
+    el.addEventListener('keydown',e=>{if(e.key==='Escape'&&this.big&&!KC){e.stopPropagation();this.full(false)}});
     new IntersectionObserver(([e])=>{if(e.isIntersecting)this.wake()},{rootMargin:'700px 0px'}).observe(el);
     new IntersectionObserver(([e])=>{this.seen=e.isIntersecting;document.body.classList.toggle('wv',walks.some(w=>w.seen));if(this.desk){this.desk.live=e.isIntersecting;if(e.isIntersecting)this.desk.kick()}}).observe(el);
     new IntersectionObserver(([e])=>this.desk?.sleep(!e.isIntersecting),{rootMargin:'2500px 0px'}).observe(el)}
@@ -26,7 +26,7 @@ class Walk{
   peek(s,sheet,back){const d=this.desk;if(this.looking&&!back)this.back.push([d.sel,d.sheet]);this.looking=true;this.el.classList.add('free');d.show(s,{page:sheet,glide:1});const [t,m]=heading(d.sel);this.view.innerHTML=`<h4>${esc(t)}${m?` <small>${esc(m)}</small>`:''}</h4>${d.sel.part>=0?listPart(d.sel):listNets(d.sel)}`;this.view.scrollTop=0;this.prev.disabled=false;this.prev.textContent='Назад';this.fwd.textContent='К шагам';this.count.textContent=''}
   full(on){this.big=on;const y=this.el.getBoundingClientRect().top;this.el.classList.toggle('full',on);document.body.classList.toggle('wfull',on);this.max.textContent=on?'Свернуть':'На весь экран';if(on){this.y=y;this.el.setAttribute('role','dialog');this.which.value=this.k}else{this.el.removeAttribute('role');const now=this.el.getBoundingClientRect().top;if(this.y!==undefined&&Math.abs(now-this.y)>2)scrollBy({top:now-this.y,behavior:'instant'})}}
   /* to another walk; stays on the whole screen */
-  async leave(w,first=1){const big=this.big;if(big)this.full(false);w.el.scrollIntoView({block:'start',behavior:big||calm.matches?'instant':'smooth'});if(big)w.full(true);if(first)await w.go(0);w.fwd.focus({preventScroll:true})}
+  async leave(w,first=1){KC?.leave(w);const big=this.big;if(big)this.full(false);w.el.scrollIntoView({block:'start',behavior:big||calm.matches?'instant':'smooth'});if(big)w.full(true);if(first)await w.go(0);w.fwd.focus({preventScroll:true})}
 }
 const walks=$$('.walk').map((e,k)=>new Walk(e,k)),walkOf=id=>walks.find(w=>w.id===id);
 /* one channel for all walks; `lead` is redrawn at once */
