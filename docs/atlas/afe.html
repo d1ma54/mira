@@ -98,6 +98,17 @@ body.nvo main{padding-bottom:min(52vh,600px)}
 @media(max-width:600px){.sig dl{grid-template-columns:1fr;gap:2px}.sig dd{margin-bottom:10px}.fix td:first-child{width:auto}.rows{grid-template-columns:1fr}.rows>div{height:auto}.rows>b{padding-top:12px}.rows>b:empty{display:none}#fig-wait .ax span:nth-child(even){display:none}.strips a{grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0}.strips i{grid-column:1/-1;grid-row:2;margin:6px 0}.steps li{grid-template-columns:1fr}.bars div{grid-template-columns:1fr;gap:2px}.bars i{max-width:calc(100% - 7em)}.gl{grid-template-columns:1fr}figure{padding:12px 10px}.parts td:first-child,.parts td:nth-child(2),.io td:first-child,.io td:nth-child(2){width:auto}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.strips i b{transition:left .15s}}
+/* a panel of KiCad: the board is the real one beside it, so the sheet stands over the words and only the side buttons are left of the board pane */
+#kcb{position:sticky;top:0;z-index:9;display:flex;align-items:center;height:42px;padding:0 8px;gap:4px;background:var(--deep);color:#f4f6f7}#kcb button{min-height:32px;height:32px;padding:0 12px;font-size:15px;border:1px solid #6a757e;color:#f4f6f7}#kcb button[aria-pressed=true]{background:#f4f6f7;color:#111417;border-color:#f4f6f7;font-weight:600}#kcs{position:absolute;top:100%;left:0;right:0;padding:8px 14px;font-size:15px;background:var(--red);color:var(--bg)}#kcs:empty{display:none}
+.kc #nvo,.kc #nvf,.kc #nvx,.kc #nvv,.kc .wx,.kc .p2 .nvc,.kc .p2 .nvk,.kc .p2 [data-a=in],.kc .p2 [data-a=out]{display:none!important}.kc nav{display:none}body.kc main{padding-bottom:0!important}body.kc{padding-right:0!important}
+.kc #nv.full{inset:42px 0 0;width:auto;height:auto;border:0}.kc #nv header{display:flex}.kc #nvq{flex:0 1 11em;width:11em;min-width:6em;height:34px}
+.kc #nv.full .nvg,.kc .walk.full .wg{flex:1;display:grid;overflow:hidden;grid-template:minmax(0,11fr) auto minmax(0,9fr)/minmax(0,1fr)}.kc .walk.full .wg{grid-template-rows:minmax(0,11fr) auto minmax(0,9fr) auto}
+.kc #nv .nvg>div,.kc .walk.full .wg>.nvp{position:static;visibility:visible;height:auto;min-height:0;border:0}.kc #nv .p1,.kc .wg>.p1{grid-area:1/1!important}.kc #nv .p2,.kc .wg>.p2{grid-area:2/1!important;border-block:1px solid var(--line)!important}.kc #nv .nvl{grid-area:3/1;border:0}
+.kc .walk.full{inset:42px 0 0}.kc .walk.full .ws,.kc .walk.full .wl{grid-area:3/1;order:0;overflow:auto;min-height:0}.kc .wn{grid-area:4/1;position:static}.kc .walk>header{padding:5px 10px;flex-wrap:nowrap}.kc .walk>header h3{font-size:16px;flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kc .walk>header select{height:32px;min-height:32px}.kc .ws h4,.kc .ws details:not([open]){display:block}
+.kc #nv button,.kc .nvtb button,.kc #nvq,.kc .nvs select,.kc .wn button{min-height:32px;height:32px;padding:0 10px}.kc .nvtb{min-height:0}.kc .nvs .sm{width:3em;padding:0 2px}.kc .nvtb .nvz button{min-width:32px}.kc .nvl button,.kc #nv .nvl button,.kc .wd button{height:auto;min-height:26px;margin:0;padding:1px 7px}.kc .nvh{max-height:40px}.kc #nvt{font-size:17px}.kc .wn{padding:6px 12px}.kc .ws summary{min-height:34px;padding:6px 0}
+.kall .nvd button[aria-pressed=true]{background:none;color:inherit;border-color:var(--mid)}
+/* on the whole page inside KiCad a walk opens as a panel, the drawn board is not needed */
+.kc .walk:not(.full) .wg{display:grid;grid-template:minmax(0,1fr) auto minmax(0,1fr) auto/minmax(0,1fr)}.kc .walk:not(.full) .wg>.nvp{height:auto}.kc .walk:not(.full){height:760px;margin-inline:0}.kc .walk:not(.full) .ws,.kc .walk:not(.full) .wl{grid-area:3/1;overflow:auto;min-height:0}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 
 <div class="band steel"><div class="in hero">
@@ -699,7 +710,7 @@ const TOUR={"power": "Питание", "fpga": "Запуск", "regs": "Реги
 /* The viewer: a net or a part on the KiCad sheet, on the board and in words. A Desk is a sheet and a board that show the same choice. The window (#nv)
    holds one, every walk of tour.js holds one. The data come from nets.py, packed into #nvd. */
 const NV=$('nv'),$$=(q,e=document)=>[...e.querySelectorAll(q)],calm=matchMedia('(prefers-reduced-motion:reduce)'),desks=new Set(),ink={};
-let B,B0,beatOn=0;
+let B,B0,beatOn=0,KC=null; /* KC: the page is a panel of KiCad, see kicad.js */
 const load=()=>B0||=(async()=>B=prep(await new Response(new Blob([Uint8Array.from(atob($('nvd').textContent),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('deflate'))).json()))();
 function prep(d){
   const C=d.copper;d.at=new Map(d.nets.map((n,i)=>[n,i]));d.ref=new Map(C.parts.map((p,i)=>[p[0],i]));d.pins=C.parts.map(()=>[]);
@@ -729,7 +740,7 @@ class View{
     const up=e=>{if(P.delete(e.pointerId)&&e.type==='pointerup'&&moved<=4&&!P.size){const h=desk['pick'+kind](this.x+e.offsetX/this.k,this.y+e.offsetY/this.k,(e.pointerType==='touch'?14:7)/this.k);if(h){desk.say();desk.take(h.part>=0?{part:h.part}:{nets:[h.net]})}}};
     cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',()=>{desk.say();desk.light()});
     cv.addEventListener('keydown',e=>{const s=60/this.k,m={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]}[e.key];if(m){e.preventDefault();this.hold();this.x+=m[0];this.y+=m[1];this.paint()}else if(e.key==='+'||e.key==='=')this.zoom(1.4);else if(e.key==='-')this.zoom(1/1.4)});
-    box.addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a;if(a==='in')this.zoom(1.6);if(a==='out')this.zoom(1/1.6);if(a==='fit')this.near()?this.fit(this.all,0,1):this.fit(this.net,this.min,1)});
+    box.addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a;if(a==='in')this.zoom(1.6);if(a==='out')this.zoom(1/1.6);if(a==='fit'&&KC&&kind==='Board')KC.fit(desk);else if(a==='fit')this.near()?this.fit(this.all,0,1):this.fit(this.net,this.min,1)});
     for(const t of ['pointerenter','pointerleave'])cv.addEventListener(t,e=>{desk.over=t==='pointerenter'&&e.pointerType==='mouse';desk.kick(0)})}
   size(){const r=this.cv.getBoundingClientRect(),d=devicePixelRatio||1;if(!r.width||!r.height||this.desk.asleep)return;this.w=r.width;this.h=r.height;for(const c of [this.cv,this.fc,this.hc]){c.width=Math.round(r.width*d);c.height=Math.round(r.height*d)}this.d=d;this.want?this.fit(...this.want):this.paint()}
   hold(){this.want=null;cancelAnimationFrame(this.move)}
@@ -739,7 +750,7 @@ class View{
     const k=Math.min((this.w-2*p)/w,(this.h-2*p)/h,this.max),X=(x0+x1)/2,Y=(y0+y1)/2,put=(q,u,v)=>{this.k=q;this.x=u-this.w/2/q;this.y=v-this.h/2/q;this.paint()};
     if(!glide||calm.matches||!this.shown){this.shown=1;put(k,X,Y);return}
     const k0=this.k,X0=this.x+this.w/2/k0,Y0=this.y+this.h/2/k0,t0=performance.now(),go=t=>{const u=Math.max(0,Math.min(1,(t-t0)/340)),e=u*u*(3-2*u),q=k0*(k/k0)**e,s=Math.abs(k/k0-1)<.02?e:(1/k0-1/q)/(1/k0-1/k);put(q,X0+(X-X0)*s,Y0+(Y-Y0)*s);if(u<1)this.move=requestAnimationFrame(go)};this.move=requestAnimationFrame(go)}
-  paint(){const f=this.box.querySelector('[data-a=fit]'),t=this.near()?f.dataset.all:this.desk.sel.part>=0?'К детали':'К цепи';if(f.textContent!==t)f.textContent=t;if(!this.w||this.due)return;this.due=requestAnimationFrame(()=>{this.due=0;if(this.desk.asleep)return;const g=this.g,k=this.k*this.d;g.setTransform(1,0,0,1,0,0);g.fillStyle=ink.pan;g.fillRect(0,0,this.cv.width,this.cv.height);g.setTransform(k,0,0,k,-this.x*k,-this.y*k);g.lineCap=g.lineJoin='round';this.desk['draw'+this.kind](g,this.k,[this.x,this.y,this.x+this.w/this.k,this.y+this.h/this.k],this.d);this.arrows();this.glow()})}
+  paint(){if(KC&&this.kind==='Board')return;const f=this.box.querySelector('[data-a=fit]'),t=this.near()?f.dataset.all:this.desk.sel.part>=0?'К детали':'К цепи';if(f.textContent!==t)f.textContent=t;if(!this.w||this.due||this.desk.sheet<0)return;this.due=requestAnimationFrame(()=>{this.due=0;if(this.desk.asleep)return;const g=this.g,k=this.k*this.d;g.setTransform(1,0,0,1,0,0);g.fillStyle=ink.pan;g.fillRect(0,0,this.cv.width,this.cv.height);g.setTransform(k,0,0,k,-this.x*k,-this.y*k);g.lineCap=g.lineJoin='round';this.desk['draw'+this.kind](g,this.k,[this.x,this.y,this.x+this.w/this.k,this.y+this.h/this.k],this.d);this.arrows();this.glow()})}
   hint(e){const h=e.pointerType==='mouse'&&this.desk['pick'+this.kind](this.x+e.offsetX/this.k,this.y+e.offsetY/this.k,6/this.k);this.cv.style.cursor=h?'pointer':'grab';const r=h&&h.own>=0?B.copper.parts[h.own][0]:'';this.desk.say(h?(r&&!h.say.startsWith(r)?r+'. ':'')+h.say:'',e);this.desk.light(h?{nets:h.net>=0?[h.net]:[],part:h.part>=0?h.part:h.own??-1,from:this}:null)}
   /* what is under the mouse, in blue, on its own layer: the sheet and the board show the same */
   glow(){const g=this.o,k=this.k*this.d,h=this.desk.hov;if(!h&&!this.lit)return;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,this.hc.width,this.hc.height);this.lit=!!h;if(!h||!this.w)return;g.setTransform(k,0,0,k,-this.x*k,-this.y*k);g.lineCap=g.lineJoin='round';g.strokeStyle=g.fillStyle=ink.hov;this.desk['glow'+this.kind](g,this.k,[this.x,this.y,this.x+this.w/this.k,this.y+this.h/this.k])}
@@ -810,7 +821,7 @@ class Desk{
     const b=none();if(part>=0){const p=C.parts[part];grow(b,p[2],p[3],p[4],p[5])}else if(at){const [a,n]=at.split('.');for(const N of nets)for(const p of C.pads[B.nets[N]])if(C.parts[p[0]][0]===a&&p[1]===n)grow(b,p[2]-p[4]/2,p[3]-p[5]/2,p[2]+p[4]/2,p[3]+p[5]/2)}
     else for(const n of nets){const N=B.nets[n];for(const p of C.pads[N]||[])grow(b,p[2]-p[4]/2,p[3]-p[5]/2,p[2]+p[4]/2,p[3]+p[5]/2);for(const t of C.tracks[N]||[])for(let i=0;i<t[3].length;i+=2)grow(b,t[3][i],t[3][i+1]);for(const a of C.areas[N]||[])for(let i=0;i<a[1].length;i+=2)grow(b,a[1][i],a[1][i+1])}
     const v=this.P;v.all=[0,0,C.w,C.h];v.net=b;v.min=at||part>=0?1600:1100;v.phase=9;v.aim(nets.flatMap(n=>(C.tracks[B.nets[n]]||[]).filter(t=>t[2]>=0).map(t=>[t[3],t[2],t[1],nets.indexOf(n)])));v.fit(b,v.min,o.glide);
-    this.count();this.flip(this.face());this.kick()}
+    this.count();this.flip(this.face());KC?.show(this);this.kick()}
   /* ---- the two faces of the board: one is on the screen, seen from the front as if the board were glass ---- */
   get outer(){return this.side?B.copper.layers.length-1:0}
   faced(i){return B.copper.on[i]&1<<this.side}
@@ -949,7 +960,7 @@ function go(s,o={}){const d=W1;if(o.how!=='back'&&o.how!=='scroll'&&(d.sel.nets.
 function list(){const s=W1.sel;$('nvl').innerHTML=s.part>=0?listPart(s):listNets(s);$('nvl').scrollTop=0}
 function seek(){const q=$('nvq').value.trim();if(!q){list();return}const n=q.toUpperCase().replace(/С/g,'C').replace(/Р/g,'R').replace(/К/g,'K').replace(/−/g,'-'),low=q.toLowerCase().replace(/−/g,'-'),P=B.copper.parts.map(p=>p[0]).filter(r=>r.startsWith(n)).sort((a,b)=>a.length-b.length||(a<b?-1:1)).slice(0,24),N=B.nets.map((x,i)=>[i,nick(i).toLowerCase().replace(/−/g,'-'),x]).filter(([,a,x])=>a.includes(low)||x.split('/').pop().toUpperCase().includes(n)).sort((a,b)=>a[1].length-b[1].length).slice(0,30);
   $('nvl').innerHTML=P.length||N.length?`<section>${N.length?`<h5>Цепи</h5><p>${N.map(x=>netBtn(x[0])).join(' ')}</p>`:''}${P.length?`<h5>Детали</h5><p>${P.map(btn).join(' ')}</p>`:''}</section>`:'<p>Ничего не найдено. Введите имя цепи, например LINE8, или номер детали, например FB101.</p>'}
-async function open(b){const y=b?.getBoundingClientRect().top;NV.hidden=false;document.body.classList.add('nvo');if(b){scrollBy(0,b.getBoundingClientRect().top-y);const s=b.closest('.sig,tr')?.getBoundingClientRect(),r=b.getBoundingClientRect(),low=NV.offsetWidth<innerWidth*.7?innerHeight:innerHeight-NV.offsetHeight;if(r.bottom>low-12)scrollBy({top:s?s.top-74:Math.min(r.bottom-low+60,r.top-90),behavior:calm.matches?'auto':'smooth'})}
+async function open(b){if(KC&&b)await KC.mode('look');const y=b?.getBoundingClientRect().top;NV.hidden=false;document.body.classList.add('nvo');if(b){scrollBy(0,b.getBoundingClientRect().top-y);const s=b.closest('.sig,tr')?.getBoundingClientRect(),r=b.getBoundingClientRect(),low=NV.offsetWidth<innerWidth*.7?innerHeight:innerHeight-NV.offsetHeight;if(r.bottom>low-12)scrollBy({top:s?s.top-74:Math.min(r.bottom-low+60,r.top-90),behavior:calm.matches?'auto':'smooth'})}
   if(!W1){$('nvl').textContent='Загружаю схему и плату…';await load();W1=new Desk(NV,s=>go(s),free)}}
 const press=b=>{document.querySelectorAll('.see[aria-pressed=true]').forEach(e=>e.setAttribute('aria-pressed','false'));document.querySelectorAll('.hit.on').forEach(e=>e.classList.remove('on'));if(b?.matches('.hit'))b.classList.add('on');else b?.setAttribute('aria-pressed','true')};
 function shut(){const back=NV.contains(document.activeElement);NV.hidden=true;NV.classList.remove('full');$('nvf').textContent='Развернуть';document.body.classList.remove('nvo');press();if(back)from?.focus?.({preventScroll:true})}
@@ -959,7 +970,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.see,.hit');if(b
 $('nvo').addEventListener('click',()=>{const b=[...document.querySelectorAll('.sig .see')].find(b=>{const q=b.closest('.sig').getBoundingClientRect();return q.top<innerHeight*.6&&q.bottom>innerHeight*.2});if(b)see(b);else if(W1&&(sel().nets.length||sel().part>=0))open();else see(document.querySelector('#s-18 .see'),'open')});
 $('nvl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=pressed(b);if(s)go(s,{best:!!$('nvq').value})});
 $('nvb').addEventListener('click',()=>{const h=hist.pop();if(h)go(h[0],{how:'back',page:h[1]})});$('nvx').addEventListener('click',shut);$('nvf').addEventListener('click',()=>{const f=NV.classList.toggle('full');$('nvf').textContent=f?'Уменьшить':'Развернуть'});
-$('nvq').addEventListener('input',seek);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!NV.hidden&&!document.body.classList.contains('wfull'))shut()});
+$('nvq').addEventListener('input',seek);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!KC&&!NV.hidden&&!document.body.classList.contains('wfull'))shut()});
 $('nvv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;NV.dataset.v=b.dataset.v;for(const x of $('nvv').children)x.setAttribute('aria-pressed',x===b)});
 let tick=0;addEventListener('scroll',()=>{if(NV.hidden||!follow||tick||NV.classList.contains('full'))return;tick=setTimeout(()=>{tick=0;if(NV.hidden||!follow)return;const side=NV.offsetWidth<innerWidth*.7,y=(side?innerHeight:innerHeight-NV.offsetHeight)*.45,s=[...document.querySelectorAll('.sig')].find(q=>{const r=q.getBoundingClientRect();return r.top<=y&&r.bottom>y});if(s&&s!==follow){const b=s.querySelector('.see');if(b)see(b,'scroll')}},140)},{passive:true});
 
@@ -969,11 +980,11 @@ let chNow=0;
 class Walk{
   constructor(el,k){Object.assign(this,{el,k,id:el.dataset.w,at:0,back:[],looking:false});const q=s=>el.querySelector(s);this.steps=$$('details',el);this.list=q('.ws');this.view=q('.wl');this.count=q('.wk');this.fwd=q('.wf');this.prev=q('.wb');this.max=q('.wx');this.ch=q('.wc');this.which=q('.wq');
     this.steps.forEach((d,i)=>d.querySelector('summary').addEventListener('click',e=>{e.preventDefault();this.go(i)}));
-    this.fwd.addEventListener('click',()=>{if(this.looking)this.go(this.at);else if(this.at<this.steps.length-1)this.go(this.at+1);else if(walks[this.k+1])this.leave(walks[this.k+1]);else{if(this.big)this.full(false);$('fig-map').scrollIntoView({block:'start',behavior:calm.matches?'instant':'smooth'})}});
+    this.fwd.addEventListener('click',()=>{if(this.looking)this.go(this.at);else if(this.at<this.steps.length-1)this.go(this.at+1);else if(walks[this.k+1])this.leave(walks[this.k+1]);else{if(KC)KC.mode('page');else if(this.big)this.full(false);$('fig-map').scrollIntoView({block:'start',behavior:calm.matches?'instant':'smooth'})}});
     this.prev.addEventListener('click',()=>{if(!this.looking){if(this.at)this.go(this.at-1);return}const h=this.back.pop();h?this.peek(h[0],h[1],1):this.go(this.at)});
     this.max.addEventListener('click',()=>this.full(!this.big));this.ch?.addEventListener('change',()=>setChan(+this.ch.value));this.which.addEventListener('change',()=>this.leave(walks[+this.which.value],1));
     el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.closest('.ws,.wl'))return;const s=pressed(b);if(s)this.take(s)});
-    el.addEventListener('keydown',e=>{if(e.key==='Escape'&&this.big){e.stopPropagation();this.full(false)}});
+    el.addEventListener('keydown',e=>{if(e.key==='Escape'&&this.big&&!KC){e.stopPropagation();this.full(false)}});
     new IntersectionObserver(([e])=>{if(e.isIntersecting)this.wake()},{rootMargin:'700px 0px'}).observe(el);
     new IntersectionObserver(([e])=>{this.seen=e.isIntersecting;document.body.classList.toggle('wv',walks.some(w=>w.seen));if(this.desk){this.desk.live=e.isIntersecting;if(e.isIntersecting)this.desk.kick()}}).observe(el);
     new IntersectionObserver(([e])=>this.desk?.sleep(!e.isIntersecting),{rootMargin:'2500px 0px'}).observe(el)}
@@ -991,7 +1002,7 @@ class Walk{
   peek(s,sheet,back){const d=this.desk;if(this.looking&&!back)this.back.push([d.sel,d.sheet]);this.looking=true;this.el.classList.add('free');d.show(s,{page:sheet,glide:1});const [t,m]=heading(d.sel);this.view.innerHTML=`<h4>${esc(t)}${m?` <small>${esc(m)}</small>`:''}</h4>${d.sel.part>=0?listPart(d.sel):listNets(d.sel)}`;this.view.scrollTop=0;this.prev.disabled=false;this.prev.textContent='Назад';this.fwd.textContent='К шагам';this.count.textContent=''}
   full(on){this.big=on;const y=this.el.getBoundingClientRect().top;this.el.classList.toggle('full',on);document.body.classList.toggle('wfull',on);this.max.textContent=on?'Свернуть':'На весь экран';if(on){this.y=y;this.el.setAttribute('role','dialog');this.which.value=this.k}else{this.el.removeAttribute('role');const now=this.el.getBoundingClientRect().top;if(this.y!==undefined&&Math.abs(now-this.y)>2)scrollBy({top:now-this.y,behavior:'instant'})}}
   /* to another walk; stays on the whole screen */
-  async leave(w,first=1){const big=this.big;if(big)this.full(false);w.el.scrollIntoView({block:'start',behavior:big||calm.matches?'instant':'smooth'});if(big)w.full(true);if(first)await w.go(0);w.fwd.focus({preventScroll:true})}
+  async leave(w,first=1){KC?.leave(w);const big=this.big;if(big)this.full(false);w.el.scrollIntoView({block:'start',behavior:big||calm.matches?'instant':'smooth'});if(big)w.full(true);if(first)await w.go(0);w.fwd.focus({preventScroll:true})}
 }
 const walks=$$('.walk').map((e,k)=>new Walk(e,k)),walkOf=id=>walks.find(w=>w.id===id);
 /* one channel for all walks; `lead` is redrawn at once */
@@ -1014,6 +1025,47 @@ async function mapShow(kind,k){await load();const M=B.map,num=n=>`${n} ${plural(
 MAP.addEventListener('click',e=>{const b=e.target.closest('.bk'),l=e.target.closest('.ln');if(b)mapShow('b',b.dataset.b);else if(l)mapShow('l',l.dataset.l)});
 MAP.addEventListener('keydown',e=>{const b=e.target.closest('.bk');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();mapShow('b',b.dataset.b)}});
 MI.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.more)b.outerHTML=b.dataset.more;else if(b.dataset.l)mapShow('l',b.dataset.l)});
+
+/* The page as a panel of the KiCad board editor (tools/kicad/atlas): afe.html?kicad. The sheet and the words stay here, the board is the real one:
+   what is chosen here is sent to KiCad (window.kicad.postMessage), what is clicked on the board comes back through kc.pick(). */
+if(new URLSearchParams(location.search).has('kicad')){
+  document.body.classList.add('kc');
+  const send=m=>{m=JSON.stringify(m);if(window.kicad)window.kicad.postMessage(m);else(window.kclog||=[]).push(m)};
+  document.body.insertAdjacentHTML('afterbegin','<div id="kcb" role="group" aria-label="Что показать"><button type="button" data-m="look">Цепь и деталь</button><button type="button" data-m="walk">Проходы</button><button type="button" data-m="page">Вся страница</button><span id="kcs" aria-live="polite"></span></div>');
+  $$('.p2 .nvz').forEach(z=>z.insertAdjacentHTML('afterbegin','<button type="button" data-k="all" aria-pressed="false">Все слои</button>'));$$('.p2 [data-a=fit]').forEach(b=>b.textContent='Показать');
+  let mode='',all=false,cur=0,src='page',tt,wait,held;
+  /* several choices in one breath are one for the board */
+  const flush=()=>{clearTimeout(wait);if(held)send(held);held=null},post=m=>{if(m.t!=='show'){flush();send(m);return}clearTimeout(wait);held=m;wait=setTimeout(flush,50)};
+  const tip=t=>{$('kcs').textContent=t;clearTimeout(tt);if(t)tt=setTimeout(()=>tip(''),5000)};
+  const desk=()=>mode==='walk'?walks[cur].desk:mode==='look'?W1:null;
+  KC={
+    /* the choice of the open place, for the board */
+    show(d,k='show'){if(!d||d!==desk()||!d.sel.nets.length&&!(d.sel.part>=0))return;const C=B.copper,s=d.sel,L=C.layers.length-1,b=d.P.net,inner=new Set();
+      for(const n of s.nets)for(const t of [...(C.tracks[B.nets[n]]||[]),...(C.areas[B.nets[n]]||[])])if(t[0]>0&&t[0]<L)inner.add(C.layers[t[0]]);
+      post({t:k,nets:s.nets.map(n=>B.nets[n]),part:s.part>=0?C.parts[s.part][0]:null,pin:s.at||null,side:all?null:d.side,inner:[...inner],mm:[(b[2]-b[0])/100,(b[3]-b[1])/100,d.P.min/100],zoom:src==='page'&&k==='show'})},
+    layers(d){this.show(d,'layers')},
+    fit(d){this.show(d,'fit')},
+    async mode(m){const was=mode;mode=m;document.body.dataset.m=m;$$('#kcb button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+      if(m!=='walk')for(const w of walks)if(w.big){w.full(false);if(w.desk)w.desk.live=false}
+      if(m!=='look'&&!NV.hidden)NV.hidden=true;
+      if(m==='look'){await open();NV.classList.add('full');W1.live=true;if(!W1.sel.nets.length&&!(W1.sel.part>=0))$('nvl').innerHTML='<p>Нажмите на деталь или дорожку на плате. Здесь появятся её место на схеме и объяснение: что это, откуда приходит и куда идёт.</p><p>Можно и по шагам: кнопка «Проходы» ведёт по пути сигнала от начала до конца.</p>'}
+      if(m==='walk'){const w=walks[cur];if(!w.big)w.full(true);await w.wake();w.desk.sleep(false);w.desk.live=true;w.desk.kick()}
+      if(was&&was!==m)this.show(desk())},
+    leave(w){cur=w.k},
+    /* a part, a pad or a wire clicked on the board */
+    async pick(o){await load();const part=o.ref&&!o.net?B.ref.get(o.ref):undefined,net=o.net?B.at.get(o.net):undefined;if(part===undefined&&net===undefined){tip(o.net==='GND'||!o.net&&!o.ref?'':`${o.ref||o.net}: этого в атласе нет`);return}
+      const s=net!==undefined?{nets:[net]}:{part};if(mode!=='walk'&&mode!=='look')await this.mode('look');src='board';try{if(mode==='walk')walks[cur].take(s);else go(s)}finally{src='page'}},
+    again(){this.show(desk())},
+    say:tip};
+  window.kc=KC;
+  document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
+    if(b=q('#kcb button')){KC.mode(b.dataset.m);return}
+    if(b=q('[data-k=all]')){all=!all;$$('[data-k=all]').forEach(x=>x.setAttribute('aria-pressed',all));document.body.classList.toggle('kall',all);KC.layers(desk());return}
+    if(b=q('.nvd button')){if(all){all=false;$$('[data-k=all]').forEach(x=>x.setAttribute('aria-pressed',false));document.body.classList.remove('kall')}setTimeout(()=>KC.layers(desk()));return}
+    if(b=q('[data-walk]')){e.preventDefault();e.stopPropagation();const w=walkOf(b.dataset.walk),c=+(b.dataset.c??-1);for(const x of walks)if(x.big&&x!==w)x.full(false);cur=w.k;w.at=+b.dataset.i||0;if(w.ch&&c>=0&&c!==chNow)setChan(c,w);const same=mode==='walk';KC.mode('walk').then(()=>w.go(w.at,{jump:!same}));return}
+    if((b=q('a[href^="#"]'))&&mode!=='page')KC.mode('page')},true);
+  load().then(()=>KC.mode('look')).then(()=>send({t:'ready'}));
+}
 $('ref').addEventListener('input',find);$('ex').addEventListener('click',e=>{if(e.target.tagName==='BUTTON'){$('ref').value=e.target.textContent;find()}});find();
 }
 </script>
