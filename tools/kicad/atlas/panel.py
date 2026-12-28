@@ -48,54 +48,46 @@ def socket_path():
 
 class Atlas(wx.Panel):
     def __init__(self, parent):
+        import wx.html2 as web
         super().__init__(parent)
-        self.frame, self.busy, self.last, self.shown, self.ready, self.closing = parent, 0, None, True, False, 0
-        self.board = self.page = None; self.asks = False
-        self.SetBackgroundColour(wx.SystemSettings.GetColour(wx.SYS_COLOUR_WINDOW))
+        self.frame, self.busy, self.last, self.shown, self.ready, self.proc, self.closing = parent, 0, None, True, False, None, 0
+        self.view = web.WebView.New(self)
+        box = wx.BoxSizer(wx.VERTICAL); box.Add(self.view, 1, wx.EXPAND); self.SetSizer(box)
+        self.view.AddScriptMessageHandler("kicad")
+        self.view.Bind(web.EVT_WEBVIEW_SCRIPT_MESSAGE_RECEIVED, self.on_page)
+        self.view.LoadURL(PAGE.as_uri() + "?kicad")
         self.layers = visible()                                             # вернуть, когда панель закроют
         self.timer = wx.Timer(self); self.Bind(wx.EVT_TIMER, self.on_timer, self.timer)
         self.Bind(wx.EVT_WINDOW_DESTROY, self.on_destroy); self.Bind(wx.EVT_SIZE, self.on_size)
         parent.Bind(wx.EVT_CLOSE, self.on_frame_close)
-        self.timer.Start(200)
-
-    def pixels(self):
-        k = self.GetContentScaleFactor()
-        return [round(v * k) for v in self.GetClientSize()]
+        self.start(); self.timer.Start(200)
 
     def on_size(self, e):
-        self.tell("page", {"size": self.pixels()}); e.Skip()
+        self.view.SetSize(self.GetClientSize()); e.Skip()
 
-    # ---- two processes: the page and the hand on the board
+    # ---- the process that talks to the board
     def start(self):
-        """after the panel has its place in the window"""
-        w, h = self.pixels(); dark = wx.SystemSettings.GetAppearance().IsDark()
-        self.page = self.run("/usr/bin/python3", "web.py", self.GetHandle(), PAGE.as_uri() + "?kicad", w, h, int(dark), hear=self.on_page)
         path = socket_path()
-        if path:
-            self.board = self.run(PYTHON, "bridge.py", path, hear=self.on_bridge)
-        else:
+        if not path:
             wx.CallLater(2500, self.say, "Плата не отвечает: включите API в настройках KiCad, раздел «Плагины»")
-
-    def run(self, python, script, *args, hear):
+            return
         env = {k: v for k, v in os.environ.items() if k not in ("PYTHONHOME", "PYTHONPATH")}
-        p = subprocess.Popen([str(python), str(HERE / script), *map(str, args)], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1, env=env)
+        self.proc = subprocess.Popen([str(PYTHON), str(HERE / "bridge.py"), path], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1, env=env)
+        threading.Thread(target=self.read, args=(self.proc,), daemon=True).start()
 
-        def listen():
-            for line in p.stdout:
-                try:
-                    wx.CallAfter(hear, json.loads(line))
-                except Exception:
-                    return
-
-        threading.Thread(target=listen, daemon=True).start(); return p
-
-    def tell(self, who, m):
-        p = getattr(self, who)
-        if p and p.poll() is None:
+    def read(self, proc):
+        for line in proc.stdout:
             try:
-                p.stdin.write(json.dumps(m) + "\n"); p.stdin.flush()
+                wx.CallAfter(self.on_bridge, json.loads(line))
+            except Exception:
+                return
+
+    def tell(self, m):
+        if self.proc and self.proc.poll() is None:
+            try:
+                self.proc.stdin.write(json.dumps(m) + "\n"); self.proc.stdin.flush()
             except OSError:
-                pass
+                self.proc = None
 
     def on_bridge(self, m):
         if not self:
@@ -109,14 +101,14 @@ class Atlas(wx.Panel):
 
     # ---- the page
     def js(self, code):
-        self.tell("page", {"js": code})
+        if self and self.view:
+            self.view.RunScriptAsync(code)
 
     def say(self, text):
         self.js(f"window.kc&&kc.say({json.dumps(text)})")
 
-    def on_page(self, m):
-        if not self:
-            return
+    def on_page(self, e):
+        m = json.loads(e.GetString())
         if m["t"] == "ready":
             self.ready = True; return
         board = pcbnew.GetBoard()
@@ -125,7 +117,7 @@ class Atlas(wx.Panel):
             if not f:
                 self.say(f"{m['part']}: на этой плате нет"); return
             m["part"] = f.m_Uuid.AsString()
-        self.busy = 1; self.tell("board", m)
+        self.busy = 1; self.tell(m)
 
     # ---- clicks on the board
     def chosen(self):
@@ -149,16 +141,13 @@ class Atlas(wx.Panel):
         return (key, part, None) if len(items) == 1 else (key, None, None)
 
     def on_timer(self, _):
-        asks = bool(GTK.gtk_grab_get_current())                             # KiCad ждёт ответа в окне или открыто меню
-        if asks != self.asks:
-            self.asks = asks; self.tell("page", {"on": not asks})
         if self.closing:                                                    # окно закрывали, но передумали
-            if time.monotonic() - self.closing > 1 and not asks:
+            if time.monotonic() - self.closing > 1 and not GTK.gtk_grab_get_current():    # ещё спрашивает «Сохранить?»
                 self.closing = 0; self.js("window.kc&&kc.again()")
             return
         if not self.IsShownOnScreen():
             if self.shown and not self.frame.IsIconized() and not self.pane().IsShown():
-                self.shown = False; self.busy = 1; self.tell("board", {"t": "restore"})
+                self.shown = False; self.busy = 1; self.tell({"t": "restore"})
             return
         self.shown = True
         if self.busy or not self.ready:
@@ -181,11 +170,11 @@ class Atlas(wx.Panel):
             pcbnew.GetBoard().SetVisibleLayers(self.layers); self.closing = time.monotonic()
 
     def stop(self):
-        self.timer.Stop()
-        for p in (self.page, self.board):
-            if p and p.poll() is None:
-                p.terminate()
-        self.page = self.board = None
+        if self.timer:
+            self.timer.Stop()
+        p, self.proc = self.proc, None
+        if p and p.poll() is None:
+            p.terminate()
 
     def on_destroy(self, e):
         global panel
@@ -212,10 +201,13 @@ def toggle(*_):
         wx.MessageBox("Атлас описывает карту AFE. Откройте плату MIRA_AFE.", "Атлас"); return
     if not PAGE.exists():
         wx.MessageBox(f"Нет страницы атласа:\n{PAGE}", "Атлас"); return
-    panel = Atlas(f)
+    try:
+        panel = Atlas(f)
+    except ImportError:
+        wx.MessageBox("Нужен пакет python3-wxgtk-webview4.0:\nsudo apt install python3-wxgtk-webview4.0", "Атлас"); return
     w = max(520, min(760, f.GetClientSize().width * 2 // 5))
     manager.AddPane(panel, wx.aui.AuiPaneInfo().Name(PANE).Caption("Атлас").Left().Layer(6).BestSize(w, 800).MinSize(420, 300).CloseButton(True).MaximizeButton(False))
-    manager.Update(); wx.CallAfter(panel.start)
+    manager.Update(); wx.CallAfter(panel.SendSizeEvent)
 
 
 class Plugin(pcbnew.ActionPlugin):
@@ -241,7 +233,8 @@ def entries(menu):
 
 class Buttons(wx.Timer):
     """KiCad takes any run of a plugin for a change of the board: an empty step in Undo and «save changes?» on the way out. The panel changes nothing,
-    so its button and its line in the menu are answered here, before KiCad. They get new numbers when toolbars are rebuilt, hence the timer."""
+    so its button and its line in the menu are answered here, before KiCad. They get new numbers when toolbars are rebuilt, hence the timer.
+    Never ask a KiCad window for GetHandle(): GTK then gives it an X window of its own, draws it without a buffer, and all of KiCad flickers."""
     known = {}
 
     def Notify(self):
@@ -255,10 +248,10 @@ class Buttons(wx.Timer):
         if f.GetMenuBar():
             for m, _ in f.GetMenuBar().GetMenus():
                 ids |= set(entries(m))
-        new = ids - self.known.setdefault(f.GetHandle(), set())
+        new = ids - self.known.setdefault(f.GetId(), set())
         for i in new:
             f.Bind(wx.EVT_MENU, toggle, id=i)
-        self.known[f.GetHandle()] |= new
+        self.known[f.GetId()] |= new
 
 
 def register():
