@@ -6,6 +6,7 @@ const load=()=>B0||=(async()=>B=prep(await new Response(new Blob([Uint8Array.fro
 function prep(d){
   const C=d.copper;d.at=new Map(d.nets.map((n,i)=>[n,i]));d.ref=new Map(C.parts.map((p,i)=>[p[0],i]));d.pins=C.parts.map(()=>[]);
   d.nets.forEach((n,i)=>{for(const p of C.pads[n]||[])d.pins[p[0]].push([p[1],i,p[9]||'',p])});
+  const last=C.layers.length-1;C.on=C.parts.map((p,i)=>{const F=new Set(d.pins[i].map(q=>q[3][8]));return F.has(0)&&F.has(last)?3:1<<p[1]});
   for(const f of Object.values(d.book.files)){f.refs=null;f.reft=new Set(f.reft)}
   for(const p of d.book.pages){if(p[5])d.book.files[p[1]].refs=p[5]}
   d.where=d.nets.map(()=>[]);d.home=new Map();d.pinOn=new Map();
@@ -66,6 +67,7 @@ const ruler=document.createElement('canvas').getContext('2d'),spans=new Map(),wi
 const textBox=t=>{const w=widthOf(t[6])*t[5],x=t[1]-[0,w/2,w][t[3]];return t[4]?[t[1]-t[5],t[2]-w,t[1],t[2]]:[x,t[2]-t[5],x+w,t[2]]};
 const size=i=>{const p=B.copper.parts[i];return (p[4]-p[2])*(p[5]-p[3])},refOf=q=>q.slice(0,q.lastIndexOf('.'));
 function pad(p,q){const [,,x,y,w,h,a,r]=q;if(r&&Math.abs(w-h)<2){p.moveTo(x+w/2,y);p.arc(x,y,w/2,0,7);return}if(a){const t=-a*Math.PI/180,c=Math.cos(t),s=Math.sin(t);[[-w,-h],[w,-h],[w,h],[-w,h]].forEach(([u,z],i)=>p[i?'lineTo':'moveTo'](x+(u*c-z*s)/2,y+(u*s+z*c)/2));p.closePath();return}p.rect(x-w/2,y-h/2,w,h)}
+const FACE=['на лицевой стороне','на обратной стороне'];
 const LAY=i=>{const L=B.copper.layers.length-1;return i===0?'спереди':i===L?'сзади':`внутри, слой ${B.copper.layers[i].replace('.Cu','')}`};
 /* names of parts next to them: [text, box, kind], kind 1 = the source, on red, 2 = where the wire goes to or comes from on another sheet */
 function names(g,k,v,d,L,full=[]){const used=[],badge=[],same=[],at=q=>[(q[0]-v[0])*k,(q[1]-v[1])*k,(q[2]-v[0])*k,(q[3]-v[1])*k],busy=full.map(at),hits=(r,Q)=>Q.some(u=>r[0]<u[2]&&r[2]>u[0]&&r[1]<u[3]&&r[3]>u[1]),fs=12.5,W=(v[2]-v[0])*k,H=(v[3]-v[1])*k;g.save();g.setTransform(d,0,0,d,0,0);g.textAlign='left';g.font=`600 ${fs}px Inter,Arial,sans-serif`;
@@ -77,7 +79,7 @@ function names(g,k,v,d,L,full=[]){const used=[],badge=[],same=[],at=q=>[(q[0]-v[
 
 /* a sheet and a board that show the same choice */
 class Desk{
-  constructor(root,take,free){Object.assign(this,{root,take,free,sel:{nets:[],part:-1},trail:new Set(),src:new Set(),sheet:-1,until:0,over:false,live:true,asleep:false,hints:0});const q=s=>root.querySelector(s);this.tabs=q('.nvs');this.key=q('.nvk');this.tip=q('.nvtip');
+  constructor(root,take,free){Object.assign(this,{root,take,free,sel:{nets:[],part:-1},trail:new Set(),src:new Set(),sheet:-1,side:0,until:0,over:false,live:true,asleep:false,hints:0});const q=s=>root.querySelector(s);this.tabs=q('.nvs');this.key=q('.nvk');this.faces=[...q('.nvd').children];q('.nvd').addEventListener('click',e=>{const b=e.target.closest('button');if(b)this.flip(+b.dataset.f)});this.tip=q('.nvtip');
     this.S=new View(this,q('.p1'),'Sheet');this.P=new View(this,q('.p2'),'Board');this.S.max=26;this.P.max=1.6;
     this.tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)this.turn(+b.dataset.s,1)});this.tabs.addEventListener('change',e=>this.turn(+e.target.value,1));desks.add(this)}
   get page(){return B.book.pages[this.sheet]}
@@ -98,10 +100,10 @@ class Desk{
       if(h.part<0){if(X.length)V.mark(g,X,nick(h.nets[0]));else{const L=uniq(h.nets.flatMap(n=>B.where[n].filter(q=>q[1]>0).map(q=>q[0])));if(L.length)this.elsewhere(g,nick(h.nets[0]),L)}}}
     if(h.part>=0){const R=B.copper.parts[h.part][0],X=f.syms.filter((s,j)=>f.refs[j]&&shiftRef(f.refs[j],p[2])===R).map(s=>s.slice(0,4));if(X.length)V.mark(g,X,R,1);else if(B.home.has(R))this.elsewhere(g,R,[B.home.get(R)])}}
   elsewhere(g,t,L){this.S.pill(g,`${t}: лист «${B.book.pages[L[0]][0]}»${L.length>1?` и ещё ${L.length-1}`:''}`,this.S.w/2,this.S.h)}
-  glowBoard(g,k){const C=B.copper,h=this.hov,L=C.layers.length-1;
-    for(const n of h.nets)this.metal(g,n,1/k,L);
+  glowBoard(g,k){const C=B.copper,h=this.hov;
+    for(const n of h.nets)this.metal(g,n,1/k);
     if(h.nets.length&&h.part<0)this.P.mark(g,h.nets.flatMap(n=>[...(C.pads[B.nets[n]]||[]).map(q=>[q[2]-q[4]/2,q[3]-q[5]/2,q[2]+q[4]/2,q[3]+q[5]/2]),...(C.tracks[B.nets[n]]||[]).map(t=>{const b=none();for(let i=0;i<t[3].length;i+=2)grow(b,t[3][i],t[3][i+1]);return b})]),nick(h.nets[0]));
-    if(h.part>=0){const p=C.parts[h.part];this.P.mark(g,[p.slice(2,6)],p[0]+(p[1]?', сзади':''),1,p[1])}}
+    if(h.part>=0){const p=C.parts[h.part],o=!this.faced(h.part);this.P.mark(g,[p.slice(2,6)],p[0]+(o?`, ${FACE[p[1]]}`:''),1,o)}}
   /* ---- choosing ---- */
   pages(){const M=new Map(),s=this.sel;if(s.part>=0){const k=B.home.get(B.copper.parts[s.part][0]);if(k!==undefined)M.set(k,1)}else for(const n of s.nets)for(const [k,c] of B.where[n])M.set(k,(M.get(k)||0)+(c>0?c+1e4+(B.names[B.nets[n]]&&B.book.pages[k][1]==='power.kicad_sch'?5e3:0):c*1e-3));return [...M].sort((a,b)=>b[1]-a[1]||a[0]-b[0])}
   show(s,o={}){this.light();this.sel={nets:s.nets||[],part:s.part??-1,title:s.title,at:s.at};this.trail=o.trail||new Set();const C=B.copper,{nets,part,at}=this.sel,E=nets.map(n=>B.ends[n]),P=this.pages();this.src=new Set(E.flatMap(e=>e[0].map(refOf)));this.srcPin=new Set(E.flatMap(e=>e[0]));this.from=new Set(E.flatMap(e=>e[0].map(q=>B.pinOn.get(q))));this.to=new Set(E.flatMap(e=>e[1].map(q=>B.pinOn.get(q))));
@@ -110,7 +112,18 @@ class Desk{
     const b=none();if(part>=0){const p=C.parts[part];grow(b,p[2],p[3],p[4],p[5])}else if(at){const [a,n]=at.split('.');for(const N of nets)for(const p of C.pads[B.nets[N]])if(C.parts[p[0]][0]===a&&p[1]===n)grow(b,p[2]-p[4]/2,p[3]-p[5]/2,p[2]+p[4]/2,p[3]+p[5]/2)}
     else for(const n of nets){const N=B.nets[n];for(const p of C.pads[N]||[])grow(b,p[2]-p[4]/2,p[3]-p[5]/2,p[2]+p[4]/2,p[3]+p[5]/2);for(const t of C.tracks[N]||[])for(let i=0;i<t[3].length;i+=2)grow(b,t[3][i],t[3][i+1]);for(const a of C.areas[N]||[])for(let i=0;i<a[1].length;i+=2)grow(b,a[1][i],a[1][i+1])}
     const v=this.P;v.all=[0,0,C.w,C.h];v.net=b;v.min=at||part>=0?1600:1100;v.phase=9;v.aim(nets.flatMap(n=>(C.tracks[B.nets[n]]||[]).filter(t=>t[2]>=0).map(t=>[t[3],t[2],t[1],nets.indexOf(n)])));v.fit(b,v.min,o.glide);
-    const l=new Set(nets.flatMap(n=>(C.tracks[B.nets[n]]||[]).map(t=>t[0]===0?0:t[0]===C.layers.length-1?2:1)));this.key.innerHTML=[['','спереди'],['in','внутри'],['bk','сзади']].map(([c,t],i)=>l.has(i)?`<span><i class="${c}"></i>${t}</span>`:'').join('')+(this.src.size?'<span><b>U1</b> откуда</span>':'');this.kick()}
+    this.count();this.flip(this.face());this.kick()}
+  /* ---- the two faces of the board: one is on the screen, seen from the front as if the board were glass ---- */
+  get outer(){return this.side?B.copper.layers.length-1:0}
+  faced(i){return B.copper.on[i]&1<<this.side}
+  count(){const C=B.copper,P=new Set(this.sel.nets.flatMap(n=>(C.pads[B.nets[n]]||[]).map(p=>p[0]))),N=[0,0];for(const i of P)for(const f of [0,1])if(C.on[i]&1<<f)N[f]++;this.faces.forEach((b,f)=>{b.querySelector('small').textContent=this.sel.part>=0||!P.size?'':N[f]?`${N[f]} дет.`:'нет'})}
+  /* the face to open for a choice: that of the part or the contact, for a wire the one with more of its parts */
+  face(){const C=B.copper,{nets,part,at}=this.sel,L=C.layers.length-1;if(part>=0)return C.on[part]===3?this.side:C.parts[part][1];const P=nets.flatMap(n=>C.pads[B.nets[n]]||[]);
+    if(at){const [a,n]=at.split('.'),p=P.find(p=>C.parts[p[0]][0]===a&&p[1]===n);if(p&&p[8]>=0)return p[8]===L?1:0}
+    const w=[0,0];for(const i of new Set(P.map(p=>p[0])))if(C.on[i]!==3)w[C.parts[i][1]]+=this.src.has(C.parts[i][0])?1.5:1;if(w[0]!==w[1])return +(w[1]>w[0]);for(const p of P)if(p[8]>=0)w[p[8]===L?1:0]++;return w[0]===w[1]?this.side:+(w[1]>w[0])}
+  flip(f){const C=B.copper,L=C.layers.length-1;this.side=f;this.faces.forEach((b,i)=>b.setAttribute('aria-pressed',i===f));this.P.cv.setAttribute('aria-label',`Плата, ${FACE[f]}, выбранное показано красным`);
+    const l=new Set(this.sel.nets.flatMap(n=>(C.tracks[B.nets[n]]||[]).map(t=>t[0]===this.outer?0:t[0]===0||t[0]===L?2:1)));
+    this.key.innerHTML=[['','на этой стороне'],['in','внутри'],['bk','на другой стороне']].map(([c,t],i)=>l.has(i)?`<span><i class="${c}"></i>${t}</span>`:'').join('')+(this.src.size?'<span><b>U1</b> откуда</span>':'')+`<span class="nt">${f?'Плата как стеклянная: лево и право те же, что спереди':'Вид спереди'}</span>`;this.light();this.P.paint();this.P.glow()}
   /* tabs: the sheets with this net, first the one it comes from; then a list of all sheets */
   bar(P){const W=k=>B.book.pages[k][0],tag=k=>this.sel.part>=0||P.length<2?'':this.from.has(k)&&!this.to.has(k)?'откуда':this.to.has(k)&&!this.from.has(k)?'куда':'',Q=P.map(p=>p[0]).sort((a,b)=>(tag(b)==='откуда')-(tag(a)==='откуда')||(tag(b)==='куда')-(tag(a)==='куда')),opt=k=>`<option value="${k}">${W(k)}${tag(k)?`, ${tag(k)}`:''}</option>`,all=B.book.pages.map((_,k)=>`<option value="${k}">${W(k)}</option>`).join(''),
       full=`<select aria-label="Лист схемы">${Q.length?`<optgroup label="Здесь есть это">${Q.map(opt).join('')}</optgroup>`:''}<optgroup label="Все листы">${all}</optgroup></select>`;
@@ -151,31 +164,40 @@ class Desk{
     for(const [c2,t] of f.tags){const q=f.texts[t],b=textBox(q);if(!q[4]&&p[3][c2]>=0&&x>b[0]&&x<b[2]&&y<b[3]+.5&&y>b[1])return {net:p[3][c2],part:-1,say:nick(p[3][c2])}}
     if(at>=0){const R=B.copper.parts[at][0];return {part:at,say:`${R}, ${partVal(R)}`}}return null}
   /* ---- board ---- */
-  drawBoard(g,k,v,d){const C=B.copper,s=this.sel,px=1/k,mm=k*100,any=s.nets.length||s.part>=0,b=n=>B.nets[n],L=C.layers.length-1;
-    if(!C.base){C.base=new Path2D();C.edge.forEach(e=>poly(C.base,e,0,1));C.pd=[new Path2D(),new Path2D()];for(const q of Object.values(C.pads))for(const p of q)pad(C.pd[p[8]>0?1:0],p,C.layers.length);C.bd=[[new Path2D(),new Path2D()],[new Path2D(),new Path2D()]];C.parts.forEach(p=>C.bd[p[1]][(p[4]-p[2])*(p[5]-p[3])>90000?0:1].rect(p[2],p[3],p[4]-p[2],p[5]-p[3]));C.ct=new Map();for(const q of Object.values(C.tracks))for(const t of q){const s=`${t[0]}|${t[1]}`;let a=C.ct.get(s);if(!a)C.ct.set(s,a=new Path2D());poly(a,t[3])}}
+  drawBoard(g,k,v,d){const C=B.copper,s=this.sel,f=this.side,O=this.outer,px=1/k,mm=k*100,any=s.nets.length||s.part>=0,b=n=>B.nets[n];
+    if(!C.base){const two=()=>[new Path2D(),new Path2D()];C.base=new Path2D();C.edge.forEach(e=>poly(C.base,e,0,1));C.pd=two();for(const q of Object.values(C.pads))for(const p of q)for(const i of [0,1])if(p[8]<0||(p[8]>0?1:0)===i)pad(C.pd[i],p);C.bd=[two(),two()];C.parts.forEach((p,n)=>{for(const i of [0,1])if(C.on[n]&1<<i)C.bd[i][size(n)>90000?0:1].rect(p[2],p[3],p[4]-p[2],p[5]-p[3])});
+      const L=C.layers.length-1;C.ct=[new Map(),new Map()];for(const q of Object.values(C.tracks))for(const t of q)if(t[0]===0||t[0]===L){const M=C.ct[t[0]?1:0];let a=M.get(t[1]);if(!a)M.set(t[1],a=new Path2D());poly(a,t[3])}
+      C.vd=two();for(const Q of Object.values(C.vias))for(const q of Q)for(const i of [0,1])if(i?q[4]===L:q[3]===0){C.vd[i].moveTo(q[0]+q[2]/2,q[1]);C.vd[i].arc(q[0],q[1],q[2]/2,0,7)}}
     g.fillStyle=ink.bg;g.fill(C.base);g.strokeStyle=ink.mut;g.lineWidth=px*1.2;g.stroke(C.base);
-    if(mm>7){for(const [s,a] of C.ct){const [l,w]=s.split('|').map(Number);g.strokeStyle=ink.line;g.globalAlpha=l===0||l===L?.8:.35;g.lineWidth=Math.max(w,px*.6);g.stroke(a)}g.globalAlpha=1}
-    g.fillStyle=ink.steel;g.fill(C.pd[1]);g.fill(C.pd[0]);g.strokeStyle=ink.mid;g.lineWidth=px;for(const s of [1,0]){g.setLineDash(s?[4*px,3*px]:[]);g.stroke(C.bd[s][0]);if(mm>9)g.stroke(C.bd[s][1])}g.setLineDash([]);
-    const ref=new Set();if(this.trail.size){g.strokeStyle=g.fillStyle=ink.mut;for(const n of this.trail){const p=new Path2D(),N=b(n);for(const t of C.tracks[N]||[]){const q=new Path2D();poly(q,t[3]);g.lineWidth=Math.max(Math.min(t[1],30),px*1.5);g.globalAlpha=t[0]===0||t[0]===L?.6:.4;g.stroke(q)}g.globalAlpha=.45;for(const q of (C.pads[N]||[]).slice(0,60))pad(p,q);g.fill(p)}g.globalAlpha=1}
-    if(s.part<0)for(const n of s.nets){g.fillStyle=g.strokeStyle=ink.red;this.metal(g,n,px,L,ref)}
+    g.fillStyle=ink.pan;for(const q of C.bd[f])g.fill(q);
+    if(mm>7){g.strokeStyle=ink.line;for(const [w,a] of C.ct[f]){g.lineWidth=Math.max(w,px*.6);g.stroke(a)}g.fillStyle=ink.line;g.fill(C.vd[f])}
+    g.fillStyle=ink.steel;g.fill(C.pd[f]);g.strokeStyle=ink.mid;g.lineWidth=px;g.stroke(C.bd[f][0]);if(mm>5)g.stroke(C.bd[f][1]);
+    const ref=new Set();if(this.trail.size){g.strokeStyle=g.fillStyle=ink.mut;for(const n of this.trail){const p=new Path2D(),N=b(n);for(const t of C.tracks[N]||[]){const q=new Path2D();poly(q,t[3]);g.lineWidth=Math.max(Math.min(t[1],30),px*1.5);g.globalAlpha=t[0]===O?.6:.25;g.stroke(q)}g.globalAlpha=.45;for(const q of (C.pads[N]||[]).filter(q=>q[8]<0||q[8]===O).slice(0,60))pad(p,q);g.fill(p)}g.globalAlpha=1}
+    if(s.part<0)for(const n of s.nets){g.fillStyle=g.strokeStyle=ink.red;this.metal(g,n,px,ref)}
     else ref.add(s.part);
-    const few=ref.size<=60;for(const i of ref){const p=C.parts[i],x=p[2],y=p[3],w=p[4]-x,h=p[5]-y;if(few||w*h*k*k>500){g.strokeStyle=s.part>=0?ink.red:ink.ink;g.lineWidth=px*(s.part>=0?2.4:1.4);g.setLineDash(p[1]?[5*px,3*px]:[]);g.strokeRect(x,y,w,h);g.setLineDash([])}}
+    const few=ref.size<=60,off=s.part>=0&&!this.faced(s.part);for(const i of ref){const p=C.parts[i],x=p[2],y=p[3],w=p[4]-x,h=p[5]-y;if(few||w*h*k*k>500){g.strokeStyle=s.part>=0?ink.red:ink.ink;g.lineWidth=px*(s.part>=0?2.4:1.4);g.setLineDash(off?[5*px,3*px]:[]);g.strokeRect(x,y,w,h);g.setLineDash([])}}
+    /* the source of the wire may stand on the other face: only its outline and where it is */
+    const back=s.part<0&&!s.at&&this.src.size<4?[...this.src].map(r=>B.ref.get(r)).filter(i=>i!==undefined&&!this.faced(i)):[];g.strokeStyle=ink.red;g.lineWidth=1.4*px;g.setLineDash([5*px,3*px]);for(const i of back){const p=C.parts[i];g.strokeRect(p[2],p[3],p[4]-p[2],p[5]-p[3])}g.setLineDash([]);
+    const told=this.titles(g,k,v,d,ref,few);
     if(s.at){const [a,n]=s.at.split('.'),q=s.nets.flatMap(i=>C.pads[b(i)]).find(p=>C.parts[p[0]][0]===a&&p[1]===n),e=3*px;g.strokeStyle=ink.ink;g.lineWidth=2.4*px;g.strokeRect(q[2]-q[4]/2-e,q[3]-q[5]/2-e,q[4]+2*e,q[5]+2*e);names(g,k,v,d,[[`контакт ${n}`,q[2]-q[4]/2-e,q[3]-q[5]/2-e,q[2]+q[4]/2+e,q[3]+q[5]/2+e]]);return}
-    this.P.skip=[];if(any)this.P.skip=names(g,k,v,d,[...ref].sort((a,c)=>this.src.has(C.parts[c][0])-this.src.has(C.parts[a][0])||size(c)-size(a)).slice(0,few?60:12).map(i=>{const p=C.parts[i],h=s.part<0&&this.src.has(p[0])?1:0;if(h&&size(i)>90000){const q=s.nets.flatMap(n=>C.pads[b(n)]).find(q=>q[0]===i);return [p[0],q[2]-q[4]/2,q[3]-q[5]/2,q[2]+q[4]/2,q[3]+q[5]/2,h]}return [p[0],p[2],p[3],p[4],p[5],h]}),few?[...ref].filter(i=>size(i)<90000).map(i=>C.parts[i].slice(2,6)):[])}
-  /* the copper of one net in the colour that is set */
-  metal(g,n,px,L,ref){const C=B.copper,N=B.nets[n];
-      for(const a of C.areas[N]||[]){const p=new Path2D();a.slice(1).forEach(r=>poly(p,r,0,1));g.globalAlpha=a[0]===0||a[0]===L?.42:.26;g.fill(p,'evenodd');g.globalAlpha=1}
-      for(const a of C.drops[N]||[]){const p=new Path2D();a.slice(1).forEach(r=>poly(p,r,0,1));g.globalAlpha=a[0]===0||a[0]===L?1:.6;g.fill(p,'evenodd')}g.globalAlpha=1;
-      for(const t of [...(C.tracks[N]||[])].sort((x,y)=>y[0]-x[0])){const p=new Path2D();poly(p,t[3]);g.lineWidth=Math.max(t[1],px*2.2);g.globalAlpha=t[0]===0||t[0]===L?1:.6;g.setLineDash(t[0]===L?[px*7,px*4+t[1]]:[]);g.stroke(p)}g.setLineDash([]);g.globalAlpha=1;
-      const many=(C.pads[N]||[]).length>150;for(const q of C.vias[N]||[]){g.beginPath();g.arc(q[0],q[1],Math.max(q[2]/2,px*(many?1.2:2.4)),0,7);g.fill()}
-      const p=new Path2D();for(const q of C.pads[N]||[]){pad(p,q);ref?.add(q[0])}g.fill(p);g.lineWidth=px*(many?.6:1.6);g.stroke(p)}
-  /* front and back parts stand over each other: the ones on the open sheet go first */
-  get here(){const k=this.sheet;if(this.hereOf!==k){const f=this.file,p=this.page;this.hereOf=k;this.hp=new Set(f.refs.filter(Boolean).map(r=>B.ref.get(shiftRef(r,p[2]))));this.hn=new Set(p[3])}return this.hp}
-  pickBoard(x,y,r){const C=B.copper,sel=this.sel,here=this.here,hn=this.hn;let m=r,h=null,L=C.layers.length-1;const put=(d,n,say,bonus=0,own=-1)=>{d-=sel.nets.includes(n)?r*.3:0;d-=bonus;if(d<m){m=d;h={net:n,part:-1,own,say}}};
-    B.nets.forEach((N,n)=>{for(const p of C.pads[N]||[]){const dx=Math.max(0,Math.abs(x-p[2])-p[4]/2),dy=Math.max(0,Math.abs(y-p[3])-p[5]/2),d=Math.hypot(dx,dy);if(d<r)put(d,n,`${C.parts[p[0]][0]}, вывод ${p[1]}: ${nick(n)}`,(p[8]===L?0:r*.2)+(here.has(p[0])?r*.3:0),p[0])}
-      for(const q of C.vias[N]||[]){const d=Math.max(0,Math.hypot(x-q[0],y-q[1])-q[2]/2);if(d<r)put(d,n,`${nick(n)}, переход между слоями`)}
-      for(const t of C.tracks[N]||[]){const d=Math.max(0,near(x,y,t[3])-t[1]/2);if(d<r)put(d,n,`${nick(n)}: дорожка ${(t[1]/100).toFixed(2).replace('.',',').replace(/0$/,'')} мм, ${LAY(t[0])}`,(t[0]===0?r*.1:0)+(hn.has(n)?r*.15:0))}});
-    let best=-1,a=1e12;C.parts.forEach((p,i)=>{if(x>=p[2]&&x<=p[4]&&y>=p[3]&&y<=p[5]){const s=size(i)*(p[1]?1.01:1)*(here.has(i)?.9:1);if(s<a){a=s;best=i}}});if(h){if(h.own<0)h.own=best;return h}return best>=0?{part:best,say:`${C.parts[best][0]}, ${partVal(C.parts[best][0])}`}:null}
+    this.P.skip=[];if(any)this.P.skip=names(g,k,v,d,off?[[`${C.parts[s.part][0]}, ${FACE[C.parts[s.part][1]]}`,...C.parts[s.part].slice(2,6),0]]:[...ref].filter(i=>!told.has(i)).sort((a,c)=>this.src.has(C.parts[c][0])-this.src.has(C.parts[a][0])||size(c)-size(a)).slice(0,few?60:12).map(i=>{const p=C.parts[i],h=s.part<0&&this.src.has(p[0])?1:0;if(h&&size(i)>90000){const q=s.nets.flatMap(n=>C.pads[b(n)]).find(q=>q[0]===i);return [p[0],q[2]-q[4]/2,q[3]-q[5]/2,q[2]+q[4]/2,q[3]+q[5]/2,h]}return [p[0],p[2],p[3],p[4],p[5],h]}).concat(back.map(i=>[`${C.parts[i][0]}, ${FACE[C.parts[i][1]]}`,...C.parts[i].slice(2,6),1])),few?[...ref].filter(i=>size(i)<90000).map(i=>C.parts[i].slice(2,6)):[])}
+  /* the number of every part of this face on the part itself, as soon as it fits */
+  titles(g,k,v,d,ref,few){const C=B.copper,told=new Set();g.save();g.setTransform(d,0,0,d,0,0);g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.strokeStyle=ink.bg;
+    C.parts.forEach((p,i)=>{if(!this.faced(i)||p[4]<v[0]||p[2]>v[2]||p[5]<v[1]||p[3]>v[3]||few&&ref.has(i)&&this.src.has(p[0]))return;const own=ref.has(i);const w=(p[4]-p[2])*k,h=(p[5]-p[3])*k,up=h>w*1.15,a=Math.max(w,h),b=Math.min(w,h),s=Math.min(13,b*.72,a*.94/widthOf(p[0]));if(s<7)return;if(own)told.add(i);
+      g.save();g.translate(((p[2]+p[4])/2-v[0])*k,((p[3]+p[5])/2-v[1])*k);if(up)g.rotate(-Math.PI/2);g.font=`600 ${s}px Inter,Arial,sans-serif`;g.lineWidth=3;g.globalAlpha=.8;g.strokeText(p[0],0,0);g.globalAlpha=1;g.fillStyle=own?ink.ink:ink.mut;g.fillText(p[0],0,0);g.restore()});g.restore();return told}
+  /* the copper of one net in the colour that is set: this face solid, inner layers paler, the other face dashed. `ref` gets its parts on this face */
+  metal(g,n,px,ref){const C=B.copper,N=B.nets[n],L=C.layers.length-1,O=this.outer,far=l=>l!==O&&(l===0||l===L),here=q=>q[8]<0||q[8]===O;
+      for(const a of C.areas[N]||[]){const p=new Path2D();a.slice(1).forEach(r=>poly(p,r,0,1));g.globalAlpha=a[0]===O?.42:far(a[0])?.12:.22;g.fill(p,'evenodd');g.globalAlpha=1}
+      for(const a of C.drops[N]||[])if(!far(a[0])){const p=new Path2D();a.slice(1).forEach(r=>poly(p,r,0,1));g.globalAlpha=a[0]===O?1:.5;g.fill(p,'evenodd')}g.globalAlpha=1;
+      const rank=l=>l===O?2:far(l)?0:1;for(const t of [...(C.tracks[N]||[])].sort((x,y)=>rank(x[0])-rank(y[0]))){const p=new Path2D(),o=far(t[0]),w=o?Math.min(t[1],Math.max(12,px*2)):t[1];poly(p,t[3]);g.lineWidth=Math.max(w,px*(o?1.6:2.2));g.globalAlpha=[.75,.5,1][rank(t[0])];g.setLineDash(o?[px*5,px*4+w]:[]);g.stroke(p)}g.setLineDash([]);g.globalAlpha=1;
+      const many=(C.pads[N]||[]).length>150;for(const q of C.vias[N]||[]){const on=this.side?q[4]===L:q[3]===0;g.globalAlpha=on?1:.45;g.beginPath();g.arc(q[0],q[1],Math.max(q[2]/2,px*(many?1.2:on?2.4:1.6)),0,7);g.fill()}g.globalAlpha=1;
+      const p=new Path2D(),o=new Path2D();for(const q of C.pads[N]||[]){pad(here(q)?p:o,q);if(this.faced(q[0]))ref?.add(q[0])}if(!many){g.lineWidth=px;g.globalAlpha=.55;g.setLineDash([2.5*px,2*px]);g.stroke(o);g.setLineDash([]);g.globalAlpha=1}g.fill(p);g.lineWidth=px*(many?.6:1.6);g.stroke(p)}
+  /* only what is drawn can be pointed at: this face, and all the copper of the chosen wires */
+  pickBoard(x,y,r){const C=B.copper,sel=this.sel,O=this.outer,L=C.layers.length-1;let m=r,h=null;const put=(d,n,say,bonus=0,own=-1)=>{d-=sel.nets.includes(n)?r*.3:0;d-=bonus;if(d<m){m=d;h={net:n,part:-1,own,say}}};
+    B.nets.forEach((N,n)=>{const all=sel.nets.includes(n)||this.trail.has(n);for(const p of C.pads[N]||[]){if(p[8]>=0&&p[8]!==O)continue;const dx=Math.max(0,Math.abs(x-p[2])-p[4]/2),dy=Math.max(0,Math.abs(y-p[3])-p[5]/2),d=Math.hypot(dx,dy);if(d<r)put(d,n,`${C.parts[p[0]][0]}, вывод ${p[1]}: ${nick(n)}`,r*.3,p[0])}
+      for(const q of C.vias[N]||[]){if(!all&&(this.side?q[4]!==L:q[3]!==0))continue;const d=Math.max(0,Math.hypot(x-q[0],y-q[1])-q[2]/2);if(d<r)put(d,n,`${nick(n)}, переход между слоями`)}
+      for(const t of C.tracks[N]||[]){if(!all&&t[0]!==O)continue;const d=Math.max(0,near(x,y,t[3])-t[1]/2);if(d<r)put(d,n,`${nick(n)}: дорожка ${(t[1]/100).toFixed(2).replace('.',',').replace(/0$/,'')} мм, ${LAY(t[0])}`,t[0]===O?r*.1:0)}});
+    let best=-1,a=1e12;C.parts.forEach((p,i)=>{if(this.faced(i)&&x>=p[2]&&x<=p[4]&&y>=p[3]&&y<=p[5]&&size(i)<a){a=size(i);best=i}});if(h){if(h.own<0)h.own=best;return h}return best>=0?{part:best,say:`${C.parts[best][0]}, ${partVal(C.parts[best][0])}`}:null}
 }
 function beat(t){let on=0;for(const d of desks)on|=d.beat(t);beatOn=on?requestAnimationFrame(beat):0}
 function tint(){const p=document.createElement('i');NV.append(p);for(const [k,v] of Object.entries({bg:'bg',pan:'pan',ink:'ink',mut:'mut',mid:'mid',steel:'steel',line:'line',lv:'lv',red:'red',hov:'hov',fade:'lv'})){p.style.color=`var(--${v})`;ink[k]=getComputedStyle(p).color}p.remove();for(const d of desks){d.S.paint();d.P.paint()}}
