@@ -53,6 +53,7 @@ class Board:
                     ps = z.GetFilledPolysList(l)
                     for i in range(ps.OutlineCount()):
                         q = Polygon(outline(ps.Outline(i)), [outline(ps.Hole(i, h)) for h in range(ps.HoleCount(i))]); gnd[l].append(q if q.is_valid else q.buffer(0))
+        self.finger = {}                                        # {layer: copper of the edge contacts}: a track inside its own contact is not counted
         self.gnd = {l: STRtree(v) if v else None for l, v in gnd.items()}
 
     def ground(self, i, pt):
@@ -126,7 +127,12 @@ class Board:
                 vias.add(o[1:])
             if o[0] != "run":
                 continue
-            _, l, w, ls, f = o; length += ls.length * f; layers[self.name[l]] += ls.length * f; i = self.cu.index(l); m = max(1, int(ls.length / .2))
+            _, l, w, ls, f = o
+            if l in self.finger:
+                ls = ls.difference(self.finger[l])
+                if ls.length < 1e-6:
+                    continue
+            length += ls.length * f; layers[self.name[l]] += ls.length * f; i = self.cu.index(l); m = max(1, int(ls.length / .2))
             for j in range(m):
                 pt = ls.interpolate((j + .5) / m, normalized=True).coords[0]
                 if self.ground(i - 1, pt) or self.ground(i + 1, pt):
@@ -226,6 +232,7 @@ SLOW = ["ARM_OK", "FAULT_N", "RESET_N", "SLOT_ID0", "SLOT_ID1", "SLOT_ID2", "I2C
 def afe(path):
     afe = Board(path); e = afe.b.GetBoardEdgesBoundingBox(); x0, y0 = mm(e.GetX()), mm(e.GetY()); pads = afe.b.FindFootprintByReference("J101").Pads()
     assert all(J[p.GetNetname().split("/")[-1]] == p.GetNumber() for p in pads if p.GetNetname().split("/")[-1] in PAIRS + SLOW), "board.json is older than the board"
+    afe.finger = {l: unary_union([afe.pad(p, l) for p in pads if p.IsOnLayer(l)]) for l in (pcbnew.F_Cu, pcbnew.B_Cu)}      # lengths on the card end at the upper edge of the contact
     ball = {p.GetNetname().split("/")[-1]: p.GetNumber() for p in afe.b.FindFootprintByReference("U201").Pads()}
     A = {n: afe.path(f"J101.{J[n]}", f"U201.{ball[n]}") for n in PAIRS + SLOW}
     for n, p in (("SLOT_ID0", 1), ("SLOT_ID1", 2), ("SLOT_ID2", 3), ("I2C_SDA", 5), ("I2C_SCL", 6)):
