@@ -688,7 +688,7 @@ if '--deep' in sys.argv:
         print('search', rnd + 1, 'straightened', len(done) - n0, 'left', len(steps()), flush=True)
         if len(done) == n0: break
 # ---- places set by hand: --hand FILE, a python file with calls of path / shift / auto / draw (28.12.2026)
-LAY = {'F': pcbnew.F_Cu, '1': pcbnew.In1_Cu, '4': pcbnew.In4_Cu, '6': pcbnew.In6_Cu, 'B': pcbnew.B_Cu}; NM = lambda q: (round(q[0] * 1e6), round(q[1] * 1e6))
+LAY = {'F': pcbnew.F_Cu, '1': pcbnew.In1_Cu, '3': pcbnew.In3_Cu, '4': pcbnew.In4_Cu, '6': pcbnew.In6_Cu, 'B': pcbnew.B_Cu}; NM = lambda q: (round(q[0] * 1e6), round(q[1] * 1e6))
 def at(l, x, y, net=None):
     """the nearest track (l = layer letter) or via (l = 'v')"""
     v = pcbnew.VECTOR2I(*NM((x, y))); best = None
@@ -777,6 +777,15 @@ def row(l, net, axis, a, c, lo, hi, reach=.6):
         else: o.SetStart(E[0] + D if hit[0] else E[0]); o.SetEnd(E[1] + D if hit[1] else E[1])
         put(o); area.extend((o.GetNetname(), e.x / 1e6, e.y / 1e6) for e in E)
     print('  hand row', net, n, 'items')
+def knot(l, net, x, y, nx, ny):
+    """every end of the net's straight tracks at x, y on layer l goes to nx, ny"""
+    p, q = NM((x, y)), NM((nx, ny)); n = 0
+    for o in list(ITEM.values()):
+        if o.GetNetname().split('/')[-1] != net or o.Type() != pcbnew.PCB_TRACE_T or o.GetLayer() != LAY[l]: continue
+        E = [COPY(o.GetStart()), COPY(o.GetEnd())]; hit = [math.dist(P(e), p) < 2500 for e in E]
+        if not any(hit): continue
+        take(o); n += 1; g = gaps(o); V = pcbnew.VECTOR2I(*q); o.SetStart(V if hit[0] else E[0]); o.SetEnd(V if hit[1] else E[1]); put(o); area.extend((o.GetNetname(), *z) for z in ((x, y), (nx, ny)))
+    if not n: say('knot %s %s %g %g' % (net, l, x, y), 'no track ends there')
 def part_only(ref, dx, dy):
     f = b.FindFootprintByReference(ref); [take(p) for p in f.Pads()]; f.Move(pcbnew.VECTOR2I(*NM((dx, dy)))); [put(p) for p in f.Pads()]
 def part(name, ref, dx, dy): return say(name, nudge([(ref, dx * 1e6, dy * 1e6)]))
