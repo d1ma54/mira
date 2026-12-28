@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """prune.py BOARD DRC.json : trim the free ends of tracks that KiCad reports as dangling, back to the last contact with
-their own net (pad, via, another track). Only the upper zone (y < 44.72): the channels are frozen. Also removes a micro via
+their own net (pad, via, another track). Only the upper zone (y < 44.72). Also removes a micro via
 that stands on a through via of the same net (hole_to_hole). Prints every cut. Run again after a new DRC until nothing is left."""
 import sys, json, math, pcbnew
 mm = pcbnew.ToMM; FM = pcbnew.FromMM; YMAX = 44.72
