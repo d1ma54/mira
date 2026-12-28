@@ -1,0 +1,865 @@
+{
+ "hash": "aad2f65",
+ "full": "aad2f65381575cbf8363543c0f89dd5344c5042f",
+ "date": "2026-12-28",
+ "subject": "AFE 1.0.0: дорожки у контактов слота идут от центра контакта вверх",
+ "body": "Замечание руководителя проекта: перемычки на кромке контактов торчат наружу, дорожки начинаются не с центра.\n\n- У всех 239 контактов J101 с дорожками начало в центре, выход прямо вверх, повороты над контактом.\n- Земля: одна линия 0,3 мм на y = 85,2 с переходными 0,8/0,4 вместо перемычек на кромке и косых дорожек к каналам.\n- ±18 В: перемычка над контактами, переходное 0,5/0,3 посередине; у контактов 124 и 268 своё переходное на землю.\n- Быстрые пары от центра контакта, половинки равны до 0,083 мм.\n- DRC 0, несоединённых 0, сверка со схемой 0; каналы не менялись. Версия прежняя.\n- Инструменты: tools/slot/edge_comb.py; slot_pairs.py считает длину до центра контакта.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+ "theme": "afe-1.0.0",
+ "files": [
+  [
+   12,
+   0,
+   "hardware/AFE/CHANGELOG.md"
+  ],
+  [
+   86709,
+   79405,
+   "hardware/AFE/MIRA_AFE.kicad_pcb"
+  ],
+  [
+   155,
+   0,
+   "tools/slot/edge_comb.py"
+  ],
+  [
+   2,
+   1,
+   "tools/upper/finish/slot_pairs.py"
+  ]
+ ],
+ "changelog_added": "### Исправления 28.12.2026 — дорожки у контактов слота\n\nВерсия прежняя. Схема, детали, каналы и назначение контактов не менялись.\n\n- **Было:** дорожки начинались от верхней кромки и углов контактов J101, перемычки лежали на самой кромке и торчали наружу, земля уходила к каналам лишними косыми дорожками.\n- **Стало:** у всех 239 контактов, где есть дорожки, дорожка идёт от центра контакта вверх, повороты и соединения — уже над контактом. У +5 В и +3,3 В (12 контактов) полигоны, их не трогали.\n- **Земля:** над контактами одна линия 0,3 мм на y = 85,2, сквозные переходные 0,8/0,4 стоят на ней. До линий каналов не меньше 0,55 мм. У контактов 109, 110 и 112 над ними стоят переходные I2C, поэтому земля идёт через микропереходные и дорожку на In1.\n- **±18 В:** контакты каждой стороны соединены перемычкой над ними, одно переходное 0,5/0,3 посередине. Потери до стабилизаторов 44 и 55 мВ (расчёт).\n- **Быстрые пары:** половинки разошлись не больше чем на 0,083 мм (было до 0,02), это около 0,5 пс при бите 1430 пс.\n- **Проверки:** DRC 0 ошибок, несоединённых 0, сверка со схемой 0; каналы выше ряда без изменений; край карты по стандарту DDR4.\n- Ряд чертит `tools/slot/edge_comb.py`.\n",
+ "images": {
+  "pcb_before": "2026-12-28-afe-1.0.0-before.svg",
+  "pcb_after": "2026-12-28-afe-1.0.0-after.svg"
+ },
+ "board": {
+  "tracks_added": 591,
+  "tracks_removed": 496,
+  "vias": {
+   "+via:through": 41,
+   "+via:micro": 5,
+   "-via:through": 36,
+   "-via:micro": 5
+  },
+  "len_added_mm": 812.0,
+  "len_removed_mm": 405.4,
+  "layers": {
+   "B.Cu": 653,
+   "F.Cu": 583,
+   "In1.Cu": 88,
+   "In6.Cu": 87,
+   "In4.Cu": 81,
+   "In2.Cu": 77,
+   "In3.Cu": 77,
+   "In5.Cu": 77
+  },
+  "new_track_widths_mm": {
+   "0.3": 411,
+   "0.09": 116,
+   "0.15": 46,
+   "0.1": 15,
+   "0.16": 3
+  },
+  "nets": [
+   [
+    "GND",
+    952
+   ],
+   [
+    "Net-(FB101-Pad1)",
+    21
+   ],
+   [
+    "Net-(FB102-Pad1)",
+    20
+   ],
+   [
+    "TX5_N",
+    8
+   ],
+   [
+    "RX0_N",
+    8
+   ],
+   [
+    "LINK_CLK_N",
+    8
+   ],
+   [
+    "TX0_N",
+    8
+   ],
+   [
+    "TX5_P",
+    6
+   ],
+   [
+    "RX1_N",
+    6
+   ],
+   [
+    "TX7_P",
+    6
+   ],
+   [
+    "TX1_P",
+    6
+   ],
+   [
+    "TX3_P",
+    6
+   ],
+   [
+    "RX1_P",
+    6
+   ],
+   [
+    "TX4_N",
+    6
+   ],
+   [
+    "RX0_P",
+    6
+   ],
+   [
+    "TX7_N",
+    6
+   ],
+   [
+    "TX6_N",
+    6
+   ],
+   [
+    "TRIG_P",
+    6
+   ],
+   [
+    "TX1_N",
+    6
+   ],
+   [
+    "TX2_N",
+    6
+   ],
+   [
+    "TX2_P",
+    6
+   ],
+   [
+    "TX6_P",
+    6
+   ],
+   [
+    "TX0_P",
+    6
+   ],
+   [
+    "TX4_P",
+    6
+   ],
+   [
+    "TRIG_N",
+    6
+   ],
+   [
+    "TX3_N",
+    6
+   ],
+   [
+    "LINK_CLK_P",
+    4
+   ],
+   [
+    "RESET_N",
+    4
+   ],
+   [
+    "ARM_OK",
+    2
+   ],
+   [
+    "I2C_SDA",
+    2
+   ],
+   [
+    "SLOT_ID0",
+    2
+   ],
+   [
+    "I2C_SCL",
+    2
+   ],
+   [
+    "LINE15",
+    1
+   ],
+   [
+    "LINE0",
+    1
+   ],
+   [
+    "FAULT_N",
+    1
+   ],
+   [
+    "LINE13",
+    1
+   ],
+   [
+    "LINE12",
+    1
+   ],
+   [
+    "LINE1",
+    1
+   ],
+   [
+    "LINE4",
+    1
+   ],
+   [
+    "LINE9",
+    1
+   ]
+  ],
+  "n_nets": 51,
+  "fp_moved_count": 0,
+  "fp_moved": [],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [
+   {
+    "net": "/Channels/LINE0",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.17,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/LINE1",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.18,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/LINE10",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.18,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/LINE11",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.18,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/LINE12",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.18,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/LINE13",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.18,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/LINE14",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.18,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/LINE15",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.17,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/LINE2",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.18,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/LINE3",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.18,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/LINE4",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.18,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/LINE5",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.18,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/LINE6",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.18,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/LINE7",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.18,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/LINE8",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.18,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/LINE9",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.18,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/ARM_OK",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.11,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RESET_N",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.07,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RESET_N",
+    "layers": [
+     "In4.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RX0_P",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/TRIG_P",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/TX0_P",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/TX2_P",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/TX5_P",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "GND",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.28,
+    "rule_area": false
+   },
+   {
+    "net": "GND",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.15,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(FB101-Pad1)",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.16,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(FB101-Pad1)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.11,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(FB101-Pad1)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.16,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(FB101-Pad1)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.18,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(FB102-Pad1)",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.16,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(FB102-Pad1)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.16,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(FB102-Pad1)",
+    "layers": [
+     "In4.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   }
+  ],
+  "zones_removed": [
+   {
+    "net": "/Channels/LINE0",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.57,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/LINE1",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.58,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/LINE10",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.58,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/LINE11",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.58,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/LINE12",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.58,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/LINE13",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.58,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/LINE14",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.58,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/LINE15",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.57,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/LINE2",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.58,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/LINE3",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.58,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/LINE4",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.58,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/LINE5",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.58,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/LINE6",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.58,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/LINE7",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.58,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/LINE8",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.58,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/LINE9",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.58,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/ARM_OK",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/LINK_CLK_N",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/LINK_CLK_N",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/LINK_CLK_P",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/LINK_CLK_P",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RX0_N",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RX0_P",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.12,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RX1_N",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RX1_P",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RX1_P",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/TRIG_N",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/TRIG_P",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.12,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/TX0_N",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.05,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/TX0_N",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/TX0_P",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.12,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/TX1_N",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/TX1_P",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/TX1_P",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/TX2_N",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/TX2_P",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.12,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/TX3_N",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/TX3_P",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/TX4_N",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/TX4_P",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   }
+  ],
+  "zone_layers": {
+   "F.Cu": 38,
+   "B.Cu": 40,
+   "In4.Cu": 2,
+   "In1.Cu": 1
+  },
+  "board_before": {
+   "edges": [
+    20.125,
+    23.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 1309,
+   "track_items": 22447
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    23.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 1309,
+   "track_items": 22547
+  },
+  "svg_layers": [
+   "F.Cu",
+   "In1.Cu",
+   "In4.Cu",
+   "B.Cu"
+  ],
+  "crop_mm": [
+   20.32,
+   79.73,
+   153.18,
+   89.9
+  ],
+  "crop_full_board": false
+ }
+}
