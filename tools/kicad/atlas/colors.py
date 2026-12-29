@@ -7,6 +7,7 @@ from pathlib import Path
 
 LAYERS = {"f": "#FF3B30", "in1": "#3DDC53", "in2": "#B07A4A", "in3": "#FFD21F", "in4": "#E85BFF", "in5": "#8F98B3", "in6": "#1FE0E8", "b": "#4D8DFF"}
 FACTOR = .2                                                                 # подсветка: 0,2 вместо 0,5 — своё почти в полный цвет, чужое темнее
+SELECT = .1                                                                 # выделенное: 0,1 вместо 0,75 — выводы деталей чуть темнее питания, а не ярче его. Обычное выделение в редакторе тоже слабее
 
 
 def main(argv):
@@ -19,7 +20,7 @@ def main(argv):
     else:
         rgb = {k: "rgb({}, {}, {})".format(*(int(v[i:i + 2], 16) for i in (1, 3, 5))) for k, v in LAYERS.items()}
         (cfg / "colors").mkdir(exist_ok=True); (cfg / "colors" / "mira.json").write_text(json.dumps({"board": {"copper": rgb}, "meta": {"name": "MIRA", "version": 5}}, indent=2))
-        j.setdefault("appearance", {})["color_theme"] = "mira"; j.setdefault("graphics", {})["highlight_factor"] = FACTOR
+        j.setdefault("appearance", {})["color_theme"] = "mira"; j.setdefault("graphics", {})["highlight_factor"] = FACTOR; j["graphics"]["select_factor"] = SELECT
     p.write_text(json.dumps(j, indent=2)); print("ok:", j["appearance"]["color_theme"], j["graphics"])
 
 

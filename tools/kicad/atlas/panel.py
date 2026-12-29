@@ -232,16 +232,20 @@ class Atlas(wx.Panel):
         return bool(back or off)
 
     @staticmethod
-    def names(refs):
-        """what tells a part when all else is hidden: its outline and its name, from the silk screen or, where there is none, from the drawing of the part"""
-        r = []; b = pcbnew.GetBoard()
-        for f in filter(None, map(b.FindFootprintByReference, refs)):
+    def names(refs, body, nets, rise):
+        """parts seen as a whole when all else is dark or hidden: of `body` the outline (from the silk screen or, where there is none, from the drawing
+        of the part) and all pads, of `refs` also the name. The pads of the lit nets burn already,
+        only those in `rise` are under a pad of the other side"""
+        r = []; b = pcbnew.GetBoard(); named = set(refs)
+        for f in filter(None, map(b.FindFootprintByReference, dict.fromkeys([*refs, *body]))):
             silk = {pcbnew.F_SilkS, pcbnew.B_SilkS}; fab = {pcbnew.F_Fab, pcbnew.B_Fab}; G = list(f.GraphicalItems()); t = f.Reference()
             for on in (silk, fab):
                 L = [g for g in G if g.GetLayer() in on and isinstance(g, pcbnew.PCB_SHAPE)]
                 if L:
                     r += L; break
-            r += [t] if t.IsVisible() and t.GetLayer() in silk else [g for g in G if g.GetLayer() in fab and isinstance(g, pcbnew.PCB_TEXT) and "REFERENCE" in g.GetText()]
+            if f.GetReference() in named:
+                r += [t] if t.IsVisible() and t.GetLayer() in silk else [g for g in G if g.GetLayer() in fab and isinstance(g, pcbnew.PCB_TEXT) and "REFERENCE" in g.GetText()]
+            r += [p for p in f.Pads() if p.IsOnCopperLayer() and (p.GetNetname() not in nets or f"{f.GetReference()}.{p.GetNumber()}" in rise)]
         return [g.m_Uuid.AsString() for g in r]
 
     # ---- the page
@@ -267,7 +271,7 @@ class Atlas(wx.Panel):
             if w and w.get("pins"):
                 w["pins"] = [p.m_Uuid.AsString() for q in w["pins"] for f in [board.FindFootprintByReference(q.rsplit(".", 1)[0])] if f for p in f.Pads() if p.GetNumber() == q.rsplit(".", 1)[1]]
         if m["t"] == "show":
-            m["sync"] = self.clean(m["clean"], m["flat"], m.get("bare", False), m.get("only") or m.get("thin")); m["names"] = self.names(m.get("names", []))
+            m["sync"] = self.clean(m["clean"], m["flat"], m.get("bare", False), m.get("only") or m.get("thin")); m["names"] = self.names(m.get("names", []), m.get("body", []), set(m["nets"]), set(m.get("rise", [])))
             if self.zones is None:
                 self.zones = self.drawn = zone_mode(self.frame)
             m["zones"] = self.areas("Disable" if m.get("thin") else self.zones)
