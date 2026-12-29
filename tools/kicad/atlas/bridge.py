@@ -14,7 +14,9 @@ import threading
 from kipy import KiCad
 from kipy.board_types import Zone
 from kipy.proto.board.board_types_pb2 import BoardLayer
+from kipy.proto.board import board_commands_pb2 as bc
 from kipy.proto.common.commands import editor_commands_pb2 as ed
+from kipy.util import unpack_any
 
 HIGHLIGHT, CLEAR = "pcbnew.EditorControl.highlightNetSelection", "pcbnew.EditorControl.clearHighlight"
 ZOOM = "common.Control.zoomFitSelection"
@@ -38,7 +40,12 @@ class Board:
             self.k._client.send(c, ed.SelectionResponse)
 
     def chosen(self):
-        return {i.id.value for i in self.b.get_selection()}
+        """ids of what is selected. Not get_selection(): kipy fails on the name of a part, whose own id is a number"""
+        c = ed.GetSelection(); c.header.document.CopyFrom(self.b.document); r = set()
+        for a in self.k._client.send(c, ed.SelectionResponse).items:
+            m = unpack_any(a); m = m if hasattr(m.id, "value") else m.text
+            r.add((m if hasattr(m, "id") else m.text).id.value)
+        return r
 
     def select(self, ids, now, pads=False):
         """the selection `now` becomes these items. Only the difference is sent: every command is a new picture, and what stays selected must not blink.
@@ -76,12 +83,22 @@ class Board:
 
     def layers(self, m):
         if self.saved is None:
-            self.saved = (list(self.b.get_visible_layers()), self.b.get_active_layer())
-        want, top = self.saved if m["layers"] is None else ([layer(n) for n in m["layers"]], layer(m["top"]))
+            mode = self.b.get_editor_appearance_settings().inactive_layer_display
+            if mode == bc.InactiveLayerDisplayMode.ILDM_HIDDEN:             # осталось от прошлого раза, когда редактор закрыли вместе с панелью
+                mode = bc.InactiveLayerDisplayMode.ILDM_NORMAL
+            self.saved = (list(self.b.get_visible_layers()), self.b.get_active_layer(), mode)
+        want, top = self.saved[:2] if m["layers"] is None else ([layer(n) for n in m["layers"]], layer(m["top"]))
         if m.get("sync") or set(want) != set(self.b.get_visible_layers()):      # всякая команда — новый кадр, лишних не надо
             self.b.set_visible_layers(want)
         if top != self.b.get_active_layer():
             self.b.set_active_layer(top)
+        self.dim(bc.InactiveLayerDisplayMode.ILDM_HIDDEN if m.get("only") else self.saved[2])
+
+    def dim(self, mode):
+        """`only`: the layer of the outline is the active one and all others are hidden by KiCad, except the highlighted net and what is selected"""
+        a = self.b.get_editor_appearance_settings()
+        if a.inactive_layer_display != mode:
+            a.inactive_layer_display = mode; self.b.set_editor_appearance_settings(a)
 
     def do(self, m):
         self.b = self.k.get_board()
@@ -91,14 +108,15 @@ class Board:
         if m["t"] == "restore":
             self.select([], now); self.k.run_action(CLEAR); self.lit = None
             if self.saved:
-                self.b.set_visible_layers(self.saved[0]); self.b.set_active_layer(self.saved[1])
+                self.dim(self.saved[2]); self.b.set_visible_layers(self.saved[0]); self.b.set_active_layer(self.saved[1])
             self.saved = None; out(redraw=1); return
         nets, parts, go = m["nets"], m["parts"], m["go"]; anew = set(nets) != (self.lit or set()) or go == "fit"
-        kept = set(parts) | set(m.get("pins", ())); one = self.items(nets, True) if anew and nets else []
+        kept = set(parts) | set(m.get("pins", ())); names = set(m.get("names", ())); one = self.items(nets, True) if anew and nets else []
         # everything is read: from here on only commands, one right after another, so that the board changes as if at once
         # the light goes on before the other layers go away and goes out after they are back: no bright picture in between
         if one:
-            now = self.select(kept | set(one), now, bool(m.get("pins"))); self.k.run_action(HIGHLIGHT)
+            now = self.select(kept | set(one), now, bool(m.get("pins")))     # без контуров: у них «цепь 0», и загорелось бы всё неподключённое
+            self.k.run_action(HIGHLIGHT)
         self.layers(m)
         if anew and not one and self.lit:
             self.k.run_action(CLEAR)
@@ -109,7 +127,7 @@ class Board:
                 now = self.select(target, now); fitted.clear(); moved.clear(); out(fit=dict(go=go, least=m["least"], part=bool(goal["parts"])))
                 if not fitted.wait(3) or not moved[0]:
                     self.k.run_action(ZOOM)
-        self.select(kept, now, bool(m.get("pins")))
+        self.select(kept | names, now, bool(m.get("pins")))
         if go == "look" and m.get("at"):
             out(look=m["at"])
         elif not one:
