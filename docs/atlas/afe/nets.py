@@ -211,12 +211,12 @@ def short(routes, index):
     """walks for the page: every step keeps its different copies once and a string that says which copy belongs to which channel"""
     def once(v):
         u = []; [u.append(x) for x in v if x not in u]; return u, "".join(f"{u.index(x):x}" for x in v)
-    return {k: [[*once([[index[n] for n, _, _ in v] for v in s["v"]]), *once(s["x"]), s["t"], s["g"]] for s in w["steps"]] for k, w in routes.items()}
+    return {k: [[*once([[index[n] for n, _, _ in v] for v in s["v"]]), *once(s["x"]), s["t"], s["g"], *([s["y"]] if s.get("y") else [])] for s in w["steps"]] for k, w in routes.items()}
 
 
 def pack(xml, walk, value, root=AFE / "MIRA_AFE.kicad_sch", board=AFE / "MIRA_AFE.kicad_pcb"):
     """all data as text for the page (json, deflate, base64), the names of the nets and the drawn map. walk: what walks.build returned"""
-    import flow, links, rails
+    import flow, links, paths, rails
     pins, nets = netlist(xml); routes, src, main = walk; supply = set(NAMES)
     recv = {n: flow.ends(n, src[n], main.get(n), pins, nets, value, supply) if src[n] else [] for n in src}
     with tempfile.TemporaryDirectory() as tmp, concurrent.futures.ThreadPoolExecutor(1) as pool:
@@ -239,9 +239,11 @@ def pack(xml, walk, value, root=AFE / "MIRA_AFE.kicad_sch", board=AFE / "MIRA_AF
     for k in ("tracks", "vias", "areas", "drops", "length"):
         c[k] = {plain(n): v for n, v in c[k].items() if plain(n) in set(names)}
     c["tracks"] = {n: flow.copper(n, t, c["vias"].get(n, []), pads[n], c["areas"].get(n, []), c["parts"], len(c["layers"]) - 1, src[n], recv[n]) if n != "GND" else [[l, w, -1, p] for l, w, p in t] for n, t in c["tracks"].items()}
+    tint = dict(re.findall(r"(\w+):'(#[0-9a-f]{6})'", re.search(r"TINT=\{(.*?)\}", (HERE / "kicad.js").read_text())[1]))                  # the colours of the layer buttons
+    way = paths.build(routes, c, tint)
     index = {n: i for i, n in enumerate(names)}; ends = {index[n]: [[".".join(p) for p in q[n]] for q in (src, recv)] for n in names}
     sig, feed, parts = links.build(nets, src, recv, supply)
-    raw = json.dumps(dict(book=bk, nets=names, names=NAMES, copper=c, ends=[ends[i] for i in range(len(names))], walks=short(routes, index), map=links.data(sig, feed, parts, index, routes), rails=rails.data(nets, src, supply, index)), separators=(",", ":"), ensure_ascii=False).encode(); z = base64.b64encode(zlib.compress(raw, 9)).decode()
+    raw = json.dumps(dict(book=bk, nets=names, names=NAMES, copper=c, ends=[ends[i] for i in range(len(names))], paths=way, walks=short(routes, index), map=links.data(sig, feed, parts, index, routes), rails=rails.data(nets, src, supply, index)), separators=(",", ":"), ensure_ascii=False).encode(); z = base64.b64encode(zlib.compress(raw, 9)).decode()
     print(f"viewer: {len(bk['pages'])} sheets, {len(names)} nets, {len(c['parts'])} parts, sheets and board agree with the netlist, {len(z) / 1024:.0f} KB")
     return z, set(names), links.figure(sig, feed)
 

@@ -7,7 +7,9 @@ function metal(N){const C=B.copper,L=C.layers.length-1,s=[0,0,0],one=[];let v=0;
   const all=s[0]+s[1]+s[2],lo=Math.min(...one),hi=Math.max(...one);if(pl.size)o.push(`Сплошные слои ${[...pl].map(k=>C.layers[k].replace('.Cu','')).join(' и ')} во всю плату.`);if(a.size)o.push(`Сплошная медь: ${[...a].sort((x,y)=>x-y).map(k=>LAY(k).replace('внутри, ','')).join(', ')}.`);
   if(all)o.push((N.length>1?`${N.length} ${plural(N.length,'провод','провода','проводов')} по ${mmT(lo)===mmT(hi)?mmT(hi):`${mmT(lo)}–${mmT(hi)}`} мм: `:`Дорожки ${mmT(all)} мм: `)+[['спереди',s[0]],['внутри',s[1]],['сзади',s[2]]].filter(q=>q[1]>=.5||q[1]===all).map(q=>N.length>1?q[0]:`${q[0]} ${mmT(q[1])}`).join(', ')+'.');
   o.push(v?`${v} ${plural(v,'переход','перехода','переходов')} между слоями.`:'Переходов между слоями нет.');return o.join(' ')}
-const btn=(r)=>`<button type="button" class="pt" data-p="${r}">${r}</button>`,netBtn=i=>`<button type="button" data-n="${i}">${esc(nick(i))}</button>`,more=(L,s)=>L.length>s+1?L.slice(0,s).join(' ')+` <button type="button" class="more" data-more="${esc(L.slice(s).join(' '))}">ещё ${L.length-s}</button>`:L.join(' ');
+/* several wires of one step: what tells them apart, without the title they share */
+const tails=N=>{const L=N.map(nick),p=L[0].split(', ')[0]+', ';return L.length>1&&L.every(t=>t.startsWith(p))?L.map(t=>t.slice(p.length)):L};
+const btn=(r)=>`<button type="button" class="pt" data-p="${r}">${r}</button>`,netBtn=(i,t)=>`<button type="button" data-n="${i}">${esc(typeof t==='string'?t:nick(i))}</button>`,more=(L,s)=>L.length>s+1?L.slice(0,s).join(' ')+` <button type="button" class="more" data-more="${esc(L.slice(s).join(' '))}">ещё ${L.length-s}</button>`:L.join(' ');
 const pinBtn=(r,n,t=n)=>`<button type="button" class="pn" data-pin="${r}.${n}">${esc(t)}</button>`;
 const pinsT=(r,q)=>(r==='J101'?plural(q.length,'контакт','контакты','контакты'):q.length>1?'выводы':'вывод')+' '+more(q.map(n=>pinBtn(r,n)),r==='J101'?8:7);
 /* the net behind a part that stands in the way of the wire */
@@ -23,8 +25,31 @@ function takers(N){const M=new Map();for(const n of N)if(B.rail.has(n)&&B.rails[
 function takersT(N,h){const M=takers(N);return M.size?`${h[0]}<ul>${[...M].sort((a,b)=>a[0]<b[0]?-1:1).map(([r,o])=>`<li>${btn(r)} ${esc(role(r))}, ${pinsT(r,uniq(o.pins))} <span>через ${[...o.via].map(x=>btn(x)).join(' и ')}</span></li>`).join('')}</ul>${h[1]}`:''}
 /* a step in words: source, what goes there, receivers, small parts at the wire, copper */
 function tableT(N){const L=N.filter(n=>!powered(n)&&B.ends[n][0].length);if(L.length<2)return '';const end=(n,k)=>{const E=B.ends[n][k];return E.length?E:k?pinsOf(n).filter(q=>!B.ends[n][0].includes(q)):[]},one=k=>{const R=uniq(L.flatMap(n=>end(n,k).slice(0,1).map(refOf)));return R.length===1&&L.every(n=>end(n,k).length)?R[0]:''},H=[one(0),one(1)],cell=(n,k)=>{const E=end(n,k),q=E[0];return q?`${pinBtn(refOf(q),q.slice(refOf(q).length+1),H[k]?undefined:q.replace('.',' '))}${E.length>1?` <span>и ещё ${E.length-1}</span>`:''}`:'—'};
-  const row=n=>`<tr><td>${cell(n,0)}</td><td>${netBtn(n)}</td><td>${cell(n,1)}</td></tr>`,rows=L.map(row),k=24;return `<h5>Провод за проводом</h5><table class="wt"><thead><tr><th>${H[0]?`Из ${btn(H[0])}`:'Откуда'}</th><th>Провод</th><th>${H[1]?`В ${btn(H[1])}`:'Куда'}</th></tr></thead><tbody>${rows.slice(0,k).join('')}</tbody>${rows.length>k?`<tbody class="rest" hidden>${rows.slice(k).join('')}</tbody>`:''}</table>${rows.length>k?`<p><button type="button" class="more" data-rest>ещё ${rows.length-k}</button></p>`:''}`}
-function card(N,x){const [S,R,H]=sides(N),gnd=N.length===1&&B.nets[N[0]]==='GND';
+  const T=tails(L),row=(n,i)=>`<tr><td>${cell(n,0)}</td><td>${netBtn(n,T[i])}</td><td>${cell(n,1)}</td></tr>`,rows=L.map(row),k=24;return `<h5>Провод за проводом</h5><table class="wt"><thead><tr><th>${H[0]?`Из ${btn(H[0])}`:'Откуда'}</th><th>Провод</th><th>${H[1]?`В ${btn(H[1])}`:'Куда'}</th></tr></thead><tbody>${rows.slice(0,k).join('')}</tbody>${rows.length>k?`<tbody class="rest" hidden>${rows.slice(k).join('')}</tbody>`:''}</table>${rows.length>k?`<p><button type="button" class="more" data-rest>ещё ${rows.length-k}</button></p>`:''}`}
+/* a step with explanations (why.py), in the order in which one reads who sees the board for the first time and does not want to remember or to open anything: volts and
+   amperes, the way here, what it is for, every part of the drawing, the way on the board, the sixteen channels. Numbers of parts are bold words that light their place */
+const whyBox=(t,h)=>`<div class="why"><b>${t}</b>${h}</div>`;
+const whyTop=(y,x)=>`<p class="amp">${x}</p>`+(y.b?`<dl class="wd"><dt>До этого</dt><dd>${y.b}</dd></dl>`:'')+(y.z?`<dl class="wd wz"><dt>Что это и зачем</dt><dd>${y.z}</dd></dl>`:'')+(y.a?whyBox('Всё питание коротко',`<p>${y.a[0]}</p>${y.a.length>1?`<ul>${y.a.slice(1).map(s=>`<li>${s}</li>`).join('')}</ul>`:''}`):'')+(y.f?whyBox('Как устроена эта часть',`<p>${y.g}</p>`):'');
+/* the parts of a step. Nothing hides behind «ещё»: every part drawn above has its row here, in the order of the drawing. A row is .pr with data-refs, so is a cell of the
+   table of the sixteen channels. D.short names channel parts by channel 0 */
+const allBtn=R=>R.map(r=>btn(r)).join(' '),base=r=>{const c=chanOf(r);return c>0?r.replace(/\d+$/,n=>+n-100*c):r},shortOf=r=>D.short[r]||D.short[base(r)]||'';
+const farads=r=>partVal(r).match(/^[\d.,]+\s*[а-я]*Ф/)?.[0].trim()||partVal(r),kindWord=R=>{const S=uniq(R.map(shortOf).filter(Boolean));if(S.length)return S.join(', ');const V=uniq(R.map(farads));return `${R.length>1?'конденсаторы':'конденсатор'}, ${V.join(' и ')}`};
+const partRow=(R,a,b,x='')=>`<div class="pr${x}" data-refs="${R.join(' ')}"><p>${uniq(R.map(shortOf)).length>1?R.map(r=>`${btn(r)} <i>${esc(shortOf(r))}</i>`).join(', '):`${allBtn(R)} <i>${esc(kindWord(R))}</i>`}${a?`<br>${a}`:''}${b?` <span>${b}</span>`:''}</p></div>`;
+function chanTable(C,c){const half=h=>`<table class="ct"><thead><tr><th>Канал</th>${Array.from({length:8},(_,i)=>`<th${h+i===c?' class="on"':''}>${h+i}</th>`).join('')}</tr></thead><tbody>${C.map(([t,R])=>`<tr><th>${esc(t)}</th>${R.slice(h,h+8).map((r,i)=>`<td class="pr${h+i===c?' on':''}" data-refs="${r}">${btn(r)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;return `<h5>Все 16 каналов</h5><div class="cts">${half(0)}${half(8)}</div>`}
+function whyOf(y,it){if(!y?.w)return '';const c=it?.c||0,M=new Map((y.c||[]).map(([,R])=>[R[0],R[c]])),to=r=>M.get(r)||(/^[A-Z]+7\d\d$/.test(r)?shiftRef(r,100*c):r),tx=h=>M.size?h.replace(/data-p="(\w+)">\1</g,(m,r)=>`data-p="${to(r)}">${to(r)}<`):h,one=[],ch=[];
+  for(const [R,a,b] of y.w)R.some(r=>M.has(r))?ch.push(partRow(R.map(to),tx(a),tx(b))):one.push(partRow(R,a,b));if(it&&!y.p)setTimeout(drawnRows);
+  return `<h5>${y.p?'Где земля важнее всего':'Детали в том же порядке, что на схеме'}</h5>${y.p?`<p>${y.p}</p>`:''}<div class="prs" data-w="${it?.w||''}" data-i="${it?.i??''}">${one.join('')}</div>${ch.length?`<div class="chn"><span><b>Канал ${c}.</b> Таких на плате 16, во всех то же самое. Другой канал — переключатель над схемой.</span></div><div class="prs">${ch.join('')}</div>`:''}`}
+/* after the schematic is drawn: rows for what it shows besides, in short, and all rows in its order (along a line, then the next line) */
+function drawnRows(){const box=A.T.walk.open.querySelector('.prs[data-i]');if(!box||!W?.sup||A.tab!=='walk'||!W.file.refs)return;const f=W.file,at=new Map(),w=box.dataset.w,i=+box.dataset.i,S=B.walks[w];
+  f.syms.forEach((s,j)=>{const r=f.refs[j];if(r&&!at.has(r))at.set(r,[s[0],s[1]])});const has=new Set($$('.pr',box.parentNode).flatMap(e=>e.dataset.refs.split(' '))),G=new Map();
+  for(const r of at.keys())if(!has.has(r)){const k=S.findIndex(q=>q[6]?.w?.some(([R])=>R.includes(r))),n=k<0?-1:S[k][6].w.findIndex(([R])=>R.includes(r)),id=k<0?'g'+D.parts[r][0]:k+' '+n;(G.get(id)||G.set(id,{k,n,R:[]}).get(id)).R.push(r)}
+  /* what was explained on another step: its name, and for a capacitor what it is there for */
+  for(const {k,n,R} of G.values()){box.insertAdjacentHTML('beforeend',partRow(R,'','',' by'));if(!R.some(shortOf))box.lastChild.firstChild.insertAdjacentHTML('beforeend',': '+(k<0?esc(first(D.groups[D.parts[R[0]][0]][2])):first(S[k][6].w[n][1])).replace(/^(Ещё )?([Пп]о |\d+ × )?\d+ (мк|н)Ф,? ?/,'').replace(/^[А-Я](?=[а-я])/,c=>c.toLowerCase()))}
+  /* lines of the drawing: a symbol belongs to the line that begins not far above its top */
+  const Y=[...at.values()].map(q=>q[1]).sort((a,b)=>a-b),L=[];for(const y of Y)if(!L.length||y-L.at(-1)>17)L.push(y);const key=e=>Math.min(...e.dataset.refs.split(' ').map(r=>{const q=at.get(r);return q?L.findLastIndex(y=>y<=q[1]+.01)*1e5+q[0]:1e9}));
+  for(const b of $$('.prs',box.parentNode))[...b.children].map((e,n)=>[key(e),n,e]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).forEach(q=>b.append(q[2]))}
+function card(N,x,y,it){if(y?.w)return `<div class="stp">${whyTop(y,x[0])}${typeof PATHS==='function'&&PATHS(it)||''}${whyOf(y,it)}${y.c?chanTable(y.c,it.c):''}</div>`.replace(/(<button[^>]*>[^<]*<\/button>)([,.:;)]+)/g,'<nobr>$1$2</nobr>').replace(/(\d) (?=(?:[мк]?В|м?А|[км]?Ом|мкФ|нФ|м?Вт|[МкГ]+ц|мкГн|мм|%)(?![а-яё]))/g,'$1\u00a0');
+  const [S,R,H]=sides(N),gnd=N.length===1&&B.nets[N[0]]==='GND';
   return `<dl class="wd">${S.length?`<dt>Откуда</dt><dd>${who(S)}</dd>`:''}<dt>Что идёт</dt><dd>${x[0]}</dd><dt>Куда</dt><dd><p>${x[1]}</p>${R.length?who(R,1):''}</dd>${takersT(N,['<dt>За бусинами</dt><dd>','</dd>'])}${H.length&&!gnd?`<dt>Рядом</dt><dd>${who(H,1)}</dd>`:''}${N.length>1&&!tableT(N)?`<dt>Провода</dt><dd class="ws2">${more(N.map(netBtn),6)}</dd>`:''}<dt>На плате</dt><dd>${metal(N)}</dd></dl>${tableT(N)}`}
 const words=n=>{const [w,i,c]=B.steps[n][0],[,,X,px]=B.walks[w][i];return X[parseInt(px[c],16)]};
 /* rows with an explanation of every part, for one net */
@@ -36,7 +61,8 @@ const rowOf=(at,a,b='',c='')=>`<button type="button" class="row${c}" ${at}><b>${
 const wires=n=>`${n} ${plural(n,'провод','провода','проводов')}`,details=n=>`${n} ${plural(n,'деталь','детали','деталей')}`,isGnd=n=>B.nets[n]==='GND';
 /* from whom to whom, in a few words */
 const few=L=>{const u=uniq(L.map(refOf)).sort((a,b)=>rank(a)-rank(b)||a.length-b.length||(a<b?-1:1));return u.length?u[0]+(u.length>1?` и ещё ${u.length-1}`:''):''};
-const flow=n=>{if(isGnd(n))return 'ноль, от него отсчитываются все напряжения';const [S,R,H]=sides([n]);const T=[...takers([n]).keys()];return S.length?`${few(S)} → ${T.length?T.sort().slice(0,3).join(', ')+' через бусины':few(R.length?R:H)||'никуда'}`:few(H)};
+const some=L=>{const k=uniq(L.map(refOf)).length;return k<3?uniq(L.map(refOf)).join(', '):`${k} ${k%10===1&&k%100!==11?'деталь':k%10>1&&k%10<5&&(k%100<10||k%100>20)?'детали':'деталей'}`};
+const flow=n=>{if(isGnd(n))return 'ноль, от него отсчитываются все напряжения';const [S,R,H]=sides([n]);const T=[...takers([n]).keys()];return S.length?`${few(S)} → ${T.length?T.sort().slice(0,3).join(', ')+' через бусины':some(R.length?R:H)||'никуда'}`:few(H)};
 /* one line about a choice: [name, what it is] */
 function brief(s){const P=s.parts||[],N=s.nets||[];
   if(s.block>=0||s.zone>=0&&!P.length){const b=B.map.blocks[s.block??s.zone];return [b[1],b[2]]}
@@ -44,7 +70,7 @@ function brief(s){const P=s.parts||[],N=s.nets||[];
   if(P.length===1){const r=refAt(P[0]),v=partVal(r),k=B.blockOf[P[0]],c=chanOf(r);const Q=B.pins[P[0]],two=Q.length===2?Q.map(q=>nick(q[1]).replace(`, канал ${c}`,'')).join(' — '):s.pin&&/вывод/.test(s.pin)?`${s.pin.replace(/^.*?, /,'')}: земля`:'';return [r,`${role(r)}${v&&v!==role(r)?`, ${v}`:''}${two?` · ${two}`:k>=0?` · ${B.map.blocks[k][1]}`:''}${c>=0?`, канал ${c}`:''}`]}
   if(P.length)return [s.title||details(P.length),s.title?details(P.length):P.slice(0,5).map(refAt).join(', ')+(P.length>5?'…':'')];
   if(N.length===1)return [nick(N[0]),(s.pin?s.pin+' · ':'')+flow(N[0])];
-  return N.length?[s.title||wires(N.length),N.slice(0,4).map(nick).join(', ')+(N.length>4?'…':'')]:['','']}
+  return N.length?[s.title||wires(N.length),(s.title?tails(N):N.map(nick)).slice(0,4).join(', ')+(N.length>4?'…':'')]:['','']}
 
 /* ---- where to measure: the largest part between the wire and the ground, otherwise the largest pad of the wire and the nearest ground ---- */
 function probe(n){const C=B.copper,area=p=>p[4]*p[5],g=B.at.get('GND'),Q=(C.pads[B.nets[n]]||[]).filter(p=>refAt(p[0])!=='J101').sort((a,b)=>area(b)-area(a)||C.parts[a[0]][1]-C.parts[b[0]][1]),other=p=>{const q=B.pins[p[0]];return q.length===2?q.find(x=>x[0]!==p[1]):null};
@@ -104,7 +130,7 @@ ${k>=0?`<h5>Блок</h5>${rowOf(`data-b="${k}"`,esc(B.map.blocks[k][1]),esc(B.m
   net:({n,title,what})=>{if(n.length>1){const [S]=sides(n),R=sides(n)[1];return {t:title||wires(n.length),m:title?wires(n.length):'',h:`${what?`<p>${what}</p>`:''}${tableT(n)||`<h5>Провода</h5><p class="ws2">${more(n.map(netBtn),40)}</p>`}${S.length?`<h5>Откуда</h5>${who(S)}`:''}${R.length?`<h5>Куда</h5>${who(R,1)}`:''}<h5>На плате</h5><p>${metal(n)}</p><p>По шагам: ${uniq(n.flatMap(i=>trips(i).split(', <').map((t,j)=>j?'<'+t:t))).slice(0,4).join(', ')}.</p>`}}
     const i=n[0],[S,R,H]=sides([i]),x=words(i),k=B.rail.get(i),r=k===undefined?null:B.rails[k],raw=B.nets[i].split('/').pop(),t=nick(i),lv=r&&`<div class="lv"><b>${r[2]}</b><span>должно быть здесь${r[3]?`<br>ток ${r[3]}`:''}</span></div>`;
     return {t,m:raw!==t?`в KiCad: ${esc(raw)}`:'',h:`${lv||''}<p>${x[0]}</p>${isGnd(i)?'':probeT(i)}${pathT(i)}${lostT(i)}<div class="cols">${[[S,'Откуда'],[R,'Куда'],[H,S.length?'На самой цепи':'Кто подключён']].map(([L,h])=>L.length?`<div><h5>${h}</h5>${rowsOf(i,L)}</div>`:'').join('')}</div>${takersT([i],['<h5>Кого питает за бусинами</h5>',''])}<h5>Дальше</h5><p>${x[1]}</p><h5>На плате</h5><p>${metal([i])}</p><p>По шагам: ${trips(i)}.</p>`}},
-  step:({w,i,c})=>{const S=B.walks[w],[U,pu,X,px,t]=S[i],N=U[parseInt(pu[c],16)];return {t,m:`шаг ${i+1} из ${S.length}`,h:card(N,X[parseInt(px[c],16)])}}
+  step:({w,i,c})=>{const S=B.walks[w],[U,pu,X,px,t]=S[i],N=U[parseInt(pu[c],16)];return {t,m:`шаг ${i+1} из ${S.length}`,h:card(N,X[parseInt(px[c],16)],S[i][6],{w,i,c})}}
 };
 const groupRefs=g=>{D.gr||=D.groups.map(()=>[]);if(!D.gr.full){D.gr.full=1;for(const r in D.parts)D.gr[D.parts[r][0]].push(r)}return D.gr[g]},rolePn=r=>r[3]||=r[2].flatMap(groupRefs).map(r=>B.ref.get(r)).filter(p=>p!==undefined),stepNets=({w,i,c})=>{const [U,pu]=B.walks[w][i];return U[parseInt(pu[c],16)]};
 /* what an item lights: parts or wires */
