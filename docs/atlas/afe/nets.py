@@ -189,7 +189,8 @@ def book(root, nl, tmp, src, recv):
             tag += [[f.cluster("w", s["pins"][units[k]][0]["at"]), own[k][0], island("w", s["pins"][units[k]][0]["at"]), ""] for k, s in enumerate(f.symbols) if s["power"] and s["value"] != "PWR_FLAG" and own[k]]
             known = {q for q in refs if not q.startswith("#")}
             bare = [refs[k] for k, s in enumerate(f.symbols) if not s["power"] and (k not in span or not own[k])]; assert not bare, f"{pg['file']}: symbols without a drawing or a number {bare}"
-            draw[pg["file"]] = dict(w=float(size[1]), h=float(size[2]), shapes=[[*shapes[j][:4], *shapes[j][4]] for j in ranks], texts=texts, wires=wires, buses=buses,
+            clean = tidy(f.symbols, own, [list(t) for t in texts])
+            draw[pg["file"]] = dict(w=float(size[1]), h=float(size[2]), shapes=[[*shapes[j][:4], *shapes[j][4]] for j in ranks], texts=clean, wires=wires, buses=buses,
                                     reft=[j for j, t in enumerate(texts) if re.sub(r"(?<=\d)[A-Z]$", "", t[6]) in known], dots=[[f.cluster("w", p) if ("w", p) in f.u.up else -1, *p] for p in f.dots], tags=tag, boxes=[[round(v, 1) for v in s["box"]] + [s["name"], s["file"]] for s in f.sheets],
                                     syms=[[*[round(v, 1) for v in s["box"]], int(s["power"]), *span.get(k, [0, 0]), own[k], [[p["num"], f.cluster("w", p["at"]), *p["at"], *[round(v, 2) for v in p["end"]], island("w", p["at"])] for p in s["pins"][units[k]]]] for k, s in enumerate(f.symbols)])
         assert sides(i) == sides0[pg["file"]], (pg["names"], "the current does not run as on the first page of this file")
@@ -214,9 +215,29 @@ def short(routes, index):
     return {k: [[*once([[index[n] for n, _, _ in v] for v in s["v"]]), *once(s["x"]), s["t"], s["g"], *([s["y"]] if s.get("y") else [])] for s in w["steps"]] for k, w in routes.items()}
 
 
+def tidy(symbols, own, texts):
+    """the atlas only: names that KiCad writes over each other. The + and − of an amplifier are drawn once, a pin without a name (~) gets none,
+    and the name of a supply that falls into the body of a chip goes to the other side of its arrow"""
+    for k, s in enumerate(symbols):
+        mine = [texts[j] for j in own[k]]
+        if s["power"]:
+            for t in mine[:1]:
+                b = next((q["box"] for q in symbols if not q["power"] and len(q["pins"]) and q["box"][0] < t[1] < q["box"][2] and q["box"][1] < t[2] < q["box"][3] and q["box"][2] - q["box"][0] > 8), None)
+                if b:
+                    up = t[2] < (s["box"][1] + s["box"][3]) / 2; t[2] = round(s["box"][3] + t[5] * 1.1 if up else s["box"][1] - t[5] * .4, 2)
+            continue
+        drawn = {t[6].replace("−", "-") for t in mine if t[0] == 0}
+        for t in mine:
+            if t[0] == 0 and t[6] in ("+", "−"):
+                t[1] = round(t[1] - .35, 2)                                      # clear of the turned name beside it
+            if t[6] == "~" or t[0] != 0 and t[6] in ("+", "-") and t[6] in drawn:
+                t[6] = ""
+    return texts
+
+
 def pack(xml, walk, value, root=AFE / "MIRA_AFE.kicad_sch", board=AFE / "MIRA_AFE.kicad_pcb"):
     """all data as text for the page (json, deflate, base64), the names of the nets and the drawn map. walk: what walks.build returned"""
-    import flow, links, paths, rails
+    import flow, links, paths, rails, roads
     pins, nets = netlist(xml); routes, src, main = walk; supply = set(NAMES)
     recv = {n: flow.ends(n, src[n], main.get(n), pins, nets, value, supply) if src[n] else [] for n in src}
     with tempfile.TemporaryDirectory() as tmp, concurrent.futures.ThreadPoolExecutor(1) as pool:
@@ -240,10 +261,10 @@ def pack(xml, walk, value, root=AFE / "MIRA_AFE.kicad_sch", board=AFE / "MIRA_AF
         c[k] = {plain(n): v for n, v in c[k].items() if plain(n) in set(names)}
     c["tracks"] = {n: flow.copper(n, t, c["vias"].get(n, []), pads[n], c["areas"].get(n, []), c["parts"], len(c["layers"]) - 1, src[n], recv[n]) if n != "GND" else [[l, w, -1, p] for l, w, p in t] for n, t in c["tracks"].items()}
     tint = dict(re.findall(r"(\w+):'(#[0-9a-f]{6})'", re.search(r"TINT=\{(.*?)\}", (HERE / "kicad.js").read_text())[1]))                  # the colours of the layer buttons
-    way = paths.build(routes, c, tint)
+    way = paths.build(routes, c, tint); road = roads.build(c, [s["t"][0] if isinstance(s["t"], (list, tuple)) else s["t"] for s in routes["power"]["steps"]])
     index = {n: i for i, n in enumerate(names)}; ends = {index[n]: [[".".join(p) for p in q[n]] for q in (src, recv)] for n in names}
     sig, feed, parts = links.build(nets, src, recv, supply)
-    raw = json.dumps(dict(book=bk, nets=names, names=NAMES, copper=c, ends=[ends[i] for i in range(len(names))], paths=way, walks=short(routes, index), map=links.data(sig, feed, parts, index, routes), rails=rails.data(nets, src, supply, index)), separators=(",", ":"), ensure_ascii=False).encode(); z = base64.b64encode(zlib.compress(raw, 9)).decode()
+    raw = json.dumps(dict(book=bk, nets=names, names=NAMES, copper=c, ends=[ends[i] for i in range(len(names))], paths=way, roads=road, walks=short(routes, index), map=links.data(sig, feed, parts, index, routes), rails=rails.data(nets, src, supply, index)), separators=(",", ":"), ensure_ascii=False).encode(); z = base64.b64encode(zlib.compress(raw, 9)).decode()
     print(f"viewer: {len(bk['pages'])} sheets, {len(names)} nets, {len(c['parts'])} parts, sheets and board agree with the netlist, {len(z) / 1024:.0f} KB")
     return z, set(names), links.figure(sig, feed)
 

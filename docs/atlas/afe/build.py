@@ -145,7 +145,7 @@ def main():
     print(f"viewer: {page.count('data-see=')} places open a net, {len(offered)} open a part")
     head, body = page.split("<body", 1); body, script = body.split("\n<script>\n", 1)
     body = "".join(x if x.startswith("<") else nb(x) for x in re.split(r"(<[^>]*>)", "<body" + body))[5:]
-    page = head + "<body" + body + "\n<script>\n" + script.replace("{{data}}", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("],", "],\n", 0)).replace("{{tour}}", json.dumps({k: [t, routes[0][k]["title"], int(bool(routes[0][k]["ch"]))] for k, t in SHORT.items()}, ensure_ascii=False)).replace("{{viewer}}", "\n\n".join((HERE / f).read_text().rstrip() for f in ("viewer.js", "pages.js", "path.js", "supply.js", "app.js", "kicad.js"))).replace("{{hot}}", HOT)
+    page = head + "<body" + body + "\n<script>\n" + script.replace("{{data}}", re.sub(r"(?<=\d) (?=(?:В|мА|А|мкФ|нФ|пФ|мм|Ом|кОм|МОм|МГц|Гц|мВт|Вт|%)(?![а-яёА-ЯЁ\w]))", "\u00a0", json.dumps(data, ensure_ascii=False, separators=(",", ":"))).replace("],", "],\n", 0)).replace("{{tour}}", json.dumps({k: [t, routes[0][k]["title"], int(bool(routes[0][k]["ch"]))] for k, t in SHORT.items()}, ensure_ascii=False)).replace("{{viewer}}", "\n\n".join((HERE / f).read_text().rstrip() for f in ("viewer.js", "pages.js", "path.js", "way.js", "supply.js", "app.js", "kicad.js"))).replace("{{hot}}", HOT)
     assert "{{" not in page, re.findall(r"\{\{.{0,30}", page)[:5]
     page = page.replace("<!--nvd-->", f'<script type="text/plain" id="nvd">{blob}</script>')
     dst = HERE.parent / "afe.html"
