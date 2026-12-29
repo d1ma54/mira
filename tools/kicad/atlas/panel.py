@@ -91,6 +91,22 @@ def zone_mode(f):
     return "Outlines" if zone_buttons(f) else "Enable"
 
 
+CASE = pcbnew.FromMM(.1)                                                       # линии корпуса, контуры площадок тоньше
+
+
+def drawings(b):
+    """what parts.py has drawn on the board for the atlas: {part: its case, pads and name}"""
+    return {g.GetName()[6:]: g for g in b.Groups() if g.GetName().startswith("atlas ")}
+
+
+def drawing(f, own):
+    """the drawing of a part. One that is not where the part is (moved after parts.py) is of no use: then the assembly layer"""
+    q = own.get(f.GetReference())
+    if q and all(q.GetBoundingBox().Contains(p.GetPosition()) for p in f.Pads()):
+        return list(q.GetItems())
+    return [g for g in f.GraphicalItems() if g.GetLayer() in (pcbnew.F_Fab, pcbnew.B_Fab)]
+
+
 class Atlas(wx.Panel):
     def __init__(self, parent):
         import wx.html2 as web
@@ -235,28 +251,25 @@ class Atlas(wx.Panel):
 
     @staticmethod
     def names(refs, body, nets):
-        """parts seen as a whole when all else is dark or hidden: of `body` the outline (from the silk screen or, where there is none, from the drawing
-        of the part) and the pads, of `refs` also the name. A small part shows all its pads, also those of the lit nets:
-        selected they are above the pads of the other side and no paler than their neighbours. A chip shows only the pads of the lit nets: KiCad has one brightness for all that is selected, and nine pads are lost among 256. The same for all when very many parts are open"""
-        r = []; b = pcbnew.GetBoard(); named = set(refs)
+        """parts seen as a whole when all else is dark or hidden: the case, the outline of every pad and the name from the atlas
+        layers of the board (parts.py) and the pads themselves.
+        A small part shows all its pads, also those of the lit nets: selected they are above the pads of the other side and no paler than their neighbours.
+        A chip shows only the pads of the lit nets: KiCad has one brightness for all that is selected, and nine pads are lost among 256. The same for all
+        when very many parts are open, and then only the cases are drawn: the outlines of all pads would run together into white spots"""
+        r = []; b = pcbnew.GetBoard(); own = drawings(b)
         for f in filter(None, map(b.FindFootprintByReference, dict.fromkeys([*refs, *body]))):
-            silk = {pcbnew.F_SilkS, pcbnew.B_SilkS}; fab = {pcbnew.F_Fab, pcbnew.B_Fab}; G = list(f.GraphicalItems()); t = f.Reference()
-            for on in (silk, fab):
-                L = [g for g in G if g.GetLayer() in on and isinstance(g, pcbnew.PCB_SHAPE)]
-                if L:
-                    r += L; break
-            if f.GetReference() in named:
-                r += [t] if t.IsVisible() and t.GetLayer() in silk else [g for g in G if g.GetLayer() in fab and isinstance(g, pcbnew.PCB_TEXT) and "REFERENCE" in g.GetText()]
-            Q = [p for p in f.Pads() if p.IsOnCopperLayer()]; chip = len(Q) > CHIP or len(body) > MANY
+            Q = [p for p in f.Pads() if p.IsOnCopperLayer()]; D = drawing(f, own)
+            r += D if len(body) <= MANY else [g for g in D if (g.GetWidth() >= CASE if isinstance(g, pcbnew.PCB_SHAPE) else f.GetReference() in refs)]
+            chip = len(Q) > CHIP or len(body) > MANY
             r += [p for p in Q if not chip or p.GetNetname() in nets]
         return [g.m_Uuid.AsString() for g in r]
 
     def pieces(self, refs):
         """a part under the mouse, piece by piece: selected as one, it would put out its outline and pads when the mouse leaves. While a net is lit a chip
         shows its frame and name, not all its pads"""
-        r = []; b = pcbnew.GetBoard()
+        r = []; b = pcbnew.GetBoard(); own = drawings(b)
         for f in filter(None, map(b.FindFootprintByReference, refs)):
-            Q = [p for p in f.Pads() if p.IsOnCopperLayer()]; L = [f.Reference(), *f.GraphicalItems(), *(p for p in Q if not self.nets or len(Q) <= CHIP or p.GetNetname() in self.nets)]
+            Q = [p for p in f.Pads() if p.IsOnCopperLayer()]; L = [*drawing(f, own), *(p for p in Q if not self.nets or len(Q) <= CHIP or p.GetNetname() in self.nets)]
             r.append([f.m_Uuid.AsString(), [g.m_Uuid.AsString() for g in L]])
         return r
 
