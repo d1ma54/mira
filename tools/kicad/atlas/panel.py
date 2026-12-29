@@ -213,6 +213,9 @@ class Atlas(wx.Panel):
                 if None in feet:
                     self.say(f"{q['parts'][feet.index(None)]}: на этой плате нет"); return
                 q["parts"] = [f.m_Uuid.AsString() for f in feet]
+        for w in (m, m.get("goal")):                                        # "U201.G6" -> площадки на плате
+            if w and w.get("pins"):
+                w["pins"] = [p.m_Uuid.AsString() for q in w["pins"] for f in [board.FindFootprintByReference(q.rsplit(".", 1)[0])] if f for p in f.Pads() if p.GetNumber() == q.rsplit(".", 1)[1]]
         if m["t"] == "show":
             m["sync"] = self.clean(m["clean"], m["flat"])
         self.busy = 1; self.tell(m)
