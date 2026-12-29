@@ -1,0 +1,76 @@
+{
+ "hash": "265c511",
+ "full": "265c511b98fcc84452ee81d478657779b548bba5",
+ "date": "2026-12-30",
+ "subject": "AFE: корпуса, площадки и имена деталей для атласа на двух пользовательских слоях",
+ "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+ "theme": "afe-1.0.0",
+ "files": [
+  [
+   4,
+   0,
+   "hardware/AFE/CHANGELOG.md"
+  ],
+  [
+   410963,
+   295332,
+   "hardware/AFE/MIRA_AFE.kicad_pcb"
+  ],
+  [
+   129,
+   0,
+   "tools/kicad/atlas/parts.py"
+  ]
+ ],
+ "changelog_added": "### Слои для атласа 30.12.2026\n\nВерсия прежняя. На слоях User.5 (Atlas.Top) и User.6 (Atlas.Bottom) нарисованы корпуса, площадки и имена всех 1309 деталей, только для панели «Атлас». Медь, сборочный слой, шелкография, сверловка и координаты установки прежние, проверено сравнением выгруженных файлов. **При выгрузке на завод эти два слоя не выбирать.**\n",
+ "images": {},
+ "board": {
+  "tracks_added": 0,
+  "tracks_removed": 0,
+  "vias": {},
+  "len_added_mm": 0.0,
+  "len_removed_mm": 0.0,
+  "layers": {},
+  "new_track_widths_mm": {},
+  "nets": [],
+  "n_nets": 0,
+  "fp_moved_count": 0,
+  "fp_moved": [],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [],
+  "zones_removed": [],
+  "zone_layers": {},
+  "board_before": {
+   "edges": [
+    20.125,
+    23.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 1309,
+   "track_items": 19908
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    23.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 1309,
+   "track_items": 19908
+  },
+  "svg_layers": [
+   "F.Cu",
+   "B.Cu"
+  ]
+ }
+}
