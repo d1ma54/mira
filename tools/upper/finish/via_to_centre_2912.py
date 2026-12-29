@@ -3,6 +3,8 @@
 (29.12.2026, asked by the project manager). The tracks that end at the via are led to the new place with 45 degree bends; a track that
 only joined the via to its own pad goes away. A via moves only if every gap keeps its rule (or is not smaller than before). Vias on the
 contacts of J101 stay: the middle of a contact slides in the slot. The through vias between the balls of U201 stay too.
+--tails REFS.txt : also a via that stands BESIDE a pad on a short tail of its own (the line leads from the via to that pad only) goes into the pad and
+the tail disappears; REFS.txt lists the parts, only pads with y < --ymax (default 46), --only NETS.txt: only these nets. Nothing else is touched then.
 Afterwards: drops_silk.py with OUT.args, then the DRC. LOG lists what moved and why the rest did not."""
 import sys, math, json, collections, pcbnew
 sys.path.append('/home/dima54/Projects/mira-sandbox/third_party/venv/lib/python3.12/site-packages')
@@ -10,6 +12,7 @@ from shapely.geometry import Polygon, Point, LineString
 from shapely.ops import unary_union
 from shapely import prepare
 b = pcbnew.LoadBoard(sys.argv[1]); VT, ARC = pcbnew.PCB_VIA_T, pcbnew.PCB_ARC_T; CU = list(b.GetEnabledLayers().CuStack()); L = b.GetLayerName; MICRO = pcbnew.VIATYPE_MICROVIA; KEEP = []
+TAILS = set(open(sys.argv[sys.argv.index('--tails') + 1]).read().split()) if '--tails' in sys.argv else None; NETS = set(open(sys.argv[sys.argv.index('--only') + 1]).read().split()) if '--only' in sys.argv else None; YMAX = float(sys.argv[sys.argv.index('--ymax') + 1]) if '--ymax' in sys.argv else 46
 SKIP = set(open(sys.argv[sys.argv.index('--skip') + 1]).read().split()) if '--skip' in sys.argv else set()
 xy = lambda v: (v.x / 1e6, v.y / 1e6); IU = lambda q: pcbnew.VECTOR2I(round(q[0] * 1e6), round(q[1] * 1e6)); OUTER = (pcbnew.F_Cu, pcbnew.B_Cu)
 def shape(o, l):
@@ -136,6 +139,18 @@ def todo():
             for c in cells(Point(A).buffer(r)):
                 for p, g in PG[(l,) + c]:
                     if p.GetNetname() == net and g.distance(Point(A)) < r - .001: hit[p.m_Uuid.AsString()] = (p, l, g)
+        if TAILS is not None:
+            if A[1] > YMAX or NETS and net.split('/')[-1] not in NETS: continue
+            if not hit:
+                near_pads = []
+                for l in OUTER:
+                    if not v.IsOnLayer(l): continue
+                    for t in [t for t in uniq(near(A, net, l)) if min(math.dist(xy(t.GetStart()), A), math.dist(xy(t.GetEnd()), A)) < .03]:
+                        vs, tt = chain(t, A); e = padsat(vs[-1], net, l)
+                        if e and sum(math.dist(p, q) for p, q in zip(vs, vs[1:])) < 3: near_pads.append((math.dist(A, xy(e[0][0].GetPosition())), e[0][0], l, e[0][1]))
+                near_pads = [q for q in near_pads if min(q[1].GetSizeX(), q[1].GetSizeY()) >= (380000 if v.GetViaType() != MICRO else 240000)]
+                if near_pads: d, p, l, g = min(near_pads, key=lambda q: q[0]); hit[p.m_Uuid.AsString()] = (p, l, g)
+            if not any(p.GetParentFootprint().GetReference() in TAILS for p, _, _ in hit.values()): continue
         if hit: yield v, A, net, r, list(hit.values())
 name = lambda p: p.GetParentFootprint().GetReference() + '.' + p.GetNumber()
 def attempt(v, A, net, r, hit, C):
@@ -161,6 +176,7 @@ def attempt(v, A, net, r, hit, C):
             if u in gone: continue
             if cov is not None and cov.buffer(.001).contains(Point(Q)) and any(math.dist(Q, xy(p.GetPosition())) < .15 for p, _ in mine) and len([w for w in uniq(near(Q, net, l)) if w.m_Uuid.AsString() != u]) == 0: gone.append(u); plan.append((l, [t], [], 0)); continue       # only joined the via to its pad
             vs, tt = chain(t, A)
+            if TAILS is not None and cov is not None and cov.buffer(.001).contains(Point(vs[-1])): gone += [z.m_Uuid.AsString() for z in tt]; plan.append((l, tt, [], 0)); continue      # the tail
             if math.dist(vs[-1], C) < .03 and len(vs) == 2: gone.append(u); plan.append((l, [t], [], 0)); continue
             wd = t.GetWidth() / 1e6; ok = None; why = 'no way on ' + L(l)
             first = lambda w: (w[1][0] - w[0][0], w[1][1] - w[0][1]); W = sorted(((c + (.7 if len(w) > 1 and any(ang(first(w), z) < 2 for z in used[l]) else 0), w, k) for c, w, k in ways(C, vs, tt)), key=lambda q: q[0])      # two tracks leave the via in two directions
@@ -211,7 +227,7 @@ for rnd in range(5):
     for v, A, net, r, hit in list(todo()):
         u = v.m_Uuid.AsString(); refs = sorted({name(p) for p, _, _ in hit})
         cs = [xy(p.GetPosition()) for p, _, _ in hit]; off = max(math.dist(A, c) for c in cs)
-        if min(math.dist(A, c) for c in cs) < .021 and len(hit) == 1 or off < .021: continue
+        if min(math.dist(A, c) for c in cs) < .021 and len(hit) == 1 or off < .021 or TAILS is not None and off < .061 and len(hit) > 1: continue
         thru = v.GetViaType() != MICRO; rec = [net.split('/')[-1], 'T' if thru else 'u', refs, [round(q, 3) for q in A], round(off, 3)]
         if cls(net) == 'LVDS' or any(q.startswith('J101.') for q in refs) or (thru and any(q.startswith('U201.') for q in refs)) or SKIP & set(refs): 
             if rnd == 0: log['stay'].append(rec + ['by rule'])
