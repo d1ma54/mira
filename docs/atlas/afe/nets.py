@@ -190,7 +190,7 @@ def book(root, nl, tmp, src, recv):
             known = {q for q in refs if not q.startswith("#")}
             bare = [refs[k] for k, s in enumerate(f.symbols) if not s["power"] and (k not in span or not own[k])]; assert not bare, f"{pg['file']}: symbols without a drawing or a number {bare}"
             clean = tidy(f.symbols, own, [list(t) for t in texts])
-            draw[pg["file"]] = dict(w=float(size[1]), h=float(size[2]), shapes=[[*shapes[j][:4], *shapes[j][4]] for j in ranks], texts=clean, wires=wires, buses=buses,
+            draw[pg["file"]] = dict(zones=f.zones or [[0, 0, 9999, 9999, "1  " + pg["names"][-1] if pg["names"] else "1  Card"]], w=float(size[1]), h=float(size[2]), shapes=[[*shapes[j][:4], *shapes[j][4]] for j in ranks], texts=clean, wires=wires, buses=buses,
                                     reft=[j for j, t in enumerate(texts) if re.sub(r"(?<=\d)[A-Z]$", "", t[6]) in known], dots=[[f.cluster("w", p) if ("w", p) in f.u.up else -1, *p] for p in f.dots], tags=tag, boxes=[[round(v, 1) for v in s["box"]] + [s["name"], s["file"]] for s in f.sheets],
                                     syms=[[*[round(v, 1) for v in s["box"]], int(s["power"]), *span.get(k, [0, 0]), own[k], [[p["num"], f.cluster("w", p["at"]), *p["at"], *[round(v, 2) for v in p["end"]], island("w", p["at"])] for p in s["pins"][units[k]]]] for k, s in enumerate(f.symbols)])
         assert sides(i) == sides0[pg["file"]], (pg["names"], "the current does not run as on the first page of this file")
