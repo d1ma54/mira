@@ -1,4 +1,4 @@
-"""Рисунки деталей для атласа на двух пользовательских слоях платы: корпус в настоящем размере, контур каждой площадки, имя.
+"""Рисунки деталей для атласа на двух пользовательских слоях платы: прямоугольник вокруг детали вместе с площадками, контур каждой площадки, имя.
 Сборочный слой (F.Fab, B.Fab), шелкография, медь, посадочные места и библиотека не меняются, в файлы для производства эти слои не идут.
 Рисунок каждой детали — группа на самой плате с именем «atlas U201»: внутри посадочного места KiCad считал бы его отличием от библиотеки.
 Запуск: python3 parts.py плата.kicad_pcb [куда.kicad_pcb]. Старые рисунки снимаются и ставятся заново. Рисунок не двигается вместе с деталью:
@@ -12,8 +12,7 @@ MM = pcbnew.FromMM; V = pcbnew.VECTOR2I
 TOP, BOTTOM = pcbnew.User_5, pcbnew.User_6
 NAMES = {TOP: "Atlas.Top", BOTTOM: "Atlas.Bottom"}
 CASE, PAD = MM(.1), MM(.05); GROUP = "atlas "                                                    # толщина линий корпуса и площадки
-# корпуса, которые на сборочном слое нарисованы не в настоящем размере, мм (вдоль x, вдоль y)
-SIZE = {"R_0402_1005Metric": (1.0, .5), "C_0402_1005Metric": (1.0, .5), "R_0603_1608Metric": (1.6, .8), "C_0603_1608Metric": (1.6, .8), "R_Array_Convex_4x0201": (.6, 1.4)}
+GAP = MM(.1)                                                                   # от площадок до рамки
 
 
 def put(d, item):
@@ -35,34 +34,14 @@ def ring(d, at, r, layer):
     s = shape(d, pcbnew.SHAPE_T_CIRCLE, layer, PAD); s.SetCenter(at); s.SetEnd(V(at.x + int(r), at.y)); put(d, s)
 
 
-def same(d, g, layer):
-    k = g.GetShape(); s = shape(d, k, layer, CASE)
-    if k == pcbnew.SHAPE_T_POLY:
-        o = g.GetPolyShape().Outline(0); poly(d, [(o.CPoint(i).x, o.CPoint(i).y) for i in range(o.PointCount())], layer, CASE); return
-    if k == pcbnew.SHAPE_T_ARC:
-        s.SetArcGeometry(g.GetStart(), g.GetArcMid(), g.GetEnd())
-    elif k == pcbnew.SHAPE_T_CIRCLE:
-        s.SetCenter(g.GetCenter()); s.SetEnd(g.GetEnd())
-    elif k in (pcbnew.SHAPE_T_SEGMENT, pcbnew.SHAPE_T_RECT):
-        s.SetStart(g.GetStart()); s.SetEnd(g.GetEnd())
-    else:
-        raise SystemExit(f"{d.GetName()}: такую линию корпуса не умею: {g.SHAPE_T_asString()}")
-    put(d, s)
-
-
 def draw(board, f):
     d = pcbnew.PCB_GROUP(board); d.SetName(GROUP + f.GetReference()); board.Add(d)
     name = str(f.GetFPID().GetLibItemName()); own, far = (BOTTOM, TOP) if f.IsFlipped() else (TOP, BOTTOM)
     fab = pcbnew.B_Fab if f.IsFlipped() else pcbnew.F_Fab; cu = pcbnew.B_Cu if f.IsFlipped() else pcbnew.F_Cu; other = pcbnew.F_Cu if f.IsFlipped() else pcbnew.B_Cu
-    a = f.GetOrientation(); c = f.GetPosition(); pts = []
-    def at(x, y):
-        return c.x + x * a.Cos() + y * a.Sin(), c.y - x * a.Sin() + y * a.Cos()
-    if name in SIZE:
-        x, y = (MM(v / 2) for v in SIZE[name]); pts = [at(-x, -y), at(x, -y), at(x, y), at(-x, y)]; poly(d, pts, own, CASE)
-    else:                                                                      # корпус со сборочного слоя: линии 0,1 мм; ножки там нарисованы линиями 0,05 мм
-        for g in [g for g in f.GraphicalItems() if g.GetLayer() == fab and isinstance(g, pcbnew.PCB_SHAPE) and g.GetWidth() >= CASE]:
-            same(d, g, own); b = g.GetBoundingBox(); h = CASE // 2
-            pts += [(b.GetLeft() + h, b.GetTop() + h), (b.GetRight() - h, b.GetBottom() - h)]
+    pts = []
+    for g in f.GraphicalItems():                                               # корпус со сборочного слоя: линии 0,1 мм
+        if g.GetLayer() == fab and isinstance(g, pcbnew.PCB_SHAPE) and g.GetWidth() >= CASE:
+            b = g.GetBoundingBox(); h = CASE // 2; pts += [(b.GetLeft() + h, b.GetTop() + h), (b.GetRight() - h, b.GetBottom() - h)]
     pads = [p for p in f.Pads() if p.IsOnCopperLayer()]; smd = [p for p in pads if p.GetAttribute() != pcbnew.PAD_ATTRIB_PTH and p.IsOnLayer(cu)]
     for p in pads:
         hole = p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH
@@ -78,33 +57,55 @@ def draw(board, f):
             poly(d, [(o.CPoint(i).x, o.CPoint(i).y) for i in range(o.PointCount())], to, PAD)
         if hole:
             ring(d, p.GetPosition(), p.GetDrillSize().x / 2, to)
-    if name.startswith("DIMM") or not pts:
-        return
-    if len({p.GetNumber() for p in pads}) == 2:                                # имя двухвыводной детали идёт по всей её длине, один корпус для него короток
-        for p in pads:
-            b = p.GetBoundingBox(); pts += [(b.GetLeft(), b.GetTop()), (b.GetRight(), b.GetBottom())]
-    x0, x1 = min(p[0] for p in pts), max(p[0] for p in pts); y0, y1 = min(p[1] for p in pts), max(p[1] for p in pts); w, h = x1 - x0, y1 - y0; up = h > 1.3 * w
-    t = pcbnew.PCB_TEXT(board); t.SetText(f.GetReference()); t.SetLayer(own); t.SetMirrored(f.IsFlipped()); t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER); t.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
-    t.SetKeepUpright(False); t.SetTextAngle(pcbnew.EDA_ANGLE(90 if up else 0, pcbnew.DEGREES_T)); mid = V(int((x0 + x1) / 2), int((y0 + y1) / 2))
-    def write(size, p):                                                        # и место, которое заняло имя
-        t.SetTextSize(V(int(size), int(size))); t.SetTextThickness(max(int(size * .15), MM(.02))); t.SetPosition(p); return t.GetBoundingBox()
-    size = min(.5 * min(w, h), MM(1.5)); b = write(size, mid); size *= min(1, .85 * max(w, h) / max(b.GetWidth(), b.GetHeight())); write(size, mid)      # буквы разной ширины: длину имени меряем
-    if len({p.GetNumber() for p in pads}) > 2:                                 # у микросхемы имя не должно закрывать выводы: самое крупное, какое встаёт между ними, ближе к середине
-        put(d, t) if free(write, size, mid, h if not up else w, up, [p.GetBoundingBox() for p in pads if p.IsOnLayer(cu)], (x0, y0, x1, y1)) else (write(size, mid), put(d, t))
-    else:
-        put(d, t)
+    if name.startswith("DIMM"):
+        return None
+    P = [p.GetBoundingBox() for p in pads if p.IsOnLayer(cu)]
+    for b in P:
+        pts += [(b.GetLeft() - GAP, b.GetTop() - GAP), (b.GetRight() + GAP, b.GetBottom() + GAP)]
+    x0, x1 = min(p[0] for p in pts), max(p[0] for p in pts); y0, y1 = min(p[1] for p in pts), max(p[1] for p in pts); C = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    if len({p.GetNumber() for p in pads}) > 2:                                 # срезанный угол у первого вывода
+        one = next((p.GetPosition() for p in pads if p.GetNumber() in ("1", "A1")), None); cut = min(MM(.8), .2 * min(x1 - x0, y1 - y0))
+        if one:
+            k = min(range(4), key=lambda k: abs(C[k][0] - one.x) + abs(C[k][1] - one.y)); q, a, b = C[k], C[k - 1], C[(k + 1) % 4]
+            cut = min(cut, *(min(abs(q[0] - p.GetLeft()), abs(q[0] - p.GetRight())) + min(abs(q[1] - p.GetTop()), abs(q[1] - p.GetBottom())) - MM(.08) for p in P)); to = lambda e: tuple(u + (cut if v > u else -cut if v < u else 0) for u, v in zip(q, e)); C[k:k + 1] = [to(a), to(b)]
+    poly(d, C, own, CASE)
+    return d, f.GetReference(), own, (x0, y0, x1, y1), P
 
 
-def free(write, size, mid, room, up, pads, case):
-    while size > MM(.22):
-        n = int(room / 2 / MM(.05))
-        for k in range(n):
-            for s in (1, -1):
-                o = int(s * k * MM(.05)); b = write(size, V(mid.x + o, mid.y) if up else V(mid.x, mid.y + o))
-                if b.GetLeft() > case[0] and b.GetTop() > case[1] and b.GetRight() < case[2] and b.GetBottom() < case[3] and not any(b.Intersects(p) for p in pads):
-                    return True
-        size *= .9
-    return False
+def name(board, d, ref, own, case, pads, busy):
+    """имя там, где оно не пересекает ни площадок, ни рамки: внутри на свободном месте, если встаёт крупно; иначе снаружи вплотную к рамке; иначе мелко внутри"""
+    t = pcbnew.PCB_TEXT(board); t.SetText(ref); t.SetLayer(own); t.SetMirrored(own == BOTTOM); t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER); t.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER); t.SetKeepUpright(False)
+    x0, y0, x1, y1 = case; mx, my = (x0 + x1) / 2, (y0 + y1) / 2; e = CASE / 2; t.SetPosition(V(int(mx), int(my)))
+    def box(size, up):                                                         # размер имени
+        t.SetTextAngle(pcbnew.EDA_ANGLE(90 if up else 0, pcbnew.DEGREES_T)); t.SetTextSize(V(int(size), int(size))); t.SetTextThickness(max(int(size * .15), MM(.015))); b = t.GetBoundingBox(); return b.GetWidth(), b.GetHeight()
+    hit = lambda r, s: r[0] < s[2] and r[2] > s[0] and r[1] < s[3] and r[3] > s[1]
+    inside = [(p.GetLeft(), p.GetTop(), p.GetRight(), p.GetBottom()) for p in pads]; near = [r for r in busy[own] if hit(r, (x0 - MM(3), y0 - MM(3), x1 + MM(3), y1 + MM(3))) and r != case]
+    def within(size):
+        for up in ((True, False) if y1 - y0 > 1.3 * (x1 - x0) else (False, True)):
+            w, h = box(size, up); L = (x1 - x0 - w) / 2 - e, (y1 - y0 - h) / 2 - e
+            if min(L) < 0:
+                continue
+            for k in range(int(max(L) / MM(.05)) + 1):
+                for s in (1, -1):
+                    for dx, dy in ((0, s * k), (s * k, 0)):
+                        x, y = mx + dx * MM(.05), my + dy * MM(.05)
+                        if abs(x - mx) <= L[0] and abs(y - my) <= L[1] and not any(hit((x - w / 2, y - h / 2, x + w / 2, y + h / 2), p) for p in inside):
+                            return x, y
+    def outside(size):
+        for up in (False, True):
+            w, h = box(size, up); g = MM(.04) + e
+            for x, y in ((mx, y0 - g - h / 2), (mx, y1 + g + h / 2), (x0 - g - w / 2, my), (x1 + g + w / 2, my)):
+                r = (x - w / 2, y - h / 2, x + w / 2, y + h / 2)
+                if not any(hit(r, q) for q in near):
+                    return x, y
+    top = min(.5 * min(x1 - x0, y1 - y0), MM(1.5)); S = [top * .9 ** k for k in range(40)]
+    for find, sizes in ((within, [s for s in S if s > MM(.3)]), (outside, (MM(.4), MM(.35), MM(.3))), (within, [s for s in S if MM(.04) < s <= MM(.3)])):
+        for size in sizes:
+            at = find(size)
+            if at:
+                w, h = t.GetBoundingBox().GetWidth(), t.GetBoundingBox().GetHeight(); t.SetPosition(V(int(at[0]), int(at[1])))
+                b = t.GetBoundingBox(); busy[own].append((b.GetLeft(), b.GetTop(), b.GetRight(), b.GetBottom())); put(d, t); return find is outside, size / 1e6
+    return None
 
 
 def main(src, out):
@@ -120,8 +121,10 @@ def main(src, out):
     for g in [*mine, *old]:
         b.Delete(g)
     F = sorted(b.GetFootprints(), key=lambda f: f.GetReference())
-    for f in F:
-        draw(b, f)
+    D = [q for q in (draw(b, f) for f in F) if q]; busy = {l: [q[3] for q in D if q[2] == l] for l in NAMES}; lost = []; N = []
+    for d, ref, own, case, pads in sorted(D, key=lambda q: -len(q[4])):
+        r = name(b, d, ref, own, case, pads, busy); N.append(r); lost += [ref] if r is None else []
+    print("имён снаружи", sum(bool(r and r[0]) for r in N), "мелких внутри", sum(bool(r and not r[0] and r[1] < .3) for r in N), "без имени", lost)
     b.Save(out); print("деталей", len(F), "рисунков", sum(g.GetLayer() in NAMES for g in b.GetDrawings()))
 
 
