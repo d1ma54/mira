@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""wide_2912.py IN OUT : the supplies of the first four steps of the power walk as wide as the neighbours allow, narrowing to 80 % of a pin
-right before it (29.12.2026, asked by the user). +18 V and -18 V from the slot to the ferrites and on to U106 / U107, +15 V from U106 to every
-channel part. The narrowing is a smooth taper (a teardrop area on top of the narrow track). -15 V, U107 adjust and everything behind stay.
-Needs shapely (sandbox venv). Afterwards drops_silk.py --in for the plain teardrops."""
+"""wide_2912.py IN OUT : the supplies of the first four steps of the power walk, one even width per line: 80 % of the smallest pad on it
+(29.12.2026, asked by the user). The first version ran wide and tapered at every pin (commit 17f7bb3): the user did not like the look.
+0402 capacitors on the line (0.54 mm) -> 0.4 mm, as the user drew it at U106; edge contacts -> 0.48. Narrower only where the neighbours or the specification (12.6) do not let it.
+-15 V, U107 adjust and everything behind stay. Needs shapely (sandbox venv). Afterwards drops_silk.py --in for the plain teardrops."""
 import sys, math, collections, pcbnew
 sys.path.append('/home/dima54/Projects/mira-sandbox/third_party/venv/lib/python3.12/site-packages')
 from shapely.geometry import LineString, Polygon, Point; from shapely.strtree import STRtree; from shapely.ops import unary_union
@@ -119,35 +119,35 @@ def steps(name, net, layer, pts, r, W):             # one path, widths by place:
 for net, x0, x1, xv, sides in ((S1, *[at('J101', n)[0] for n in (122, 123)], None, 'FB'), (M1, *[at('J101', n)[0] for n in (125, 126)], None, 'FB')):
     for s in ('F.Cu', 'B.Cu'): wide('contacts', net, s, [(x0, 87.5), (x0, 85.2), (x1, 85.2), (x1, 87.5)], .3, .48)
 xa = (at('J101', 122)[0] + at('J101', 123)[0]) / 2; xb = (at('J101', 125)[0] + at('J101', 126)[0]) / 2
-p = steps('+18 V, F', S1, 'F.Cu', [(xa, 85.2), (xa, 83.955), (xa + .605, 83.35), (134.155, 83.35), (134.75, 82.755), (134.75, 66.4)], .85, [(0, 3.05, .8), (3.75, 99, .3)]); taper(p, S1, I('F.Cu'), 0, 1.05, .75, .8)      # rounded shoulders where the line leaves the two contacts
-steps('+18 V, In1', S1, 'In1.Cu', [(134.75, 66.4), (137.1, 64.05), (137.1, 44.7)], 1.5, [(0, 2.7, .35), (3.6, 14.2, 1.0), (15.2, 99, .35)])
-steps('-18 V, In4', M1, 'In4.Cu', [(xb, 85.2), (134.9, 85.2 - (134.9 - xb)), (134.9, 59.9), (140.55, 54.25), (140.55, 43.88)], [.6, .3, 2], [(0, 3.9, .45), (4.8, 13.5, 1.0), (14.4, 26.0, .33), (27.0, 99, 1.0)])
-wide('-18 V, FB102', M1, 'B.Cu', [(140.55, 43.88), at('FB102', 1)], .5, .7)
+p = steps('+18 V, F', S1, 'F.Cu', [(xa, 85.2), (xa, 83.955), (xa + .605, 83.35), (134.155, 83.35), (134.75, 82.755), (134.75, 66.4)], .85, [(0, 99, .3)]); taper(p, S1, I('F.Cu'), 0, .62, .5, .3)      # rounded shoulders where the line leaves the two contacts
+steps('+18 V, In1', S1, 'In1.Cu', [(134.75, 66.4), (137.1, 64.05), (137.1, 44.7)], 1.5, [(0, 99, .35)])
+steps('-18 V, In4', M1, 'In4.Cu', [(xb, 85.2), (134.9, 85.2 - (134.9 - xb)), (134.9, 59.9), (140.55, 54.25), (140.55, 43.88)], [.6, .3, 2], [(0, 99, .33)])
+wide('-18 V, FB102', M1, 'B.Cu', [(140.55, 43.88), at('FB102', 1)], .5, .48)
 # ---- behind the ferrites: the same on both sides
 for net, s, fb, c1, c2, c3, d, dp, c4, u, un, ui in ((S2, 'F.Cu', 'FB101', 'C101', 'C102', 'C150', 'D101', 1, 'C151', 'U106', 3, 0), (M2, 'B.Cu', 'FB102', 'C103', 'C104', 'C160', 'D102', 2, 'C161', 'U107', 2, 0)):
     n = '18 V behind the ferrite '
-    wide(n + 'FB-C', net, s, [at(fb, 2), at(c1, 1)], 1, .76); wide(n + 'C-C', net, s, [at(c1, 1), at(c2, 1)], 1, .92); wide(n + 'C-C', net, s, [at(c2, 1), at(c3, 1)], 1, .92); wide(n + 'C-D', net, s, [at(c3, 1), at(d, dp)], 1, .72)
-    wide(n + 'D-C151', net, s, [at(d, dp), (at(d, dp)[0], at(c4, 1)[1]), at(c4, 1)], 1.0, .9, pad(d, dp), pad(c4, 1), .72, .43)
-    if u == 'U106': wide(n + 'C151-U106', net, s, [at(c4, 1), at(u, un)], 1, .43)
-    else: wide(n + 'C161-U107', net, s, [at(c4, 1), at(u, 2, 0)], 1, .9, pad(c4, 1), pad(u, 2, 0), .43); wide(n + 'U107', net, s, [at(u, 2, 0), at(u, 2, 1)], 1, 1.2)
+    wide(n + 'FB-C', net, s, [at(fb, 2), at(c1, 1)], 1, .4); wide(n + 'C-C', net, s, [at(c1, 1), at(c2, 1)], 1, .4); wide(n + 'C-C', net, s, [at(c2, 1), at(c3, 1)], 1, .4); wide(n + 'C-D', net, s, [at(c3, 1), at(d, dp)], 1, .4)
+    wide(n + 'D-C151', net, s, [at(d, dp), (at(d, dp)[0], at(c4, 1)[1]), at(c4, 1)], 1.0, .4)
+    if u == 'U106': wide(n + 'C151-U106', net, s, [at(c4, 1), at(u, un)], 1, .4)
+    else: wide(n + 'C161-U107', net, s, [at(c4, 1), at(u, 2, 0)], 1, .4); wide(n + 'U107', net, s, [at(u, 2, 0), at(u, 2, 1)], 1, .4)
 # ---- +15 V from U106 to its vias
 F = 'F.Cu'; tab = at('U106', 2, 1); cap = at('C154', 1); c3 = at('C153', 1); d5 = at('D105', 1)
-wide('+15 V U106', P15, F, [at('U106', 2, 0), tab], 1, 1.2); wide('+15 V U106-C154', P15, F, [tab, cap], 1, .9, pad('U106', 2, 1), pad('C154', 1), None, .43)
-wide('+15 V C154-C153', P15, F, [cap, (c3[0], cap[1]), c3], 1.0, .9, pad('C154', 1), pad('C153', 1), .43); wide('+15 V C153-D105', P15, F, [c3, d5], 1, .72)
-wide('+15 V D105-vias', P15, F, [d5, (d5[0], 43.61), (152.625, 43.61 + 152.625 - d5[0]), (152.625, 46.0)], .95, .72)
-r = at('R122', 1); wide('+15 V R122', P15, F, [(r[0], tab[1]), r], 1, .75)
+wide('+15 V U106', P15, F, [at('U106', 2, 0), tab], 1, .4); wide('+15 V U106-C154', P15, F, [tab, cap], 1, .4)
+wide('+15 V C154-C153', P15, F, [cap, (c3[0], cap[1]), c3], 1.0, .4); wide('+15 V C153-D105', P15, F, [c3, d5], 1, .4)
+wide('+15 V D105-vias', P15, F, [d5, (d5[0], 43.61), (152.625, 43.61 + 152.625 - d5[0]), (152.625, 46.0)], .95, .4)
+r = at('R122', 1); wide('+15 V R122', P15, F, [(r[0], tab[1]), r], 1, .4)
 v = at('C152', 2); e = at('R121', 2); wide('C152 ground', G, F, [v, (v[0], 30.35), (e[0], 30.35)], .4, .4)
 # ---- +15 V in the sixteen channels
 for ch in range(16):
     k = ch % 8; s = 1 if ch >= 8 else -1; o, i = ('F.Cu', 'In1.Cu') if s > 0 else ('B.Cu', 'In6.Cu'); ax = 30.825 + 16 * k; R = lambda p, n: f'{p}{7 + ch}{n:02d}'; X = lambda x, y: (ax + s * x, y)
     c9, c11, c15, c17, c19 = (R('C', n) for n in (9, 11, 15, 17, 19)); u2, u3, u4, u5, u6, u7 = (R('U', n) for n in (2, 3, 4, 5, 6, 7)); A = lambda r, n=1: at(r, n)
-    wide('ch C09-U02', P15, o, [A(c9), A(u2, 5)], 1, .8, pad(c9, 1), pad(u2, 5), .43, .48)
-    wide('ch C09-C11', P15, o, [A(c9), (A(c11)[0], A(c9)[1]), A(c11)], .8, .43)
+    wide('ch C09-U02', P15, o, [A(c9), A(u2, 5)], 1, .4)
+    wide('ch C09-C11', P15, o, [A(c9), (A(c11)[0], A(c9)[1]), A(c11)], .8, .4)
     q = A(u3, 5); dy = A(c11)[1] - q[1]; wide('ch C11-U03', P15, o, [A(c11), (q[0] + s * (.32 + dy), A(c11)[1]), (q[0] + s * .32, q[1]), q], [2.6, .1], .4)      # 0.4 mm only: the pads of the node F (C#06, R#10) are 0.49 mm away, the specification (12.6) asks for 0.5
-    q = A(u4, 11); dx = abs(q[0] - A(c11)[0]); wide('ch C11-U04 inside', P15, i, [A(c11), (q[0], A(c11)[1] + dx), q], 1.0, .3)
-    wide('ch C17-C15', P15, o, [A(c17), A(c15)], 1, .43)
-    q, a = A(u6, 5), A(c15); j = abs(q[0] - a[0]); p6 = wide('ch C15-U06', P15, o, [a, (a[0], 79.8), (q[0], 79.8 - j), q], 1.1, .48); taper(p6, P15, I(o), .27, .64, .57, .48)      # shoulders of the joint in C#15
-    q, a = A(u7, 5), A(c19); j = abs(q[0] - a[0]); wide('ch C19-U07', P15, o, [a, (q[0], a[1] - j), q], .3, .8, pad(c19, 1), pad(u7, 5), .51, .48)
-    q, a = A(u5, 11), A(c15); h = 81.375; wide('ch C15-U05', P15, o, [a, (a[0] + s * .19, a[1]), (a[0] + s * (.19 + h - a[1]), h), (q[0] - s * (.628 + q[1] - h), h), (q[0] - s * .628, q[1]), q], [.15, .3, .3, .3], .1, fixed=True)      # 0.1 mm only, in the middle between the pads of R#13 (LINE and S3): 0.375 mm to both, the specification asks for 0.5, was 0.20 to LINE
+    q = A(u4, 11); dx = abs(q[0] - A(c11)[0]); wide('ch C11-U04 inside', P15, i, [A(c11), (q[0], A(c11)[1] + dx), q], 1.0, .2)
+    wide('ch C17-C15', P15, o, [A(c17), A(c15)], 1, .4)
+    q, a = A(u6, 5), A(c15); j = abs(q[0] - a[0]); wide('ch C15-U06', P15, o, [a, (a[0], 79.8), (q[0], 79.8 - j), q], 1.1, .4)
+    q, a = A(u7, 5), A(c19); j = abs(q[0] - a[0]); wide('ch C19-U07', P15, o, [a, (q[0], a[1] - j), q], .3, .4)
+    q, a = A(u5, 11), A(c15); h = 81.375; wide('ch C15-U05', P15, o, [a, (a[0] + s * (h - a[1]), h), (q[0] - s * (.628 + q[1] - h), h), (q[0] - s * .628, q[1]), q], [.3, .3, .3], .1, fixed=True)      # 0.1 mm only, in the middle between the pads of R#13 (LINE and S3): 0.375 mm to both, the specification asks for 0.5, was 0.20 to LINE
 for n, w in REP.items(): print('  ', n, 'width / at the pads', sorted(w, key=str))
 print('removed', dict(gone)); b.Save(sys.argv[2])
