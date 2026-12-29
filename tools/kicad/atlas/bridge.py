@@ -118,8 +118,8 @@ class Board:
                 self.dim(self.saved[2]); self.b.set_visible_layers(self.saved[0]); self.b.set_active_layer(self.saved[1])
             self.saved = None; out(redraw=1); return
         nets, parts, go = m["nets"], m["parts"], m["go"]; anew = set(nets) != (self.lit or set()) or go == "fit"
-        self.feet |= {*parts, *(m["goal"] or m)["parts"]}
-        kept = set(parts) | set(m.get("pins", ())); names = set(m.get("names", ())); one = self.items(nets, True) if anew and nets else []
+        self.feet |= {*parts, *(m["goal"] or m)["parts"]}                   # сами детали выделяются только на время наведения вида: вместо них горят рисунок и площадки (names)
+        kept = set(m.get("pins", ())); names = set(m.get("names", ())); one = self.items(nets, True) if anew and nets else []
         # everything is read: from here on only commands, one right after another, so that the board changes as if at once
         # the light goes on before the other layers go away and goes out after they are back: no bright picture in between
         if one:
