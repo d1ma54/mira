@@ -164,7 +164,7 @@ def book(root, nl, tmp, src, recv):
             for j, (ink, w, full, kind, n) in enumerate(shapes):
                 if ink == 7:
                     continue
-                x, y = (n[0] + n[2] / 2, n[1] + n[3] / 2) if kind == 1 else (n[0], n[1]) if kind == 2 else (sum(n[::2]) / len(n[::2]), sum(n[1::2]) / len(n[1::2]))
+                x, y = (n[0] + n[2] / 2, n[1] + n[3] / 2) if kind == 1 else (n[0], n[1]) if kind == 2 else ((n[0] + n[-2]) / 2, (n[1] + n[-1]) / 2) if kind == 3 else (sum(n[::2]) / len(n[::2]), sum(n[1::2]) / len(n[1::2]))
                 owner[j] = holder(x, y, {spot(*n[i:i + 2]) for i in range(0, len(n), 2)} if kind == 0 else set())
             used = set()
             for k, s in enumerate(f.symbols):                                                                        # the number and the value stand next to the symbol
