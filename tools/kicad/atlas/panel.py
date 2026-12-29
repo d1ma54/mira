@@ -95,7 +95,7 @@ class Atlas(wx.Panel):
     def __init__(self, parent):
         import wx.html2 as web
         super().__init__(parent)
-        self.frame, self.busy, self.last, self.shown, self.ready, self.proc, self.closing = parent, 0, None, True, False, None, 0
+        self.nets = set(); self.frame, self.busy, self.last, self.shown, self.ready, self.proc, self.closing = parent, 0, None, True, False, None, 0
         self.spot = self.corner = self.mid = self.width = None; self.tick = 0
         self.view = web.WebView.New(self)
         box = wx.BoxSizer(wx.VERTICAL); box.Add(self.view, 1, wx.EXPAND); self.SetSizer(box)
@@ -251,6 +251,15 @@ class Atlas(wx.Panel):
             r += [p for p in Q if not chip or p.GetNetname() in nets]
         return [g.m_Uuid.AsString() for g in r]
 
+    def pieces(self, refs):
+        """a part under the mouse, piece by piece: selected as one, it would put out its outline and pads when the mouse leaves. While a net is lit a chip
+        shows its frame and name, not all its pads"""
+        r = []; b = pcbnew.GetBoard()
+        for f in filter(None, map(b.FindFootprintByReference, refs)):
+            Q = [p for p in f.Pads() if p.IsOnCopperLayer()]; L = [f.Reference(), *f.GraphicalItems(), *(p for p in Q if not self.nets or len(Q) <= CHIP or p.GetNetname() in self.nets)]
+            r.append([f.m_Uuid.AsString(), [g.m_Uuid.AsString() for g in L]])
+        return r
+
     # ---- the page
     def js(self, code):
         if self and self.view:
@@ -264,7 +273,9 @@ class Atlas(wx.Panel):
         if m["t"] == "ready":
             self.ready = True; return
         board = pcbnew.GetBoard()
-        for q in (m, m.get("goal")):
+        if m["t"] == "hover":
+            m["parts"] = self.pieces(m["parts"])
+        for q in (m, m.get("goal")) if m["t"] != "hover" else ():
             if q:
                 feet = [board.FindFootprintByReference(r) for r in q["parts"]]
                 if None in feet:
@@ -274,7 +285,7 @@ class Atlas(wx.Panel):
             if w and w.get("pins"):
                 w["pins"] = [p.m_Uuid.AsString() for q in w["pins"] for f in [board.FindFootprintByReference(q.rsplit(".", 1)[0])] if f for p in f.Pads() if p.GetNumber() == q.rsplit(".", 1)[1]]
         if m["t"] == "show":
-            m["sync"] = self.clean(m["clean"], m["flat"], m.get("bare", False), m.get("only") or m.get("thin")); m["names"] = self.names(m.get("names", []), m.get("body", []), set(m["nets"]))
+            self.nets = set(m["nets"]); m["sync"] = self.clean(m["clean"], m["flat"], m.get("bare", False), m.get("only") or m.get("thin")); m["names"] = self.names(m.get("names", []), m.get("body", []), set(m["nets"]))
             if self.zones is None:
                 self.zones = self.drawn = zone_mode(self.frame)
             m["zones"] = self.areas("Disable" if m.get("thin") else self.zones)
