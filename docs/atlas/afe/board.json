@@ -4,12 +4,12 @@
 "thick": 1.4,
 "layers": 8,
 "parts": 1309,
-"vias": 3022,
-"micro": 2085,
-"tracks": 19175,
+"vias": 2953,
+"micro": 1968,
+"tracks": 17102,
 "sides": {
-"front": 583,
-"back": 726
+"front": 586,
+"back": 723
 },
 "stack": [
 {
