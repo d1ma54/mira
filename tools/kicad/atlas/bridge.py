@@ -107,6 +107,8 @@ class Board:
         self.over = []; now = self.chosen()
         if m["t"] == "restore":
             self.select([], now); self.k.run_action(CLEAR); self.lit = None
+            if m.get("zones"):
+                self.k.run_action(m["zones"])
             if self.saved:
                 self.dim(self.saved[2]); self.b.set_visible_layers(self.saved[0]); self.b.set_active_layer(self.saved[1])
             self.saved = None; out(redraw=1); return
@@ -118,6 +120,8 @@ class Board:
             now = self.select(kept | set(one), now, bool(m.get("pins")))     # без контуров: у них «цепь 0», и загорелось бы всё неподключённое
             self.k.run_action(HIGHLIGHT)
         self.layers(m)
+        if m.get("zones"):
+            self.k.run_action(m["zones"])
         if anew and not one and self.lit:
             self.k.run_action(CLEAR)
         self.lit = set(nets); goal = m["goal"] or m
@@ -152,8 +156,8 @@ def main():
         while m and m["t"] == "hover" and not q.empty():
             m = q.get()                                                     # the mouse is already elsewhere
         while m and m["t"] == "show" and not q.empty() and (q.queue[0] or {}).get("t") == "show":
-            go = m["go"]; m = q.get()                                       # only the last of several quick steps
-            m["go"] = m["go"] or go
+            go, zones = m["go"], m.get("zones"); m = q.get()                # only the last of several quick steps
+            m["go"] = m["go"] or go; m["zones"] = m.get("zones") or zones
         if m is None:
             return
         out(busy=1)
