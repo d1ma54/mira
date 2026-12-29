@@ -23,7 +23,7 @@ def arc(o, C, u, v, r, w):
     a = pcbnew.PCB_ARC(b); a.SetStart(V((C[0] + u[0] * l, C[1] + u[1] * l))); a.SetMid(V((C[0] + m[0] * d, C[1] + m[1] * d))); a.SetEnd(V((C[0] + v[0] * l, C[1] + v[1] * l)))
     a.SetWidth(round(w * 1e6)); a.SetLayer(o.GetLayer()); a.SetNet(o.GetNet()); b.Add(a)
 d45 = lambda a: (math.cos(math.radians(a)), math.sin(math.radians(a)))
-for N, l, w, off, on, arcs in HAND:
+for N, l, w, off, on, arcs in [] if os.environ.get('RULE') else HAND:          # RULE=1: only the joints found by tees.py (29.12.2026)
     I = [t.Cast() for t in b.GetTracks() if t.Type() != pcbnew.PCB_VIA_T and t.GetNetname().split('/')[-1] == N and b.GetLayerName(t.GetLayer()) == l]; o = I[0]
     for q in off:
         c = [t for t in I if min(max(abs(x - y) for x, y in zip(P(s) + P(e), q)) for s, e in ((t.GetStart(), t.GetEnd()), (t.GetEnd(), t.GetStart()))) < .001]
@@ -85,7 +85,7 @@ for j in J:
         r = same if same > .6 * w else r
         if r < .6 * w: left.append((k, f'too short, r {r:.2f}')); continue
         arc(L[0], C, u, v, r, w); made.append((k, round(r, 3), w)); area[N].append(C)
-for N, l, q in (('+3V3', 'B.Cu', (39.8, 29.4, 39.115, 29.4)), ('+5V', 'In6.Cu', (46.0, 25.7, 46.988, 25.7)), ('+15V', 'In1.Cu', (147.095, 41.15, 149.0, 41.15))):       # doubled piece that led to the wide arc
+for N, l, q in () if os.environ.get('RULE') else (('+3V3', 'B.Cu', (39.8, 29.4, 39.115, 29.4)), ('+5V', 'In6.Cu', (46.0, 25.7, 46.988, 25.7)), ('+15V', 'In1.Cu', (147.095, 41.15, 149.0, 41.15))):       # doubled piece that led to the wide arc
     c = [t for t in by[N, l] if t.Type() == TR and max(abs(x - y) for x, y in zip(P(t.GetStart()) + P(t.GetEnd()), q)) < .001]
     if len(c) != 1: sys.exit(f'{N}: {len(c)} tracks at {q}')
     b.Remove(c[0]); KEEP.append(c[0])

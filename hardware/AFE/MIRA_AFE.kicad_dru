@@ -119,4 +119,13 @@
 (rule "U501 pad vias: to pad"
 	(constraint physical_clearance (min 0.1mm))
 	(condition "A.Type == 'Via' && A.Via_Type == 'Through' && B.Type == 'Pad' && A.Net != B.Net && A.intersectsCourtyard('U501') && (B.existsOnLayer('F.Cu') || B.existsOnLayer('B.Cu'))"))
+(rule "U301, U302 pad vias: clearance"
+	(constraint clearance (min 0.1mm))
+	(condition "A.Type == 'Via' && A.Via_Type == 'Through' && (A.intersectsCourtyard('U301') || A.intersectsCourtyard('U302'))"))
+(rule "U301, U302 pad vias: to pad"
+	(constraint physical_clearance (min 0.1mm))
+	(condition "A.Type == 'Via' && A.Via_Type == 'Through' && B.Type == 'Pad' && A.Net != B.Net && (A.intersectsCourtyard('U301') || A.intersectsCourtyard('U302')) && (B.existsOnLayer('F.Cu') || B.existsOnLayer('B.Cu'))"))
 
+(rule "Ground via of the oscillator Y201"
+	(constraint clearance (min 0.14mm))
+	(condition "A.Type == 'Via' && A.Via_Type == 'Through' && A.NetName == 'GND' && A.intersectsCourtyard('Y201')"))

@@ -53,7 +53,7 @@ def drop(item, c, size, lay, inside):
 for net, L in pads.items():
     if net <= 0: continue
     for p in L:
-        if p.GetPosition().y > Y or not p.GetTeardropsEnabled() or not (mine(p.GetNetname()) or inside_area(p.GetNetname(), p.GetPosition())): continue
+        if p.GetPosition().y > Y or not p.GetTeardropsEnabled() or mm(min(p.GetSizeX(), p.GetSizeY())) > 3 or not (mine(p.GetNetname()) or inside_area(p.GetNetname(), p.GetPosition())): continue
         for l in CU:
             if p.IsOnLayer(l): drop(p, P(p.GetPosition()), mm(min(p.GetSizeX(), p.GetSizeY())), l, lambda q, p=p: p.HitTest(V(q)))
 nv = 0
