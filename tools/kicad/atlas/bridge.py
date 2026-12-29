@@ -21,6 +21,7 @@ from kipy.util import unpack_any
 HIGHLIGHT, CLEAR = "pcbnew.EditorControl.highlightNetSelection", "pcbnew.EditorControl.clearHighlight"
 ZOOM = "common.Control.zoomFitSelection"
 fitted, moved = threading.Event(), []
+OWN = [BoardLayer.BL_User_5, BoardLayer.BL_User_6]                             # рисунки деталей для атласа (parts.py), видны только с открытой панелью
 layer = lambda n: BoardLayer.Value("BL_" + n.replace(".", "_"))
 
 
@@ -90,8 +91,8 @@ class Board:
             mode = self.b.get_editor_appearance_settings().inactive_layer_display
             if mode == bc.InactiveLayerDisplayMode.ILDM_HIDDEN:             # осталось от прошлого раза, когда редактор закрыли вместе с панелью
                 mode = bc.InactiveLayerDisplayMode.ILDM_NORMAL
-            self.saved = (list(self.b.get_visible_layers()), self.b.get_active_layer(), mode)
-        want, top = self.saved[:2] if m["layers"] is None else ([layer(n) for n in m["layers"]], layer(m["top"]))
+            self.saved = ([l for l in self.b.get_visible_layers() if l not in OWN], self.b.get_active_layer(), mode)
+        want, top = self.saved[:2] if m["layers"] is None else ([layer(n) for n in m["layers"]], layer(m["top"])); want = [*want, *(OWN if m.get("names") else [])]
         if m.get("sync") or set(want) != set(self.b.get_visible_layers()):      # всякая команда — новый кадр, лишних не надо
             self.b.set_visible_layers(want)
         if top != self.b.get_active_layer():
