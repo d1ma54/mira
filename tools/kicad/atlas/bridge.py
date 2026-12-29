@@ -1,9 +1,9 @@
 """Commands of the atlas page to the board through the KiCad API. bridge.py SOCKET, one JSON message a line on stdin.
 
-show     what the board shows: visible layers, highlighted nets, marked (selected) parts. go: '' = the board stays; 'look' = the panel moves it
+show     what the board shows: visible layers, highlighted nets, marked (selected) parts and pads (pins). go: '' = the board stays; 'look' = the panel moves it
          if none of the places `at` can be seen (stdout {"look": ...}); 'fit', 'centre' = the goal is selected here, the panel moves the view to it
          (stdout {"fit": ...}, stdin {"t": "fitted"}) and the selection goes back to the marks
-hover    parts or wires selected on top of what is selected, until the next message: nothing else changes
+hover    parts, pads or wires selected on top of what is selected, until the next message: nothing else changes
 restore  the layers and the highlight as they were
 """
 import json
@@ -40,9 +40,13 @@ class Board:
     def chosen(self):
         return {i.id.value for i in self.b.get_selection()}
 
-    def select(self, ids, now):
-        """the selection `now` becomes these items. Only the difference is sent: every command is a new picture, and what stays selected must not blink"""
-        ids = set(ids); self.change(ed.AddToSelection(), sorted(ids - now)); self.change(ed.RemoveFromSelection(), sorted(now - ids)); return ids
+    def select(self, ids, now, pads=False):
+        """the selection `now` becomes these items. Only the difference is sent: every command is a new picture, and what stays selected must not blink.
+        `pads`: KiCad drops the pads together with their part, so the part goes first"""
+        ids = set(ids)
+        if pads:
+            self.change(ed.RemoveFromSelection(), sorted(now - ids)); self.change(ed.AddToSelection(), sorted(ids - now)); return ids
+        self.change(ed.AddToSelection(), sorted(ids - now)); self.change(ed.RemoveFromSelection(), sorted(now - ids)); return ids
 
     def hover(self, ids):
         """these items on top of the selection instead of the last ones"""
@@ -82,7 +86,7 @@ class Board:
     def do(self, m):
         self.b = self.k.get_board()
         if m["t"] == "hover":
-            self.hover(m["parts"] or (self.items(m["nets"], False) if m["nets"] else [])); return
+            self.hover(m.get("pins") or m["parts"] or (self.items(m["nets"], False) if m["nets"] else [])); return
         self.over = []; now = self.chosen()
         if m["t"] == "restore":
             self.select([], now); self.k.run_action(CLEAR); self.lit = None
@@ -90,22 +94,22 @@ class Board:
                 self.b.set_visible_layers(self.saved[0]); self.b.set_active_layer(self.saved[1])
             self.saved = None; out(redraw=1); return
         nets, parts, go = m["nets"], m["parts"], m["go"]; anew = set(nets) != (self.lit or set()) or go == "fit"
-        kept = set(parts); one = self.items(nets, True) if anew and nets else []
+        kept = set(parts) | set(m.get("pins", ())); one = self.items(nets, True) if anew and nets else []
         # everything is read: from here on only commands, one right after another, so that the board changes as if at once
         # the light goes on before the other layers go away and goes out after they are back: no bright picture in between
         if one:
-            now = self.select(kept | set(one), now); self.k.run_action(HIGHLIGHT)
+            now = self.select(kept | set(one), now, bool(m.get("pins"))); self.k.run_action(HIGHLIGHT)
         self.layers(m)
         if anew and not one and self.lit:
             self.k.run_action(CLEAR)
         self.lit = set(nets); goal = m["goal"] or m
         if go in ("fit", "centre"):
-            target = goal["parts"] or (self.items(goal["nets"], False) if "GND" not in goal["nets"] else [])
+            target = goal.get("pins") or goal["parts"] or (self.items(goal["nets"], False) if "GND" not in goal["nets"] else [])
             if target:
                 now = self.select(target, now); fitted.clear(); moved.clear(); out(fit=dict(go=go, least=m["least"], part=bool(goal["parts"])))
                 if not fitted.wait(3) or not moved[0]:
                     self.k.run_action(ZOOM)
-        self.select(kept, now)
+        self.select(kept, now, bool(m.get("pins")))
         if go == "look" and m.get("at"):
             out(look=m["at"])
         elif not one:

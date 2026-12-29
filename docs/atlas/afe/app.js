@@ -47,31 +47,45 @@ function setChan(c){A.ch=c;for(const t of ['nets','walk'])if(A.T[t].key!==undefi
 /* ---- marks: blue, the pictures stay ---- */
 let tapK,tapT=0;
 const same=(a,b)=>keyOf(a)===keyOf(b);
-function tag(L){A.marks=L;if(T())T().marks=L;W.tag(L);const on=new Set(L.map(keyOf));for(const b of $$('.to button:not(.row)[data-p],.to button:not(.row)[data-n],.art .see,.art .pt'))b.setAttribute('aria-pressed',on.has(keyOf(selOf(itemAt(b)||{}))));tell();KC?.show(W,'')}
+/* a part chosen on an open step or wire: its pins there, and the wires at them up to the next chip. whole = all of the part was asked for */
+function focusOf(L){const m=L[0],N=W.sel.nets;if(W.zones||L.length!==1||!N.length)return null;const p=m.at?B.ref.get(refOf(m.at)):m.parts?.length===1?m.parts[0]:-1;if(p<0)return null;
+  const r=refAt(p),Q=B.pins[p].filter(q=>N.includes(q[1])&&(!m.at||m.at===`${r}.${q[0]}`));if(!Q.length)return null;const own=uniq(Q.map(q=>q[1])),pow=own.every(powered);
+  return {p,own,pow,few:B.pins[p].length<3,whole:!!m.whole,kind:m.kind||'',pins:new Set(Q.map(q=>`${r}.${q[0]}`)),nets:pow?own:uniq(own.flatMap(n=>{if(powered(n))return [n];const [u,d]=chain(n);return [...u.map(q=>q[0]),n,...d.map(q=>q[0])]}))}}
+/* the switch in the line above the schematic: the pins of this step, or the whole part */
+const SW=$('sw'),FL=$('flt'),KINDS=['питание','данные','такты','управление','земля'],KW={'питание':'Питание','данные':'Данные','такты':'Такты','управление':'Управление'};
+function pinWord(F){const N=uniq(F.own);if(F.pow)return N.length>1?'Ножки питания':isGnd(N[0])?'Ножки земли':'Ножки '+B.rails[B.rail.get(N[0])][2];const K=uniq(B.pins[F.p].filter(q=>F.pins.has(`${refAt(F.p)}.${q[0]}`)&&!powered(q[1])).map(kindOf));return K.length===1?KW[K[0]]:'Ножки шага'}
+function choices(){const m=A.marks[0],F=W?.foc,on=!!F&&!F.few&&!m.at&&B.pins[F.p].length>F.pins.size;SW.hidden=!on;if(on)SW.innerHTML=`<button type="button" data-whole="" aria-pressed="${!F.whole}" title="Только то, что относится к открытому">${esc(pinWord(F))} (${F.pins.size})</button><button type="button" data-whole="1" aria-pressed="${F.whole}" title="Вся схема детали и все её выводы">Вся деталь</button>`;
+  const all=on&&F.whole;FL.hidden=!all;if(all){const n={};for(const q of B.pins[F.p])n[kindOf(q)]=(n[kindOf(q)]||0)+1;FL.innerHTML=`<b>${refAt(F.p)}</b>`+['',...KINDS.filter(k=>n[k])].map(k=>`<button type="button" data-kind="${k}" aria-pressed="${F.kind===k}">${k?k[0].toUpperCase()+k.slice(1):'Все'} <small>${k?n[k]:B.pins[F.p].length}</small></button>`).join('')}}
+const goBack=m=>{if(m?.was)W.turn(m.was.sheet,{at:m.was.S})};
+function whole(on){const m=A.marks[0];if(!m||!!m.whole===on)return;if(on){const at=pics();tag([{...m,whole:true,was:at}]);const k=B.pinOn.get([...W.foc.pins][0]);if(k!==undefined){W.turn(k);W.unit()}}else{const {whole,was,kind,...q}=m;tag([q]);goBack(m)}}
+SW.addEventListener('click',e=>{const b=e.target.closest('button');if(b)whole(!!b.dataset.whole)});
+FL.addEventListener('click',e=>{const b=e.target.closest('button');if(b)tag([{...A.marks[0],kind:b.dataset.kind}])});
+function tag(L){const old=A.marks[0];A.marks=L;if(T())T().marks=L;W.tag(L);const F=focusOf(L);W.only(F);if(!L.length&&old?.whole)goBack(old);const on=new Set(L.map(keyOf));for(const b of $$('.to button:not(.row)[data-p],.to button:not(.row)[data-n],.to [data-pin],.art .see,.art .pt'))b.setAttribute('aria-pressed',on.has(keyOf(selOf(itemAt(b)||{}))));tell();KC?.show(W,'')}
 function take(s,e={}){if(!s){if(A.marks.length)tag([]);return}const k=keyOf(s),t=performance.now(),had=A.marks.some(q=>same(q,s)),twice=tapK===k&&t-tapT<450;tapK=twice?'':k;tapT=t;
   if(twice){if(!had)tag([...A.marks,s]);reach(s);return}
   if(e.ctrlKey||e.metaKey||e.shiftKey)tag(had?A.marks.filter(q=>!same(q,s)):[...A.marks,s]);else tag(had&&A.marks.length===1?[]:[s])}
 const reach=s=>{W.reach(s);KC?.show(W,'centre',s)};
 /* under the mouse. h: what a picture found there, or a choice of a list */
 function over(h,view){let s=null;if(h){if(view&&W.zones&&view.kind==='Board'){const p=h.parts[0],z=h.zone??B.blockOf[p];s=p===undefined?{nets:[],parts:[],zone:z}:T().item.b===z&&T().item.k==='block'?{nets:[],parts:[p]}:{nets:[],parts:[p],zone:z}}else s={...h,nets:h.nets||[],parts:h.parts?.length?h.parts:h.own>=0?[h.own]:[]}}
-  if(s&&h.board&&W.zones&&s.parts.length&&!s.nets.length)s.zone=B.blockOf[s.parts[0]];A.hov=s&&{...s,parts:s.nets.length?[]:s.parts};W?.light(s&&{...s,from:view});say();
-  const z=s?s.zone>=0?s.zone:s.parts.length===1?B.blockOf[s.parts[0]]:-1:-1,ref=view&&s?.parts.length===1&&!s.nets.length?refAt(s.parts[0]):'',n=view&&s?.nets.length===1?String(s.nets[0]):'';for(const g of $$('#mp .bk'))g.classList.toggle('hv',+g.dataset.b===z);for(const b of $$('.to:not([hidden]) button:not(.row)[data-p],.to:not([hidden]) button:not(.row)[data-n]'))b.classList.toggle('hv',ref&&b.dataset.p===ref||n&&b.dataset.n===n)}
+  if(s&&h.board&&W.zones&&s.parts.length&&!s.nets.length)s.zone=B.blockOf[s.parts[0]];if(s&&view&&h.foot&&s.nets.length===1&&powered(s.nets[0]))s={...s,at:h.foot,parts:[],pin:undefined};A.hov=s&&{...s,parts:s.nets.length?[]:s.parts};W?.light(s&&{...s,from:view});say();
+  const z=s?s.zone>=0?s.zone:s.parts.length===1?B.blockOf[s.parts[0]]:-1:-1,ref=view&&s?.parts.length===1&&!s.nets.length?refAt(s.parts[0]):'',n=view&&s?.nets.length===1?String(s.nets[0]):'';for(const g of $$('#mp .bk'))g.classList.toggle('hv',+g.dataset.b===z);for(const b of $$('.to:not([hidden]) button:not(.row)[data-p],.to:not([hidden]) button:not(.row)[data-n]'))b.classList.toggle('hv',ref&&b.dataset.p===ref||n&&b.dataset.n===n);for(const b of $$('.to:not([hidden]) .pn'))b.classList.toggle('hv',!!view&&b.dataset.pin===h?.foot)}
 /* a click on a picture. On the map of functions it opens the block, inside an open block it marks the part */
-function press(h,e,view){if(!h){take(null);return}if(W.zones&&view.kind==='Board'){const p=h.parts[0],b=h.zone??B.blockOf[p],it=T().item;if(p===undefined||b>=0&&!(it.k==='block'&&it.b===b)){open({k:'block',b});return}take({nets:[],parts:[p]},e);return}take(h.nets.length?{nets:h.nets,parts:[]}:{nets:[],parts:h.parts},e)}
+function press(h,e,view){if(!h){take(null);return}if(W.zones&&view.kind==='Board'){const p=h.parts[0],b=h.zone??B.blockOf[p],it=T().item;if(p===undefined||b>=0&&!(it.k==='block'&&it.b===b)){open({k:'block',b});return}take({nets:[],parts:[p]},e);return}/* a pin of the open supply stands for its part */
+  if(h.foot&&h.nets.length&&powered(h.nets[0])&&W.sel.nets.includes(h.nets[0]))h={parts:[B.ref.get(refOf(h.foot))],nets:[]};take(h.nets.length?{nets:h.nets,parts:[]}:{nets:[],parts:h.parts},e)}
 
 /* ---- the line between the pictures and the text ---- */
 const IB=$('ib'),IT=$('it'),IG=$('ig'),IM=$('im'),IX=$('ix');
 function say(){const M=A.marks,s=A.hov||(M.length===1?M[0]:M.length?{parts:M.flatMap(q=>q.parts),nets:[]}:null),[a,b]=s?(s.parts?.length||s.nets?.length||s.zone>=0?brief(s):[`${M.length} выбрано`,'']):['',''];
   const o=s||!W?null:A.tab!=='page'?brief(selOf(T().item)):A.see?brief(A.see):null;IT.innerHTML=A.msg&&!A.hov?esc(A.msg):s?`<b>${esc(a)}</b> ${esc(b)}`:o?.[0]?`<b class="o">${esc(o[0])}</b> ${esc(o[1])}`:`<span>Наведите мышь на деталь или провод</span>`;IT.classList.toggle('hv',!!s)}
-function tell(){const M=A.marks,one=M.length===1&&itemOf(M[0]),cur=A.tab!=='page'&&T()?.item;IB.disabled=!A.hist.length;IM.hidden=!(one||A.tab==='page'&&A.see)||!!(one&&cur&&same(M[0],selOf(cur)));IX.hidden=!M.length&&!(A.tab==='page'&&A.see);IX.title=M.length?'Снять выделение':'Закрыть схему и плату';IG.hidden=A.tab==='page'?!M.length&&!A.see:!M.length&&!['block','group','part','net','step','role','link'].includes(cur.k);say()}
+function tell(){const M=A.marks,one=M.length===1&&itemOf(M[0]),cur=A.tab!=='page'&&T()?.item;IB.disabled=!A.hist.length;IM.hidden=!(one||A.tab==='page'&&A.see)||!!(one&&cur&&same(M[0],selOf(cur)));choices();IX.hidden=!M.length&&!(A.tab==='page'&&A.see);IX.title=M.length?'Снять выделение':'Закрыть схему и плату';IG.hidden=A.tab==='page'?!M.length&&!A.see:!M.length&&!['block','group','part','net','step','role','link'].includes(cur.k);say()}
 IB.addEventListener('click',back);$('ls').addEventListener('click',()=>APP.classList.toggle('lo'));IX.addEventListener('click',()=>{if(A.marks.length)tag([]);else{dock(false);tell();KC?.show(W,'')}});IM.addEventListener('click',()=>open(itemOf(A.marks[0]||A.see)));
 IG.addEventListener('click',()=>{const M=A.marks;if(M.length){reach({nets:uniq(M.flatMap(q=>q.nets||[])),parts:uniq(M.flatMap(q=>q.parts||[]))});return}W.turn(W.sheet,{go:1});const v=W.F[0];if(!v.still)v.fit(v.net,v.min,1);KC?.show(W,'fit')});
 
 /* ---- what a button means ---- */
 const num=v=>v.split(',').map(Number);
-function itemAt(b){const d=b?.dataset;if(!d)return null;if(d.see!==undefined)return {k:'net',n:d.see.split('|').map(n=>B.at.get(n)).filter(n=>n>=0),title:d.t,at:d.at};if(d.part)return {k:'part',p:B.ref.get(d.part)};if(d.walk)return {k:'step',w:d.walk,i:+d.i||0,c:TOUR[d.walk][2]||+d.c>=0?+(d.c>=0?d.c:A.ch):A.ch};if(d.k)return {k:d.k};
+function itemAt(b){const d=b?.dataset;if(!d)return null;if(d.see!==undefined)return {k:'net',n:d.see.split('|').map(n=>B.at.get(n)).filter(n=>n>=0),title:d.t,at:d.at};if(d.part)return {k:'part',p:B.ref.get(d.part)};if(d.pin)return {k:'pin',at:d.pin};if(d.walk)return {k:'step',w:d.walk,i:+d.i||0,c:TOUR[d.walk][2]||+d.c>=0?+(d.c>=0?d.c:A.ch):A.ch};if(d.k)return {k:d.k};
   for(const [a,k] of [['b','block'],['l','link'],['g','group'],['r','role']])if(d[a]!==undefined)return {k,[a]:+d[a]};if(d.p)return {k:'part',p:B.ref.get(d.p)};if(d.n)return {k:'net',n:num(d.n),title:d.t};return null}
-const MEANT='[data-p],[data-n],[data-b],.row[data-l],.ln[data-l],[data-g],[data-r],[data-ps],[data-all],[data-walk],.see,.hit';
+const MEANT='[data-pin],[data-p],[data-n],[data-b],.row[data-l],.ln[data-l],[data-g],[data-r],[data-ps],[data-all],[data-walk],.see,.hit';
 const meant=b=>b.dataset.ps?{nets:[],parts:b.dataset.ps.split(' ').map(r=>B.ref.get(r))}:b.dataset.all?{nets:num(b.dataset.all),parts:[],title:'Весь путь'}:selOf(itemAt(b)||{});
 let hot=null;
 function hover(e){if(!W||e.pointerType==='touch')return;const b=e.target.closest?.(MEANT);if(b===hot)return;hot=b;if(b||A.hov&&!e.target.closest?.('canvas'))over(b?meant(b):null)}
@@ -87,7 +101,8 @@ document.addEventListener('click',e=>{if(!W)return;const q=s=>e.target.closest(s
   if(b=q('.see,.hit,.art .pt')){see(b,e);return}
   if(b=q('.row,[data-walk],#mp [data-b],#mp [data-l]')){e.preventDefault();const it=itemAt(b),k=JSON.stringify(it),t=performance.now(),two=tapK===k&&t-tapT<450;tapK=two?'':k;tapT=t;if(two){reach(selOf(it));return}
     if(b.closest('#map'))open(it,{view:'map'});else if(it.k==='step'&&A.tab==='walk'){if(it.w!==T().item.w)remember();show(it)}else open(it,b.closest('#hits')?{go:'centre'}:{});hits(0);APP.classList.remove('lo');return}
-  if(b=q('.to button[data-p],.to button[data-n]')){take(selOf(itemAt(b)),e);return}
+  if(b=q('[data-rest]')){b.closest('.to').querySelector('.rest').hidden=false;b.parentNode.remove();return}
+  if(b=q('.to button[data-p],.to button[data-n],.to [data-pin]')){take(selOf(itemAt(b)),e);return}
   if((b=q('a[href^="#"]'))&&A.tab!=='page'){e.preventDefault();remember();enter('page');tell();document.querySelector(b.getAttribute('href'))?.scrollIntoView({behavior:'instant'})}});
 document.addEventListener('change',e=>{const s=e.target;if(s.matches('[data-ch]'))setChan(+s.value);else if(s.matches('[data-w]'))show({k:'step',w:s.value,i:0,c:A.ch})});
 
