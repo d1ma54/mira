@@ -49,7 +49,7 @@ class Board:
 
     def select(self, ids, now, pads=False):
         """the selection `now` becomes these items. Only the difference is sent: every command is a new picture, and what stays selected must not blink.
-        `pads`: KiCad drops the pads together with their part, so the part goes first"""
+        `pads`: KiCad drops the pads and the names together with their part, so the part goes first"""
         ids = set(ids)
         if pads:
             self.change(ed.RemoveFromSelection(), sorted(now - ids)); self.change(ed.AddToSelection(), sorted(ids - now)); return ids
@@ -127,7 +127,7 @@ class Board:
                 now = self.select(target, now); fitted.clear(); moved.clear(); out(fit=dict(go=go, least=m["least"], part=bool(goal["parts"])))
                 if not fitted.wait(3) or not moved[0]:
                     self.k.run_action(ZOOM)
-        self.select(kept | names, now, bool(m.get("pins")))
+        self.select(kept | names, now, bool(m.get("pins") or names))         # names go out together with their part, like the pads
         if go == "look" and m.get("at"):
             out(look=m["at"])
         elif not one:

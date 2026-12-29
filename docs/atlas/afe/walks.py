@@ -467,6 +467,8 @@ def reasons(w, g, t, start, first, pins):
     y, b = why.WHY.get(w), lambda s: button(s, 0, pins); out = {k: b(d[w][t]) for k, d in (("b", why.BEFORE), ("z", why.WHAT)) if w in d}
     if t in why.PARTLY.get(w, {}):
         out["p"] = b(why.PARTLY[w][t])
+    if why.groups(w, t):
+        out["k"] = [[n, b(s), m] for n, s, m in why.groups(w, t)]
     if t in why.CHANNELS.get(w, {}):
         out["c"] = [[a, [shift(r, c) for c in range(16)]] for a, r in why.CHANNELS[w][t]]; assert all(r in pins for _, L in out["c"] for r in L), (w, t)
     if y:
