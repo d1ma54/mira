@@ -22,6 +22,8 @@ PANE, NAME = "MiraAtlas", "Атлас"
 FIT = "Zoom to Selected Objects"
 ZONES = {"Draw Zone Fills": "Enable", "Draw Zone Outlines": "Disable"}      # кнопки KiCad, которые меняют вид заливки, и имена их команд
 WIDTH = PYTHON.parents[2] / "width"                                         # какой ширины человек оставил панель
+CHIP = 8                                                                    # больше выводов — микросхема: горят только выводы открытой цепи
+MANY = 40                                                                   # на шаге деталей больше: так же у всех, иначе светится вся плата
 PX = 3.586                                                                  # точек экрана в миллиметре платы при масштабе 1
 panel = buttons = None                                                      # одна панель на окно редактора
 
@@ -232,10 +234,10 @@ class Atlas(wx.Panel):
         return bool(back or off)
 
     @staticmethod
-    def names(refs, body, nets, rise):
+    def names(refs, body, nets):
         """parts seen as a whole when all else is dark or hidden: of `body` the outline (from the silk screen or, where there is none, from the drawing
-        of the part) and all pads, of `refs` also the name. The pads of the lit nets burn already,
-        only those in `rise` are under a pad of the other side"""
+        of the part) and the pads, of `refs` also the name. A small part shows all its pads, also those of the lit nets:
+        selected they are above the pads of the other side and no paler than their neighbours. A chip shows only the pads of the lit nets: KiCad has one brightness for all that is selected, and nine pads are lost among 256. The same for all when very many parts are open"""
         r = []; b = pcbnew.GetBoard(); named = set(refs)
         for f in filter(None, map(b.FindFootprintByReference, dict.fromkeys([*refs, *body]))):
             silk = {pcbnew.F_SilkS, pcbnew.B_SilkS}; fab = {pcbnew.F_Fab, pcbnew.B_Fab}; G = list(f.GraphicalItems()); t = f.Reference()
@@ -245,7 +247,8 @@ class Atlas(wx.Panel):
                     r += L; break
             if f.GetReference() in named:
                 r += [t] if t.IsVisible() and t.GetLayer() in silk else [g for g in G if g.GetLayer() in fab and isinstance(g, pcbnew.PCB_TEXT) and "REFERENCE" in g.GetText()]
-            r += [p for p in f.Pads() if p.IsOnCopperLayer() and (p.GetNetname() not in nets or f"{f.GetReference()}.{p.GetNumber()}" in rise)]
+            Q = [p for p in f.Pads() if p.IsOnCopperLayer()]; chip = len(Q) > CHIP or len(body) > MANY
+            r += [p for p in Q if not chip or p.GetNetname() in nets]
         return [g.m_Uuid.AsString() for g in r]
 
     # ---- the page
@@ -271,7 +274,7 @@ class Atlas(wx.Panel):
             if w and w.get("pins"):
                 w["pins"] = [p.m_Uuid.AsString() for q in w["pins"] for f in [board.FindFootprintByReference(q.rsplit(".", 1)[0])] if f for p in f.Pads() if p.GetNumber() == q.rsplit(".", 1)[1]]
         if m["t"] == "show":
-            m["sync"] = self.clean(m["clean"], m["flat"], m.get("bare", False), m.get("only") or m.get("thin")); m["names"] = self.names(m.get("names", []), m.get("body", []), set(m["nets"]), set(m.get("rise", [])))
+            m["sync"] = self.clean(m["clean"], m["flat"], m.get("bare", False), m.get("only") or m.get("thin")); m["names"] = self.names(m.get("names", []), m.get("body", []), set(m["nets"]))
             if self.zones is None:
                 self.zones = self.drawn = zone_mode(self.frame)
             m["zones"] = self.areas("Disable" if m.get("thin") else self.zones)
