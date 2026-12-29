@@ -116,6 +116,12 @@ class File:
                             box += [place(pos, rot, mir, *fl(find(g, k)[0][1:3])) for k in ("start", "mid", "end")]
             self.symbols.append(dict(refs=refs, value={p[1]: p[2] for p in find(s, "property")}.get("Value", ""), power=bool(find(L, "power")), pins=pins,
                                      box=[min(p[0] for p in box), min(p[1] for p in box), max(p[0] for p in box), max(p[1] for p in box)] if box else [*pos, *pos], at=pos))
+        self.zones = []                                                                                            # the framed sections of the sheet: rectangle and title
+        for r in find(t, "rectangle"):
+            a, b = fl(find(r, "start")[0][1:3]), fl(find(r, "end")[0][1:3]); q = [min(a[0], b[0]), min(a[1], b[1]), max(a[0], b[0]), max(a[1], b[1])]
+            name = min(((p[1] - q[1], w[1]) for w in find(t, "text") for p in [fl(find(w, "at")[0][1:3])] if q[0] <= p[0] <= q[2] and q[1] <= p[1] <= q[3] and re.match(r"\d+\s", w[1])), default=(99, ""))
+            if name[0] < 6:
+                self.zones.append([*q, name[1]])
         self.join()
 
     def join(self):
