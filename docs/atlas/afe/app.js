@@ -16,7 +16,7 @@ const LIST={
   parts:()=>{let h=rowOf('data-k="roles"','Зачем столько деталей','шестнадцать работ на 1309 деталей'),last='';D.groups.forEach((g,i)=>{if(g[5]!==last)h+=`<h4>${esc(last=g[5])}</h4>`;h+=rowOf(`data-g="${i}"`,esc(g[4]),esc(first(g[2])))});return h},
   nets:()=>{const seen=new Set(),rail=rowOf('data-k="rails"','Все питания','что должно быть и где мерить')+'<h4>Питание</h4>'+B.rails.map(([n,d,v])=>`<button type="button" class="row" data-n="${n}" style="--d:${d}"><b>${esc(nick(n))}</b></button>`).join('')+rowOf(`data-n="${B.at.get('GND')}"`,'Земля','ноль, общий для всех');
     return chanPick()+rail+Object.keys(TOUR).sort((a,b)=>(b==='out')-(a==='out')).map(w=>{const h=B.walks[w].map((_,i)=>netRows(w,i,seen)).join('');return h?`<h4>${w==='power'?'Стабилизаторы':w==='out'?'Обмен со слотом':esc(TOUR[w][0])}${TOUR[w][2]?`, канал ${A.ch}`:''}</h4>${h}`:''}).join('')},
-  walk:()=>{const {w}=A.T.walk.item;let g='';return `<label class="chs"><select data-w aria-label="Проход">${Object.entries(TOUR).map(([k,t],i)=>`<option value="${k}"${k===w?' selected':''}>${i+1}. ${esc(t[0])}</option>`).join('')}</select>${TOUR[w][2]?chanPick():''}</label>`+B.walks[w].map((s,i)=>`${s[5]!==g&&(g=s[5])?`<h4>${esc(g)}</h4>`:''}<button type="button" class="row st" data-walk="${w}" data-i="${i}"><i>${i+1}</i><b>${s[4]}</b></button>`).join('')}
+  walk:()=>{const {w}=A.T.walk.item;let g='';return `<label class="chs"><select data-w aria-label="Проход">${Object.entries(TOUR).map(([k,t],i)=>`<option value="${k}"${k===w?' selected':''}>${i+1}. ${esc(t[0])}</option>`).join('')}</select>${TOUR[w][2]?chanPick():''}</label>`+B.walks[w].map((s,i)=>`${s[5]!==g&&(g=s[5])?`<h4>${esc(g)}</h4>`:''}<button type="button" class="row st" data-walk="${w}" data-i="${i}"><i>${i+1}</i><b>${s[4]}</b></button>${(s[6]?.k||[]).map((q,j)=>`<button type="button" class="row st sb" data-walk="${w}" data-i="${i}" data-j="${j}"><i></i><b>${esc(q[0])}</b></button>`).join('')}`).join('')}
 };
 function fill(t,anew){const x=A.T[t],key=t==='nets'?A.ch:t==='walk'?x.item.w+A.ch:1;if(!anew&&x.key===key)return;const y=x.key===undefined?0:x.list.scrollTop;x.key=key;x.list.innerHTML=LIST[t]();x.list.scrollTop=y}
 
@@ -29,11 +29,11 @@ function enter(t){const x=T();if(x&&W&&A.tab!==t){x.pic=pics();x.marks=A.marks}i
 /* the page of an item and its place on the pictures. o: at - exactly these pictures, dom - exactly this text, go - bring it to the middle */
 function show(it,o={}){if(it.k==='step'&&TOUR[it.w][2]&&it.c>=0||it.k==='step'&&B.walks[it.w]?.[it.i]?.[6]?.c&&it.c>=0)A.ch=it.c;const x=T(),p=o.dom?null:PAGE[it.k](it);x.item=it;x.marks=A.marks=[];if(o.dom)x.open.replaceChildren(...o.dom);else{x.open.innerHTML=`<h2>${esc(p.t)}</h2>${p.m?`<p class="sub">${p.m}</p>`:''}${p.h}`;x.open.scrollTop=0}
   if(A.tab==='walk')fill('walk');const cur=rowFor(x.list,it);for(const r of $$('[aria-current]',x.list))r.removeAttribute('aria-current');if(cur){cur.setAttribute('aria-current','true');if(!o.at)inView(x.list,cur)}
-  const s=selOf(it),walk=it.k==='step';if(!s.at)s.nets=onward(s.nets);const opt=walk?{trail:trail(it),home:HOME[it.w]+'.kicad_sch'}:{};W.zones=A.tab==='board';
+  const s=selOf(it),walk=it.k==='step';if(!s.at)s.nets=onward(s.nets);const opt=walk?{trail:trail(it),home:HOME[it.w]+'.kicad_sch',group:it.j>=0?groupOf(it):null}:{};W.zones=A.tab==='board';
   if(s.parts.length||s.nets.length||W.sheet<0||o.at)W.show(s,{...opt,name:`Канал ${A.ch}`,...(o.at?{page:o.at.sheet>=0?o.at.sheet:undefined,at:o.at.S,board:o.at.P}:{}),go:o.go==='fit'});else{const P=B.book.pages,k=it.k==='rails'?P.findIndex(p=>p[1]==='power.kicad_sch'):it.k==='roles'&&!W.S.shown?P.findIndex(p=>p[0]===`Канал ${A.ch}`):W.sheet;W.show(s,W.S.shown&&k===W.sheet?{page:k,at:as(W.S)}:{page:k})}
   if(o.go==='centre')W.reach(s);if(walk&&!o.at)W.kick(2600);mapLit(it);walkBar();KC?.show(W,o.go||(o.at?'':walk?'fit':'look'));tell()}
 function inView(box,el){const a=box.getBoundingClientRect(),b=el.getBoundingClientRect(),top=a.top+(box.querySelector('.chs')?.offsetHeight||0);if(b.top<top+4)box.scrollTop+=b.top-top-40;else if(b.bottom>a.bottom-4)box.scrollTop+=b.bottom-a.bottom+40}
-const rowFor=(box,it)=>{const q={home:'[data-k=home]',roles:'[data-k=roles]',rails:'[data-k=rails]',block:`[data-b="${it.b}"]`,group:`[data-g="${it.g}"]`,part:`[data-g="${it.k==='part'?D.parts[refAt(it.p)]?.[0]:''}"]`,net:`[data-n="${it.n}"]`,step:`[data-i="${it.i}"]`}[it.k];return q&&box.querySelector('.row'+q)};
+const rowFor=(box,it)=>{const q={home:'[data-k=home]',roles:'[data-k=roles]',rails:'[data-k=rails]',block:`[data-b="${it.b}"]`,group:`[data-g="${it.g}"]`,part:`[data-g="${it.k==='part'?D.parts[refAt(it.p)]?.[0]:''}"]`,net:`[data-n="${it.n}"]`,step:`[data-i="${it.i}"]${it.j>=0?`[data-j="${it.j}"]`:':not([data-j])'}`}[it.k];return q&&box.querySelector('.row'+q)};
 function remember(){const x=T();if(A.tab==='page')A.hist.push({tab:'page',y:scrollY});else if(x?.item&&W)A.hist.push({tab:A.tab,item:x.item,view:x.view,sc:x.open.scrollTop,ls:x.list.scrollTop,at:pics(),marks:A.marks,dom:[...x.open.childNodes],ch:A.ch});if(A.hist.length>60)A.hist.shift()}
 function open(it,o={}){if(!it)return;remember();const t=tabOf(it);if(t!==A.tab)enter(t);if(o.view)setView(o.view);show(it,o)}
 function back(){const h=A.hist.pop();if(!h)return;if(h.tab==='page'){A.y=h.y;if(A.tab!=='page')enter('page');else scrollTo({top:h.y,behavior:'instant'});tell();return}
@@ -85,10 +85,10 @@ IG.addEventListener('click',()=>{const M=A.marks;if(M.length){reach({nets:uniq(M
 
 /* ---- what a button means ---- */
 const num=v=>v.split(',').map(Number);
-function itemAt(b){const d=b?.dataset;if(!d)return null;if(d.see!==undefined)return {k:'net',n:d.see.split('|').map(n=>B.at.get(n)).filter(n=>n>=0),title:d.t,at:d.at};if(d.part)return {k:'part',p:B.ref.get(d.part)};if(d.pin)return {k:'pin',at:d.pin};if(d.walk)return {k:'step',w:d.walk,i:+d.i||0,c:TOUR[d.walk][2]||+d.c>=0?+(d.c>=0?d.c:A.ch):A.ch};if(d.k)return {k:d.k};
+function itemAt(b){const d=b?.dataset;if(!d)return null;if(d.see!==undefined)return {k:'net',n:d.see.split('|').map(n=>B.at.get(n)).filter(n=>n>=0),title:d.t,at:d.at};if(d.part)return {k:'part',p:B.ref.get(d.part)};if(d.pin)return {k:'pin',at:d.pin};if(d.walk)return {k:'step',w:d.walk,i:+d.i||0,...(d.j!==undefined?{j:+d.j}:{}),c:TOUR[d.walk][2]||+d.c>=0?+(d.c>=0?d.c:A.ch):A.ch};if(d.k)return {k:d.k};
   for(const [a,k] of [['b','block'],['l','link'],['g','group'],['r','role']])if(d[a]!==undefined)return {k,[a]:+d[a]};if(d.p)return {k:'part',p:B.ref.get(d.p)};if(d.n)return {k:'net',n:num(d.n),title:d.t};return null}
 const MEANT='[data-pin],[data-p],[data-n],[data-b],.row[data-l],.ln[data-l],[data-g],[data-r],[data-ps],[data-all],[data-walk],.see,.hit';
-const meant=b=>b.dataset.ps?{nets:[],parts:b.dataset.ps.split(' ').map(r=>B.ref.get(r))}:b.dataset.all?{nets:num(b.dataset.all),parts:[],title:'Весь путь'}:selOf(itemAt(b)||{});
+const meant=b=>b.dataset.ps?{nets:[],parts:b.dataset.ps.split(' ').map(r=>B.ref.get(r))}:b.dataset.all?{nets:num(b.dataset.all),parts:[],title:'Весь путь'}:b.dataset.j!==undefined?{nets:[],parts:groupOf(itemAt(b)),title:b.textContent}:selOf(itemAt(b)||{});
 let hot=null;
 function hover(e){if(!W||e.pointerType==='touch')return;const b=e.target.closest?.(MEANT);if(b===hot)return;hot=b;if(b||A.hov&&!e.target.closest?.('canvas'))over(b?meant(b):null)}
 document.addEventListener('pointerover',hover);document.addEventListener('focusin',e=>{if(e.target.matches?.(':focus-visible'))hover(e)});
@@ -110,8 +110,10 @@ document.addEventListener('change',e=>{const s=e.target;if(s.matches('[data-ch]'
 
 /* ---- a walk ---- */
 const ORDER=Object.keys(TOUR);
-function step(d){const it=T().item,k=ORDER.indexOf(it.w),i=it.i+d,n=B.walks[it.w].length;if(i>=0&&i<n)show({...it,i});else if(d>0&&ORDER[k+1])show({k:'step',w:ORDER[k+1],i:0,c:A.ch})}
-function walkBar(){const w=A.tab==='walk',x=$('wn');x.hidden=!w;if(!w)return;const {w:id,i}=T().item,n=B.walks[id].length,to=ORDER[ORDER.indexOf(id)+1],[a,c,z]=x.children;a.disabled=!i;c.textContent=`${i+1} из ${n}`;z.disabled=i===n-1&&!to;z.textContent=i<n-1||!to?'Дальше':`Дальше: ${TOUR[to][0]}`}
+/* the way of a walk: a step, then its groups, then the next step */
+const wayOf=w=>B.walks[w].flatMap((s,i)=>[{i},...(s[6]?.k||[]).map((_,j)=>({i,j}))]);
+function step(d){const {j,...it}=T().item,k=ORDER.indexOf(it.w),Q=wayOf(it.w),q=Q[Q.findIndex(q=>q.i===it.i&&q.j===j)+d];if(q)show({...it,...q});else if(d>0&&ORDER[k+1])show({k:'step',w:ORDER[k+1],i:0,c:A.ch})}
+function walkBar(){const w=A.tab==='walk',x=$('wn');x.hidden=!w;if(!w)return;const {w:id,i,j}=T().item,n=B.walks[id].length,to=ORDER[ORDER.indexOf(id)+1],Q=wayOf(id),at=Q.findIndex(q=>q.i===i&&q.j===j),end=at===Q.length-1,[a,c,z]=x.children;a.disabled=!at;c.textContent=`${i+1} из ${n}`+(j>=0?`, часть ${j+1}`:'');z.disabled=end&&!to;z.textContent=!end||!to?'Дальше':`Дальше: ${TOUR[to][0]}`}
 
 /* ---- the map of connections: the same blocks as on the board, with the wires between them ---- */
 const MP=$('mp');
