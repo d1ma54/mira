@@ -57,6 +57,16 @@ def socket_path():
     return None
 
 
+def inactive(w):
+    """KiCad's own switch «Normal, Dim, Hide» for the layers that are not active: the button that is on. «Hide» can only be left over from a crash of the panel"""
+    def walk(w):
+        for c in w.GetChildren():
+            yield c
+            yield from walk(c)
+    three = [c for c in walk(w) if isinstance(c, wx.RadioButton)][:3]
+    return next((r for r in three[:2] if r.GetValue()), three[0] if three else None)
+
+
 class Atlas(wx.Panel):
     def __init__(self, parent):
         import wx.html2 as web
@@ -71,7 +81,7 @@ class Atlas(wx.Panel):
         self.layers, self.hidden = visible(), []                            # вернуть, когда панель закроют
         self.timer = wx.Timer(self); self.Bind(wx.EVT_TIMER, self.on_timer, self.timer)
         self.Bind(wx.EVT_WINDOW_DESTROY, self.on_destroy); self.Bind(wx.EVT_SIZE, self.on_size)
-        parent.Bind(wx.EVT_CLOSE, self.on_frame_close)
+        parent.Bind(wx.EVT_CLOSE, self.on_frame_close); self.mode = inactive(parent)
         self.start(); self.timer.Start(100)
 
     def on_size(self, e):
@@ -182,10 +192,14 @@ class Atlas(wx.Panel):
             self.mid = (full[0] + full[2]) / 2e6 - self.corner[0], (full[1] + full[3]) / 2e6 - self.corner[1]
         return True
 
-    def clean(self, on, flat):
+    def clean(self, on, flat, bare=False, only=False):
         """values and texts off the board; copper areas too, unless the chosen net has some. True = something changed: the board shows it after the next
         command about layers"""
         b = pcbnew.GetBoard(); want = {pcbnew.LAYER_FP_VALUES, pcbnew.LAYER_FP_TEXT} | (set() if flat else {pcbnew.LAYER_ZONES}) if on else set()
+        if bare:                                                            # у цепи нет своей заливки на этих слоях: чужая только мешает
+            want.add(pcbnew.LAYER_ZONES)
+        if only:                                                            # крестики деталей и линии связей поверх цепи
+            want |= {pcbnew.LAYER_ANCHOR, pcbnew.LAYER_RATSNEST}
         back = [i for i in self.hidden if i not in want]; off = [i for i in want if i not in self.hidden and b.IsElementVisible(i)]
         for i in back:
             b.SetElementVisibility(i, True)
@@ -193,6 +207,19 @@ class Atlas(wx.Panel):
             b.SetElementVisibility(i, False)
         self.hidden = [i for i in self.hidden if i in want] + off
         return bool(back or off)
+
+    @staticmethod
+    def names(refs):
+        """what tells a part when all else is hidden: its outline and its name, from the silk screen or, where there is none, from the drawing of the part"""
+        r = []; b = pcbnew.GetBoard()
+        for f in filter(None, map(b.FindFootprintByReference, refs)):
+            silk = {pcbnew.F_SilkS, pcbnew.B_SilkS}; fab = {pcbnew.F_Fab, pcbnew.B_Fab}; G = list(f.GraphicalItems()); t = f.Reference()
+            for on in (silk, fab):
+                L = [g for g in G if g.GetLayer() in on and isinstance(g, pcbnew.PCB_SHAPE)]
+                if L:
+                    r += L; break
+            r += [t] if t.IsVisible() and t.GetLayer() in silk else [g for g in G if g.GetLayer() in fab and isinstance(g, pcbnew.PCB_TEXT) and "REFERENCE" in g.GetText()]
+        return [g.m_Uuid.AsString() for g in r]
 
     # ---- the page
     def js(self, code):
@@ -217,7 +244,7 @@ class Atlas(wx.Panel):
             if w and w.get("pins"):
                 w["pins"] = [p.m_Uuid.AsString() for q in w["pins"] for f in [board.FindFootprintByReference(q.rsplit(".", 1)[0])] if f for p in f.Pads() if p.GetNumber() == q.rsplit(".", 1)[1]]
         if m["t"] == "show":
-            m["sync"] = self.clean(m["clean"], m["flat"])
+            m["sync"] = self.clean(m["clean"], m["flat"], m.get("bare", False), m.get("only", False)); m["names"] = self.names(m.get("names", []))
         self.busy = 1; self.tell(m)
 
     # ---- clicks on the board
@@ -270,6 +297,8 @@ class Atlas(wx.Panel):
         e.Skip()
         if self.shown and self.layers:
             self.clean(False, False); pcbnew.GetBoard().SetVisibleLayers(self.layers); self.closing = time.monotonic()
+            if self.mode and not self.mode.GetValue():                      # «Только эта цепь» прячет чужие слои: следующий запуск открыл бы пустую плату
+                self.mode.SetValue(True); self.mode.GetEventHandler().ProcessEvent(wx.CommandEvent(wx.EVT_RADIOBUTTON.typeId, self.mode.GetId()))
 
     def stop(self):
         if self.timer:
