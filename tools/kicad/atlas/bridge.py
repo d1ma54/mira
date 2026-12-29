@@ -13,7 +13,7 @@ import threading
 
 from kipy import KiCad
 from kipy.board_types import Zone
-from kipy.proto.board.board_types_pb2 import BoardLayer
+from kipy.proto.board.board_types_pb2 import BoardLayer, FootprintInstance
 from kipy.proto.board import board_commands_pb2 as bc
 from kipy.proto.common.commands import editor_commands_pb2 as ed
 from kipy.util import unpack_any
@@ -30,7 +30,7 @@ def out(**m):
 
 class Board:
     def __init__(self, path):
-        self.k = KiCad(socket_path="ipc://" + path, client_name="mira-atlas", timeout_ms=8000); self.saved = self.lit = None; self.over = []
+        self.k = KiCad(socket_path="ipc://" + path, client_name="mira-atlas", timeout_ms=8000); self.saved = self.lit = None; self.over = []; self.feet = set()
 
     def change(self, c, ids):
         if ids:
@@ -41,23 +41,27 @@ class Board:
 
     def chosen(self):
         """ids of what is selected. Not get_selection(): kipy fails on the name of a part, whose own id is a number"""
-        c = ed.GetSelection(); c.header.document.CopyFrom(self.b.document); r = set()
+        c = ed.GetSelection(); c.header.document.CopyFrom(self.b.document); r = set(); self.feet = set()
         for a in self.k._client.send(c, ed.SelectionResponse).items:
             m = unpack_any(a); m = m if hasattr(m.id, "value") else m.text
-            r.add((m if hasattr(m, "id") else m.text).id.value)
+            i = (m if hasattr(m, "id") else m.text).id.value; r.add(i)
+            if isinstance(m, FootprintInstance):
+                self.feet.add(i)
         return r
 
     def select(self, ids, now, pads=False):
         """the selection `now` becomes these items. Only the difference is sent: every command is a new picture, and what stays selected must not blink.
         `pads`: KiCad drops the pads and the names together with their part, so the part goes first"""
         ids = set(ids)
+        if (now - ids) & self.feet:                                         # with a part KiCad puts out all that belongs to it but still counts it as selected: all goes and comes back
+            self.change(ed.RemoveFromSelection(), sorted(now - (ids & self.feet))); now = ids & now & self.feet; self.change(ed.AddToSelection(), sorted(ids - now)); return ids
         if pads:
             self.change(ed.RemoveFromSelection(), sorted(now - ids)); self.change(ed.AddToSelection(), sorted(ids - now)); return ids
         self.change(ed.AddToSelection(), sorted(ids - now)); self.change(ed.RemoveFromSelection(), sorted(now - ids)); return ids
 
-    def hover(self, ids):
-        """these items on top of the selection instead of the last ones"""
-        old, now = self.over, self.chosen(); self.over = [i for i in ids if i not in now or i in old]
+    def hover(self, ids, pieces=()):
+        """these items on top of the selection instead of the last ones. `pieces`: [part, what it consists of]; a part that is selected as one stays as it is"""
+        old, now = self.over, self.chosen(); ids = [*ids, *(i for part, L in pieces if part not in now for i in L)]; self.over = [i for i in ids if i not in now or i in old]
         self.select((now - set(old)) | set(self.over), now)
 
     def items(self, names, one):
@@ -103,7 +107,7 @@ class Board:
     def do(self, m):
         self.b = self.k.get_board()
         if m["t"] == "hover":
-            self.hover(m.get("pins") or m["parts"] or (self.items(m["nets"], False) if m["nets"] else [])); return
+            self.hover(m.get("pins") or (self.items(m["nets"], False) if m["nets"] and not m["parts"] else []), m["parts"]); return
         self.over = []; now = self.chosen()
         if m["t"] == "restore":
             self.select([], now); self.k.run_action(CLEAR); self.lit = None
@@ -113,6 +117,7 @@ class Board:
                 self.dim(self.saved[2]); self.b.set_visible_layers(self.saved[0]); self.b.set_active_layer(self.saved[1])
             self.saved = None; out(redraw=1); return
         nets, parts, go = m["nets"], m["parts"], m["go"]; anew = set(nets) != (self.lit or set()) or go == "fit"
+        self.feet |= {*parts, *(m["goal"] or m)["parts"]}
         kept = set(parts) | set(m.get("pins", ())); names = set(m.get("names", ())); one = self.items(nets, True) if anew and nets else []
         # everything is read: from here on only commands, one right after another, so that the board changes as if at once
         # the light goes on before the other layers go away and goes out after they are back: no bright picture in between
