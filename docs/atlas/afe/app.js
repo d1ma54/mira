@@ -83,7 +83,7 @@ function say(){const M=A.marks,s=A.hov||(M.length===1?M[0]:M.length?{parts:M.fla
 const cameFrom=()=>{const h=A.hist.at(-1),q=h?.item;return !h?'':h.tab==='page'?'Описание':q.k==='step'?q.j>=0?B.walks[q.w][q.i][6].k[q.j][0]:B.walks[q.w][q.i][4]:PAGE[q.k]?.(q).t||''};
 function tell(){IB.textContent=`← ${cameFrom()}`.trim();const M=A.marks,one=M.length===1&&itemOf(M[0]),cur=A.tab!=='page'&&T()?.item;IB.disabled=!A.hist.length;IM.hidden=!(one||A.tab==='page'&&A.see)||!!(one&&cur&&same(M[0],selOf(cur)));choices();IX.hidden=!M.length&&!(A.tab==='page'&&A.see);IX.title=M.length?'Снять выделение':'Закрыть схему и плату';IG.hidden=A.tab==='page'?!M.length&&!A.see:!M.length&&!['block','group','part','net','step','role','link'].includes(cur.k);say()}
 IB.addEventListener('click',back);$('ls').addEventListener('click',()=>APP.classList.toggle('lo'));IX.addEventListener('click',()=>{if(A.marks.length)tag([]);else{dock(false);tell();KC?.show(W,'')}});IM.addEventListener('click',()=>open(itemOf(A.marks[0]||A.see)));
-IG.addEventListener('click',()=>{const M=A.marks;if(M.length){reach({nets:uniq(M.flatMap(q=>q.nets||[])),parts:uniq(M.flatMap(q=>q.parts||[]))});return}W.turn(W.sheet,{go:1});const v=W.F[0];if(!v.still)v.fit(v.net,v.min,1);KC?.show(W,'fit')});
+IG.addEventListener('click',()=>{const M=A.marks;if(M.length){reach({nets:uniq(M.flatMap(q=>q.nets||[])),parts:uniq(M.flatMap(q=>q.parts||[]))});return}W.turn(W.sheet,{go:1});const v=face();if(!v.still)v.fit(v.net,v.min,1);KC?.show(W,'fit')});
 
 /* ---- what a button means ---- */
 const num=v=>v.split(',').map(Number);
@@ -152,10 +152,12 @@ GR.addEventListener('dblclick',()=>{for(const k of ['h','tw'])store.set(k,null);
 /* both faces as large as the place allows, side by side or one under the other; on the coloured board there must be room for the names */
 function arrange(){const q=$('fcs'),w=q.clientWidth,h=q.clientHeight;if(w)q.classList.toggle('abreast',Math.min(w/2,2*h)>Math.min(w,h)&&!(APP.classList.contains('tall')&&APP.dataset.view==='board'&&w-Math.min(w,h-50)>330))}
 new ResizeObserver(arrange).observe($('fcs'));
-for(const b of $$('.nvz button'))b.addEventListener('click',()=>{const v=b.closest('.pb')||APP.dataset.view==='board'?W.F[0]:W.S,a=b.dataset.a;if(a==='in')v.zoom(1.6);if(a==='out')v.zoom(1/1.6);if(a==='fit')v.near()||v.whole()&&v.net===v.all?v.fit(v.all,0,1):v.whole()?v.fit(v.net,v.min,1):v.net===v.all?v.fit(v.all,0,1):v.fit(v.net,v.min,1)});
+/* the side the buttons work on: the only one shown, or the front of the two, the back follows it */
+const face=()=>W.F[+$('fcs').dataset.one||0];
+for(const b of $$('.nvz button'))b.addEventListener('click',()=>{const v=b.closest('.pb')||APP.dataset.view==='board'?face():W.S,a=b.dataset.a;if(a==='in')v.zoom(1.6);if(a==='out')v.zoom(1/1.6);if(a==='fit')v.near()||v.whole()&&v.net===v.all?v.fit(v.all,0,1):v.whole()?v.fit(v.net,v.min,1):v.net===v.all?v.fit(v.all,0,1):v.fit(v.net,v.min,1)});
 /* what the fit button will do */
-const FB=$$('[data-a=fit]'),zoomed=v=>{if(v===W?.F[1])v=W.F[0];const big=APP.dataset.view==='board',f=v===W?.F[0]?big?FB[0]:FB[1]:big?null:FB[0];if(!f)return;const t=v.near()||v.net===v.all?v.kind==='Sheet'?'Весь лист':'Вся плата':'К выбранному';if(f.textContent!==t)f.textContent=t};
-for(const b of $$('.fbar [data-one]'))b.addEventListener('click',()=>{$('fcs').dataset.one=b.dataset.one;for(const x of $$('.fbar [data-one]'))x.setAttribute('aria-pressed',x===b)});
+const FB=$$('[data-a=fit]'),zoomed=v=>{const side=!!W&&W.F.includes(v);if(side)v=face();const big=APP.dataset.view==='board',f=side?big?FB[0]:FB[1]:big?null:FB[0];if(!f)return;const t=v.near()||v.net===v.all?v.kind==='Sheet'?'Весь лист':'Вся плата':'К выбранному';if(f.textContent!==t)f.textContent=t};
+for(const b of $$('.fbar [data-one]'))b.addEventListener('click',()=>{$('fcs').dataset.one=b.dataset.one;for(const x of $$('.fbar [data-one]'))x.setAttribute('aria-pressed',x===b);requestAnimationFrame(()=>zoomed(face()))});
 function perFace(){const N=W.count();W.F.forEach((v,f)=>v.box.dataset.face=(f?'Обратная':'Лицевая')+(W.sel.parts.length||W.sel.nets.length?`: ${N[f]?details(N[f]):'здесь ничего'}`:''))}
 
 /* ---- start ---- */
