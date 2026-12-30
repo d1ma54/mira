@@ -119,7 +119,7 @@ class Desk{
   /* a drawn symbol belongs to one of these parts; on the drawing of a supply one symbol may stand for several */
   holds(j,R){const f=this.file,r=f.refs[j];return !!r&&(R.has(shiftRef(r,this.page[2]))||!!f.many?.get(j)?.some(q=>R.has(q)))}
   /* the pins of a chosen part instead of the whole path, or the whole path again. The pictures stay */
-  only(F){if(!F&&!this.foc)return;this.foc=F;if(F&&this.sup&&!this.file.refs.includes(refAt(F.p)))supplyPage(this.sel.nets,[refAt(F.p)],...this.room());if(this.sheet>=0)this.mark();this.aims();for(const v of this.views)v.paint()}
+  only(F){if(!F&&!this.foc)return;this.foc=F;if(F&&this.sup&&!this.file.refs.includes(refAt(F.p)))supplyPage(this.sel.nets,[refAt(F.p)],...this.room(),this.sel.only);if(this.sheet>=0)this.mark();this.aims();for(const v of this.views)v.paint()}
   room(){const b=this.S.cv.getBoundingClientRect();return b.width>50&&b.height>50?[b.width,b.height]:[950,380]}
   get route(){return supplyWay(this.file,this.foc.p,this.foc.own)}
   aims(){const f=this.file,F=this.foc,N=this.lit,C=B.copper,last=C.layers.length-1;let L;if(this.sup&&F&&!F.whole){let d=0;L=this.route.segs.map(p=>{const q=[p,d,0,0];for(let i=2;i<p.length;i+=2)d+=Math.hypot(p[i]-p[i-2],p[i+1]-p[i-1]);return q})}
@@ -156,7 +156,7 @@ class Desk{
   show(s,o={}){this.light();this.marks=[];this.foc=null;this.sel={...s,nets:s.nets||[],parts:s.parts||[]};this.trail=o.trail||new Set();const C=B.copper,{nets,parts}=this.sel,E=nets.map(n=>B.ends[n]),P=this.pages(),pin=q=>B.pinOn.get(q);
     this.srcPin=new Set(E.flatMap(e=>e[0]));this.src=new Set([...this.srcPin].map(refOf));this.from=new Set([...this.srcPin].map(pin));this.to=new Set(E.flatMap(e=>e[1].map(pin)));
     const home=o.home&&P.filter(([k,c])=>c>0&&B.book.pages[k][1]===o.home),mine=home?.find(([k])=>B.book.pages[k][0]===o.name)||home?.[0]||P.find(([k])=>B.book.pages[k][0]===o.name),keep=P.some(([k,c])=>k===this.sheet&&c>0);
-    const sup=isSup(nets),was=sup&&B.SP!==undefined&&B.book.pages[B.SP].sup?.join(),SP=sup?supplyPage(nets,[],...this.room()):-1;this.book=P;this.bar(P);const page=o.page??(sup?SP:keep&&!o.home?this.sheet:(mine||P[0])?.[0]??Math.max(this.sheet,0));this.turn(page,sup&&was!==nets.join()?{...o,fresh:1}:o);
+    const sup=isSup(nets),was=sup&&B.SP!==undefined&&B.book.pages[B.SP].few,SP=sup?supplyPage(nets,[],...this.room(),s.only):-1;this.book=P;this.bar(P);const page=o.page??(sup?SP:keep&&!o.home?this.sheet:(mine||P[0])?.[0]??Math.max(this.sheet,0));this.turn(page,sup&&was!==B.book.pages[SP].few?{...o,fresh:1}:o);
     const b=this.box(this.sel);for(const v of this.F){v.net=b||v.all;v.min=s.at||parts.length?1600:1100;if(v.still)v.fit(v.all);else v.paint()}
     const v=this.F[0];if(!v.still){if(o.board){for(const q of this.F)q.back(o.board)}else if(o.go)v.fit(v.net,v.min,1);else if(b&&!v.sees(b)&&!v.whole())v.fit(v.net,v.min,1)}
     this.app.sides?.()}
@@ -242,9 +242,9 @@ class Desk{
     const few=ref.size<=(V.still?6:60),part=P.length>0;
     if(part&&!(this.zones&&s.block>=0)){const a=new Path2D();for(const i of ref){const p=C.parts[i],e=Math.max(0,((V.still?9:0)/k-Math.min(p[4]-p[2],p[5]-p[3]))/2);a.rect(p[2]-e,p[3]-e,p[4]-p[2]+2*e,p[5]-p[3]+2*e)}g.strokeStyle=g.fillStyle=ink.red;g.globalAlpha=.2;g.fill(a);g.globalAlpha=1;g.lineWidth=px*(ref.size>8?1.4:2.2);g.stroke(a)}
     else if(!part)for(const i of ref){const p=C.parts[i],x=p[2],y=p[3],w=p[4]-x,h=p[5]-y;if(few&&mm>4||w*h*k*k>500){g.strokeStyle=ink.ink;g.lineWidth=px*1.4;g.strokeRect(x,y,w,h)}}
-    const told=this.titles(g,k,v,d,ref,few);if(F)told.delete(F.p);
+    const told=this.titles(g,k,v,d,ref,few,F?null:s.only);if(F)told.delete(F.p);
     if(s.at&&!F){const [a,n]=s.at.split('.'),q=s.nets.flatMap(i=>C.pads[b(i)]).find(p=>refAt(p[0])===a&&p[1]===n),e=3*px;if(q[8]<0||q[8]===O){g.strokeStyle=ink.ink;g.lineWidth=2.4*px;g.strokeRect(q[2]-q[4]/2-e,q[3]-q[5]/2-e,q[4]+2*e,q[5]+2*e);names(g,k,v,d,[[`контакт ${n}`,q[2]-q[4]/2-e,q[3]-q[5]/2-e,q[2]+q[4]/2+e,q[3]+q[5]/2+e]])}V.tags=[];return}
-    if(any&&!(this.zones&&s.block>=0)&&(few||!V.still))V.skip=names(g,k,v,d,[...ref].filter(i=>!told.has(i)&&(!V.still||part||this.src.has(refAt(i)))).sort((a,c)=>this.src.has(refAt(c))-this.src.has(refAt(a))||size(c)-size(a)).slice(0,few?60:12).map(i=>{const p=C.parts[i],h=!part&&this.src.has(p[0])?1:0;if(h&&size(i)>90000){const q=s.nets.flatMap(n=>C.pads[b(n)]).find(q=>q[0]===i&&(q[8]<0||q[8]===O))||p.slice(0,2).concat(p[2],p[3],0,0);return [p[0],q[2]-q[4]/2,q[3]-q[5]/2,q[2]+q[4]/2,q[3]+q[5]/2,h]}return [p[0],p[2],p[3],p[4],p[5],h]}),few?[...ref].filter(i=>size(i)<90000).map(i=>C.parts[i].slice(2,6)):[]);if(F)this.pins(g,k,v,d,V,F);
+    if(any&&!(this.zones&&s.block>=0)&&(few||!V.still))V.skip=names(g,k,v,d,[...ref].filter(i=>!told.has(i)&&(!s.only||this.src.has(refAt(i)))&&(!V.still||part||this.src.has(refAt(i)))).sort((a,c)=>this.src.has(refAt(c))-this.src.has(refAt(a))||size(c)-size(a)).slice(0,few?60:12).map(i=>{const p=C.parts[i],h=!part&&this.src.has(p[0])?1:0;if(h&&size(i)>90000){const q=s.nets.flatMap(n=>C.pads[b(n)]).find(q=>q[0]===i&&(q[8]<0||q[8]===O))||p.slice(0,2).concat(p[2],p[3],0,0);return [p[0],q[2]-q[4]/2,q[3]-q[5]/2,q[2]+q[4]/2,q[3]+q[5]/2,h]}return [p[0],p[2],p[3],p[4],p[5],h]}),few?[...ref].filter(i=>size(i)<90000).map(i=>C.parts[i].slice(2,6)):[]);if(F)this.pins(g,k,v,d,V,F);
     V.tags=[];if(this.zones)this.callouts(g,k,v,d,V)}
   /* the pins of the chosen part: bright dots from afar, their numbers as soon as they fit, the signals beside them where there is room */
   pins(g,k,v,d,V,F){const r=refAt(F.p),px=1/k,Q=B.pins[F.p].filter(q=>q[3][8]<0||q[3][8]===this.outer),hot=Q.filter(q=>F.pins.has(`${r}.${q[0]}`)),rest=F.whole?Q.filter(q=>!hot.includes(q)&&(!F.kind||kindOf(q)===F.kind)):F.few?Q.filter(q=>!hot.includes(q)):[];if(!Q.length)return;
@@ -274,8 +274,8 @@ class Desk{
         g.globalAlpha=open<0||open===s.i?1:.35;g.strokeStyle=ink['z'+B.zone[s.i]];g.lineWidth=1.3;g.beginPath();g.moveTo(r?x-3:x+w+17,Y[i]);g.lineTo(e,Y[i]);g.lineTo(edge,a[1]);g.stroke();g.fillStyle=g.strokeStyle;g.beginPath();g.arc(edge,a[1],2.6,0,7);g.fill();
         g.fillRect(r?x:x+w+4,Y[i]-5,10,10);g.globalAlpha=1;g.fillStyle=open===s.i?ink.red:open<0?ink.ink:ink.mut;g.fillText(t,r?x+14:x,Y[i]+.5);V.tags.push([x-4,Y[i]-h/2,x+w+20,Y[i]+h/2,s.i])})});g.restore()}
   /* the number of every part of this face on the part itself, as soon as it fits */
-  titles(g,k,v,d,ref,few){const C=B.copper,told=new Set();if(k*100<5&&this.zones)return told;g.save();g.setTransform(d,0,0,d,0,0);g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.strokeStyle=ink.bg;
-    C.parts.forEach((p,i)=>{if(!this.faced(i)||p[4]<v[0]||p[2]>v[2]||p[5]<v[1]||p[3]>v[3]||few&&ref.has(i)&&this.src.has(p[0])||this.foc?.p===i)return;const own=ref.has(i);const w=(p[4]-p[2])*k,h=(p[5]-p[3])*k,up=h>w*1.15,a=Math.max(w,h),b=Math.min(w,h),s=Math.min(13,b*.72,a*.94/widthOf(p[0]));if(s<7)return;if(own)told.add(i);
+  titles(g,k,v,d,ref,few,only){const C=B.copper,told=new Set();if(k*100<5&&this.zones)return told;g.save();g.setTransform(d,0,0,d,0,0);g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.strokeStyle=ink.bg;
+    C.parts.forEach((p,i)=>{if(!this.faced(i)||p[4]<v[0]||p[2]>v[2]||p[5]<v[1]||p[3]>v[3]||few&&ref.has(i)&&this.src.has(p[0])||this.foc?.p===i||only?.includes(p[0]))return;const own=ref.has(i);const w=(p[4]-p[2])*k,h=(p[5]-p[3])*k,up=h>w*1.15,a=Math.max(w,h),b=Math.min(w,h),s=Math.min(13,b*.72,a*.94/widthOf(p[0]));if(s<7)return;if(own)told.add(i);
       g.save();g.translate(((p[2]+p[4])/2-v[0])*k,((p[3]+p[5])/2-v[1])*k);if(up)g.rotate(-Math.PI/2);g.font=`600 ${s}px Inter,Arial,sans-serif`;g.lineWidth=3;g.globalAlpha=.8;g.strokeText(p[0],0,0);g.globalAlpha=1;g.fillStyle=own?ink.ink:ink.mut;g.fillText(p[0],0,0);g.restore()});g.restore();return told}
   /* the copper of one net in the colour that is set: this face solid, inner layers paler. `ref` gets its parts on this face */
   metal(g,n,px,ref){const C=B.copper,N=B.nets[n],L=C.layers.length-1,O=this.outer,here=q=>q[8]<0||q[8]===O;

@@ -68,9 +68,9 @@ function pieceOf({S,isles,syms,gnd},feeds,named=[]){const {f,p}=S,o={S,syms:[],w
   o.syms=D;o.wires=L;o.w=b[2]-b[0];o.h=b[3]-b[1];return o}
 
 /* the whole drawing for the supplies N. own: parts asked for, they decide which of the sixteen channels is shown */
-function supplySheet(N,own,aspect){
+function supplySheet(N,own,aspect,only){
   const f={w:0,h:0,shapes:[],texts:[],wires:[],buses:[],syms:[],refs:[],dots:[],tags:[],boxes:[],reft:new Set(),main:new Set()},C=[],cl=n=>{let i=C.indexOf(n);if(i<0)i=C.push(n)-1;return i},text=(ink,x,y,al,s,t)=>f.texts.push([ink,x,y,al,0,s,t])-1,segs=[],seg=(n,...p)=>{if(Math.hypot(p[0]-p[2],p[1]-p[3])>.01)segs.push([n,...p])};
-  const P=B.book.pages,real=P.map((q,k)=>k).filter(k=>P[k][1]!=='#supply'&&B.book.files[P[k][1]].syms.length),ch=own.map(chanOf).find(c=>c>=0)??A.ch,roots=N.filter(n=>!N.includes(B.rails[B.rails[B.rail.get(n)][6]]?.[0])),here=real.filter(k=>P[k][1]!=='channel.kicad_sch'||P[k][2]===ch*100);
+  const P=B.book.pages,real=P.map((q,k)=>k).filter(k=>P[k][1]!=='#supply'&&B.book.files[P[k][1]].syms.length),ch=own.map(chanOf).find(c=>c>=0)??A.ch,roots=N.filter(n=>{const r=B.rails[B.rail.get(n)];return only&&r[5]!=='bead'||!N.includes(B.rails[r[6]]?.[0])}),here=real.filter(k=>P[k][1]!=='channel.kicad_sch'||P[k][2]===ch*100);
   const pinIsle=(r,ok)=>{for(const k of here){const S=sheetOf(k);for(let j=0;j<S.f.syms.length;j++)if(S.ref(j)===r)for(const q of S.f.syms[j][8])if(ok(q,S.nets.get(q[6])))return [S,q[6]]}return null};
   /* put a piece on the sheet */
   const lay=(o,X,Y)=>{for(const d of o.syms){const F=o.S.f,a=f.shapes.length,dx=X+d.dx,dy=Y+d.dy;for(let i=d.s[5];i<d.s[6];i++){const s=[...F.shapes[i]];if(s[3]===0)for(let z=4;z<s.length;z+=2){s[z]+=dx;s[z+1]+=dy}else if(s[3]===3){s[4]+=dx;s[5]+=dy;s[s.length-2]+=dx;s[s.length-1]+=dy}else{s[4]+=dx;s[5]+=dy}f.shapes.push(s)}
@@ -102,7 +102,7 @@ function supplySheet(N,own,aspect){
     const got=[],take=(S,i)=>{const key=S.k+' '+i;if(done.has(key))return;const c=cutOut(S,[i],open,new Set(kids.map(m=>B.rails[B.rail.get(m)][4])));let m=c;for(let z=got.length-1;z>=0;z--){const g=got[z];if(g.S===S&&([...g.syms].some(j=>m.syms.has(j))||[...g.isles].some(j=>m.isles.has(j)))){for(const q of ['isles','syms','gnd'])for(const v of g[q])m[q].add(v);got.splice(z,1)}}got.push(m);mark(m)};
     /* several buses of the slot at once: each one up to its bead and its capacitors, behind them only the names */
     const brief=bead>=0&&roots.length>1;for(const m of brief?[]:hang?kids:[n,...kids])for(const h of here){const S=sheetOf(h);for(const [i,net] of S.nets)if(net===m)take(S,i)}
-    const items=got.map(c=>{const o=pieceOf(c,[n,...kids.filter(m=>!c.isles.size||![...c.syms].some(j=>c.S.ref(j)===B.rails[B.rail.get(m)][4]))]);o.chips=o.syms.filter(d=>d.r&&!small(d.r)).length;return o}).filter(o=>o.syms.some(d=>d.r)&&!(o.syms.every(d=>!d.r||d.r==='J101')));
+    const few=only&&new Set([...only,...own]),items=got.map(c=>{const o=pieceOf(c,[n,...kids.filter(m=>!c.isles.size||![...c.syms].some(j=>c.S.ref(j)===B.rails[B.rail.get(m)][4]))]);o.chips=o.syms.filter(d=>d.r&&!small(d.r)).length;return o}).filter(o=>o.syms.some(d=>d.r)&&!(o.syms.every(d=>!d.r||d.r==='J101'))&&(!few||o.syms.some(d=>few.has(d.r))));
     items.sort((a,b)=>a.S.k-b.S.k||(b.chips>0)-(a.chips>0)||b.h-a.h);
     /* from a port up to the line above: straight if nothing is in the way, otherwise round the side */
     for(const o of items){const box=o.syms.flatMap(d=>[d.s.slice(0,4),...d.T.map(textBox)]);let L0=0,R0=0;const clear=(x,y0,y1)=>!box.some(b=>b[0]<x-.05&&b[2]>x+.05&&b[1]<y1-.05&&b[3]>y0+.05),flat=(y,x0,x1)=>!box.some(b=>b[1]<y-.05&&b[3]>y+.05&&b[0]<x1-.05&&b[2]>x0+.05);
@@ -146,4 +146,4 @@ function flowOf(f,C,segs,cl,far,top,N,roots){const key=(x,y)=>Math.round(x*50)+'
 /* from the slot to one part: the wires and the parts they go through */
 function supplyWay(f,p,own){const {segs,syms}=f.back(refAt(p),(q,n)=>own.includes(n)),J=f.refs.indexOf('J101');if(J>=0)syms.add(J);return {segs:[...segs].map(i=>f.wires[i]).sort((a,b)=>a[1]-b[1]).map(w=>w.slice(3)),syms}}
 /* the page of the book. Called when a supply is opened and when a part of another channel is chosen */
-function supplyPage(N,own=[],w=950,h=380){const P=B.book.pages;B.SP??=P.push(['Схема питания','#supply',0,[],{},0])-1;const {f,C}=supplySheet(N,own,w/h),q=P[B.SP];q[3]=C;q.sup=N;q.up=new Set(N.flatMap(n=>supNets(B.rail.get(n))).filter(n=>!N.includes(n)));B.book.files['#supply']=f;return B.SP}
+function supplyPage(N,own=[],w=950,h=380,only){const P=B.book.pages;B.SP??=P.push(['Схема питания','#supply',0,[],{},0])-1;const {f,C}=supplySheet(N,own,w/h,only),q=P[B.SP];q[3]=C;q.sup=N;q.few=N.join()+'|'+(only||'');q.up=new Set(N.flatMap(n=>supNets(B.rail.get(n))).filter(n=>!N.includes(n)));B.book.files['#supply']=f;return B.SP}

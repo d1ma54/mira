@@ -211,7 +211,7 @@ def short(routes, index):
     """walks for the page: every step keeps its different copies once and a string that says which copy belongs to which channel"""
     def once(v):
         u = []; [u.append(x) for x in v if x not in u]; return u, "".join(f"{u.index(x):x}" for x in v)
-    return {k: [[*once([[index[n] for n, _, _ in v] for v in s["v"]]), *once(s["x"]), s["t"], s["g"]] for s in w["steps"]] for k, w in routes.items()}
+    return {k: [[*once([[index[n] for n, _, _ in v] for v in s["v"]]), *once(s["x"]), s["t"], s["g"], *([s["y"]] if s.get("y") else [])] for s in w["steps"]] for k, w in routes.items()}
 
 
 def pack(xml, walk, value, root=AFE / "MIRA_AFE.kicad_sch", board=AFE / "MIRA_AFE.kicad_pcb"):
