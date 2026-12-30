@@ -1,0 +1,951 @@
+{
+ "hash": "07c7efd",
+ "full": "07c7efd7e93a38ff883ef7cb8bbf20b0c30e9048",
+ "date": "2026-12-30",
+ "subject": "AFE: дорожки идут от центра площадки до центра площадки; атлас 0.18.3",
+ "body": "Каналы — восемь мест в каждом из 16, верхняя зона — семь. Соединения и число переходных те же.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+ "theme": "afe-1.0.0-centre",
+ "files": [
+  [
+   4,
+   0,
+   "docs/atlas/CHANGELOG.md"
+  ],
+  [
+   1,
+   1,
+   "docs/atlas/afe.html"
+  ],
+  [
+   1,
+   1,
+   "docs/atlas/afe/board.json"
+  ],
+  [
+   11,
+   0,
+   "hardware/AFE/CHANGELOG.md"
+  ],
+  [
+   95649,
+   91755,
+   "hardware/AFE/MIRA_AFE.kicad_pcb"
+  ],
+  [
+   25,
+   0,
+   "tools/upper/finish/centre.py"
+  ],
+  [
+   94,
+   0,
+   "tools/upper/finish/centre_3012.py"
+  ]
+ ],
+ "changelog_added": "### Дорожки по центру площадок 30.12.2026\n\nВерсия прежняя, схема, соединения, ширины сигналов и питания и число переходных (2916) те же.\n\n- **Каналы, все 16 одинаково:** U#06.3 → R#12, U#07.1 → R#18, C#07 → R#11 и R#19, выходы ЦАП U#01 → R#04 и R#06 идут от центра до центра с одной ступенькой. OUT выходит из середины U#04.4, R#09.1 → U#04.5 прямая, медленные выходы — из середины R#18.2.\n- **Перемычки C#07 → R#11 и R#19** шириной 0,2 мм вместо 0,3, как остальная часть этих цепей.\n- **I_SLOW4 и I_SLOW5:** смена слоя поднята на 0,35–0,4 мм, чтобы до обратной связи U#06 осталось 0,5 мм. I_SLOW4 идёт через In1 вместо In6.\n- **Верхняя зона:** C480.2, C496.1, D411.3, D419.3, D510.1, C560.1, R596.2; C328 сдвинут на 0,09 мм.\n- **Оставлено:** земля в больших площадках под микросхемами; C#04.2 → U#03.3 под 45° (прямой угол не помещается в 4 каналах); отклонения до 0,07 мм там, где шаг выводов не совпадает с шагом деталей; C564.1, C220.2, C223.2 — рядом чужие переходы; перемычки между выводами 37–38 и 44–45 у U301 и U302.\n- **Проверки:** DRC 0 ошибок, несоединённых 0, сверка со схемой 0. Скрипты — `tools/upper/finish/centre.py` (поиск), `centre_3012.py`.\n",
+ "images": {
+  "pcb_before": "2026-12-30-afe-1.0.0-centre-before.svg",
+  "pcb_after": "2026-12-30-afe-1.0.0-centre-after.svg"
+ },
+ "board": {
+  "tracks_added": 795,
+  "tracks_removed": 593,
+  "vias": {
+   "+via:micro": 4,
+   "+via:through": 4,
+   "-via:micro": 4,
+   "-via:through": 4
+  },
+  "len_added_mm": 670.4,
+  "len_removed_mm": 689.4,
+  "layers": {
+   "B.Cu": 702,
+   "F.Cu": 692,
+   "In6.Cu": 21,
+   "In1.Cu": 19,
+   "In4.Cu": 10,
+   "In2.Cu": 8,
+   "In3.Cu": 8,
+   "In5.Cu": 8
+  },
+  "new_track_widths_mm": {
+   "0.2": 480,
+   "0.1": 221,
+   "0.12": 66,
+   "0.3": 16,
+   "0.16": 7,
+   "0.32": 3
+  },
+  "nets": [
+   [
+    "OUT",
+    352
+   ],
+   [
+    "F",
+    224
+   ],
+   [
+    "IB",
+    224
+   ],
+   [
+    "IA",
+    128
+   ],
+   [
+    "I_SLOW4",
+    17
+   ],
+   [
+    "Net-(U401-CLK+)",
+    16
+   ],
+   [
+    "I_SLOW5",
+    14
+   ],
+   [
+    "Net-(U403A-+)",
+    11
+   ],
+   [
+    "I_SLOW9",
+    10
+   ],
+   [
+    "I_SLOW2",
+    10
+   ],
+   [
+    "I_SLOW1",
+    10
+   ],
+   [
+    "I_SLOW12",
+    10
+   ],
+   [
+    "I_SLOW6",
+    10
+   ],
+   [
+    "I_SLOW8",
+    10
+   ],
+   [
+    "I_SLOW15",
+    10
+   ],
+   [
+    "I_SLOW10",
+    10
+   ],
+   [
+    "Net-(U1904D-D4)",
+    9
+   ],
+   [
+    "Net-(U1404D-D4)",
+    9
+   ],
+   [
+    "Net-(U1304D-D4)",
+    9
+   ],
+   [
+    "Net-(U2104D-D4)",
+    9
+   ],
+   [
+    "Net-(U1204D-D4)",
+    9
+   ],
+   [
+    "Net-(U1804D-D4)",
+    9
+   ],
+   [
+    "Net-(U1004D-D4)",
+    9
+   ],
+   [
+    "Net-(U1704D-D4)",
+    9
+   ],
+   [
+    "Net-(U904D-D4)",
+    9
+   ],
+   [
+    "Net-(U2204D-D4)",
+    9
+   ],
+   [
+    "Net-(U503B-+)",
+    9
+   ],
+   [
+    "Net-(U1604D-D4)",
+    9
+   ],
+   [
+    "Net-(U1504D-D4)",
+    9
+   ],
+   [
+    "Net-(U804D-D4)",
+    9
+   ],
+   [
+    "Net-(U704D-D4)",
+    9
+   ],
+   [
+    "Net-(U2004D-D4)",
+    9
+   ],
+   [
+    "Net-(U1104D-D4)",
+    9
+   ],
+   [
+    "I_SLOW0",
+    8
+   ],
+   [
+    "I_SLOW3",
+    8
+   ],
+   [
+    "I_SLOW11",
+    8
+   ],
+   [
+    "Net-(D411-K1{slash}A2)",
+    8
+   ],
+   [
+    "I_SLOW14",
+    8
+   ],
+   [
+    "FAST_A6",
+    7
+   ],
+   [
+    "Net-(D419-K1{slash}A2)",
+    7
+   ]
+  ],
+  "n_nets": 60,
+  "fp_moved_count": 1,
+  "fp_moved": [
+   {
+    "ref": "C328",
+    "val": "100n",
+    "d": [
+     0.0,
+     -0.092
+    ],
+    "rot": [
+     180.0,
+     180.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   }
+  ],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [
+   {
+    "net": "/Channels/CH0/F",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH0/IB",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH0/OUT",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH0/OUT",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH1/F",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH1/IB",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH1/OUT",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH1/OUT",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH10/F",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH10/IB",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH10/OUT",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH10/OUT",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH11/F",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH11/IB",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH11/OUT",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH11/OUT",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH12/F",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH12/IB",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH12/OUT",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH12/OUT",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH13/F",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH13/IB",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH13/OUT",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH13/OUT",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH14/F",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH14/IB",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH14/OUT",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH14/OUT",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH15/F",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH15/IB",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH15/OUT",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH15/OUT",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH2/F",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH2/IB",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH2/OUT",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH2/OUT",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH3/F",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH3/IB",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH3/OUT",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH3/OUT",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   }
+  ],
+  "zones_removed": [
+   {
+    "net": "/Channels/CH0/IA",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH0/IB",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH0/OUT",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.15,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH0/OUT",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.24,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH1/IA",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH1/IB",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH1/OUT",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.15,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH1/OUT",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.24,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH10/IA",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH10/IB",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH10/OUT",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.15,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH10/OUT",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.24,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH11/IA",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH11/IB",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH11/OUT",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.15,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH11/OUT",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.24,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH12/IA",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH12/IB",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH12/OUT",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.15,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH12/OUT",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.24,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH13/IA",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH13/IB",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH13/OUT",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.15,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH13/OUT",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.24,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH14/IA",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH14/IB",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH14/OUT",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.15,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH14/OUT",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.24,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH15/IA",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH15/IB",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH15/OUT",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.15,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH15/OUT",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.24,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH2/IA",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH2/IB",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH2/OUT",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.15,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH2/OUT",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.24,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH3/IA",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH3/IB",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.08,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH3/OUT",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.15,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH3/OUT",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.24,
+    "rule_area": false
+   }
+  ],
+  "zone_layers": {
+   "F.Cu": 125,
+   "B.Cu": 128,
+   "In1.Cu": 3
+  },
+  "board_before": {
+   "edges": [
+    20.125,
+    23.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 1309,
+   "track_items": 19651
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    23.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 1309,
+   "track_items": 19853
+  },
+  "svg_layers": [
+   "F.Cu",
+   "B.Cu"
+  ],
+  "crop_mm": [
+   19.62,
+   22.77,
+   154.03,
+   90.58
+  ],
+  "crop_full_board": true
+ }
+}
