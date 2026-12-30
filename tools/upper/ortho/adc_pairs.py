@@ -15,10 +15,11 @@ def offs(c, s):
         o.append((p[0] + s * h * v[0], p[1] + s * h * v[1]))
     return o
 def fan(e, y, side, lead=.2):                    # from the point e level, then 45 degrees to the row y; side = 1 to the right
-    d = abs(y - e[1]); return [e] + ([(e[0] + side * lead, e[1]), (e[0] + side * (lead + d), y)] if d > .004 else [])
+    d = abs(y - e[1]); return [e] + ([(e[0] + side * lead, e[1]), (e[0] + side * (lead + d), y)] if d > .006 else [])
 G = {}                                            # net -> {layer: points}
 X = dict(D1=71.35, D2=71.85, D3=72.35, FCO=72.85, DCO=73.35, D4=74.91, D5=75.41, D6=75.91, D7=76.41, CLK=76.91); PIN = dict(D1=34.0, D2=35.0, D3=36.0, FCO=37.0, DCO=38.0, D4=39.0, D5=40.0, D6=41.25)
-def adc(n, yc, xv, yr): return [fan((69.45, (41. if n == 'D6' else yc) + s * .25), yc + s * h, 1) for s in (-1, 1)], [offs([(70.2, yc), (xv, yc), (xv, yr), (79.0, yr)], s) for s in (-1, 1)]
+ROW = dict(D3=35.855, FCO=36.95, DCO=38.05, D5=40.145)                # rows between the pins: room for one step of the shorter half (equal.py)
+def adc(n, yp, xv, yr): yc = ROW.get(n, yp); return [fan((69.45, (41. if n == 'D6' else yp) + s * .25), yc + s * h, 1) for s in (-1, 1)], [offs([(70.2, yc), (xv, yc), (xv, yr), (79.0, yr)], s) for s in (-1, 1)]
 def put_pair(n, P_, N_, lay_='In1.Cu'):
     for s, p in (('P', P_), ('N', N_)): G.setdefault('SA_' + (n[0] + s + n[1] if n[0] == 'D' and n[1].isdigit() else n + '_' + s), {}).setdefault(lay_, []).append(p)
 YR = dict(D1=31.79, D2=33.0, D3=34.0, FCO=35.2, DCO=36.0, D4=33.655, D5=34.455, D6=35.4, D7=36.2, CLK=37.0)
@@ -33,7 +34,11 @@ for n in ('D4', 'D5', 'D6'):
     f, m = adc(n, PIN[n], X[n], YR[n]); t = [[(q[0], m[i][-1][1]) if k == 0 else q for k, q in enumerate(T[n][i])] for i in (0, 1)]
     put_pair(n, *[f[i] + m[i][1:3] + t[i] for i in (0, 1)])
 def start(n, p, q, y): m = [offs([(68.2, y), (X[n], y), (X[n], YR[n]), (79.0, YR[n])], s) for s in (-1, 1)]; put_pair(n, *[e + m[i][1:3] + [(T[n][i][0][0], m[i][-1][1]), T[n][i][1]] for i, e in enumerate((p, q))])
-start('D7', [(67.95, 42.6), (67.95, 42.765)], [(67.45, 42.6), (67.45, 42.975)], 42.87); start('CLK', [(65.72, 43.75)], [(64.22, 44.22), (66.0, 44.22), (66.26, 43.96)], 43.855)
+start('CLK', [(65.99, 43.665), (66.19, 43.665), (66.275, 43.75)], [(64.38, 43.96)], 43.855)
+start('D7', [(67.95, 42.6), (67.95, 42.765)], [(67.45, 42.6), (67.45, 42.975)], 42.87); ALT = {n: G.pop(n) for n in ('SA_DP7', 'SA_DN7')}     # the straight row stays on the right (D0 there)
+# D7 of the left converter: the step of P comes down on the row above, which leaves room for the step of the clock under it
+T7 = 41.25; m = [offs([(69.0, 42.305), (X['D7'], 42.305), (X['D7'], YR['D7']), (79.0, YR['D7'])], s) for s in (-1, 1)]
+put_pair('D7', [(67.95, 42.6), (67.95, 42.765), (68.33, 42.765), (68.33, T7), (68.93, T7), (68.93, 42.2)] + m[0][1:3] + T['D7'][0], [(67.45, 42.6), (67.45, 42.975), (69.14, 42.975), (69.14, 42.41)] + m[1][1:3] + T['D7'][1])
 m = [offs([(68.2, 31.61), (70.82, 31.61), (70.82, 30.871), (78.5, 30.871)], s) for s in (-1, 1)]
 put_pair('D0', [(67.45, 32.3), (67.45, 31.505)] + m[0][1:3] + fan((78.75, 30.671), 30.766, -1, .15)[::-1], [(67.95, 32.3), (67.95, 31.715)] + m[1][1:3] + fan((78.75, 31.071), 30.976, -1, .15)[::-1])
 # front: straight pairs from the moved vias to the balls
@@ -71,12 +76,12 @@ if __name__ == '__main__':
     ends = collections.defaultdict(list)
     for t in b.GetTracks():
         if t.Type() == VT and short(t.GetNetname()).startswith(('SA_D', 'SB_D', 'SA_FCO', 'SB_FCO', 'SA_CLK', 'SB_CLK')): ends[short(t.GetNetname())].append(PT(t.GetPosition()))
-    H = {n: {l: [clean(p) for p in ps] for l, ps in d.items()} for n, d in G.items()}
+    H, ALT = [{n: {l: [clean(p) for p in ps] for l, ps in d.items()} for n, d in g.items()} for g in (G, ALT)]
     MV = {n: (75.35 if 'FCO' not in n else 74.85, VX[n[3:5].replace('P', '').replace('N', '') + n[5:6] if False else ('FCO' if 'FCO' in n else 'DCO' if 'DCO' in n else 'D3')], None) for n in ('SA_DP3', 'SA_DN3', 'SA_FCO_P', 'SA_FCO_N', 'SA_DCO_P', 'SA_DCO_N')}
     for n in list(H):                                 # the mirror: which net of the right half ends at the mirrored ADC via
         if 'CLK' in n: continue
         q = H[n][I1][0][0]; r = (2 * AX - q[0], q[1]); m = min(((math.dist(r, e), k) for k, es in ends.items() if k.startswith('SB') for e in es)); assert m[0] < .012, (n, m); m = m[1]
-        H[m] = {l: [[(round(2 * AX - x, 4), y) for x, y in p] for p in ps] for l, ps in H[n].items()}
+        H[m] = {l: [[(round(2 * AX - x, 4), y) for x, y in p] for p in ps] for l, ps in ALT.get(n, H[n]).items()}
         for l, ps in H[m].items():
             for p in ps:
                 for i in (0, -1):
@@ -87,7 +92,7 @@ if __name__ == '__main__':
                         p[i] = e
         if n in MV: MV[m] = (2 * AX - MV[n][0], 2 * AX - MV[n][1], None)
     q = H['SB_DN3'][I1][0]; q[-2:] = [(89.945, 33.4), (89.945, 34.2), (89.625, 34.2)]; q = H['SB_DP3'][I1][0]; q[-3:] = [(90.155, 33.9), (90.155, 35.0), (89.625, 35.0)]
-    H['SB_CLK_P'] = {I1: [[(90.425, 30.2), (90.425, 29.3), (107.93, 29.3)]]}; H['SB_CLK_N'] = {I1: [[(90.025, 30.2), (90.025, 29.09), (106.7, 29.09), (106.99, 28.8), (109.43, 28.8)]]}
+    H['SB_CLK_P'] = {I1: [[(90.425, 31.8), (90.425, 29.3), (107.315, 29.3), (107.4, 29.385), (107.6, 29.385)]]}; H['SB_CLK_N'] = {I1: [[(90.025, 31.45), (90.025, 29.09), (109.2, 29.09)]]}
     LL = [(n, l, p) for n, d in H.items() for l, ps in d.items() for p in ps]; u = fp('U201').GetCourtyard(pcbnew.F_CrtYd).BBox(); UB = [z / 1e6 for z in (u.GetLeft(), u.GetTop(), u.GetRight(), u.GetBottom())]; inU = lambda a, c, r: max(a[0], c[0]) + r > UB[0] and min(a[0], c[0]) - r < UB[2] and max(a[1], c[1]) + r > UB[1] and min(a[1], c[1]) - r < UB[3]
     hit = collections.defaultdict(set)
     vias = [(n, PT(t.GetPosition())) for n in () for t in ()]
@@ -123,5 +128,5 @@ if __name__ == '__main__':
                 if t.Type() == VT and abs(PT(t.GetPosition())[0] - MV[n][0]) < .02: off(t); micro(n, (round(MV[n][1], 4), PT(t.GetPosition())[1]), True)
                 elif t.Type() != VT and L(t.GetLayer()) == F0 and all(72 < q[0] < 101.5 for q in (PT(t.GetStart()), PT(t.GetEnd()))): off(t)
         for n, l, p in LL: track(n, l, p, .09, RR[n, l][1:])
-        supplies(b)
+        if '--again' not in sys.argv: supplies(b)          # --again: the pairs once more on the finished board, after memory.py
         done(sys.argv[2])
