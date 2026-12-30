@@ -23,7 +23,7 @@ function cutOut(S,first,open,go){const isles=new Set(),syms=new Set(),gnd=new Se
 
 /* the whole drawing for the supplies N. own: parts asked for, they decide which of the sixteen channels is shown */
 /* parts outside the channel sheets that also belong to one channel each (its register, its input to the oscilloscope): number -> channel */
-const seats=N=>{const M=new Map();for(const n of N)for(const [w,i] of B.steps[n]||[])for(const [,R] of B.walks[w][i][6]?.c||[])R.forEach((r,c)=>M.set(r,c));return M};
+const seats=N=>{const M=new Map();for(const n of N)for(const [w,i] of B.steps[n]||[])for(const [,R] of B.walks[w][i][6]?.c||[])if(new Set(R).size===16)R.forEach((r,c)=>M.set(r,c));return M};
 function flowOf(f,C,segs,cl,far,top,N,roots,fs=0,seed=null){const key=(x,y)=>Math.round(x*50)+' '+Math.round(y*50),pts=new Map(),add=(x,y)=>pts.set(key(x,y),[x,y]);for(const s of segs){add(s[1],s[2]);add(s[3],s[4])}for(const s of f.syms)for(const q of s[8])add(q[2],q[3]);
   /* cut the wires where another one meets them, the same piece once */
   const all=[...pts.values()],cut=new Map();for(const [n,a,b,c,d] of segs){const on=all.filter(([x,y])=>Math.abs((c-a)*(y-b)-(d-b)*(x-a))<.03*Math.hypot(c-a,d-b)&&x>=Math.min(a,c)-.02&&x<=Math.max(a,c)+.02&&y>=Math.min(b,d)-.02&&y<=Math.max(b,d)+.02).sort((p,q)=>Math.hypot(p[0]-a,p[1]-b)-Math.hypot(q[0]-a,q[1]-b));
