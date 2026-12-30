@@ -4,6 +4,8 @@ The DAC code steps by one DAC update (line 1.00 -> 1.25 V). The line voltage is 
 overshoot, settling to 1 % of the step and residual ringing at the end of the window. The line
 capacitance is the trace + connector + Crossbar + crossbar line (spec 3.8: 20-70 mm of trace).
 The time to charge the line is limited by the range resistor: R x C_line on the slow ranges.
+Every range runs twice: with a cell that draws half of the range and with an empty line (a cell in the high
+resistance state). The cell damps the loop, so on the 5 mA range the empty line is the worse case; found on 31.12.2026.
 """
 from concurrent.futures import ThreadPoolExecutor
 
@@ -14,6 +16,7 @@ import spice
 CLINE = (10e-12, 100e-12, 300e-12)
 V0, V1 = 1.0, 1.25
 # range: (cell resistance, window, time step) — cell draws about half of the range at 1 V
+OPEN = 1e12                                   # an empty line
 RANGES = {1: (500.0, 40e-6, 10e-9), 2: (50e3, 200e-6, 50e-9), 3: (5e6, 20e-3, 2e-6), 4: (400e6, 0.4, 20e-6)}
 # Range 4 (200 MOhm): with the TI model ngspice stops ("timestep too small"), so the three OPA197 run
 # on the simplified two-pole model (models/behavioural.lib, OPAMP_OPA197S). The run also repeats
@@ -60,13 +63,15 @@ def analyse(path, t_step, t_end):
 
 
 def one(args):
-    rng, cline, *rest = args
+    rng, cline, empty, *rest = args
     models, opa, tag = rest if rest else (None, None, "")
     rcell, t, step = RANGES[rng]
+    if empty:
+        rcell, tag = OPEN, tag + "_open"
     name = f"afe_step_{rng}_{cline * 1e12:g}p{tag}"
     text, out = deck(rng, rcell, cline, t, step, name, models, opa)
     spice.run(name, text)
-    return rng, cline, analyse(out, T0 + t / 4, T0 + t * 1.25)
+    return rng, cline, empty, analyse(out, T0 + t / 4, T0 + t * 1.25)
 
 
 def fmt_t(s):
@@ -74,19 +79,19 @@ def fmt_t(s):
 
 
 def run():
-    jobs = [(r, c) if r != 4 else (r, c, SIMPLE, None, "_s") for r in RANGES for c in CLINE]
-    fit = [(r, c, SIMPLE, None, "_s") for r in (1, 2, 3) for c in CLINE]
+    jobs = [(r, c, e) if r != 4 else (r, c, e, SIMPLE, None, "_s") for r in RANGES for e in (False, True) for c in CLINE]
+    fit = [(r, c, False, SIMPLE, None, "_s") for r in (1, 2, 3) for c in CLINE]
     with ThreadPoolExecutor(max_workers=8) as ex:
         res = list(ex.map(one, jobs))
         res_s = list(ex.map(one, fit))
-    vendor = {(r, c): a for r, c, a in res}
-    d_over = max(abs(a[2] - vendor[(r, c)][2]) for r, c, a in res_s)
-    d_settle = max(abs(a[4] - vendor[(r, c)][4]) / max(vendor[(r, c)][4], 1e-9) for r, c, a in res_s)
+    vendor = {(r, c): a for r, c, e, a in res if not e}
+    d_over = max(abs(a[2] - vendor[(r, c)][2]) for r, c, _, a in res_s)
+    d_settle = max(abs(a[4] - vendor[(r, c)][4]) / max(vendor[(r, c)][4], 1e-9) for r, c, _, a in res_s)
     rows, ok = [], True
-    for rng, cline, (v0, vf, over, ring, settle) in res:
+    for rng, cline, empty, (v0, vf, over, ring, settle) in res:
         passed = over <= MAX_OVERSHOOT and ring <= MAX_RING
         ok &= passed
-        rows.append((f"Предел {ch.FULL[rng]}{' (упрощ. модель ОУ)' if rng == 4 else ''}, линия {cline * 1e12:g} пФ",
+        rows.append((f"Предел {ch.FULL[rng]}{' (упрощ. модель ОУ)' if rng == 4 else ''}, линия {cline * 1e12:g} пФ{', пустая' if empty else ''}",
                      f"выброс {over:+.1f} %, установление до 1 % за {fmt_t(settle)}",
                      f"звон в конце {ring:.2f} %" + ("" if passed else " — **не годится**")))
     rows.append(("Предел 5 нА считан на упрощённой модели OPA197", f"на пределах 1–3 она отличается от модели TI на {d_over:.1f} п.п. выброса",
