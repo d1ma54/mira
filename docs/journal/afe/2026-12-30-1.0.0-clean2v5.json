@@ -1,0 +1,114 @@
+{
+ "hash": "6d4b8f5",
+ "full": "6d4b8f5e5c2554f7f0986ca69522cd5876463c97",
+ "date": "2026-12-30",
+ "subject": "AFE: чистые 2,5 В под прямыми углами, без длинных косых; атлас 0.18.1",
+ "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+ "theme": "afe-1.0.0-clean2v5",
+ "files": [
+  [
+   4,
+   0,
+   "docs/atlas/CHANGELOG.md"
+  ],
+  [
+   1,
+   1,
+   "docs/atlas/afe.html"
+  ],
+  [
+   1,
+   1,
+   "docs/atlas/afe/board.json"
+  ],
+  [
+   2,
+   2,
+   "docs/atlas/afe/paths.py"
+  ],
+  [
+   1,
+   0,
+   "hardware/AFE/CHANGELOG.md"
+  ],
+  [
+   70630,
+   70581,
+   "hardware/AFE/MIRA_AFE.kicad_pcb"
+  ],
+  [
+   16,
+   0,
+   "tools/upper/finish/square25_3012.py"
+  ]
+ ],
+ "changelog_added": "- **Чистые 2,5 В под прямыми углами:** от C210 одна дорожка вниз, развилка с двумя скруглениями, две ветки с поворотами на 90° радиусом 0,5 мм. Длинных косых участков нет. Всего 31,7 мм вместо 27,8, ширина прежняя, 0,32 мм. Скрипт — `tools/upper/finish/square25_3012.py`.",
+ "images": {
+  "pcb_before": "2026-12-30-afe-1.0.0-clean2v5-before.svg",
+  "pcb_after": "2026-12-30-afe-1.0.0-clean2v5-after.svg"
+ },
+ "board": {
+  "tracks_added": 22,
+  "tracks_removed": 17,
+  "vias": {},
+  "len_added_mm": 28.5,
+  "len_removed_mm": 24.6,
+  "layers": {
+   "B.Cu": 39
+  },
+  "new_track_widths_mm": {
+   "0.32": 22
+  },
+  "nets": [
+   [
+    "Net-(C210-Pad1)",
+    39
+   ]
+  ],
+  "n_nets": 1,
+  "fp_moved_count": 0,
+  "fp_moved": [],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [],
+  "zones_removed": [],
+  "zone_layers": {},
+  "board_before": {
+   "edges": [
+    20.125,
+    23.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 1309,
+   "track_items": 19727
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    23.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 1309,
+   "track_items": 19732
+  },
+  "svg_layers": [
+   "B.Cu"
+  ],
+  "crop_mm": [
+   79.13,
+   23.78,
+   90.19,
+   41.32
+  ],
+  "crop_full_board": false
+ }
+}
