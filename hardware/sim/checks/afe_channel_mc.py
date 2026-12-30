@@ -42,7 +42,7 @@ def one_step(args):
 def one_swing(args):
     seed, code = args
     f, text = ch.deck(1, 1e3, 0, 60e-6, 50e-9, vary_for(seed), code)
-    return seed, code, spice.run(f"afe_mc_vset_{code}_{seed}", text)["vl"]
+    return seed, code, spice.run(f"afe_mc_vset_{code}_{seed}", text, timeout=60)["vl"]     # a stuck set goes on with Gear
 
 
 def run():

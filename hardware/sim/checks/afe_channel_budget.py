@@ -13,7 +13,7 @@ K, T, Q = 1.380649e-23, 298.15, 1.602e-19
 # Datasheet figures
 OPA197_EN = 5.5e-9        # V/sqrt(Hz) at 1 kHz
 OPA197_IN = 1.5e-15       # A/sqrt(Hz), input current noise (typical)
-TMUX_QINJ = 0.6e-12       # C, charge injection of TMUX6112 (line) and TMUX6111 (range), CL 1 nF, Vs 0 V
+TMUX_QINJ = 0.6e-12       # C per switch, charge injection of TMUX6112 (line) and TMUX6111 (range), CL 1 nF, Vs 0 V
 TMUX_LEAK = {25: (5e-12, 20e-12)}     # A per terminal of either switch, typ and max at 25 C; 85 C max 140 pA
 RNG_RON = (120.0, 135.0)  # ohm: range switch TMUX6111 at +-15 V, Vs 0 V, typ and max at 25 C
 RNG_DRIFT, RNG_FLAT = 0.0052, 23.0    # 1/C at Vs 0 V; ohm, change of Ron over Vs = -10...+10 V, typ (max 33)
@@ -21,7 +21,8 @@ LEAK_DOUBLING = 18.0      # C: TMUX6112 typ 5 pA at 25 C -> ~50 pA at 85 C, i.e.
 # Terminals whose leakage ends up in the measured current on the 5 nA range: the loop holds the line
 # voltage, so any current injected at F, the line or SENSE returns through 200 MOhm.
 # TMUX6112: S1 (F), D1/D2 (line), S2 (SENSE), S3 (bleed, via 1 kOhm to the line) = 5; TMUX6111: D1, D2, D4 = 3.
-N_TMUX, N_RNG = 5, 3
+# The inputs of U703 (SENSE) and U706 (F) take their bias current from the same nodes: OPA197, 5 pA typ, 20 pA max at 25 C.
+N_TMUX, N_RNG, N_OPA = 5, 3, 2
 FS = {1: 5e-3, 2: 50e-6, 3: 500e-9, 4: 5e-9}
 
 
@@ -49,8 +50,8 @@ def run():
 
     # 2. Charge injection
     for cl in (10e-12, 30e-12, 100e-12):
-        rows.append((f"Скачок линии при отключении (Hi-Z), линия {cl * 1e12:g} пФ", f"{TMUX_QINJ / cl * 1e3:.0f} мВ",
-                     "TMUX6112 0,6 пКл; линия остаётся с этим напряжением"))
+        rows.append((f"Скачок линии при отключении (Hi-Z), линия {cl * 1e12:g} пФ", f"{2 * TMUX_QINJ / cl * 1e3:.0f} мВ",
+                     "TMUX6112, на линию размыкаются два ключа по 0,6 пКл; линия остаётся с этим напряжением"))
     for rng in (2, 3, 4):
         q_t = TMUX_QINJ / FS[rng]
         rows.append((f"Переключение на предел {ch.FULL[rng]}: заряд ключа TMUX6111", f"{TMUX_QINJ * 1e12:g} пКл",
@@ -59,7 +60,7 @@ def run():
     # 3. Leakage vs temperature on the 5 nA range: 5 line-switch and 3 range-switch terminals reach F / line.
     def leak(temp, which):
         f = 2 ** ((temp - 25) / LEAK_DOUBLING)
-        return (N_TMUX + N_RNG) * TMUX_LEAK[25][which] * f
+        return (N_TMUX + N_RNG + N_OPA) * TMUX_LEAK[25][which] * f
     for which, name in ((0, "типовые"), (1, "гарантированный максимум")):
         l25, l45, l70 = leak(25, which), leak(45, which), leak(70, which)
         drift = leak(55, which) - leak(45, which)
