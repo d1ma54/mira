@@ -12,7 +12,7 @@ New to electronics? Abbreviations and terms are explained in [section 11](#terms
 
 | Board | Size, mm | [Layers](#t-layers) | Parts | Most complex package | Min. [track / gap](#t-track-gap), mm | [Vias](#t-vias), mm |
 |---|---|---|---|---|---|---|
-| [AFE](#t-afe) | 133.35 × 66.75 | 8, [HDI](#t-hdi) [1+6+1](#t-stack) | 1309, two-sided | [BGA](#t-bga)-256, 0.8 mm pitch | 0.09 / 0.1 | laser 0.10 / 0.25 and through-hole from 0.3 / 0.4 |
+| [AFE](#t-afe) | 133.35 × 66.75 | 8, [HDI](#t-hdi) [1+6+1](#t-stack) | 1311, two-sided | [BGA](#t-bga)-256, 0.8 mm pitch | 0.09 / 0.1 | laser 0.10 / 0.25 and through-hole from 0.3 / 0.4 |
 | [Zynq](#t-zynq) module | ≈ 60 × 60 | ≈ 8–10 | ≈ 250–350, two-sided | BGA-400 or 484, 0.8 mm pitch | ≈ 0.09 / 0.09 | ≈ 0.2 / 0.4, possibly HDI |
 | [Mainboard](#t-mainboard) | ≈ 182 × 166 | ≈ 6–8 | ≈ 80–150 | 288-contact [slots](#t-slots) | ≈ 0.1 / 0.1 | ≈ 0.3 / 0.5 |
 | [Forming](#t-forming) | 133.4 × ≈ 60 | ≈ 4 | ≈ 100–200 | [QFN](#t-packages) / TSSOP | ≈ 0.15 / 0.15 | ≈ 0.3 / 0.6 |

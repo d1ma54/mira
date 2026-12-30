@@ -5,10 +5,12 @@ The page builds from it the table «что должно быть и где ме�
 RAILS = [  # net, depth in the tree, what must be there, current, the part in front of it, its kind, other points worth a look: (net, value, what it is)
     ("Net-(FB101-Pad1)", 0, "+18 В", "", "J101", "slot", ()),
     ("Net-(D101-K)", 1, "+18 В", "76 мА, до 172 мА", "FB101", "bead", ()),
-    ("+15V", 2, "+15 В", "", "U106", "ldo", (("Net-(U106-ADJ)", "13,7 В", "вывод ADJ"),)),
+    ("Net-(D105-K)", 2, "+15 В", "", "U106", "ldo", (("Net-(U106-ADJ)", "13,7 В", "вывод ADJ"),)),
+    ("+15V", 3, "+15 В", "", "R123", "bead", ()),                          # a resistor in the line is shown the way a bead is
     ("Net-(FB102-Pad1)", 0, "−18 В", "", "J101", "slot", ()),
     ("Net-(D102-A)", 1, "−18 В", "76 мА, до 172 мА", "FB102", "bead", ()),
-    ("-15V", 2, "−15 В", "", "U107", "ldo", (("Net-(U107-ADJ)", "−13,8 В", "вывод ADJ"),)),
+    ("Net-(U107-VOUT)", 2, "−15 В", "", "U107", "ldo", (("Net-(U107-ADJ)", "−13,8 В", "вывод ADJ"),)),
+    ("-15V", 3, "−15 В", "", "R133", "bead", ()),
     ("Net-(FB103-Pad1)", 0, "+5 В", "", "J101", "slot", ()),
     ("+5V", 1, "+5 В", "553 мА, до 696 мА", "FB103", "bead", ()),
     ("+1V1", 2, "1,1 В", "150 мА, до 350 мА, оценка", "U101", "buck", (("Net-(U101-EN)", "5 В", "разрешение EN"), ("Net-(U101-FB)", "0,6 В", "обратная связь FB"))),
