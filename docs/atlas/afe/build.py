@@ -129,6 +129,9 @@ def main():
     roles = "".join(f'<div><b>{a}</b><i style="width:{n / top * 100:.1f}%"></i><strong>{n}</strong><span>{escape(b)}</span></div>' for a, b, n in sorted(parts.roles(), key=lambda t: -t[2]))
 
     page = heads((HERE / "page.html").read_text()); left = dict(routes[0])
+    B = json.loads((HERE / "board.json").read_text()); said = "деталей {}, на обратной {}, переходов между слоями {}, из них микроотверстий {}.".format(B["sides"]["front"], B["sides"]["back"], B["vias"], B["micro"])
+    assert said in page, f"page.html, the board: must say «{said}»"
+    drawn = (HERE.parents[2] / "hardware/AFE/MIRA_AFE.kicad_pcb").read_text(); assert len(re.findall(r"\(via\b", drawn)) == B["vias"], "board.json is older than the board: run board.py and lines.py"
     page = re.sub(r"\{\{sig:(\w+)\}\}", lambda m: signals.blocks(m[1], tx, names), page).replace("{{lengths}}", signals.lengths()).replace("{{fixes}}", signals.fixes())
     page = re.sub(r"\{\{fig:(\w+)\|(.*?)\}\}", lambda m: figs.pop(m[1])(m[2]), page)
     page = re.sub(r"\{\{walk:([\w-]+)\}\}", lambda m: walk(m[1], left.pop(m[1])), page).replace("{{map}}", atlas)
