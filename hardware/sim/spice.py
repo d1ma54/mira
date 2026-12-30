@@ -19,7 +19,12 @@ def run(name, deck, timeout=1800):
         tmp.replace(init)
     cir = BUILD / f"{name}.cir"
     cir.write_text(deck)
-    p = subprocess.run(["ngspice", "-b", str(cir)], cwd=BUILD, capture_output=True, text=True, errors="replace", timeout=timeout)
+    try:
+        p = subprocess.run(["ngspice", "-b", str(cir)], cwd=BUILD, capture_output=True, text=True, errors="replace", timeout=timeout)
+    except subprocess.TimeoutExpired:                     # the solver got stuck on a switching edge: once more with Gear, as below
+        if "method=gear" not in deck and ".options" in deck:
+            return run(name, deck.replace(".options", ".options method=gear", 1), timeout)
+        raise
     out = p.stdout + p.stderr
     (BUILD / f"{name}.log").write_text(out)
     if "simulation(s) aborted" in out:

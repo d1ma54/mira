@@ -1,0 +1,575 @@
+{
+ "hash": "0e349f9",
+ "full": "0e349f9119296c2b2eb8bc01b91772ac911477e0",
+ "date": "2026-12-30",
+ "subject": "AFE: C#25, 0,5 пФ параллельно R#12 во всех 16 каналах — усилитель не раскачивается при отключённой линии",
+ "body": "Место под R#12; переходы I_SLOW9, 11, 14 и ARM_OK отведены вниз. DRC 0 ошибок, со схемой сходится.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+ "theme": "c25",
+ "files": [
+  [
+   97503,
+   92160,
+   "hardware/AFE/MIRA_AFE.kicad_pcb"
+  ],
+  [
+   6,
+   1,
+   "hardware/AFE/channel.kicad_sch"
+  ],
+  [
+   40,
+   0,
+   "tools/upper/ortho/c25.py"
+  ]
+ ],
+ "changelog_added": "",
+ "images": {
+  "pcb_before": "2026-12-30-afe-1.0.0-c25-before.svg",
+  "pcb_after": "2026-12-30-afe-1.0.0-c25-after.svg",
+  "sch_before": "2026-12-30-afe-1.0.0-c25-sch-before.svg",
+  "sch_after": "2026-12-30-afe-1.0.0-c25-sch-after.svg"
+ },
+ "board": {
+  "tracks_added": 113,
+  "tracks_removed": 12,
+  "vias": {
+   "+via:through": 4,
+   "-via:through": 4
+  },
+  "len_added_mm": 120.0,
+  "len_removed_mm": 19.6,
+  "layers": {
+   "F.Cu": 70,
+   "B.Cu": 64,
+   "In4.Cu": 15,
+   "In1.Cu": 8,
+   "In2.Cu": 8,
+   "In3.Cu": 8,
+   "In5.Cu": 8,
+   "In6.Cu": 8
+  },
+  "new_track_widths_mm": {
+   "0.2": 80,
+   "0.1": 16,
+   "0.12": 12,
+   "0.09": 5
+  },
+  "nets": [
+   [
+    "F",
+    80
+   ],
+   [
+    "SENSE",
+    16
+   ],
+   [
+    "ARM_OK",
+    14
+   ],
+   [
+    "I_SLOW11",
+    8
+   ],
+   [
+    "I_SLOW14",
+    8
+   ],
+   [
+    "I_SLOW9",
+    7
+   ]
+  ],
+  "n_nets": 6,
+  "fp_moved_count": 0,
+  "fp_moved": [],
+  "fp_added": [
+   {
+    "ref": "C1025",
+    "val": "0.5p C0G",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     86.065,
+     77.15,
+     -90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C1125",
+    "val": "0.5p C0G",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     102.065,
+     77.15,
+     -90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C1225",
+    "val": "0.5p C0G",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     118.065,
+     77.15,
+     -90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C1325",
+    "val": "0.5p C0G",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     134.065,
+     77.15,
+     -90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C1425",
+    "val": "0.5p C0G",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     150.065,
+     77.15,
+     -90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C1525",
+    "val": "0.5p C0G",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     23.585,
+     77.15,
+     -90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C1625",
+    "val": "0.5p C0G",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     39.585,
+     77.15,
+     -90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C1725",
+    "val": "0.5p C0G",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     55.585,
+     77.15,
+     -90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C1825",
+    "val": "0.5p C0G",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     71.585,
+     77.15,
+     -90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C1925",
+    "val": "0.5p C0G",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     87.585,
+     77.15,
+     -90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C2025",
+    "val": "0.5p C0G",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     103.585,
+     77.15,
+     -90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C2125",
+    "val": "0.5p C0G",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     119.585,
+     77.15,
+     -90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C2225",
+    "val": "0.5p C0G",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     135.585,
+     77.15,
+     -90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C725",
+    "val": "0.5p C0G",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     38.065,
+     77.15,
+     -90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C825",
+    "val": "0.5p C0G",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     54.065,
+     77.15,
+     -90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C925",
+    "val": "0.5p C0G",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     70.065,
+     77.15,
+     -90.0,
+     "B.Cu"
+    ]
+   }
+  ],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [
+   {
+    "net": "/Channels/CH0/SENSE",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH1/SENSE",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH10/SENSE",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH11/SENSE",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH12/SENSE",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH13/SENSE",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH14/SENSE",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH15/SENSE",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH2/SENSE",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH3/SENSE",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH4/SENSE",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH5/SENSE",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH6/SENSE",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH7/SENSE",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH8/SENSE",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CH9/SENSE",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.1,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/I_SLOW14",
+    "layers": [
+     "In4.Cu"
+    ],
+    "area_mm2": 0.07,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/ARM_OK",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   }
+  ],
+  "zones_removed": [
+   {
+    "net": "/Channels/I_SLOW11",
+    "layers": [
+     "In4.Cu"
+    ],
+    "area_mm2": 0.05,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/I_SLOW14",
+    "layers": [
+     "In4.Cu"
+    ],
+    "area_mm2": 0.05,
+    "rule_area": false
+   }
+  ],
+  "zone_layers": {
+   "B.Cu": 9,
+   "F.Cu": 8,
+   "In4.Cu": 3
+  },
+  "board_before": {
+   "edges": [
+    20.125,
+    23.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 1309,
+   "track_items": 17639
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    23.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 1325,
+   "track_items": 17740
+  },
+  "svg_layers": [
+   "F.Cu",
+   "In4.Cu",
+   "B.Cu"
+  ],
+  "crop_mm": [
+   21.11,
+   67.61,
+   152.53,
+   85.84
+  ],
+  "crop_full_board": false
+ },
+ "schematic": {
+  "components_added": [
+   [
+    "C1025",
+    "0.5p C0G",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C1125",
+    "0.5p C0G",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C1225",
+    "0.5p C0G",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C1325",
+    "0.5p C0G",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C1425",
+    "0.5p C0G",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C1525",
+    "0.5p C0G",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C1625",
+    "0.5p C0G",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C1725",
+    "0.5p C0G",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C1825",
+    "0.5p C0G",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C1925",
+    "0.5p C0G",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C2025",
+    "0.5p C0G",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C2125",
+    "0.5p C0G",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C2225",
+    "0.5p C0G",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C725",
+    "0.5p C0G",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C825",
+    "0.5p C0G",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C925",
+    "0.5p C0G",
+    "MIRA:C_0402_1005Metric"
+   ]
+  ],
+  "n_added": 16,
+  "components_removed": [],
+  "n_removed": 0,
+  "value_or_footprint_changed": [],
+  "n_changed": 0,
+  "pin_net_changes": 0,
+  "pin_net_changes_by_ref": [],
+  "pin_net_examples": [],
+  "nets_added": [],
+  "nets_removed": []
+ },
+ "schematic_files": [
+  [
+   7,
+   "channel.kicad_sch"
+  ]
+ ],
+ "sch_image_sheet": "channel.kicad_sch"
+}

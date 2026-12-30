@@ -35,7 +35,7 @@ def one_step(args):
     name = f"afe_mc_step_{rng}_{seed}"
     models = st.SIMPLE if rng == 4 else None
     text, out = st.deck(rng, rcell, CL, t, step, name, models, None, vary_for(seed))
-    spice.run(name, text)
+    spice.run(name, text, timeout=150)                     # a set normally takes seconds
     return seed, rng, st.analyse(out, st.T0 + t / 4, st.T0 + t * 1.25)
 
 
