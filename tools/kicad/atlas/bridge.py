@@ -68,7 +68,7 @@ class Board:
     def items(self, names, one):
         """ids of the copper of the nets; `one`: a single item of each, enough to highlight the whole net"""
         r = []
-        for n in [n for n in self.b.get_nets() if n.name in names]:
+        for n in [n for n in self.b.get_nets() if n.name.replace("{slash}", "/") in names]:            # KiCad hides the stroke in a name
             g = list(self.b.get_items_by_net(n)); r += g[:1] if one else g
         return [i.id.value for i in (r if one or len(r) <= 40 else self.outer(r))]
 

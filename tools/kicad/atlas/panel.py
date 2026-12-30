@@ -22,6 +22,7 @@ PANE, NAME = "MiraAtlas", "Атлас"
 FIT = "Zoom to Selected Objects"
 ZONES = {"Draw Zone Fills": "Enable", "Draw Zone Outlines": "Disable"}      # кнопки KiCad, которые меняют вид заливки, и имена их команд
 WIDTH = PYTHON.parents[2] / "width"                                         # какой ширины человек оставил панель
+net = lambda i: i.GetNetname().replace("{slash}", "/")                       # the name as in the atlas: KiCad hides the stroke
 CHIP = 8                                                                    # больше выводов — микросхема: горят только выводы открытой цепи
 MANY = 40                                                                   # на шаге деталей больше: так же у всех, иначе светится вся плата
 PX = 3.586                                                                  # точек экрана в миллиметре платы при масштабе 1
@@ -263,9 +264,9 @@ class Atlas(wx.Panel):
             one = f.GetReference() in chosen; Q = [p for p in f.Pads() if p.IsOnCopperLayer()]; D = drawing(f, own)
             r += D if one or len(body) <= MANY else [g for g in D if (g.GetWidth() >= CASE if isinstance(g, pcbnew.PCB_SHAPE) else f.GetReference() in refs)]
             few = not one and (chosen or len(Q) > CHIP or len(body) > MANY)
-            r += [p for p in Q if not few or p.GetNetname() in nets]
+            r += [p for p in Q if not few or net(p) in nets]
         if nets:                                                            # выделенные площадки KiCad рисует поверх переходных: переходные открытой цепи тоже выделяем
-            r += [v for v in b.GetTracks() if v.GetClass() == "PCB_VIA" and v.GetNetname() in nets and v.GetNetname() != "GND"]
+            r += [v for v in b.GetTracks() if v.GetClass() == "PCB_VIA" and net(v) in nets and net(v) != "GND"]
         return [g.m_Uuid.AsString() for g in r]
 
     def pieces(self, refs):
@@ -273,7 +274,7 @@ class Atlas(wx.Panel):
         shows its frame and name, not all its pads"""
         r = []; b = pcbnew.GetBoard(); own = drawings(b)
         for f in filter(None, map(b.FindFootprintByReference, refs)):
-            Q = [p for p in f.Pads() if p.IsOnCopperLayer()]; L = [*drawing(f, own), *(p for p in Q if not self.nets or len(Q) <= CHIP or p.GetNetname() in self.nets)]
+            Q = [p for p in f.Pads() if p.IsOnCopperLayer()]; L = [*drawing(f, own), *(p for p in Q if not self.nets or len(Q) <= CHIP or net(p) in self.nets)]
             r.append([f.m_Uuid.AsString(), [g.m_Uuid.AsString() for g in L]])
         return r
 
@@ -326,8 +327,8 @@ class Atlas(wx.Panel):
         if len(refs) == len(lot):                                           # одни детали или ничего
             return key, dict(refs=refs) if len(lot) <= 200 else None
         if len(lot) == 1 and isinstance(lot[0], pcbnew.PAD):
-            q = lot[0]; return key, dict(refs=[q.GetParentFootprint().GetReference()], pad=q.GetNumber(), net=q.GetNetname())
-        nets = {i.GetNetname() for i in lot if hasattr(i, "GetNetname") and i.GetNetname()}
+            q = lot[0]; return key, dict(refs=[q.GetParentFootprint().GetReference()], pad=q.GetNumber(), net=net(q))
+        nets = {net(i) for i in lot if hasattr(i, "GetNetname") and net(i)}
         return key, dict(net=nets.pop()) if len(nets) == 1 and not refs else None
 
     def on_timer(self, _):
