@@ -18,8 +18,8 @@ def spare(net, q):
 
 
 def still(net, q, src):
-    """a pin that takes nothing worth an arrow: a capacitor beside a resistor where several ways meet, and the resistor that only holds SENSE while the line is off"""
-    return q[0][0] == "C" and len(src) > 1 or net.endswith("/SENSE") and re.fullmatch(r"R\d+12", q[0])
+    """a pin that takes nothing worth an arrow: a capacitor beside a resistor where several ways meet, and the resistor that only holds SENSE while the line is off, and the two branches of the line that carry no current"""
+    return q[0][0] == "C" and len(src) > 1 or net.endswith("/SENSE") and re.fullmatch(r"R\d+12", q[0]) or bool(re.search(r"/LINE\d+$", net) and re.fullmatch(r"R\d+13|U\d+05", q[0]))
 
 
 def ends(net, src, main, pins, nets, value, supply):
