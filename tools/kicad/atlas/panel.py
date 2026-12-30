@@ -20,7 +20,10 @@ PYTHON = Path(os.environ.get("MIRA_ATLAS_PYTHON") or Path.home() / ".local/share
 BOARD = "MIRA_AFE"
 PANE, NAME = "MiraAtlas", "Атлас"
 FIT = "Zoom to Selected Objects"
+ZONES = {"Draw Zone Fills": "Enable", "Draw Zone Outlines": "Disable"}      # кнопки KiCad, которые меняют вид заливки, и имена их команд
 WIDTH = PYTHON.parents[2] / "width"                                         # какой ширины человек оставил панель
+CHIP = 8                                                                    # больше выводов — микросхема: горят только выводы открытой цепи
+MANY = 40                                                                   # на шаге деталей больше: так же у всех, иначе светится вся плата
 PX = 3.586                                                                  # точек экрана в миллиметре платы при масштабе 1
 panel = buttons = None                                                      # одна панель на окно редактора
 
@@ -57,21 +60,70 @@ def socket_path():
     return None
 
 
+def inactive(w):
+    """KiCad's own switch «Normal, Dim, Hide» for the layers that are not active: the button that is on. «Hide» can only be left over from a crash of the panel"""
+    def walk(w):
+        for c in w.GetChildren():
+            yield c
+            yield from walk(c)
+    three = [c for c in walk(w) if isinstance(c, wx.RadioButton)][:3]
+    return next((r for r in three[:2] if r.GetValue()), three[0] if three else None)
+
+
+def zone_buttons(f):
+    """{command: number of its button} of the two ways KiCad draws copper areas"""
+    r = {}
+    for w in f.GetChildren():
+        if isinstance(w, wx.aui.AuiToolBar):
+            for t in map(w.FindToolByIndex, range(w.GetToolCount())):
+                k = ZONES.get((t.GetShortHelp() or t.GetLabel()).split("\n")[0].split("\t")[0])
+                if k:
+                    r[k] = t.GetId()
+    return r
+
+
+def zone_mode(f):
+    """how the areas are drawn now, asked the way the button itself asks to know whether it is pressed"""
+    for k, i in zone_buttons(f).items():
+        e = wx.UpdateUIEvent(i)
+        if f.ProcessEvent(e) and e.GetSetChecked() and e.GetChecked():
+            return k
+    return "Outlines" if zone_buttons(f) else "Enable"
+
+
+CASE = pcbnew.FromMM(.1)                                                       # линии корпуса, контуры площадок тоньше
+
+
+def drawings(b):
+    """what parts.py has drawn on the board for the atlas: {part: its case, pads and name}"""
+    return {g.GetName()[6:]: g for g in b.Groups() if g.GetName().startswith("atlas ")}
+
+
+def drawing(f, own):
+    """the drawing of a part. One that is not where the part is (moved after parts.py) is of no use: then the assembly layer"""
+    q = [g for g in own[f.GetReference()].GetItems()] if f.GetReference() in own else []
+    case = [g.GetBoundingBox() for g in q if isinstance(g, pcbnew.PCB_SHAPE) and g.GetWidth() >= CASE]
+    if case and all(any(b.Contains(p.GetPosition()) for b in case) for p in f.Pads()):
+        return q
+    return [g for g in f.GraphicalItems() if g.GetLayer() in (pcbnew.F_Fab, pcbnew.B_Fab)]
+
+
 class Atlas(wx.Panel):
     def __init__(self, parent):
         import wx.html2 as web
         super().__init__(parent)
-        self.frame, self.busy, self.last, self.shown, self.ready, self.proc, self.closing = parent, 0, None, True, False, None, 0
+        self.nets = set(); self.frame, self.busy, self.last, self.shown, self.ready, self.proc, self.closing = parent, 0, None, True, False, None, 0
         self.spot = self.corner = self.mid = self.width = None; self.tick = 0
         self.view = web.WebView.New(self)
         box = wx.BoxSizer(wx.VERTICAL); box.Add(self.view, 1, wx.EXPAND); self.SetSizer(box)
         self.view.AddScriptMessageHandler("kicad")
         self.view.Bind(web.EVT_WEBVIEW_SCRIPT_MESSAGE_RECEIVED, self.on_page)
         self.view.LoadURL(PAGE.as_uri() + "?kicad")
+        self.zones = self.drawn = None                                      # вид заливки: каким был и какой сейчас
         self.layers, self.hidden = visible(), []                            # вернуть, когда панель закроют
         self.timer = wx.Timer(self); self.Bind(wx.EVT_TIMER, self.on_timer, self.timer)
         self.Bind(wx.EVT_WINDOW_DESTROY, self.on_destroy); self.Bind(wx.EVT_SIZE, self.on_size)
-        parent.Bind(wx.EVT_CLOSE, self.on_frame_close)
+        parent.Bind(wx.EVT_CLOSE, self.on_frame_close); self.mode = inactive(parent)
         self.start(); self.timer.Start(100)
 
     def on_size(self, e):
@@ -182,10 +234,14 @@ class Atlas(wx.Panel):
             self.mid = (full[0] + full[2]) / 2e6 - self.corner[0], (full[1] + full[3]) / 2e6 - self.corner[1]
         return True
 
-    def clean(self, on, flat):
+    def clean(self, on, flat, bare=False, only=False):
         """values and texts off the board; copper areas too, unless the chosen net has some. True = something changed: the board shows it after the next
         command about layers"""
         b = pcbnew.GetBoard(); want = {pcbnew.LAYER_FP_VALUES, pcbnew.LAYER_FP_TEXT} | (set() if flat else {pcbnew.LAYER_ZONES}) if on else set()
+        if bare:                                                            # у цепи нет своей заливки на этих слоях: чужая только мешает
+            want.add(pcbnew.LAYER_ZONES)
+        if only:                                                            # крестики деталей и линии связей поверх цепи
+            want |= {pcbnew.LAYER_ANCHOR, pcbnew.LAYER_RATSNEST}
         back = [i for i in self.hidden if i not in want]; off = [i for i in want if i not in self.hidden and b.IsElementVisible(i)]
         for i in back:
             b.SetElementVisibility(i, True)
@@ -193,6 +249,33 @@ class Atlas(wx.Panel):
             b.SetElementVisibility(i, False)
         self.hidden = [i for i in self.hidden if i in want] + off
         return bool(back or off)
+
+    @staticmethod
+    def names(refs, body, nets, chosen=()):
+        """parts seen as a whole when all else is dark or hidden: the case, the outline of every pad and the name from the atlas
+        layers of the board (parts.py) and the pads themselves.
+        A small part shows all its pads, also those of the lit nets: selected they are above the pads of the other side and no paler than their neighbours.
+        A chip shows only the pads of the lit nets: KiCad has one brightness for all that is selected, and nine pads are lost among 256. The same for all
+        when very many parts are open, and then only the cases are drawn: the outlines of all pads would run together into white spots.
+        `chosen`: the part that was clicked has all its pads lit, and the others then only those of the lit nets"""
+        r = []; b = pcbnew.GetBoard(); own = drawings(b)
+        for f in filter(None, map(b.FindFootprintByReference, dict.fromkeys([*chosen, *refs, *body]))):
+            one = f.GetReference() in chosen; Q = [p for p in f.Pads() if p.IsOnCopperLayer()]; D = drawing(f, own)
+            r += D if one or len(body) <= MANY else [g for g in D if (g.GetWidth() >= CASE if isinstance(g, pcbnew.PCB_SHAPE) else f.GetReference() in refs)]
+            few = not one and (chosen or len(Q) > CHIP or len(body) > MANY)
+            r += [p for p in Q if not few or p.GetNetname() in nets]
+        if nets:                                                            # выделенные площадки KiCad рисует поверх переходных: переходные открытой цепи тоже выделяем
+            r += [v for v in b.GetTracks() if v.GetClass() == "PCB_VIA" and v.GetNetname() in nets and v.GetNetname() != "GND"]
+        return [g.m_Uuid.AsString() for g in r]
+
+    def pieces(self, refs):
+        """a part under the mouse, piece by piece: selected as one, it would put out its outline and pads when the mouse leaves. While a net is lit a chip
+        shows its frame and name, not all its pads"""
+        r = []; b = pcbnew.GetBoard(); own = drawings(b)
+        for f in filter(None, map(b.FindFootprintByReference, refs)):
+            Q = [p for p in f.Pads() if p.IsOnCopperLayer()]; L = [*drawing(f, own), *(p for p in Q if not self.nets or len(Q) <= CHIP or p.GetNetname() in self.nets)]
+            r.append([f.m_Uuid.AsString(), [g.m_Uuid.AsString() for g in L]])
+        return r
 
     # ---- the page
     def js(self, code):
@@ -207,7 +290,10 @@ class Atlas(wx.Panel):
         if m["t"] == "ready":
             self.ready = True; return
         board = pcbnew.GetBoard()
-        for q in (m, m.get("goal")):
+        if m["t"] == "hover":
+            m["parts"] = self.pieces(m["parts"])
+        chosen = m["parts"] if m["t"] == "show" else ()
+        for q in (m, m.get("goal")) if m["t"] != "hover" else ():
             if q:
                 feet = [board.FindFootprintByReference(r) for r in q["parts"]]
                 if None in feet:
@@ -217,8 +303,17 @@ class Atlas(wx.Panel):
             if w and w.get("pins"):
                 w["pins"] = [p.m_Uuid.AsString() for q in w["pins"] for f in [board.FindFootprintByReference(q.rsplit(".", 1)[0])] if f for p in f.Pads() if p.GetNumber() == q.rsplit(".", 1)[1]]
         if m["t"] == "show":
-            m["sync"] = self.clean(m["clean"], m["flat"])
+            self.nets = set(m["nets"]); m["sync"] = self.clean(m["clean"], m["flat"], m.get("bare", False), m.get("only") or m.get("thin")); m["names"] = self.names(m.get("names", []), m.get("body", []), set(m["nets"]), chosen)
+            if self.zones is None:
+                self.zones = self.drawn = zone_mode(self.frame)
+            m["zones"] = self.areas("Disable" if m.get("thin") else self.zones)
         self.busy = 1; self.tell(m)
+
+    def areas(self, want):
+        """the command that draws the copper areas so, '' if they are drawn so already. Only the borders while a way is shown over the whole board: the fill would cover it"""
+        if not want or want == self.drawn:
+            return ""
+        self.drawn = want; return "pcbnew.Control.zoneDisplay" + want
 
     # ---- clicks on the board
     def chosen(self):
@@ -242,7 +337,7 @@ class Atlas(wx.Panel):
             return
         if not self.IsShownOnScreen():
             if self.shown and not self.frame.IsIconized() and not self.pane().IsShown():
-                self.shown = False; self.busy = 1; self.clean(False, False); self.tell({"t": "restore"})
+                self.shown = False; self.busy = 1; self.clean(False, False); self.tell({"t": "restore", "zones": self.areas(self.zones)}); self.zones = None
             return
         self.shown = True; self.tick += 1
         if self.tick % 20 == 0 and self.GetSize().width != self.width:
@@ -270,6 +365,10 @@ class Atlas(wx.Panel):
         e.Skip()
         if self.shown and self.layers:
             self.clean(False, False); pcbnew.GetBoard().SetVisibleLayers(self.layers); self.closing = time.monotonic()
+            if self.areas(self.zones):
+                i = zone_buttons(self.frame).get(self.zones); i and self.frame.ProcessEvent(wx.CommandEvent(wx.wxEVT_MENU, i))
+            if self.mode and not self.mode.GetValue():                      # «Только эта цепь» прячет чужие слои: следующий запуск открыл бы пустую плату
+                self.mode.SetValue(True); self.mode.GetEventHandler().ProcessEvent(wx.CommandEvent(wx.EVT_RADIOBUTTON.typeId, self.mode.GetId()))
 
     def stop(self):
         if self.timer:

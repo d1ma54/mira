@@ -16,6 +16,7 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE))
 import calc, circuits, graphics, nets, parts, signals, walks     # noqa: E402
 from sch import Netlist, rus                              # noqa: E402
+from why import ROLE                                     # noqa: E402
 
 HOT = """<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>"""
 SECT = {"io": ("io", "Что подать"), "pin": ("power", "Питание"), "pm15": ("power", "Питание"), "buck": ("power", "Питание"), "ldo": ("power", "Питание"), "fpga": ("fpga", "Запуск"), "regs": ("regs", "Регистры"),
@@ -122,7 +123,7 @@ def main():
                     b[1].append(SECT[sec][1])
     brow = "".join(f"<tr><td>{escape(v)}</td><td>{escape(p)}</td><td>{x[0]}</td><td>{l or 'нет'}</td><td>{', '.join(x[1])}</td></tr>" for (v, p, l), x in sorted(bom.items(), key=lambda t: -t[1][0]))
     assert sum(x[0] for x in bom.values()) == len(nl.comp)
-    data = dict(vfs=c["vfs"], ifs=c["ifs"], slsb=c["slsb"], ronl=calc.RON_LINE, ranges=[{k: r[k] for k in ("n", "fs", "re", "lsb", "tau", "ta")} for r in c["ranges"]], groups=groups, values=vals, parts=plist, roles=[[t, nb(w), [gid[n] for n in names.split("|")]] for t, w, names in parts.ROLES])
+    data = dict(vfs=c["vfs"], ifs=c["ifs"], slsb=c["slsb"], ronl=calc.RON_LINE, ranges=[{k: r[k] for k in ("n", "fs", "re", "lsb", "tau", "ta")} for r in c["ranges"]], short=ROLE, groups=groups, values=vals, parts=plist, roles=[[t, nb(w), [gid[n] for n in names.split("|")]] for t, w, names in parts.ROLES])
 
     top = max(n for *_, n in parts.roles())
     roles = "".join(f'<div><b>{a}</b><i style="width:{n / top * 100:.1f}%"></i><strong>{n}</strong><span>{escape(b)}</span></div>' for a, b, n in sorted(parts.roles(), key=lambda t: -t[2]))
@@ -144,7 +145,7 @@ def main():
     print(f"viewer: {page.count('data-see=')} places open a net, {len(offered)} open a part")
     head, body = page.split("<body", 1); body, script = body.split("\n<script>\n", 1)
     body = "".join(x if x.startswith("<") else nb(x) for x in re.split(r"(<[^>]*>)", "<body" + body))[5:]
-    page = head + "<body" + body + "\n<script>\n" + script.replace("{{data}}", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("],", "],\n", 0)).replace("{{tour}}", json.dumps({k: [t, routes[0][k]["title"], int(bool(routes[0][k]["ch"]))] for k, t in SHORT.items()}, ensure_ascii=False)).replace("{{viewer}}", "\n\n".join((HERE / f).read_text().rstrip() for f in ("viewer.js", "pages.js", "supply.js", "app.js", "kicad.js"))).replace("{{hot}}", HOT)
+    page = head + "<body" + body + "\n<script>\n" + script.replace("{{data}}", re.sub(r"(?<=\d) (?=(?:В|мА|А|мкФ|нФ|пФ|мм|Ом|кОм|МОм|МГц|Гц|мВт|Вт|%)(?![а-яёА-ЯЁ\w]))", "\u00a0", json.dumps(data, ensure_ascii=False, separators=(",", ":"))).replace("],", "],\n", 0)).replace("{{tour}}", json.dumps({k: [t, routes[0][k]["title"], int(bool(routes[0][k]["ch"]))] for k, t in SHORT.items()}, ensure_ascii=False)).replace("{{viewer}}", "\n\n".join((HERE / f).read_text().rstrip() for f in ("viewer.js", "pages.js", "path.js", "way.js", "supply.js", "leaf.js", "app.js", "kicad.js"))).replace("{{hot}}", HOT)
     assert "{{" not in page, re.findall(r"\{\{.{0,30}", page)[:5]
     page = page.replace("<!--nvd-->", f'<script type="text/plain" id="nvd">{blob}</script>')
     dst = HERE.parent / "afe.html"

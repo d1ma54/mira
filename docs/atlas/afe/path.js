@@ -1,0 +1,2 @@
+/* «Путь по плате» of a step (paths.py): the way of the current over the layers, a line with the colours of the layer buttons for every stretch. Nothing to press */
+const PATHS=it=>{const P=B.paths,L=P?.lines[it.w]?.[it.i];return L?`<h5>Тот же путь словами, слой за слоем</h5><p class="sub">Плата сверху, слот внизу.</p><ol class="way">${L.map(([S,t])=>`<li><p class="ly">${S.map(l=>`<span><i style="background:${P.layers[l][1]}"></i>${P.layers[l][0]}</span>`).join('')}</p><p>${t}</p></li>`).join('')}</ol>`:''};
