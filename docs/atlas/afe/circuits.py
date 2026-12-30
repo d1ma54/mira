@@ -164,10 +164,10 @@ def adcsvc(nl):
 
 def pm15(nl):
     N = lambda r, p: nl.net[(r, p)]
-    s = Sheet("pm15", 118, 54, nl, "Схема стабилизаторов +15 В на LM317M и −15 В на LM337 вместе с входными фильтрами и диодами")
-    for y, vin, fb, d, c1, c2, c3, c4, u, r1, r2, ca, dd, co, ch, rs, cs, neg in (
-            (8, "+18 В", "FB101", "D101", "C101", "C102", "C150", "C151", "U106", "R120", "R121", "C152", "D105", "C153", "C154", "R122", "C155", False),
-            (36, "−18 В", "FB102", "D102", "C103", "C104", "C160", "C161", "U107", "R130", "R131", "C162", "D106", "C163", "C164", "R132", "C165", True)):
+    s = Sheet("pm15", 138, 54, nl, "Схема стабилизаторов +15 В на LM317M и −15 В на LM337 вместе с входными фильтрами и диодами")
+    for y, vin, fb, d, c1, c2, c3, c4, u, r1, r2, ca, dd, co, ch, rs, cs, ser, neg in (
+            (8, "+18 В", "FB101", "D101", "C101", "C102", "C150", "C151", "U106", "R120", "R121", "C152", "D105", "C153", "C154", "R122", "C155", "R123", False),
+            (36, "−18 В", "FB102", "D102", "C103", "C104", "C160", "C161", "U107", "R130", "R131", "C162", "D106", "C163", "C164", "R132", "C165", "R133", True)):
         J = nl.net[(fb, "1")]; A = nl.net[(fb, "2")]
         s.port(8, y, vin, J, "l", "слот", hot=True); s.wire((8, y), (10, y), hot=True); s.FB(fb, 13, y, val=None); s.wire((16, y), (48, y), hot=True)
         s.D(d, 20, y + 5, not neg, "1" , "2", val="B5819W"); s.wire((20, y), (20, y + 2.8)); s.gnd(20, y + 7.2)
@@ -175,14 +175,15 @@ def pm15(nl):
         s.C(c3, 38, y + 5, val="+ " + c4); s.wire((38, y), (38, y + 3)); s.gnd(38, y + 7)
         pi, po = ("3", "2") if not neg else ("2", "3")
         s.box(u, 50, y - 3, 14, 7, u, "LM317M" if not neg else "LM337", ty=2.8, pins=[("l", 3, pi, ""), ("r", 3, po, ""), ("b", 7, "1", "")])
-        s.wire((66, y), (104, y), hot=True)
+        q, xs, xo, xd, xc = ((106, 90, 98, 115) if not neg else (89, 105, 114, 96)) + (80,)     # where the resistor in the line stands, then damper, diode, big and small capacitor
+        s.wire((66, y), (q - 3, y), hot=True); s.R(ser, q, y, val="0,22 Ом"); s.wire((q + 3, y), (124, y), hot=True)
         s.wire((57, y + 6), (57, y + 8), (72, y + 8)); s.text(57.6, y + 7.4, "ADJ", "v")
         s.R(r1, 72, y + 4, "v", val="240 Ом"); s.wire((72, y), (72, y + 1)); s.wire((72, y + 7), (72, y + 8)); s.R(r2, 72, y + 12, "v", val="2,61 кОм"); s.wire((72, y + 8), (72, y + 9)); s.gnd(72, y + 15)
         s.C(ca, 63, y + 12, side="l", val="1 мкФ"); s.wire((63, y + 8), (63, y + 10)); s.gnd(63, y + 14)
-        s.C(co, 83, y + 5, val="+ " + ch); s.wire((83, y), (83, y + 3)); s.gnd(83, y + 7)
-        s.R(rs, 92, y + 4, "v", val="1 Ом"); s.wire((92, y), (92, y + 1)); s.C(cs, 92, y + 9.5, val="10 мкФ"); s.wire((92, y + 7), (92, y + 7.5)); s.gnd(92, y + 11.5)
-        s.D(dd, 101, y + 5, not neg, "1", "2", val="B5819W"); s.wire((101, y), (101, y + 2.8)); s.gnd(101, y + 7.2)
-        s.port(104, y, "+15 В" if not neg else "−15 В", "+15V" if not neg else "-15V", "r", "к каналам", hot=True)
+        [(s.C(r, x, y + 5, val=v), s.wire((x, y), (x, y + 3)), s.gnd(x, y + 7)) for r, x, v in ((ch, xc, "100 нФ"), (co, xd, "10 мкФ"))]
+        s.R(rs, xs, y + 4, "v", val="1 Ом"); s.wire((xs, y), (xs, y + 1)); s.C(cs, xs, y + 9.5, val="10 мкФ"); s.wire((xs, y + 7), (xs, y + 7.5)); s.gnd(xs, y + 11.5)
+        s.D(dd, xo, y + 5, not neg, "1", "2", val="B5819W"); s.wire((xo, y), (xo, y + 2.8)); s.gnd(xo, y + 7.2)
+        s.port(124, y, "+15 В" if not neg else "−15 В", "+15V" if not neg else "-15V", "r", "к каналам", hot=True)
     return s
 
 def buck(nl):

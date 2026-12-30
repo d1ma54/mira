@@ -1,0 +1,406 @@
+{
+ "hash": "302bdfa",
+ "full": "302bdfa9f6f0c0703bcbbd760614f3b308c51972",
+ "date": "2026-12-30",
+ "subject": "AFE: R123 и R133, 0,22 Ом в линиях ±15 В — стабилизаторы не раскачиваются от конденсаторов каналов",
+ "body": "R123 на месте катода D105, R133 на повороте дорожки −15 В; D105 развёрнут и сдвинут под U106. DRC 0 ошибок, со схемой сходится.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+ "theme": "r15",
+ "files": [
+  [
+   92503,
+   91824,
+   "hardware/AFE/MIRA_AFE.kicad_pcb"
+  ],
+  [
+   1,
+   1,
+   "hardware/AFE/power.kicad_sch"
+  ],
+  [
+   2,
+   2,
+   "tools/upper/finish/irdrop.py"
+  ],
+  [
+   36,
+   0,
+   "tools/upper/ortho/r015.py"
+  ],
+  [
+   66,
+   0,
+   "tools/upper/ortho/r015_sch.py"
+  ]
+ ],
+ "changelog_added": "",
+ "images": {
+  "pcb_before": "2026-12-30-afe-1.0.0-r15-before.svg",
+  "pcb_after": "2026-12-30-afe-1.0.0-r15-after.svg"
+ },
+ "board": {
+  "tracks_added": 14,
+  "tracks_removed": 16,
+  "vias": {
+   "+via:through": 1,
+   "-via:through": 1
+  },
+  "len_added_mm": 41.0,
+  "len_removed_mm": 39.8,
+  "layers": {
+   "F.Cu": 25,
+   "B.Cu": 9,
+   "In1.Cu": 2,
+   "In2.Cu": 2,
+   "In3.Cu": 2,
+   "In4.Cu": 2,
+   "In5.Cu": 2,
+   "In6.Cu": 2
+  },
+  "new_track_widths_mm": {
+   "0.4": 6,
+   "0.43": 5,
+   "0.64": 2,
+   "0.5": 1
+  },
+  "nets": [
+   [
+    "+15V",
+    13
+   ],
+   [
+    "Net-(D105-K)",
+    10
+   ],
+   [
+    "-15V",
+    5
+   ],
+   [
+    "GND",
+    2
+   ],
+   [
+    "Net-(U107-VOUT)",
+    2
+   ]
+  ],
+  "n_nets": 5,
+  "fp_moved_count": 1,
+  "fp_moved": [
+   {
+    "ref": "D105",
+    "val": "B5819W",
+    "d": [
+     -3.2,
+     0.0
+    ],
+    "rot": [
+     180.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   }
+  ],
+  "fp_added": [
+   {
+    "ref": "R123",
+    "val": "0.22R 1%",
+    "fp": "MIRA:R_0402_1005Metric",
+    "at": [
+     152.6,
+     38.14,
+     -90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R133",
+    "val": "0.22R 1%",
+    "fp": "MIRA:R_0402_1005Metric",
+    "at": [
+     143.655,
+     43.67,
+     -90.0,
+     "B.Cu"
+    ]
+   }
+  ],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [
+   {
+    "net": "Net-(D105-K)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.18,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(D105-K)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.31,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(D105-K)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.85,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(D105-K)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.92,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(D105-K)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 1.21,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(D105-K)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 1.39,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(D105-K)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 1.48,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(D105-K)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 1.61,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(D105-K)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 42.21,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U107-VOUT)",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.87,
+    "rule_area": false
+   }
+  ],
+  "zones_removed": [
+   {
+    "net": "+15V",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.31,
+    "rule_area": false
+   },
+   {
+    "net": "+15V",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 1.21,
+    "rule_area": false
+   },
+   {
+    "net": "+15V",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 42.21,
+    "rule_area": false
+   },
+   {
+    "net": "-15V",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.34,
+    "rule_area": false
+   }
+  ],
+  "zone_layers": {
+   "F.Cu": 12,
+   "B.Cu": 2
+  },
+  "board_before": {
+   "edges": [
+    20.125,
+    23.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 1325,
+   "track_items": 17740
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    23.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 1327,
+   "track_items": 17738
+  },
+  "svg_layers": [
+   "F.Cu",
+   "B.Cu"
+  ],
+  "crop_mm": [
+   140.9,
+   24.95,
+   154.03,
+   46.65
+  ],
+  "crop_full_board": false
+ },
+ "schematic": {
+  "components_added": [
+   [
+    "R123",
+    "0.22R 1%",
+    "MIRA:R_0402_1005Metric"
+   ],
+   [
+    "R133",
+    "0.22R 1%",
+    "MIRA:R_0402_1005Metric"
+   ]
+  ],
+  "n_added": 2,
+  "components_removed": [],
+  "n_removed": 0,
+  "value_or_footprint_changed": [],
+  "n_changed": 0,
+  "pin_net_changes": 8,
+  "pin_net_changes_by_ref": [
+   [
+    "C154",
+    1
+   ],
+   [
+    "C164",
+    1
+   ],
+   [
+    "D105",
+    1
+   ],
+   [
+    "R120",
+    1
+   ],
+   [
+    "R122",
+    1
+   ],
+   [
+    "R130",
+    1
+   ],
+   [
+    "U106",
+    1
+   ],
+   [
+    "U107",
+    1
+   ]
+  ],
+  "pin_net_examples": [
+   [
+    "C154",
+    "1",
+    "+15V",
+    "Net-(D105-K)"
+   ],
+   [
+    "C164",
+    "1",
+    "-15V",
+    "Net-(U107-VOUT)"
+   ],
+   [
+    "D105",
+    "1",
+    "+15V",
+    "Net-(D105-K)"
+   ],
+   [
+    "R120",
+    "1",
+    "+15V",
+    "Net-(D105-K)"
+   ],
+   [
+    "R122",
+    "1",
+    "+15V",
+    "Net-(D105-K)"
+   ],
+   [
+    "R130",
+    "1",
+    "-15V",
+    "Net-(U107-VOUT)"
+   ],
+   [
+    "U106",
+    "2",
+    "+15V",
+    "Net-(D105-K)"
+   ],
+   [
+    "U107",
+    "3",
+    "-15V",
+    "Net-(U107-VOUT)"
+   ]
+  ],
+  "nets_added": [
+   "Net-(D105-K)",
+   "Net-(U107-VOUT)"
+  ],
+  "nets_removed": []
+ },
+ "schematic_files": [
+  [
+   2,
+   "power.kicad_sch"
+  ]
+ ]
+}

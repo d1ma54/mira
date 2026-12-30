@@ -27,20 +27,21 @@ import why
 
 HOP, MAIN = 90, "UFLYJQT"                  # what a via costs; the parts that count as a goal, the rest is served on the way
 V18, M18, V5, V33 = (f"Net-(FB10{k}-Pad1)" for k in (1, 2, 3, 4))
-SUPPLY = {V18, M18, V5, V33, "Net-(D101-K)", "Net-(D102-A)", "+15V", "-15V", "+5V", "/Precise ADCs/AVCC_A", "/Precise ADCs/AVCC_B", "+1V1", "+1V8", "Net-(D410-K2)",
+SUPPLY = {V18, M18, V5, V33, "Net-(D101-K)", "Net-(D102-A)", "Net-(D105-K)", "+15V", "Net-(U107-VOUT)", "-15V", "+5V", "/Precise ADCs/AVCC_A", "/Precise ADCs/AVCC_B", "+1V1", "+1V8", "Net-(D410-K2)",
           "Net-(C468-Pad1)", "Net-(D510-K2)", "Net-(C568-Pad1)", "+3V3", "+2V5", "Net-(C210-Pad1)", "+2V8", "+3.3VA"}
 # step: (source, its net, what it is called on the page); its groups take the same way
-FROM = {"+15 В": ("U106", "+15V", "+15 В"), "−15 В": ("U107", "-15V", "−15 В"), "+5 В после бусины": ("FB103", "+5V", "+5 В"), "1,1 В для ядра ПЛИС": ("L101", "+1V1", "1,1 В"),
+FROM = {"+15 В": ("U106", "Net-(D105-K)", "+15 В"), "−15 В": ("U107", "Net-(U107-VOUT)", "−15 В"), "+5 В после бусины": ("FB103", "+5V", "+5 В"), "1,1 В для ядра ПЛИС": ("L101", "+1V1", "1,1 В"),
         "1,8 В для осциллографа": ("L102", "+1V8", "1,8 В"), "+3,3 В после бусины": ("FB104", "+3V3", "+3,3 В"), "2,5 В для быстрых пар": ("U103", "+2V5", "2,5 В"),
         "2,8 В для усилителей осциллографа": ("U104", "+2V8", "2,8 В"), "3,3 В только для ЦАП": ("U105", "+3.3VA", "3,3 В")}
 # ways that are written down: (source, net, name, parts in order, parts the way goes through)
 OWN = {"Четыре шины из слота": [("J101", V18, "+18 В", "FB101", ""), ("J101", M18, "−18 В", "FB102", ""), ("J101", V5, "+5 В", "FB103", ""), ("J101", V33, "+3,3 В", "FB104", "")],
-       "Как держатся +15 В": [("U106", "+15V", "+15 В", "R120 C152 R121 U106", "R120")], "Как держатся −15 В": [("U107", "-15V", "−15 В", "R130 C162 R131 U107", "R130")],
-       "Чтобы ±15 В не звенели": [("U106", "+15V", "+15 В", "R122 C155", "R122"), ("U107", "-15V", "−15 В", "R132 C165", "R132")],
+       "Как держатся +15 В": [("U106", "Net-(D105-K)", "+15 В", "R120 C152 R121 U106", "R120")], "Как держатся −15 В": [("U107", "Net-(U107-VOUT)", "−15 В", "R130 C162 R131 U107", "R130")],
+       "Чтобы ±15 В не звенели": [("U106", "Net-(D105-K)", "+15 В", "R122 C155 R123", "R122"), ("U107", "Net-(U107-VOUT)", "−15 В", "R133 R132 C165", "R133 R132")],
        "Кто включает преобразователи": [("R110", "Net-(U101-EN)", "сигнал «работай»", "U101", ""), ("R113", "Net-(U102-EN)", "сигнал «работай»", "U102", "")],
        "Как 5 В становятся ниже": [("U101", "Net-(U101-SW)", "толчки", "L101", ""), ("U102", "Net-(U102-SW)", "толчки", "L102", "")],
        "Как держатся 1,1 и 1,8 В": [("L101", "+1V1", "1,1 В", "R111 R112 U101", "R111"), ("L102", "+1V8", "1,8 В", "R114 R115 U102", "R114")]}
 PM18 = {"+18 В": ("FB101", "Net-(D101-K)", "+18 В"), "−18 В": ("FB102", "Net-(D102-A)", "−18 В")}
+SERIES = {"R123", "R133"}                   # resistors in the line of a supply: the way goes on behind them
 WITHOUT = {"Земля"}                        # the ground is a whole layer: nothing to follow
 
 
@@ -164,7 +165,7 @@ class Copper:
             if on:
                 legs.append([n, s, on])
                 for p in on:
-                    if p[:2] == "FB" or p[0] == "L" or p in through:
+                    if p[:2] == "FB" or p[0] == "L" or p in SERIES or p in through:
                         todo += [(p, m) for m in self.net[p] if m not in (n, "GND") and (m in SUPPLY or p in through) and m not in [q[0] for q in legs]]
         at, via, runs, vias, roots = {}, {}, [], [], []
         for n, s, on in legs:
@@ -203,6 +204,8 @@ def spec(steps):
         to = lambda r, c: re.sub(r"\d+$", lambda m: str(int(m[0]) + 100 * c), r) if re.fullmatch(r"[A-Z]+7\d\d", r) else walks.shift(r, c) if r in heads else r
         groups = [(n, p.split()) for n, _, p in why.PARTS["power"][t]]; every = [p for _, g in groups for p in g]
         for key, parts, first, way in [(str(i), every, False, None)] + [(f"{i}:{j}", g, j == 0 and t in ("+15 В", "−15 В"), PM18.get(n)) for j, (n, g) in enumerate(groups)]:
+            for r, s in (("R123", "+15 В"), ("R133", "−15 В")):                   # everything behind the regulator is reached through its resistor
+                parts = [r] + parts if t == s and r not in parts else parts
             roads = [PM18["+18 В"], PM18["−18 В"]] if t == "±18 В после бусин" and not way else [way or FROM[t]]
             for bead, d in (("FB401", "D410"), ("FB501", "D510")):            # the bead before the diodes belongs to the group of the ADC, the way goes through it
                 parts = [bead] + parts if d in parts and bead not in parts else parts

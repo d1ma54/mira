@@ -61,7 +61,8 @@ function flowOf(f,C,segs,cl,far,top,N,roots,fs=0,seed=null){const key=(x,y)=>Mat
   f.w=b[2]-b[0]+8;f.h=b[3]-b[1]+8;return {f,C}}
 /* from the slot to one part: the wires and the parts they go through */
 function supplyWay(f,p,own){const {segs,syms}=f.back(refAt(p),(q,n)=>own.includes(n)),J=f.refs.indexOf('J101');if(J>=0)syms.add(J);return {segs:[...segs].map(i=>f.wires[i]).sort((a,b)=>a[1]-b[1]).map(w=>w.slice(3)),syms}}
-const isStep=N=>N.length>0&&!N.some(n=>B.rail.has(n)||isGnd(n));
+/* wires of a step; a supply among them is shown only as far as its own piece of wire goes */
+const isStep=N=>N.length>0&&!N.every(n=>B.rail.has(n))&&!N.some(isGnd);
 
 /* the ground goes to a thousand pins: no schematic shows it. The board from its edge does: two of the eight layers are nothing but ground */
 const isGround=N=>N.length===1&&isGnd(N[0]);

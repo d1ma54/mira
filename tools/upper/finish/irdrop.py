@@ -33,8 +33,8 @@ RAILS['+3V3 slot'] = dict(v=3.3, src='SLOT', feed=contacts([132, 133, 134, 276, 
    load={'U103.1': .14, 'U104.1': .27, **{'U201.' + p: .3 / 9 for p in 'F6 F7 F10 F11 H11 J11 H6 H7 L6'.split()}, **{'U%d.16' % (220 + i): .001 for i in range(16)}, 'U202.8': .03, 'U301.23': .01, 'U302.23': .01, 'Y201.4': .01}, lo=3.135, note='2V5 140, 2V8 270, FPGA IO 300 mA assumed')
 RAILS['+18V'] = dict(v=18, src='SLOT', feed=contacts([122, 123, 266, 267]), nets=[N('FB101', '1'), N('FB101', '2')], links=[('FB101', .05)], load={'U106.3': .18}, lo=17.2, note='64 op amps 1.3 mA + 16 x 5 mA')
 RAILS['-18V'] = dict(v=18, src='SLOT', feed=contacts([125, 126, 269, 270]), nets=[N('FB102', '1'), N('FB102', '2')], links=[('FB102', .05)], load={'U107.2': .18}, lo=17.2, note='64 op amps 1.3 mA + 16 x 5 mA')
-RAILS['+15V'] = dict(v=15, src='U106.2', nets=['+15V'], links=[], load={r + '.5': .18 / 64 for r in OPA}, lo=14.8, note='64 op amps 1.3 mA + 16 x 5 mA')
-RAILS['-15V'] = dict(v=15, src='U107.3', nets=['-15V'], links=[], load={r + '.2': .18 / 64 for r in OPA}, lo=14.8, note='64 op amps 1.3 mA + 16 x 5 mA')
+RAILS['+15V'] = dict(v=15, src='U106.2', nets=[N('U106', '2'), '+15V'], links=[('R123', .22)], load={r + '.5': .18 / 64 for r in OPA}, lo=14.8, note='64 op amps 1.3 mA + 16 x 5 mA; 0.22 ohm R123')
+RAILS['-15V'] = dict(v=15, src='U107.3', nets=[N('U107', '3'), '-15V'], links=[('R133', .22)], load={r + '.2': .18 / 64 for r in OPA}, lo=14.8, note='64 op amps 1.3 mA + 16 x 5 mA; 0.22 ohm R133')
 RAILS['+3.3VA'] = dict(v=3.3, src='U105.2', nets=['+3.3VA'], links=[], load={r + '.' + p: .0075 for r in DAC for p in ('24', '27')}, lo=3.1, note='16 x MS9714 15 mA')
 def points(t):
     s, e = t.GetStart(), t.GetEnd(); P = lambda v: (mm(v.x), mm(v.y))
