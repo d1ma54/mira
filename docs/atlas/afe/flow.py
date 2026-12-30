@@ -7,8 +7,19 @@ a resistor to a supply gets no arrows. On the board the graph is also a check: e
 import collections
 import heapq
 import math
+import re
 
 GRID = 40                                                                       # 0.4 mm cells for the search of neighbours, board in 0.01 mm
+
+
+def spare(net, q):
+    """the section of the range switch that leads nowhere: it takes the output of the amplifier, and nothing goes through it"""
+    return net.endswith("/OUT") and re.fullmatch(r"U\d+04", q[0]) and q[1] == "9"
+
+
+def still(net, q, src):
+    """a pin that takes nothing worth an arrow: a capacitor beside a resistor where several ways meet, and the resistor that only holds SENSE while the line is off"""
+    return q[0][0] == "C" and len(src) > 1 or net.endswith("/SENSE") and re.fullmatch(r"R\d+12", q[0])
 
 
 def ends(net, src, main, pins, nets, value, supply):
@@ -22,7 +33,7 @@ def ends(net, src, main, pins, nets, value, supply):
             continue
         real.append((a, b))
     real = real or rest
-    return ([main] if main else []) + [p for p in sorted(real, key=lambda p: (p[0][0] not in "UJ", p[0] == "J201", p[0][0] == "C", len(p[0]), p[0], p[1])) if p != main]
+    return ([main] if main else []) + [p for p in sorted(real, key=lambda p: (bool(spare(net, p)), p[0][0] not in "UJ", p[0] == "J201", p[0][0] == "C", len(p[0]), p[0], p[1])) if p != main]
 
 
 def orient(edges, S, T):
@@ -122,7 +133,8 @@ def sheet(f, source, receiver, inner):
                     if b in pts:
                         (S if feeds.get(w) else T).append(b)
             if S:
-                T += [p for p in door if p not in S and p not in T]
+                doors = [p for p in door if p not in S and p not in T]; main = receiver.get(c, [None])[0]
+                T = doors + T if len(S) > 1 and doors and main not in T else T + doors                    # several sources meet: the wire runs to the way out, not to a capacitor beside a source
             else:
                 S = [p for p in door if p not in T]
             if pin:

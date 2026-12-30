@@ -141,7 +141,7 @@ def book(root, nl, tmp, src, recv):
                 n = got[i].get(f.cluster("w", p["at"]), ""); q = (ref, p["num"])
                 if q in src.get(n, []):
                     S[f.cluster("w", p["at"])].append((src[n].index(q), p["at"]))
-                elif q in recv.get(n, []):
+                elif q in recv.get(n, []) and not flow.still(n, q, src[n]):
                     T[f.cluster("w", p["at"])].append((recv[n].index(q), p["at"]))
         return tuple({c: [p for _, p in sorted(v)] for c, v in d.items()} for d in (S, T))
 
@@ -259,7 +259,7 @@ def pack(xml, walk, value, root=AFE / "MIRA_AFE.kicad_sch", board=AFE / "MIRA_AF
     c["pads"] = pads
     for k in ("tracks", "vias", "areas", "drops", "length"):
         c[k] = {plain(n): v for n, v in c[k].items() if plain(n) in set(names)}
-    c["tracks"] = {n: flow.copper(n, t, c["vias"].get(n, []), pads[n], c["areas"].get(n, []), c["parts"], len(c["layers"]) - 1, src[n], recv[n]) if n != "GND" else [[l, w, -1, p] for l, w, p in t] for n, t in c["tracks"].items()}
+    c["tracks"] = {n: flow.copper(n, t, c["vias"].get(n, []), pads[n], c["areas"].get(n, []), c["parts"], len(c["layers"]) - 1, src[n], [q for q in recv[n] if not flow.still(n, q, src[n])]) if n != "GND" else [[l, w, -1, p] for l, w, p in t] for n, t in c["tracks"].items()}
     tint = dict(re.findall(r"(\w+):'(#[0-9a-f]{6})'", re.search(r"TINT=\{(.*?)\}", (HERE / "kicad.js").read_text())[1]))                  # the colours of the layer buttons
     way = paths.build(routes, c, tint); road = roads.build(c, [s["t"][0] if isinstance(s["t"], (list, tuple)) else s["t"] for s in routes["power"]["steps"]])
     index = {n: i for i, n in enumerate(names)}; ends = {index[n]: [[".".join(p) for p in q[n]] for q in (src, recv)] for n in names}
