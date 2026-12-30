@@ -8,7 +8,7 @@ function metal(N){const C=B.copper,L=C.layers.length-1,s=[0,0,0],one=[];let v=0;
   if(all)o.push((N.length>1?`${N.length} ${plural(N.length,'провод','провода','проводов')} по ${mmT(lo)===mmT(hi)?mmT(hi):`${mmT(lo)}–${mmT(hi)}`} мм: `:`Дорожки ${mmT(all)} мм: `)+[['спереди',s[0]],['внутри',s[1]],['сзади',s[2]]].filter(q=>q[1]>=.5||q[1]===all).map(q=>N.length>1?q[0]:`${q[0]} ${mmT(q[1])}`).join(', ')+'.');
   o.push(v?`${v} ${plural(v,'переход','перехода','переходов')} между слоями.`:'Переходов между слоями нет.');return o.join(' ')}
 /* several wires of one step: what tells them apart, without the title they share */
-const tails=N=>{const L=N.map(nick),p=L[0].split(', ')[0]+', ';return L.length>1&&L.every(t=>t.startsWith(p))?L.map(t=>t.slice(p.length)):L};
+const tails=N=>{const L=N.map(nick),p=L[0].split(', ')[0]+', ';return L.length>1&&L.filter(t=>t.startsWith(p)).length>1&&L.every((t,i)=>t.startsWith(p)||B.rail.has(N[i]))?L.map(t=>t.startsWith(p)?t.slice(p.length):t):L};
 const btn=(r)=>`<button type="button" class="pt" data-p="${r}">${r}</button>`,netBtn=(i,t)=>`<button type="button" data-n="${i}">${esc(typeof t==='string'?t:nick(i))}</button>`,more=(L,s)=>L.length>s+1?L.slice(0,s).join(' ')+` <button type="button" class="more" data-more="${esc(L.slice(s).join(' '))}">ещё ${L.length-s}</button>`:L.join(' ');
 const pinBtn=(r,n,t=n)=>`<button type="button" class="pn" data-pin="${r}.${n}">${esc(t)}</button>`;
 const pinsT=(r,q)=>(r==='J101'?plural(q.length,'контакт','контакты','контакты'):q.length>1?'выводы':'вывод')+' '+more(q.map(n=>pinBtn(r,n)),r==='J101'?8:7);
@@ -43,13 +43,16 @@ const chanText=(y,c)=>{const M=new Map((y.c||[]).map(([,R])=>[R[0],R[c]])),to=r=
 function whyOf(y,it){if(!y?.w)return '';const c=it?.c||0,M=new Map((y.c||[]).map(([,R])=>[R[0],R[c]])),to=r=>M.get(r)||(/^[A-Z]+7\d\d$/.test(r)?shiftRef(r,100*c):r),tx=chanText(y,c),one=[],ch=[];
   for(const [R,a,b] of y.w)y.m?one.push(partRow(R.map(to),tx(a),tx(b))):R.some(r=>M.has(r))?ch.push(partRow(R.map(to),tx(a),tx(b))):one.push(partRow(R,a,b));if(it&&!y.p)setTimeout(drawnRows);
   return `<h5>${y.p?'Где земля важнее всего':y.m?'Детали этого шага':'Детали в том же порядке, что на схеме'}</h5>${y.p?`<p>${y.p}</p>`:''}<div class="prs"${y.m?' data-m="1"':''} data-w="${it?.w||''}" data-i="${it?.i??''}" data-j="${it?.j??-1}">${one.join('')}</div>${ch.length?`<div class="chn"><span><b>Канал ${c}.</b> Таких на плате 16, во всех то же самое. Другой канал можно выбрать над картинкой.</span></div><div class="prs">${ch.join('')}</div>`:''}`}
+/* a step with a supply among its own wires */
+const mixed=(w,i)=>selOf({k:'step',w,i,c:0}).nets.some(n=>B.rail.has(n));
 /* after the schematic is drawn: rows for what it shows besides, in short, and all rows in its order (along a line, then the next line) */
 function drawnRows(){const box=A.T.walk.open.querySelector('.prs[data-i]');if(box?.dataset.m){termsOf(box);return}if(!box||!W?.sup||A.tab!=='walk'||!W.file.refs)return;const f=W.file,at=new Map(),w=box.dataset.w,i=+box.dataset.i,S=B.walks[w];
   f.syms.forEach((s,j)=>{const r=f.refs[j];if(r&&!at.has(r))at.set(r,[s[0],s[1]])});const has=new Set($$('[data-refs]',box.parentNode).flatMap(e=>e.dataset.refs.split(' '))),G=new Map();
   for(const r of at.keys())if(!has.has(r)){const k=S.findIndex(q=>q[6]?.w?.some(([R])=>R.includes(r))),n=k<0?-1:S[k][6].w.findIndex(([R])=>R.includes(r)),id=k<0?'g'+D.parts[r][0]:k+' '+n;(G.get(id)||G.set(id,{k,n,R:[]}).get(id)).R.push(r)}
   /* what was explained on another step: its name, and for a capacitor what it is there for */
   if(+box.dataset.j>=0||ownSup({k:'step',w,i})){/* on the page of a group the rest is only the way to it: one line */const L=uniq([...W.group?W.route.syms:[]].sort((a,b)=>f.syms[a][0]-f.syms[b][0]).map(j=>f.refs[j])).filter(r=>r&&!has.has(r));if(L.length&&+box.dataset.j>=0)box.insertAdjacentHTML('beforebegin',tidy(`<dl class="wd way1"><dt>Путь сюда</dt><dd>${(b=>b?`<b>${({FB101:'+18 В',FB102:'−18 В',FB103:'+5 В',FB104:'+3,3 В'})[b]}</b>: `:'')(L.find(r=>/^FB10[1-4]$/.test(r)))}${L.map(r=>`${btn(r)} ${esc(shortOf(r)||role(r))}`).join(' → ')}</dd></dl>`));const w1=box.parentNode.querySelector('.way1'),h=box.parentNode.querySelector('h5');if(w1&&h)h.before(w1)}
-  else for(const {k,n,R} of G.values()){box.insertAdjacentHTML('beforeend',partRow(R,'','',' by'));if(!R.some(shortOf))box.lastChild.firstChild.insertAdjacentHTML('beforeend',': '+(k<0?esc(first(D.groups[D.parts[R[0]][0]][2])):first(S[k][6].w[n][1])).replace(/^(Ещё )?([Пп]о |\d+ × )?\d+ (мк|н)Ф,? ?/,'').replace(/^[А-Я](?=[а-я])/,c=>c.toLowerCase()))}
+  /* a step that shows a supply only beside its own wires: the parts it does not speak of have their own steps */
+  else if(!W.cut||!mixed(w,i))for(const {k,n,R} of G.values()){box.insertAdjacentHTML('beforeend',partRow(R,'','',' by'));if(!R.some(shortOf))box.lastChild.firstChild.insertAdjacentHTML('beforeend',': '+(k<0?esc(first(D.groups[D.parts[R[0]][0]][2])):first(S[k][6].w[n][1])).replace(/^(Ещё )?([Пп]о |\d+ × )?\d+ (мк|н)Ф,? ?/,'').replace(/^[А-Я](?=[а-я])/,c=>c.toLowerCase()))}
   /* lines of the drawing: a symbol belongs to the line that begins not far above its top */
   const Y=[...at.values()].map(q=>q[1]).sort((a,b)=>a-b),L=[];for(const y of Y)if(!L.length||y-L.at(-1)>17)L.push(y);const key=e=>Math.min(...e.dataset.refs.split(' ').map(r=>{const q=at.get(r);return q?L.findLastIndex(y=>y<=q[1]+.01)*1e5+q[0]:1e9}));
   for(const b of $$('.prs',box.parentNode))[...b.children].map((e,n)=>[key(e),n,e]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).forEach(q=>b.append(q[2]));wayRows(box);termsOf(box)}
@@ -122,7 +125,7 @@ function lostT(n){const k=B.rail.get(n);if(k===undefined)return '';const [,,volt
   if(kind==='slot')L.push(`Питание приходит с карты питания через слот ${btn('J101')}, контакты ${feed.map(q=>q.split('.')[1]).join(', ')}. Пусто уже здесь — дело в карте питания или в контакте слота.`);
   else L.push(`Вход ${btn(part)}, ${pin}: там ${netBtn(P[0])}, должно быть ${P[2]}. Нет — ищите там.`);
   for(const [m,v,t] of points)L.push(`${netBtn(m)}: ${t}, должно быть ${v}.`);
-  if(kind==='bead')L.push(`До бусины есть, после неё пусто — ${btn(part)} не пропаяна или в обрыве.`);
+  if(kind==='bead')L.push(/^R/.test(part)?`До резистора есть, после него пусто — ${btn(part)} не пропаян или сгорел от замыкания.`:`До бусины есть, после неё пусто — ${btn(part)} не пропаяна или в обрыве.`);
   if(kind==='ldo'||kind==='buck')L.push(`Вход${points.length?' и эти точки':''} в порядке, а выхода нет — замыкание дальше по цепи, ${kind==='buck'?`дроссель ${btn(refOf(feed[0]))} `:''}или сама ${btn(part)}.`);
   if(short.length)L.push(`Замыкание: снимите питание и измерьте сопротивление на землю. Почти ноль — смотрите то, что стоит между этой цепью и землёй: ${more(short.map(r=>btn(r)),5)}.`);
   return `<h5>Если здесь пусто</h5><ol>${L.map(t=>`<li>${t}</li>`).join('')}</ol>`}
