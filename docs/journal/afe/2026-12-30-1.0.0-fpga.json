@@ -1,0 +1,1035 @@
+{
+ "hash": "2d325e1",
+ "full": "2d325e14fca4706aa69a671d168c917869077b66",
+ "date": "2026-12-30",
+ "subject": "AFE (копия): запуск ПЛИС — J201 у края, детали у своих выводов, линии без крюков, R232–R234 1 кОм",
+ "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+ "theme": "afe-1.0.0",
+ "files": [
+  [
+   23,
+   19,
+   "docs/atlas/afe.html"
+  ],
+  [
+   6,
+   6,
+   "docs/atlas/afe/paths.py"
+  ],
+  [
+   13,
+   1,
+   "docs/atlas/afe/walks.py"
+  ],
+  [
+   129,
+   1,
+   "docs/atlas/afe/why.py"
+  ],
+  [
+   10,
+   0,
+   "hardware/AFE/CHANGELOG.md"
+  ],
+  [
+   90109,
+   93428,
+   "hardware/AFE/MIRA_AFE.kicad_pcb"
+  ],
+  [
+   27,
+   9,
+   "tools/upper/finish/boot_3012.py"
+  ]
+ ],
+ "changelog_added": "### Запуск ПЛИС 30.12.2026\n\nВерсия прежняя, схема прежняя. Раздел «Запуск ПЛИС» приведён к тем же правилам, что и питание.\n\n- **J201** снова у верхнего края карты. 08.12 край подняли на 5 мм, а разъём остался, и его штыри лежали над платой.\n- **R232–R234** на плате 1 кОм, как в схеме. Стояло 10 кОм: во время загрузки ПЛИС тянет эти выводы вниз, и единица могла просесть до 1,8 В.\n- **Переставлены** к тем выводам, которые обслуживают: R201–R204, R211–R214, R232–R236, C240, C259.\n- **Питание** идёт через площадки, одной ширины 0,32 мм: подтяжки, флеш, память, чистые 2,5 В. У C259 своя земля рядом.\n- **RESET_N** 90 мм вместо 122, идёт рядом с SCL и SDA по In4. SLOT_ID1 целиком на In4. Линии флеша под 45°, без лишних ступенек.\n",
+ "images": {
+  "pcb_before": "2026-12-30-afe-1.0.0-before.svg",
+  "pcb_after": "2026-12-30-afe-1.0.0-after.svg"
+ },
+ "board": {
+  "tracks_added": 332,
+  "tracks_removed": 496,
+  "vias": {
+   "+via:micro": 10,
+   "+via:through": 15,
+   "-via:through": 14,
+   "-via:micro": 28
+  },
+  "len_added_mm": 802.0,
+  "len_removed_mm": 873.8,
+  "layers": {
+   "B.Cu": 312,
+   "In6.Cu": 285,
+   "In4.Cu": 236,
+   "F.Cu": 127,
+   "In1.Cu": 89,
+   "In2.Cu": 29,
+   "In3.Cu": 29,
+   "In5.Cu": 29
+  },
+  "new_track_widths_mm": {
+   "0.1": 268,
+   "0.32": 56,
+   "0.2": 4,
+   "0.16": 4
+  },
+  "nets": [
+   [
+    "I2C_SCL",
+    94
+   ],
+   [
+    "I2C_SDA",
+    89
+   ],
+   [
+    "RESET_N",
+    86
+   ],
+   [
+    "+3V3",
+    83
+   ],
+   [
+    "SLOT_ID1",
+    80
+   ],
+   [
+    "SLOT_ID2",
+    67
+   ],
+   [
+    "GND",
+    49
+   ],
+   [
+    "SLOT_ID0",
+    49
+   ],
+   [
+    "Net-(C210-Pad1)",
+    46
+   ],
+   [
+    "Net-(J201-TDO)",
+    32
+   ],
+   [
+    "Net-(J201-TDI)",
+    26
+   ],
+   [
+    "Net-(J201-TMS)",
+    25
+   ],
+   [
+    "Net-(J201-TCK)",
+    23
+   ],
+   [
+    "PB_CONVST",
+    22
+   ],
+   [
+    "Net-(U201G-PB9A{slash}D3_IO3)",
+    20
+   ],
+   [
+    "Net-(U201G-CFG_1)",
+    16
+   ],
+   [
+    "Net-(U201G-PB11A{slash}D1_MISO_IO1)",
+    14
+   ],
+   [
+    "Net-(U201G-INITN)",
+    12
+   ],
+   [
+    "+2V5",
+    11
+   ],
+   [
+    "Net-(U201G-PB9B{slash}D2_IO2)",
+    10
+   ],
+   [
+    "Net-(U201G-PB15A{slash}HOLDN_DI_BUSY_CSSPIN_CEN)",
+    10
+   ],
+   [
+    "Net-(U201G-DONE)",
+    10
+   ],
+   [
+    "Net-(U201G-PB11B{slash}D0_MOSI_IO0)",
+    9
+   ],
+   [
+    "Net-(U201F-PL23C{slash}PCLKT7_0)",
+    5
+   ],
+   [
+    "Net-(U201G-PB4A{slash}D7_IO7)",
+    5
+   ],
+   [
+    "Net-(Y201-OUT)",
+    2
+   ]
+  ],
+  "n_nets": 26,
+  "fp_moved_count": 16,
+  "fp_moved": [
+   {
+    "ref": "C240",
+    "val": "100n",
+    "d": [
+     0.025,
+     0.32
+    ],
+    "rot": [
+     90.0,
+     90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C259",
+    "val": "100n",
+    "d": [
+     -1.488,
+     1.295
+    ],
+    "rot": [
+     0.0,
+     -90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "J201",
+    "val": "JTAG_1x6",
+    "d": [
+     0.0,
+     -5.01
+    ],
+    "rot": [
+     90.0,
+     90.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R201",
+    "val": "4.7k",
+    "d": [
+     0.8,
+     -0.52
+    ],
+    "rot": [
+     -90.0,
+     -90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R202",
+    "val": "4.7k",
+    "d": [
+     -0.8,
+     -0.52
+    ],
+    "rot": [
+     -90.0,
+     -90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R203",
+    "val": "4.7k",
+    "d": [
+     0.15,
+     -0.52
+    ],
+    "rot": [
+     -90.0,
+     -90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R204",
+    "val": "4.7k",
+    "d": [
+     0.15,
+     -0.52
+    ],
+    "rot": [
+     -90.0,
+     -90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R211",
+    "val": "4.7k",
+    "d": [
+     1.91,
+     -10.01
+    ],
+    "rot": [
+     90.0,
+     90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R212",
+    "val": "4.7k",
+    "d": [
+     1.96,
+     -10.01
+    ],
+    "rot": [
+     90.0,
+     90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R213",
+    "val": "4.7k",
+    "d": [
+     2.01,
+     -10.01
+    ],
+    "rot": [
+     90.0,
+     90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R214",
+    "val": "4.7k",
+    "d": [
+     4.4,
+     -4.98
+    ],
+    "rot": [
+     90.0,
+     -90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R232",
+    "val": "1k",
+    "d": [
+     0.0,
+     0.15
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R233",
+    "val": "1k",
+    "d": [
+     0.0,
+     0.25
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R234",
+    "val": "1k",
+    "d": [
+     0.0,
+     0.35
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R235",
+    "val": "4.7k",
+    "d": [
+     0.15,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R236",
+    "val": "4.7k",
+    "d": [
+     0.15,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   }
+  ],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [
+   {
+    "ref": "R232",
+    "before": [
+     "10k",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "1k",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R233",
+    "before": [
+     "10k",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "1k",
+     "MIRA:R_0201_0603Metric"
+    ]
+   },
+   {
+    "ref": "R234",
+    "before": [
+     "10k",
+     "MIRA:R_0201_0603Metric"
+    ],
+    "after": [
+     "1k",
+     "MIRA:R_0201_0603Metric"
+    ]
+   }
+  ],
+  "zones_added": [
+   {
+    "net": "+3V3",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "+3V3",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.14,
+    "rule_area": false
+   },
+   {
+    "net": "+3V3",
+    "layers": [
+     "In6.Cu"
+    ],
+    "area_mm2": 0.14,
+    "rule_area": false
+   },
+   {
+    "net": "+3V3",
+    "layers": [
+     "In6.Cu"
+    ],
+    "area_mm2": 0.28,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/PB_CONVST",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/PB_CONVST",
+    "layers": [
+     "In6.Cu"
+    ],
+    "area_mm2": 0.03,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RESET_N",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RESET_N",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.12,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RESET_N",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.03,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RESET_N",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/SLOT_ID1",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.12,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/SLOT_ID1",
+    "layers": [
+     "In4.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/SLOT_ID2",
+    "layers": [
+     "In6.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(J201-TCK)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.03,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(J201-TCK)",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.03,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(J201-TDI)",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(J201-TDO)",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(J201-TMS)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.03,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U201G-CFG_1)",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.03,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U201G-DONE)",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U201G-PB11B{slash}D0_MOSI_IO0)",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.03,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(Y201-OUT)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.07,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(Y201-OUT)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.4,
+    "rule_area": false
+   }
+  ],
+  "zones_removed": [
+   {
+    "net": "+3V3",
+    "layers": [
+     "In6.Cu"
+    ],
+    "area_mm2": 0.11,
+    "rule_area": false
+   },
+   {
+    "net": "+3V3",
+    "layers": [
+     "In6.Cu"
+    ],
+    "area_mm2": 0.24,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/I2C_SCL",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.03,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/I2C_SCL",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.02,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/I2C_SCL",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.05,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/I2C_SDA",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.03,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/I2C_SDA",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.03,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/I2C_SDA",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.04,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/I2C_SDA",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/I2C_SDA",
+    "layers": [
+     "In4.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/PB_CONVST",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.04,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RESET_N",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.07,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RESET_N",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.05,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RESET_N",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.07,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RESET_N",
+    "layers": [
+     "In4.Cu"
+    ],
+    "area_mm2": 0.07,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RESET_N",
+    "layers": [
+     "In6.Cu"
+    ],
+    "area_mm2": 0.03,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/RESET_N",
+    "layers": [
+     "In6.Cu"
+    ],
+    "area_mm2": 0.07,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/SLOT_ID0",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.05,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/SLOT_ID1",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.03,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/SLOT_ID1",
+    "layers": [
+     "In6.Cu"
+    ],
+    "area_mm2": 0.05,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/SLOT_ID2",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(J201-TCK)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.04,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(J201-TDI)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.05,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(J201-TDI)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.07,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(J201-TDI)",
+    "layers": [
+     "In4.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(J201-TDI)",
+    "layers": [
+     "In6.Cu"
+    ],
+    "area_mm2": 0.04,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(J201-TDO)",
+    "layers": [
+     "In6.Cu"
+    ],
+    "area_mm2": 0.03,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(J201-TMS)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.04,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U201F-PL23C{slash}PCLKT7_0)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.05,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U201G-CFG_1)",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.07,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U201G-CFG_1)",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.04,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U201G-CFG_1)",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.07,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U201G-DONE)",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.06,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U201G-DONE)",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U201G-DONE)",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.02,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U201G-DONE)",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U201G-INITN)",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.09,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U201G-PB11B{slash}D0_MOSI_IO0)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.03,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U201G-PB11B{slash}D0_MOSI_IO0)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.04,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U201G-PB4A{slash}D7_IO7)",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.03,
+    "rule_area": false
+   }
+  ],
+  "zone_layers": {
+   "In4.Cu": 4,
+   "B.Cu": 20,
+   "In6.Cu": 13,
+   "F.Cu": 21,
+   "In1.Cu": 9
+  },
+  "board_before": {
+   "edges": [
+    20.125,
+    23.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 1309,
+   "track_items": 19908
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    23.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 1309,
+   "track_items": 19727
+  },
+  "svg_layers": [
+   "F.Cu",
+   "In4.Cu",
+   "In6.Cu",
+   "B.Cu"
+  ],
+  "crop_mm": [
+   19.62,
+   22.77,
+   154.03,
+   90.58
+  ],
+  "crop_full_board": true
+ }
+}
