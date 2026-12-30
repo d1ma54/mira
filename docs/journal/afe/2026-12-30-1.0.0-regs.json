@@ -1,0 +1,527 @@
+{
+ "hash": "3af2b76",
+ "full": "3af2b7645fc4be810d8ee4a829d6f2d612f3d220",
+ "date": "2026-12-30",
+ "subject": "AFE: раздел «Регистры» приведён в порядок, земля регистров рядом с ножкой; атлас 0.19.0",
+ "body": "Плата: вывод 8 каждого из 16 регистров идёт в землю коротко (0,27–2,5 мм\nвместо 4,8–5,6), убраны обрывки, ступеньки и косые выходы на линиях регистров.\nСхема: номиналы R481–R489 и R581–R589 больше не лежат на соседних, соединения прежние.\nАтлас: у раздела 3 «Регистры» 14 шагов в четырёх частях, у каждого шага объяснение.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+ "theme": "regs",
+ "files": [
+  [
+   51,
+   37,
+   "docs/atlas/afe.html"
+  ],
+  [
+   1,
+   1,
+   "docs/atlas/afe/README.md"
+  ],
+  [
+   2,
+   2,
+   "docs/atlas/afe/app.js"
+  ],
+  [
+   3,
+   2,
+   "docs/atlas/afe/leaf.js"
+  ],
+  [
+   6,
+   6,
+   "docs/atlas/afe/links.py"
+  ],
+  [
+   12,
+   9,
+   "docs/atlas/afe/pages.js"
+  ],
+  [
+   2,
+   2,
+   "docs/atlas/afe/paths.py"
+  ],
+  [
+   1,
+   1,
+   "docs/atlas/afe/supply.js"
+  ],
+  [
+   14,
+   9,
+   "docs/atlas/afe/viewer.js"
+  ],
+  [
+   22,
+   5,
+   "docs/atlas/afe/walks.py"
+  ],
+  [
+   122,
+   1,
+   "docs/atlas/afe/why.py"
+  ],
+  [
+   90984,
+   86573,
+   "hardware/AFE/MIRA_AFE.kicad_pcb"
+  ],
+  [
+   1,
+   1,
+   "hardware/AFE/scope_adc.kicad_sch"
+  ],
+  [
+   1,
+   0,
+   "tools/upper/ortho/README.md"
+  ],
+  [
+   177,
+   0,
+   "tools/upper/ortho/regs.py"
+  ]
+ ],
+ "changelog_added": "",
+ "images": {
+  "pcb_before": "2026-12-30-afe-1.0.0-regs-before.svg",
+  "pcb_after": "2026-12-30-afe-1.0.0-regs-after.svg"
+ },
+ "board": {
+  "tracks_added": 913,
+  "tracks_removed": 782,
+  "vias": {
+   "+via:micro": 76,
+   "+via:through": 14,
+   "-via:micro": 77,
+   "-via:through": 5
+  },
+  "len_added_mm": 2348.0,
+  "len_removed_mm": 2347.4,
+  "layers": {
+   "In6.Cu": 836,
+   "In1.Cu": 803,
+   "B.Cu": 256,
+   "F.Cu": 182,
+   "In2.Cu": 19,
+   "In3.Cu": 19,
+   "In4.Cu": 19,
+   "In5.Cu": 19
+  },
+  "new_track_widths_mm": {
+   "0.1": 913
+  },
+  "nets": [
+   [
+    "SRL_RCK",
+    102
+   ],
+   [
+    "SRR_CLR_N",
+    81
+   ],
+   [
+    "SRR_RCK",
+    68
+   ],
+   [
+    "SRR_SCK",
+    52
+   ],
+   [
+    "SRL_SCK",
+    46
+   ],
+   [
+    "SRL_CLR_N",
+    41
+   ],
+   [
+    "GND",
+    39
+   ],
+   [
+    "CONN15",
+    27
+   ],
+   [
+    "CONN12",
+    27
+   ],
+   [
+    "CONN3",
+    27
+   ],
+   [
+    "CONN14",
+    27
+   ],
+   [
+    "CONN2",
+    27
+   ],
+   [
+    "CONN6",
+    27
+   ],
+   [
+    "CONN7",
+    27
+   ],
+   [
+    "CONN4",
+    27
+   ],
+   [
+    "CONN10",
+    27
+   ],
+   [
+    "CONN8",
+    27
+   ],
+   [
+    "CONN11",
+    27
+   ],
+   [
+    "CONN13",
+    27
+   ],
+   [
+    "CONN5",
+    27
+   ],
+   [
+    "CONN0",
+    27
+   ],
+   [
+    "CONN9",
+    27
+   ],
+   [
+    "CONN1",
+    27
+   ],
+   [
+    "BLEED12",
+    17
+   ],
+   [
+    "BLEED0",
+    17
+   ],
+   [
+    "BLEED8",
+    17
+   ],
+   [
+    "BLEED14",
+    17
+   ],
+   [
+    "BLEED15",
+    17
+   ],
+   [
+    "BLEED4",
+    17
+   ],
+   [
+    "BLEED9",
+    17
+   ],
+   [
+    "BLEED5",
+    17
+   ],
+   [
+    "BLEED11",
+    17
+   ],
+   [
+    "BLEED13",
+    17
+   ],
+   [
+    "BLEED3",
+    17
+   ],
+   [
+    "BLEED7",
+    17
+   ],
+   [
+    "BLEED2",
+    17
+   ],
+   [
+    "BLEED6",
+    17
+   ],
+   [
+    "BLEED1",
+    17
+   ],
+   [
+    "BLEED10",
+    17
+   ],
+   [
+    "SB_SYNC",
+    13
+   ]
+  ],
+  "n_nets": 124,
+  "fp_moved_count": 0,
+  "fp_moved": [],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [
+   {
+    "net": "/Channels/CONN0",
+    "layers": [
+     "In6.Cu"
+    ],
+    "area_mm2": 0.02,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CONN1",
+    "layers": [
+     "In6.Cu"
+    ],
+    "area_mm2": 0.02,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CONN10",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.02,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CONN11",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.02,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CONN12",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.02,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CONN13",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.02,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CONN14",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.02,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CONN15",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.02,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CONN2",
+    "layers": [
+     "In6.Cu"
+    ],
+    "area_mm2": 0.02,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CONN3",
+    "layers": [
+     "In6.Cu"
+    ],
+    "area_mm2": 0.02,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CONN4",
+    "layers": [
+     "In6.Cu"
+    ],
+    "area_mm2": 0.02,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CONN5",
+    "layers": [
+     "In6.Cu"
+    ],
+    "area_mm2": 0.02,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CONN6",
+    "layers": [
+     "In6.Cu"
+    ],
+    "area_mm2": 0.02,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CONN7",
+    "layers": [
+     "In6.Cu"
+    ],
+    "area_mm2": 0.02,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CONN8",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.02,
+    "rule_area": false
+   },
+   {
+    "net": "/Channels/CONN9",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 0.02,
+    "rule_area": false
+   }
+  ],
+  "zones_removed": [
+   {
+    "net": "/FPGA, configuration, range registers/PA_RESET",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 0.03,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/SRL_RCK",
+    "layers": [
+     "In6.Cu"
+    ],
+    "area_mm2": 0.02,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/SRL_SCK",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.02,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/SRR_CLR_N",
+    "layers": [
+     "In6.Cu"
+    ],
+    "area_mm2": 0.02,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/SRR_RCK",
+    "layers": [
+     "In6.Cu"
+    ],
+    "area_mm2": 0.02,
+    "rule_area": false
+   },
+   {
+    "net": "/FPGA, configuration, range registers/SRR_SCK",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 0.02,
+    "rule_area": false
+   }
+  ],
+  "zone_layers": {
+   "In1.Cu": 8,
+   "In6.Cu": 11,
+   "B.Cu": 1,
+   "F.Cu": 2
+  },
+  "board_before": {
+   "edges": [
+    20.125,
+    23.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 1309,
+   "track_items": 18380
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    23.275,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 8,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 1309,
+   "track_items": 18519
+  },
+  "svg_layers": [
+   "F.Cu",
+   "In1.Cu",
+   "In6.Cu",
+   "B.Cu"
+  ],
+  "crop_mm": [
+   20.95,
+   36.2,
+   152.7,
+   74.91
+  ],
+  "crop_full_board": false
+ },
+ "schematic": {
+  "components_added": [],
+  "n_added": 0,
+  "components_removed": [],
+  "n_removed": 0,
+  "value_or_footprint_changed": [],
+  "n_changed": 0,
+  "pin_net_changes": 0,
+  "pin_net_changes_by_ref": [],
+  "pin_net_examples": [],
+  "nets_added": [],
+  "nets_removed": []
+ },
+ "schematic_files": [
+  [
+   2,
+   "scope_adc.kicad_sch"
+  ]
+ ]
+}
