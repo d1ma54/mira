@@ -1,5 +1,5 @@
 /* The drawings: a KiCad sheet and the two faces of the board, all with one choice (Desk). The data come from nets.py, packed into #nvd.
-   Red is what is open, blue is what is under the mouse or marked by a click. A click never moves a picture. */
+   Red is what is open, green is what is under the mouse, also when it is a part of what is open, or marked by a click. A click never moves a picture. */
 const $$=(q,e=document)=>[...e.querySelectorAll(q)],calm=matchMedia('(prefers-reduced-motion:reduce)'),ink={},uniq=L=>[...new Set(L)];
 let B,B0,beatOn=0,KC=null; /* KC: the page is a panel of KiCad, see kicad.js */
 /* the functions of the card in the order of the signal; every block of the map belongs to one */
@@ -71,7 +71,7 @@ class View{
   glow(){const g=this.o,k=this.k*this.d,D=this.desk,h=D.hov,M=D.marks,on=h||M.length;if(!on&&!this.lit)return;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,this.hc.width,this.hc.height);this.lit=!!on;this.hc.style.visibility=on?'':'hidden';if(!on||!this.w||this.kind==='Sheet'&&D.sheet<0)return;D.side=this.face;this.said=new Map();this.lit2=[];g.setTransform(k,0,0,k,-this.x*k,-this.y*k);g.lineCap=g.lineJoin='round';g.strokeStyle=g.fillStyle=ink.hov;for(const q of h?[...M,h]:M){D.hov=q;D['glow'+this.kind](g,this.k,[this.x,this.y,this.x+this.w/this.k,this.y+this.h/this.k],this)}D.hov=h;if(this.said.size)names(g,this.k,[this.x,this.y,this.x+this.w/this.k,this.y+this.h/this.k],this.d,[...this.said.values()].reverse(),this.lit2)}
   /* boxes [[x0,y0,x1,y1],...] of one thing: outlined if `line`, named if in view, otherwise a pointer at the edge */
   mark(g,L,name,line,thin){const k=this.k,W=this.w,H=this.h,v=[this.x,this.y,this.x+W/k,this.y+H/k],own=this.desk.hov.from===this;if(!L.length)return;
-    if(line)for(const b of L){const e=Math.max(2/k,((this.still?11:15)/k-Math.min(b[2]-b[0],b[3]-b[1]))/2),q=[b[0]-e,b[1]-e,b[2]-b[0]+2*e,b[3]-b[1]+2*e];if(!thin){g.globalAlpha=.26;g.fillRect(...q);g.globalAlpha=1}g.lineWidth=2.4/k;g.strokeRect(...q)}
+    if(line)for(const b of L){const e=Math.max(2/k,((this.still?11:15)/k-Math.min(b[2]-b[0],b[3]-b[1]))/2),q=[b[0]-e,b[1]-e,b[2]-b[0]+2*e,b[3]-b[1]+2*e];g.globalAlpha=thin?.3:.26;g.fillRect(...q);g.globalAlpha=1;g.lineWidth=2.4/k;g.strokeRect(...q)}
     const seen=L.filter(b=>b[2]>v[0]&&b[0]<v[2]&&b[3]>v[1]&&b[1]<v[3]);if(seen.length){if(line){this.lit2.push(...seen);if(!own&&!(this.kind==='Sheet'&&this.desk.sup))this.said.set(name,[name,...seen[0].map((c,i)=>c+(i<2?-3:3)/k),3]);else this.said.delete(name)}return}
     if(this.desk.hov.quiet)return;
     const cx=(v[0]+v[2])/2,cy=(v[1]+v[3])/2,D=L.map(b=>[(b[0]+b[2])/2-cx,(b[1]+b[3])/2-cy]).sort((a,b)=>Math.hypot(...a)-Math.hypot(...b))[0],t=Math.min((W/2-12)/Math.max(1e-6,Math.abs(D[0])),(H/2-20)/Math.max(1e-6,Math.abs(D[1])));

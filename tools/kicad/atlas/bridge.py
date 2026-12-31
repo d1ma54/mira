@@ -3,7 +3,8 @@
 show     what the board shows: visible layers, highlighted nets, marked (selected) parts and pads (pins). go: '' = the board stays; 'look' = the panel moves it
          if none of the places `at` can be seen (stdout {"look": ...}); 'fit', 'centre' = the goal is selected here, the panel moves the view to it
          (stdout {"fit": ...}, stdin {"t": "fitted"}) and the selection goes back to the marks
-hover    parts, pads or wires selected on top of what is selected, until the next message: nothing else changes
+hover    parts, pads or wires selected on top of what is selected, until the next message: nothing else changes. A single part is selected as a whole:
+         KiCad then paints it anew, with the colour the panel has just given it (panel.paint)
 restore  the layers and the highlight as they were
 """
 import json
@@ -31,7 +32,7 @@ def out(**m):
 
 class Board:
     def __init__(self, path):
-        self.k = KiCad(socket_path="ipc://" + path, client_name="mira-atlas", timeout_ms=8000); self.saved = self.lit = None; self.over = []; self.feet = set()
+        self.k = KiCad(socket_path="ipc://" + path, client_name="mira-atlas", timeout_ms=8000); self.saved = self.lit = None; self.over = []; self.feet = set(); self.whole = None
 
     def change(self, c, ids):
         if ids:
@@ -62,8 +63,17 @@ class Board:
 
     def hover(self, ids, pieces=()):
         """these items on top of the selection instead of the last ones. `pieces`: [part, what it consists of]; a part that is selected as one stays as it is"""
+        self.leave()
+        if len(pieces) == 1 and pieces[0][0] not in (now := self.chosen()):
+            part, own = pieces[0][0], pieces[0][2]; self.whole = part, sorted(now & set(own)); self.change(ed.AddToSelection(), [part])
+            pieces = []
         old, now = self.over, self.chosen(); ids = [*ids, *(i for part, L in pieces if part not in now for i in L)]; self.over = [i for i in ids if i not in now or i in old]
         self.select((now - set(old)) | set(self.over), now)
+
+    def leave(self):
+        """the part under the mouse goes out of the selection. Its pads go out with it, though KiCad still counts them: those of the step come back"""
+        if self.whole:
+            (part, own), self.whole = self.whole, None; self.change(ed.RemoveFromSelection(), [part, *own]); self.change(ed.AddToSelection(), own)
 
     def items(self, names, one):
         """ids of the copper of the nets; `one`: a single item of each, enough to highlight the whole net"""
@@ -109,7 +119,7 @@ class Board:
         self.b = self.k.get_board()
         if m["t"] == "hover":
             self.hover(m.get("pins") or (self.items(m["nets"], False) if m["nets"] and not m["parts"] else []), m["parts"]); return
-        self.over = []; now = self.chosen()
+        self.leave(); self.over = []; now = self.chosen()
         if m["t"] == "restore":
             self.select([], now); self.k.run_action(CLEAR); self.lit = None
             if m.get("zones"):

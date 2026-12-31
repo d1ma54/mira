@@ -120,7 +120,7 @@ class Atlas(wx.Panel):
         import wx.html2 as web
         super().__init__(parent)
         self.nets = set(); self.frame, self.busy, self.last, self.shown, self.ready, self.proc, self.closing = parent, 0, None, True, False, None, 0
-        self.spot = self.corner = self.mid = self.width = None; self.tick = 0
+        self.spot = self.corner = self.mid = self.width = None; self.tick = 0; self.painted = []
         self.view = web.WebView.New(self)
         box = wx.BoxSizer(wx.VERTICAL); box.Add(self.view, 1, wx.EXPAND); self.SetSizer(box)
         self.view.AddScriptMessageHandler("kicad")
@@ -281,8 +281,19 @@ class Atlas(wx.Panel):
         r = []; b = pcbnew.GetBoard(); own = drawings(b)
         for f in filter(None, map(b.FindFootprintByReference, refs)):
             Q = [p for p in f.Pads() if p.IsOnCopperLayer()]; L = [*drawing(f, own), *(p for p in Q if not self.nets or len(Q) <= CHIP or net(p) in self.nets)]
-            r.append([f.m_Uuid.AsString(), [g.m_Uuid.AsString() for g in L]])
+            r.append([f.m_Uuid.AsString(), [g.m_Uuid.AsString() for g in L], [p.m_Uuid.AsString() for p in Q]])
         return r
+
+    def paint(self, refs=()):
+        """the part under the mouse in a colour of its own, also when the step has lit it already. KiCad fills with the colour «conflicts_shadow» of the theme
+        (colors.py) a part that comes too near to another one while it is dragged; the mark for it lives only in memory, never in the file.
+        It is seen when the bridge selects the part, and gone when it lets it go"""
+        b = pcbnew.GetBoard()
+        for r in self.painted:
+            f = b.FindFootprintByReference(r); f and f.ClearFlags(pcbnew.COURTYARD_CONFLICT)
+        self.painted = list(refs) if len(refs) == 1 else []
+        for r in self.painted:
+            f = b.FindFootprintByReference(r); f and f.SetFlags(pcbnew.COURTYARD_CONFLICT)
 
     # ---- the page
     def js(self, code):
@@ -297,6 +308,7 @@ class Atlas(wx.Panel):
         if m["t"] == "ready":
             self.ready = True; return
         board = pcbnew.GetBoard()
+        self.paint(m["parts"] if m["t"] == "hover" else ())
         if m["t"] == "hover":
             m["parts"] = self.pieces(m["parts"])
         chosen = m["parts"] if m["t"] == "show" else ()
@@ -344,7 +356,7 @@ class Atlas(wx.Panel):
             return
         if not self.IsShownOnScreen():
             if self.shown and not self.frame.IsIconized() and not self.pane().IsShown():
-                self.shown = False; self.busy = 1; self.clean(False, False); self.tell({"t": "restore", "zones": self.areas(self.zones)}); self.zones = None
+                self.shown = False; self.busy = 1; self.paint(); self.clean(False, False); self.tell({"t": "restore", "zones": self.areas(self.zones)}); self.zones = None
             return
         self.shown = True; self.tick += 1
         if self.tick % 20 == 0 and self.GetSize().width != self.width:
@@ -370,6 +382,7 @@ class Atlas(wx.Panel):
     def on_frame_close(self, e):
         """layers as they were, straight to the board: KiCad writes them down when the window closes"""
         e.Skip()
+        self.paint()
         if self.shown and self.layers:
             self.clean(False, False); pcbnew.GetBoard().SetVisibleLayers(self.layers); self.closing = time.monotonic()
             if self.areas(self.zones):
