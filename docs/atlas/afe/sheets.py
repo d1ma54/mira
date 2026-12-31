@@ -60,13 +60,8 @@ class Union:
 
 def place(at, rot, mir, x, y):
     """library point (y up) to the sheet (y down)"""
-    y = -y
-    if mir == "y":
-        x = -x
-    if mir == "x":
-        y = -y
-    a = math.radians(-rot); c, s = math.cos(a), math.sin(a)
-    return round(at[0] + x * c - y * s, 3), round(at[1] + x * s + y * c, 3)
+    a = math.radians(-rot); c, s = math.cos(a), math.sin(a); y = -y; u, v = x * c - y * s, x * s + y * c                    # KiCad turns the symbol first, then mirrors it
+    return round(at[0] + (-u if mir == "y" else u), 3), round(at[1] + (-v if mir == "x" else v), 3)
 
 
 def expand(name):
@@ -285,7 +280,7 @@ def plot(svg):
         else:
             d = re.search(r'\bd="([^"]*)"', a)[1]
             if re.search(r"[AaCcQq]", d):
-                n = fl(re.findall(r"-?[\d.]+", d)); shapes.append([ink, w, full, 3, [round(v, 2) for v in n]]); continue
+                n = fl(re.findall(r"-?[\d.]+", d)); n = n[:9] if len(n) == 11 and re.search(r"A.*L.*Z", d) else n; shapes.append([ink, w, full, 3, [round(v, 2) for v in n]]); continue
             p = [round(v, 2) for v in fl(re.findall(r"-?[\d.]+", d))]
             if len(p) >= 4 and (len(set(zip(p[::2], p[1::2]))) > 1):
                 shapes.append([ink, w, full, 0, p + (p[:2] if re.search(r"[Zz]", d) else [])])

@@ -25,6 +25,7 @@ from PIL import Image, ImageDraw
 import walks
 import why
 
+MAIN_TOO = set()                             # small parts that count as a goal by themselves (current sensors)
 HOP, MAIN = 90, "UFLYJQT"                  # what a via costs; the parts that count as a goal, the rest is served on the way
 V18, M18, V5, V33 = (f"Net-(FB10{k}-Pad1)" for k in (1, 2, 3, 4))
 SUPPLY = {V18, M18, V5, V33, "Net-(D101-K)", "Net-(D102-A)", "Net-(D105-K)", "+15V", "Net-(U107-VOUT)", "-15V", "+5V", "/Precise ADCs/AVCC_A", "/Precise ADCs/AVCC_B", "+1V1", "+1V8", "Net-(D410-K2)",
@@ -116,7 +117,7 @@ class Copper:
     def way(self, net, src, parts, off=0, main=None):
         """the tree from the source to all pins of the parts; `hot` = on the way to a part that counts"""
         dist, par = self.flood(net, src); goal = {r: self.cells(net, r) for r in parts if r != src}; goal = {r: g for r, g in goal.items() if g}
-        every = main is None and not any(r[0] in MAIN for r in goal); hot_ = lambda r: r in main if main is not None else every or r[0] in MAIN
+        every = main is None and not any(r[0] in MAIN or r in MAIN_TOO for r in goal); hot_ = lambda r: r in main if main is not None else every or r[0] in MAIN or r in MAIN_TOO
         own = collections.defaultdict(set); end = collections.defaultdict(list); kids = collections.defaultdict(set); hot, at, todo, roots = set(), {}, [], set()
         for r, g in goal.items():
             for c in g:
@@ -227,10 +228,15 @@ def _group(jobs):
     return [(key, c, k, BOARD.road(*a)) for key, c, k, a in jobs]
 
 
-def build(c, steps):
+def build(c, routes):
+    """the ways of the supplies: the steps of the walk «Питание»"""
+    return {"power": search(c, spec([s["t"][0] if isinstance(s["t"], (list, tuple)) else s["t"] for s in routes["power"]["steps"]]))}
+
+
+def search(c, jobs):
     """the search takes a quarter of a minute, so its answer for exactly this copper, these steps and this program is kept in the temporary folder"""
-    part = {k: c[k] for k in ("w", "h", "layers", "parts", "pads", "areas", "drops", "tracks", "vias")}; jobs = spec(steps)
-    key = hashlib.sha256(json.dumps([part, jobs, Path(__file__).read_text()], sort_keys=True).encode()).hexdigest()[:20]; kept = Path(tempfile.gettempdir()) / f"mira-atlas-roads-{os.getuid()}-{key}.json"
+    part = {k: c[k] for k in ("w", "h", "layers", "parts", "pads", "areas", "drops", "tracks", "vias")}
+    key = hashlib.sha256(json.dumps([part, jobs, sorted(SUPPLY), sorted(SERIES), Path(__file__).read_text()], sort_keys=True).encode()).hexdigest()[:20]; kept = Path(tempfile.gettempdir()) / f"mira-atlas-roads-{os.getuid()}-{key}.json"
     if kept.exists() and kept.stat().st_uid == os.getuid():
         return json.loads(kept.read_text())
     by = collections.defaultdict(list)
@@ -241,10 +247,10 @@ def build(c, steps):
         for L in pool.map(_group, sorted(by.values(), key=len, reverse=True)):
             for key, ch, k, r in L:
                 out[key][ch][k] = r
-    out = {"power": {k: [[r[q] for q in sorted(r)] for _, r in sorted(v.items())] for k, v in out.items()}}
+    out = {k: [[r[q] for q in sorted(r)] for _, r in sorted(v.items())] for k, v in out.items()}
     kept.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":"))); return out
 
 
 if __name__ == "__main__":
     import time
-    t0 = time.time(); r = build(json.load(open(sys.argv[1])), sys.argv[3].split("|")); json.dump(r, open(sys.argv[2], "w"), separators=(",", ":"), ensure_ascii=False); print({k: len(v) for k, v in r["power"].items()}, round(time.time() - t0, 1), "s")
+    t0 = time.time(); r = build(json.load(open(sys.argv[1])), {"power": {"steps": [{"t": t} for t in sys.argv[3].split("|")]}}); json.dump(r, open(sys.argv[2], "w"), separators=(",", ":"), ensure_ascii=False); print({k: len(v) for k, v in r["power"].items()}, round(time.time() - t0, 1), "s")
