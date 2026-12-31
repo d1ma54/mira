@@ -1,0 +1,371 @@
+{
+ "hash": "1c78e0c",
+ "full": "1c78e0c87dfc0fcb64432924d4ed67e08f999d78",
+ "date": "2027-01-01",
+ "subject": "Power 0.5.0: медь 35 мкм, предел +5 В 3 А, зазоры от 0,3 мм где есть место; атлас 0.26.0",
+ "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+ "theme": "power-0.5.0",
+ "files": [
+  [
+   4,
+   0,
+   "docs/atlas/CHANGELOG.md"
+  ],
+  [
+   13,
+   13,
+   "docs/atlas/power.html"
+  ],
+  [
+   1,
+   1,
+   "docs/atlas/power/data.py"
+  ],
+  [
+   4,
+   4,
+   "docs/atlas/power/page.html"
+  ],
+  [
+   1,
+   1,
+   "docs/atlas/power/subst.py"
+  ],
+  [
+   5,
+   5,
+   "docs/atlas/power/walks_dig.py"
+  ],
+  [
+   2,
+   1,
+   "docs/worklog/power-todo.md"
+  ],
+  [
+   4,
+   4,
+   "\"docs/\\320\\221\\321\\216\\320\\264\\320\\266\\320\\265\\321\\202 \\320\\274\\320\\276\\321\\211\\320\\275\\320\\276\\321\\201\\321\\202\\320\\270.md\""
+  ],
+  [
+   1,
+   0,
+   "\"docs/\\320\\242\\320\\227.md\""
+  ],
+  [
+   1,
+   1,
+   "\"docs/\\320\\242\\320\\227_\\320\\272\\321\\200\\320\\260\\321\\202\\320\\272\\320\\276.md\""
+  ],
+  [
+   6,
+   6,
+   "\"docs/\\320\\242\\320\\227_\\320\\277\\320\\273\\320\\260\\321\\202\\321\\213.md\""
+  ],
+  [
+   7,
+   0,
+   "hardware/Power/CHANGELOG.md"
+  ],
+  [
+   1,
+   1,
+   "hardware/Power/MIRA_Power.kicad_dru"
+  ],
+  [
+   27451,
+   28777,
+   "hardware/Power/MIRA_Power.kicad_pcb"
+  ],
+  [
+   1,
+   0,
+   "hardware/Power/MIRA_Power.kicad_pcb.left.json"
+  ],
+  [
+   1,
+   1,
+   "hardware/Power/MIRA_Power.kicad_pro"
+  ],
+  [
+   1,
+   1,
+   "hardware/Power/MIRA_Power.kicad_sch"
+  ],
+  [
+   1,
+   1,
+   "hardware/Power/digital.kicad_sch"
+  ],
+  [
+   11,
+   0,
+   "tools/power/copper35_0101.py"
+  ],
+  [
+   2,
+   2,
+   "tools/power/irdrop_power.py"
+  ],
+  [
+   191,
+   0,
+   "tools/power/spread_0101.py"
+  ]
+ ],
+ "changelog_added": "## 0.5.0 — 2027-01-01\n\n- **Медь 35 мкм на всех четырёх слоях** вместо 70. Толщина платы прежняя, 1,4 мм. Потери при полном токе: +24 В — 34 мВ, +5 В — 20 мВ на 5 А, +3,3 В — 11 мВ, ±18 В — 21 мВ, вентиляторы — 37 мВ.\n- **Предел +5 В: 3 А длительно.** Тонкая медь хуже уносит тепло от U201. Нужно 2,3 А, в худшем случае 3,04 А. Обдув обязателен.\n- **Зазоры.** Сигнальные дорожки и переходы раздвинуты там, где было место. Ни одна дорожка не проложена заново. Пар ближе 0,3 мм стало 804 вместо 1275. Остались выводы микросхем (их задаёт корпус), пучки дорожек (0,25 мм) и места, где мешает соседняя деталь или питание. Меньше 0,2 мм нет нигде.\n- **Заливки** на лицевой и обратной стороне держат 0,3 мм вместо 0,25. На внутренних слоях осталось 0,25 мм, чтобы земля между рядами переходов не разрезалась.\n",
+ "images": {
+  "pcb_before": "2027-01-01-power-0.5.0-before.svg",
+  "pcb_after": "2027-01-01-power-0.5.0-after.svg"
+ },
+ "board": {
+  "tracks_added": 1282,
+  "tracks_removed": 1282,
+  "vias": {
+   "+via:through": 193,
+   "-via:through": 193
+  },
+  "len_added_mm": 2140.9,
+  "len_removed_mm": 2134.5,
+  "layers": {
+   "B.Cu": 1798,
+   "F.Cu": 1452,
+   "In2.Cu": 472,
+   "In1.Cu": 386
+  },
+  "new_track_widths_mm": {
+   "0.2": 1282
+  },
+  "nets": [
+   [
+    "GND",
+    180
+   ],
+   [
+    "+3V3_AON",
+    132
+   ],
+   [
+    "MON_SCL",
+    118
+   ],
+   [
+    "MON_SDA",
+    118
+   ],
+   [
+    "PG_N18",
+    114
+   ],
+   [
+    "Net-(U401-PC3)",
+    92
+   ],
+   [
+    "EFUSE_FLT_N",
+    78
+   ],
+   [
+    "EN_18",
+    68
+   ],
+   [
+    "PG_P18",
+    66
+   ],
+   [
+    "Net-(U201-BIAS)",
+    64
+   ],
+   [
+    "Net-(U401-PC0)",
+    60
+   ],
+   [
+    "Net-(U401-PB4)",
+    58
+   ],
+   [
+    "Net-(U401-PB8)",
+    56
+   ],
+   [
+    "EN_3V3",
+    54
+   ],
+   [
+    "PWR_EN",
+    54
+   ],
+   [
+    "EFUSE_SHDN_N",
+    54
+   ],
+   [
+    "PG_IN",
+    50
+   ],
+   [
+    "FAULT_N",
+    48
+   ],
+   [
+    "Net-(U301-ISP)",
+    46
+   ],
+   [
+    "WDOG",
+    46
+   ],
+   [
+    "VMON_N18",
+    46
+   ],
+   [
+    "IND_SDA",
+    44
+   ],
+   [
+    "Net-(U401-PA6)",
+    44
+   ],
+   [
+    "PG_5V",
+    42
+   ],
+   [
+    "EN_5V",
+    42
+   ],
+   [
+    "PG_3V3",
+    40
+   ],
+   [
+    "TACH2",
+    38
+   ],
+   [
+    "Net-(U401-PA1{slash}ADC1)",
+    38
+   ],
+   [
+    "TACH3",
+    38
+   ],
+   [
+    "Net-(U201-SYNC{slash}MODE)",
+    38
+   ],
+   [
+    "SLOT_TYPE1",
+    36
+   ],
+   [
+    "Net-(U401-PB3)",
+    36
+   ],
+   [
+    "Net-(U101-OVP)",
+    32
+   ],
+   [
+    "Net-(JP401-A)",
+    32
+   ],
+   [
+    "Net-(U407B-A)",
+    32
+   ],
+   [
+    "Net-(J401-SWCLK)",
+    30
+   ],
+   [
+    "Net-(J401-SWDIO)",
+    30
+   ],
+   [
+    "Net-(U401-PD5)",
+    30
+   ],
+   [
+    "Net-(U407A-A)",
+    26
+   ],
+   [
+    "Net-(U203-BIAS)",
+    24
+   ]
+  ],
+  "n_nets": 87,
+  "fp_moved_count": 0,
+  "fp_moved": [],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [],
+  "zones_removed": [],
+  "zone_layers": {},
+  "board_before": {
+   "edges": [
+    20.125,
+    50.025,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 4,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 223,
+   "track_items": 3508
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    50.025,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 4,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 223,
+   "track_items": 3508
+  },
+  "svg_layers": [
+   "F.Cu",
+   "In1.Cu",
+   "B.Cu"
+  ],
+  "crop_mm": [
+   19.62,
+   49.52,
+   154.03,
+   90.58
+  ],
+  "crop_full_board": true
+ },
+ "schematic": {
+  "components_added": [],
+  "n_added": 0,
+  "components_removed": [],
+  "n_removed": 0,
+  "value_or_footprint_changed": [],
+  "n_changed": 0,
+  "pin_net_changes": 0,
+  "pin_net_changes_by_ref": [],
+  "pin_net_examples": [],
+  "nets_added": [],
+  "nets_removed": []
+ },
+ "schematic_files": [
+  [
+   2,
+   "MIRA_Power.kicad_sch"
+  ],
+  [
+   2,
+   "digital.kicad_sch"
+  ]
+ ]
+}

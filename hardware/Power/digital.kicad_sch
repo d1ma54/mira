@@ -57,7 +57,7 @@
 	(no_connect (at 314.96 114.3) (uuid "9dcd7183-45c6-54ff-8f7d-02386f451ace"))
 	(hierarchical_label "MON_SDA" (shape bidirectional) (at 320.04 104.14 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "37a6ad80-a6fe-5815-8141-ac7317238270"))
 	(hierarchical_label "MON_SCL" (shape input) (at 320.04 109.22 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "b3efc7e6-9e17-5764-9c2b-ed35e9a83638"))
-	(text "1.006 V x (1 + 100k / 24.9k) = 5.05 V, 4.94 to 5.11 V with 0.1% resistors, 5 A. Budget: 2.4 A typical, 3.6 A maximum." (exclude_from_sim no) (at 17.78 127 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c8a63cff-dbc8-5dba-a4c2-89af88aaae46"))
+	(text "1.006 V x (1 + 100k / 24.9k) = 5.05 V, 4.94 to 5.11 V with 0.1% resistors. Limit 3 A: heat of U201 on 35 um copper. Budget: 2.3 A typical, 3.0 A maximum." (exclude_from_sim no) (at 17.78 127 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c8a63cff-dbc8-5dba-a4c2-89af88aaae46"))
 	(text "Inductor ripple 1.5 A at 30 V input. Soft start 22 nF, about 11 ms. EN is held low by 100k until the supervisor drives it." (exclude_from_sim no) (at 17.78 129.159 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "633d32f7-66f5-5f39-a9d1-1c2574f1b072"))
 	(text "Monitor address 0x41, shunt 10 mOhm (50 mV at 5 A). C229 stands at the BIAS pin." (exclude_from_sim no) (at 17.78 131.318 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "da6be6b6-92a8-5cee-8e41-4a914e584629"))
 	(rectangle (start 12.7 142.24) (end 403.86 250.19) (stroke (width 0.1524) (type dash) (color 120 120 120 1)) (fill (type none)) (uuid "47237d2f-140f-53e2-8443-66c9b6857f4a"))
