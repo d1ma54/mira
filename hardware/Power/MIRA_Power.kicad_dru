@@ -11,3 +11,6 @@
 (rule "card-edge fingers: 0.30 above the edge, 0.295 where the edge slopes"
 	(condition "A.memberOfFootprint('J101') && A.Type == 'Pad'")
 	(constraint edge_clearance (min 0.25mm)))
+(rule "tracks and vias on a 0.05 grid, pad centres off it: 0.22 between them, the fab limit is 0.20"
+	(condition "A.Type != 'Zone' && B.Type != 'Zone' && !(A.Type == 'Pad' && B.Type == 'Pad') && !(A.intersectsArea('fine_pins') && B.intersectsArea('fine_pins'))")
+	(constraint clearance (min 0.22mm)))

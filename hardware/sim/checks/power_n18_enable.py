@@ -1,4 +1,4 @@
-"""Power: does EN_N18 (3.3 V logic) really switch the -18 V converter on and off.
+"""Power: does EN_18 (3.3 V logic, gate U405B) really switch the -18 V converter on and off.
 
 U303 sits with its ground on the -18 V output, so its EN pin is driven through a PNP level shifter (common base).
 Before the start that output is at 0 V and the transistor has almost no voltage left: this is the corner that decides.
@@ -24,14 +24,14 @@ def circuit():
     u = next(x for x in c.values() if x.part == "TPS54560"); en, gnd = u.pins["3"], u.pins["7"]
     q = next(x for r, x in c.items() if r.startswith("Q") and x.pins.get("3") == en); base, emit = q.pins["1"], q.pins["2"]
     res = lambda net: [(r, next(n for n in x.pins.values() if n != net)) for r, x in c.items() if r.startswith("R") and net in x.pins.values()]
-    re = next(val(r) for r, n in res(emit) if n.endswith("EN_N18")) if emit != "+3V3_AON" and res(emit) else None
+    re = next(val(r) for r, n in res(emit) if n.endswith("EN_18")) if emit != "+3V3_AON" and res(emit) else None
     rc = next(val(r) for r, n in res(en) if n == gnd)
     top = [val(r) for r, n in res(base) if n == "+3V3_AON"]; bot = [val(r) for r, n in res(base) if n == "GND"]
     return dict(re=re, rc=rc, top=top[0] if top else None, bot=bot[0] if bot else None, base=base, emit=emit)
 
 
 def v_en(k, von, ground, vaon, vbe, hfe, vces, ien, tr, tc, tt, tb):
-    """voltage between EN and the ground of the converter; von is the level of EN_N18, ground is the -18 V node"""
+    """voltage between EN and the ground of the converter; von is the level of EN_18, ground is the -18 V node"""
     re, rc = k["re"] * tr, k["rc"] * tc
     if k["top"] and k["bot"]: rt, rb = k["top"] * tt, k["bot"] * tb; vb, rth = vaon * rb / (rt + rb), rt * rb / (rt + rb)
     else: vb, rth = {"GND": 0.0, "+3V3_AON": vaon}[k["base"]], 0.0
