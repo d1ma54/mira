@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""irdrop_power.py BOARD : DC drops of the Power card at full current over the real copper (70 um on all layers), and the error of the measuring lines.
+"""irdrop_power.py BOARD : DC drops of the Power card at full current over the real copper (35 um on all layers since 0.5.0), and the error of the measuring lines.
 Uses the solver of tools/upper/finish/irdrop.py. All rails are solved in parallel (about 20 s)."""
 import sys, os, re, multiprocessing as mp
 H = os.path.dirname(os.path.abspath(__file__)); S = open(os.path.join(H, '../upper/finish/irdrop.py')).read()
-S = S.replace('.035 if l in (pcbnew.F_Cu, pcbnew.B_Cu) else .0175', '.07'); i, j = S.index("AV = '1 4 7"), S.index('def points(t):'); S = S[:i] + S[j:S.index('for n, R in RAILS.items():')]
+S = S.replace('.035 if l in (pcbnew.F_Cu, pcbnew.B_Cu) else .0175', '.035'); i, j = S.index("AV = '1 4 7"), S.index('def points(t):'); S = S[:i] + S[j:S.index('for n, R in RAILS.items():')]
 def sub(a, b):
     global S
     assert S.count(a) == 1, a; S = S.replace(a, b)
