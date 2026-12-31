@@ -1,0 +1,282 @@
+{
+ "hash": "f89a12e",
+ "full": "f89a12e79be40d037513cbc1e3a7ee0be10869d2",
+ "date": "2027-01-01",
+ "subject": "Power 0.4.1: C337 100 нФ у входа U303, C104 на 50 В; атлас 0.25.2",
+ "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+ "theme": "power-0.4.1",
+ "files": [
+  [
+   4,
+   0,
+   "docs/atlas/CHANGELOG.md"
+  ],
+  [
+   60,
+   57,
+   "docs/atlas/power.html"
+  ],
+  [
+   2,
+   2,
+   "docs/atlas/power/data.py"
+  ],
+  [
+   3,
+   4,
+   "docs/atlas/power/page.html"
+  ],
+  [
+   1,
+   1,
+   "docs/atlas/power/subst.py"
+  ],
+  [
+   1,
+   1,
+   "docs/atlas/power/walks_in.py"
+  ],
+  [
+   3,
+   2,
+   "docs/atlas/power/walks_n18.py"
+  ],
+  [
+   2,
+   2,
+   "docs/worklog/power-todo.md"
+  ],
+  [
+   6,
+   0,
+   "hardware/Power/CHANGELOG.md"
+  ],
+  [
+   4108,
+   3791,
+   "hardware/Power/MIRA_Power.kicad_pcb"
+  ],
+  [
+   1,
+   1,
+   "hardware/Power/MIRA_Power.kicad_pro"
+  ],
+  [
+   14,
+   9,
+   "hardware/Power/analog.kicad_sch"
+  ],
+  [
+   2,
+   2,
+   "hardware/Power/slot.kicad_sch"
+  ],
+  [
+   25,
+   0,
+   "tools/power/pcb_0101.py"
+  ],
+  [
+   16,
+   0,
+   "tools/power/sch_0101.py"
+  ]
+ ],
+ "changelog_added": "## 0.4.1 — 2027-01-01\n\n- **C337 у входа U303:** новый конденсатор 100 нФ 100 В, та же деталь, что C111 и C112. Гасит быстрые толчки на входе преобразователя −18 В. Стоит между входом и −18 В, потому что для U303 «земля» — это −18 В. Место — на обратной стороне, под выводами микросхемы: сверху между C322 и U303 всего 0,5 мм.\n- **C104 на шине 24 В:** 100 мкФ 50 В (Panasonic EEE-FTH101XAP, C165974) вместо 35 В. При броске входа на шине бывает до 33,9 В. Корпус прежний.\n- C322 сдвинут на 0,12 мм, чтобы новый переход встал рядом с площадками, а не в них. Остальная разводка прежняя.\n",
+ "images": {
+  "pcb_before": "2027-01-01-power-0.4.1-before.svg",
+  "pcb_after": "2027-01-01-power-0.4.1-after.svg",
+  "sch_before": "2027-01-01-power-0.4.1-sch-before.svg",
+  "sch_after": "2027-01-01-power-0.4.1-sch-after.svg"
+ },
+ "board": {
+  "tracks_added": 1,
+  "tracks_removed": 0,
+  "vias": {
+   "+via:through": 1
+  },
+  "len_added_mm": 1.2,
+  "len_removed_mm": 0.0,
+  "layers": {
+   "B.Cu": 2,
+   "F.Cu": 1,
+   "In1.Cu": 1,
+   "In2.Cu": 1
+  },
+  "new_track_widths_mm": {
+   "0.48": 1
+  },
+  "nets": [
+   [
+    "Net-(U303-VIN)",
+    2
+   ]
+  ],
+  "n_nets": 1,
+  "fp_moved_count": 1,
+  "fp_moved": [
+   {
+    "ref": "C322",
+    "val": "10u 100V",
+    "d": [
+     0.0,
+     -0.12
+    ],
+    "rot": [
+     180.0,
+     180.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   }
+  ],
+  "fp_added": [
+   {
+    "ref": "C337",
+    "val": "100n 100V",
+    "fp": "MIRA:C_0603_1608Metric",
+    "at": [
+     88.55,
+     58.955,
+     90.0,
+     "B.Cu"
+    ]
+   }
+  ],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [
+   {
+    "ref": "C104",
+    "before": [
+     "100u 35V",
+     "MIRA:CP_Elec_6.3x7.7"
+    ],
+    "after": [
+     "100u 50V",
+     "MIRA:CP_Elec_6.3x7.7"
+    ]
+   }
+  ],
+  "zones_added": [
+   {
+    "net": "Net-(D302-A)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 7.75,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U303-VIN)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 43.08,
+    "rule_area": false
+   }
+  ],
+  "zones_removed": [
+   {
+    "net": "Net-(D302-A)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 7.7,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U303-VIN)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 42.77,
+    "rule_area": false
+   }
+  ],
+  "zone_layers": {
+   "F.Cu": 4
+  },
+  "board_before": {
+   "edges": [
+    20.125,
+    50.025,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 4,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 222,
+   "track_items": 3512
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    50.025,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 4,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 223,
+   "track_items": 3514
+  },
+  "svg_layers": [
+   "F.Cu",
+   "In1.Cu",
+   "B.Cu"
+  ],
+  "crop_mm": [
+   20.73,
+   49.52,
+   96.45,
+   62.51
+  ],
+  "crop_full_board": false
+ },
+ "schematic": {
+  "components_added": [
+   [
+    "C337",
+    "100n 100V",
+    "MIRA:C_0603_1608Metric"
+   ]
+  ],
+  "n_added": 1,
+  "components_removed": [],
+  "n_removed": 0,
+  "value_or_footprint_changed": [
+   {
+    "ref": "C104",
+    "before": [
+     "100u 35V",
+     "MIRA:CP_Elec_6.3x7.7"
+    ],
+    "after": [
+     "100u 50V",
+     "MIRA:CP_Elec_6.3x7.7"
+    ]
+   }
+  ],
+  "n_changed": 1,
+  "pin_net_changes": 0,
+  "pin_net_changes_by_ref": [],
+  "pin_net_examples": [],
+  "nets_added": [],
+  "nets_removed": []
+ },
+ "schematic_files": [
+  [
+   23,
+   "analog.kicad_sch"
+  ],
+  [
+   4,
+   "slot.kicad_sch"
+  ]
+ ],
+ "sch_image_sheet": "analog.kicad_sch"
+}
