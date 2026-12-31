@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""square.py IN OUT [--min 0.3] : diagonals that ortho.cpp does not touch (supplies, ground, courses below the upper zone) become right angles where the clearances allow (30.12.2026).
+"""square.py IN OUT [--min 0.3] [--nets REGEX] : diagonals that ortho.cpp does not touch (supplies, ground, courses below the upper zone) become right angles where the clearances allow (30.12.2026).
 A diagonal between two square legs: the legs are led to their crossing (one 90-degree corner) or, when they are parallel, joined by a square step. A diagonal that ends on a pad, via or joint starts there.
 Left alone: LVDS pairs, the short 45-degree links between a ball of the FPGA and its via, steps smaller than 0.35 mm (a square step so small is worse than the slant)."""
 import sys, math, collections, pcbnew
-b = pcbnew.LoadBoard(sys.argv[1]); MIN = float(sys.argv[sys.argv.index('--min') + 1]) if '--min' in sys.argv else .3; STEP = .35
+b = pcbnew.LoadBoard(sys.argv[1]); MIN = float(sys.argv[sys.argv.index('--min') + 1]) if '--min' in sys.argv else .3; STEP = .35; ONLY = sys.argv[sys.argv.index('--nets') + 1] if '--nets' in sys.argv else ''
 import os; exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'geo.py')).read())
 NET = collections.defaultdict(list)
 for t in ALL: NET[t.GetNetname()].append(t)
@@ -59,6 +59,7 @@ def todo():
     r = []
     for t in b.GetTracks():
         if t.Type() in (VT, AT): continue
+        if ONLY and not __import__('re').search(ONLY, t.GetNetname()): continue
         a, c = P(t.GetStart()), P(t.GetEnd()); dx, dy = abs(a[0] - c[0]), abs(a[1] - c[1])
         if min(dx, dy) < .1 or math.hypot(dx, dy) < MIN or CLS.get(t.GetNetname()) == 'LVDS' or __import__('re').search(r'/(S[AB]_(D[PN]\d|DCO_|FCO_|CLK_)|TX\d_|RX\d_|TRIG_|LINK_CLK_)', t.GetNetname()): continue
         if math.hypot(dx, dy) < .8 and UB[0] < a[0] < UB[2] and UB[1] < a[1] < UB[3] and UB[0] < c[0] < UB[2] and UB[1] < c[1] < UB[3]: res['ball link'] += 1; continue
