@@ -1,0 +1,452 @@
+{
+ "hash": "5d16690",
+ "full": "5d16690512126b1e27051e2306f4b5a2bbb845cd",
+ "date": "2026-12-31",
+ "subject": "Power 0.4.0: переходы вынесены из площадок, питание входит через конденсатор; атлас 0.25.0: деталь под курсором зелёная",
+ "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+ "theme": "power-0.4.0",
+ "files": [
+  [
+   6,
+   0,
+   "docs/atlas/CHANGELOG.md"
+  ],
+  [
+   3,
+   3,
+   "docs/atlas/afe.html"
+  ],
+  [
+   1,
+   1,
+   "docs/atlas/afe/page.html"
+  ],
+  [
+   2,
+   2,
+   "docs/atlas/afe/viewer.js"
+  ],
+  [
+   9,
+   9,
+   "docs/atlas/power.html"
+  ],
+  [
+   2,
+   2,
+   "docs/atlas/power/page.html"
+  ],
+  [
+   7,
+   0,
+   "hardware/Power/CHANGELOG.md"
+  ],
+  [
+   19441,
+   19419,
+   "hardware/Power/MIRA_Power.kicad_pcb"
+  ],
+  [
+   1,
+   1,
+   "hardware/Power/MIRA_Power.kicad_pro"
+  ],
+  [
+   13,
+   3,
+   "tools/kicad/atlas/bridge.py"
+  ],
+  [
+   2,
+   1,
+   "tools/kicad/atlas/colors.py"
+  ],
+  [
+   16,
+   3,
+   "tools/kicad/atlas/panel.py"
+  ],
+  [
+   132,
+   0,
+   "tools/power/capfirst_3112.py"
+  ],
+  [
+   128,
+   0,
+   "tools/power/offpad_3112.py"
+  ]
+ ],
+ "changelog_added": "## 0.4.0 — 2026-12-31\n\n- **Переходов в площадках больше нет.** 74 перехода вынесены из площадок наружу, до них идёт короткая прямая дорожка. Переходов на карте стало 783 вместо 795.\n- **Питание сначала входит в конденсатор, потом в микросхему.** Так переделаны входы U101, U201, U202, U203, U204, U303, U305, U401, U402, U403, U406, U102 и ключа Q301. Для этого немного сдвинуты C102, C111, C214, C228, C319–C321, C326–C328, C330, C332 и C411.\n- **Что осталось:** тепловые переходы под U101, U201, U203 и U303, они уносят тепло; один переход земли на площадке под U301, рядом нет места. C333 у вывода 3 U301 стоит на другой стороне платы и остался на ответвлении. C102 стоит в 1,4 мм сбоку от широкой меди на входе U101 (было 5 мм), вплотную мешают Q101 и U101.\n- Потери напряжения на шинах прежние, разница не больше 1 мВ. Схема прежняя.\n",
+ "images": {
+  "pcb_before": "2026-12-31-power-0.4.0-before.svg",
+  "pcb_after": "2026-12-31-power-0.4.0-after.svg"
+ },
+ "board": {
+  "tracks_added": 126,
+  "tracks_removed": 94,
+  "vias": {
+   "+via:through": 100,
+   "-via:through": 112
+  },
+  "len_added_mm": 155.2,
+  "len_removed_mm": 84.5,
+  "layers": {
+   "F.Cu": 377,
+   "B.Cu": 267,
+   "In1.Cu": 212,
+   "In2.Cu": 212
+  },
+  "new_track_widths_mm": {
+   "0.48": 81,
+   "0.2": 45
+  },
+  "nets": [
+   [
+    "GND",
+    231
+   ],
+   [
+    "+24V",
+    87
+   ],
+   [
+    "+3V3_AON",
+    80
+   ],
+   [
+    "+18V",
+    19
+   ],
+   [
+    "-18V",
+    7
+   ],
+   [
+    "+3V3",
+    4
+   ],
+   [
+    "Net-(D101-A1)",
+    4
+   ]
+  ],
+  "n_nets": 7,
+  "fp_moved_count": 10,
+  "fp_moved": [
+   {
+    "ref": "C102",
+    "val": "2.2u 100V",
+    "d": [
+     3.65,
+     0.35
+    ],
+    "rot": [
+     180.0,
+     180.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C111",
+    "val": "100n 100V",
+    "d": [
+     0.0,
+     0.1
+    ],
+    "rot": [
+     180.0,
+     180.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C214",
+    "val": "100n",
+    "d": [
+     0.0,
+     -1.325
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C228",
+    "val": "100n",
+    "d": [
+     3.75,
+     0.0
+    ],
+    "rot": [
+     90.0,
+     90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C326",
+    "val": "10u 50V",
+    "d": [
+     -0.35,
+     0.0
+    ],
+    "rot": [
+     -90.0,
+     -90.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C327",
+    "val": "10u 50V",
+    "d": [
+     0.03,
+     0.0
+    ],
+    "rot": [
+     -90.0,
+     -90.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C328",
+    "val": "10u 50V",
+    "d": [
+     0.03,
+     0.0
+    ],
+    "rot": [
+     -90.0,
+     -90.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C330",
+    "val": "10u 50V",
+    "d": [
+     -0.15,
+     0.1
+    ],
+    "rot": [
+     90.0,
+     90.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C332",
+    "val": "100n",
+    "d": [
+     -0.21,
+     0.0
+    ],
+    "rot": [
+     180.0,
+     180.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C411",
+    "val": "100n",
+    "d": [
+     0.075,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   }
+  ],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [
+   {
+    "net": "",
+    "layers": [
+     "In2.Cu"
+    ],
+    "area_mm2": 1.21,
+    "rule_area": true
+   },
+   {
+    "net": "",
+    "layers": [
+     "In2.Cu"
+    ],
+    "area_mm2": 1.32,
+    "rule_area": true
+   },
+   {
+    "net": "",
+    "layers": [
+     "In2.Cu"
+    ],
+    "area_mm2": 3.84,
+    "rule_area": true
+   },
+   {
+    "net": "+24V",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 22.19,
+    "rule_area": false
+   },
+   {
+    "net": "+24V",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 22.95,
+    "rule_area": false
+   },
+   {
+    "net": "+24V",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 48.62,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(D101-A1)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 111.04,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(Q101-D)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 58.62,
+    "rule_area": false
+   }
+  ],
+  "zones_removed": [
+   {
+    "net": "+24V",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 20.19,
+    "rule_area": false
+   },
+   {
+    "net": "+24V",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 21.37,
+    "rule_area": false
+   },
+   {
+    "net": "+24V",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 45.81,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(D101-A1)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 119.12,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(Q101-D)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 66.16,
+    "rule_area": false
+   }
+  ],
+  "zone_layers": {
+   "F.Cu": 10,
+   "In2.Cu": 3
+  },
+  "board_before": {
+   "edges": [
+    20.125,
+    50.025,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 4,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 222,
+   "track_items": 3492
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    50.025,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 4,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 222,
+   "track_items": 3512
+  },
+  "svg_layers": [
+   "F.Cu",
+   "In1.Cu",
+   "B.Cu"
+  ],
+  "crop_mm": [
+   19.62,
+   49.52,
+   154.03,
+   90.58
+  ],
+  "crop_full_board": true
+ }
+}
