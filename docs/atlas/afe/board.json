@@ -3,13 +3,13 @@
 "h": 66.8,
 "thick": 1.4,
 "layers": 8,
-"parts": 1327,
-"vias": 2721,
-"micro": 1733,
-"tracks": 15020,
+"parts": 1331,
+"vias": 2749,
+"micro": 1737,
+"tracks": 14987,
 "sides": {
-"front": 595,
-"back": 732
+"front": 597,
+"back": 734
 },
 "stack": [
 {
