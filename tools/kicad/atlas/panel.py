@@ -15,9 +15,9 @@ import wx.aui
 GTK = ctypes.CDLL("libgtk-3.so.0"); GTK.gtk_grab_get_current.restype = ctypes.c_void_p
 
 HERE = Path(__file__).resolve().parent
-PAGE = HERE.parents[2] / "docs" / "atlas" / "afe.html"
+PAGES = HERE.parents[2] / "docs" / "atlas"
 PYTHON = Path(os.environ.get("MIRA_ATLAS_PYTHON") or Path.home() / ".local/share/mira-atlas/venv/bin/python")
-BOARD = "MIRA_AFE"
+BOARDS = {"MIRA_AFE": "afe.html", "MIRA_Power": "power.html"}               # у каждой платы своя страница
 PANE, NAME = "MiraAtlas", "Атлас"
 FIT = "Zoom to Selected Objects"
 ZONES = {"Draw Zone Fills": "Enable", "Draw Zone Outlines": "Disable"}      # кнопки KiCad, которые меняют вид заливки, и имена их команд
@@ -27,6 +27,12 @@ CHIP = 8                                                                    # б
 MANY = 40                                                                   # на шаге деталей больше: так же у всех, иначе светится вся плата
 PX = 3.586                                                                  # точек экрана в миллиметре платы при масштабе 1
 panel = buttons = None                                                      # одна панель на окно редактора
+
+
+def page():
+    """the page of the board that is open; None: there is no atlas for it"""
+    name = Path(pcbnew.GetBoard().GetFileName()).name
+    return next((PAGES / p for b, p in BOARDS.items() if b in name), None)
 
 
 def frame():
@@ -119,7 +125,7 @@ class Atlas(wx.Panel):
         box = wx.BoxSizer(wx.VERTICAL); box.Add(self.view, 1, wx.EXPAND); self.SetSizer(box)
         self.view.AddScriptMessageHandler("kicad")
         self.view.Bind(web.EVT_WEBVIEW_SCRIPT_MESSAGE_RECEIVED, self.on_page)
-        self.view.LoadURL(PAGE.as_uri() + "?kicad")
+        self.view.LoadURL(page().as_uri() + "?kicad")
         self.zones = self.drawn = None                                      # вид заливки: каким был и какой сейчас
         self.layers, self.hidden = visible(), []                            # вернуть, когда панель закроют
         self.timer = wx.Timer(self); self.Bind(wx.EVT_TIMER, self.on_timer, self.timer)
@@ -424,10 +430,10 @@ def toggle(*_):
                 panel.layers = visible()
             panel.js("window.kc&&kc.again()")
         dock(manager); return
-    if BOARD not in Path(pcbnew.GetBoard().GetFileName()).name:
-        wx.MessageBox("Атлас описывает карту AFE. Откройте плату MIRA_AFE.", "Атлас"); return
-    if not PAGE.exists():
-        wx.MessageBox(f"Нет страницы атласа:\n{PAGE}", "Атлас"); return
+    if not page():
+        wx.MessageBox("Для этой платы атласа нет. Он есть для " + " и ".join(BOARDS) + ".", "Атлас"); return
+    if not page().exists():
+        wx.MessageBox(f"Нет страницы атласа:\n{page()}", "Атлас"); return
     try:
         panel = Atlas(f)
     except ImportError:
