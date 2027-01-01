@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""fab_060.py IN.kicad_pcb OUT.kicad_pcb : what the factory needs on Power 0.6.0 (01.01.2027): inner copper under the card fingers, so that the card is as thick there as elsewhere;
+"""fab_070.py IN.kicad_pcb OUT.kicad_pcb : what the factory needs on Power 0.7.0 (01.01.2027): inner copper under the card fingers, so that the card is as thick there as elsewhere;
 bridges at the small parts that sit in solid supply copper; notes for the fab on the comment layer beside the card."""
 import sys, pcbnew
 b = pcbnew.LoadBoard(sys.argv[1]); mm, FM = pcbnew.ToMM, pcbnew.FromMM; X0, Y0 = 20.0, 50.05; V = lambda x, y: pcbnew.VECTOR2I(FM(x + X0), FM(y + Y0)); I1, I2 = b.GetLayerID('In1.Cu'), b.GetLayerID('In2.Cu')
@@ -30,7 +30,9 @@ NOTE = """FAB NOTES, MIRA Power ${VERSION}
 4. NO bevel at the card edge. Inner copper is 0.8 mm away from the edge.
 5. Card outline and key notch: +-0.10 mm. The notches fit a DDR4 DIMM-288 socket.
 6. One solder mask window over all fingers, open to the edge: no mask between the fingers.
-7. 0.3 mm holes in the pads under U101, U201, U203, U303: filled with resin and capped (IPC-4761 type VII).
-8. Smallest track and gap 0.20 mm, smallest hole 0.30 mm."""
+7. 0.25 mm holes (own drill, 49 pieces) in the pads under U101, U201, U203, U303: resin filled, copper capped, IPC-4761 type VII. All other vias: 0.30 mm, covered by the mask.
+8. Smallest track and gap 0.20 mm. Smallest hole 0.25 mm.
+9. Panel tabs: on the upper edge only 18-26 mm from the left corner and the last 4 mm at the right corner, on the short edges only higher than 18 mm above the finger edge. Nowhere else, never on the finger edge.
+10. Conductors for plating the fingers: cut off without burrs after plating."""
 t = pcbnew.PCB_TEXT(b); t.SetText(NOTE); t.SetLayer(b.GetLayerID('Cmts.User')); t.SetTextSize(pcbnew.VECTOR2I(FM(1.5), FM(1.5))); t.SetTextThickness(FM(.2)); t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT); t.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_TOP); t.SetPosition(V(0, 45)); b.Add(t)
 pcbnew.ZONE_FILLER(b).Fill(b.Zones()); b.Save(sys.argv[2]); print('saved')

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""prep_060.py IN.kicad_pcb OUT_DIR : the task for lay.cpp when most of the card stays as it is (Power 0.6.0, 01.01.2027). Nothing is taken off: every track, via and pad on the board is an obstacle for the others.
+"""prep_060.py IN.kicad_pcb OUT_DIR [cfg_070.json …] : the task for lay.cpp when most of the card stays as it is (Power 0.6.0, 01.01.2027). Nothing is taken off: every track, via and pad on the board is an obstacle for the others.
 What is laid: groups of pads of one net that no copper joins yet; for supplies the lines named in cfg_060.json; a short line with its own via for every small ground or standby pad that has none."""
 import sys, os, json, math, collections, pcbnew
 b = pcbnew.LoadBoard(sys.argv[1]); D = sys.argv[2]; os.makedirs(D, exist_ok=True); mm = pcbnew.ToMM; HERE = os.path.dirname(os.path.abspath(__file__)); P = lambda v: (mm(v.x), mm(v.y)); VT = pcbnew.PCB_VIA_T
 F, I2, B = b.GetLayerID('F.Cu'), b.GetLayerID('In2.Cu'), b.GetLayerID('B.Cu'); LY = [F, B, I2]; nm = lambda p: p.GetParentFootprint().GetReference() + '.' + p.GetNumber(); PAD = collections.defaultdict(list); PADS = list(b.GetPads())
 for p in PADS: p.GetNumber() and PAD[nm(p)].append(p)
-cfg = json.load(open(HERE + '/cfg.json')); cfg.update(json.load(open(HERE + '/cfg_060.json'))); A3 = '+3V3_AON'; PLANE = ('GND', A3); ZN = [z for z in b.Zones() if not z.GetIsRuleArea()]; POWER = set(PLANE) | {z.GetNetname() for z in ZN}; small = lambda p: min(p.GetSizeX(), p.GetSizeY()) < 1e6
+cfg = json.load(open(HERE + '/cfg.json')); [cfg.update(json.load(open(HERE + '/' + f))) for f in ['cfg_060.json'] + sys.argv[3:]]; A3 = '+3V3_AON'; PLANE = ('GND', A3); ZN = [z for z in b.Zones() if not z.GetIsRuleArea()]; POWER = set(PLANE) | {z.GetNetname() for z in ZN}; small = lambda p: min(p.GetSizeX(), p.GetSizeY()) < 1e6
 TR = list(b.GetTracks()); b.Save(D + '/bare.kicad_pcb')
 # ---------------------------------------------------------------- what hangs together already (zones do not count)
 IT = TR + PADS; up = list(range(len(IT))); G = collections.defaultdict(list)
