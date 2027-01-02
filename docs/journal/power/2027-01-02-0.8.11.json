@@ -1,0 +1,244 @@
+{
+ "hash": "c2ecfe9",
+ "full": "c2ecfe9475db9a475df2478f50d1f8d7e3f85143",
+ "date": "2027-01-02",
+ "subject": "Power 0.8.11: дежурный преобразователь U103 развёрнут, C112 и C107 у его входа, делитель у вывода FB",
+ "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+ "theme": "power-0.8.11",
+ "files": [
+  [
+   10,
+   0,
+   "hardware/Power/CHANGELOG.md"
+  ],
+  [
+   9412,
+   9503,
+   "hardware/Power/MIRA_Power.kicad_pcb"
+  ],
+  [
+   1,
+   1,
+   "hardware/Power/MIRA_Power.kicad_pro"
+  ],
+  [
+   1,
+   1,
+   "\"hardware/Power/\\320\\227\\320\\220\\320\\232\\320\\220\\320\\227.md\""
+  ],
+  [
+   1,
+   1,
+   "\"hardware/Power/\\320\\235\\320\\220\\320\\233\\320\\220\\320\\224\\320\\232\\320\\220.md\""
+  ],
+  [
+   77,
+   0,
+   "tools/power/standby_0811.py"
+  ]
+ ],
+ "changelog_added": "## 0.8.11 — 2027-01-02\n\nДежурный преобразователь U103 развёрнут по черновику руководителя проекта.\n\n- **U103 повёрнут на 90°, C108 стоит вплотную к нему:** дорожка SW до дросселя L101 короче, 3,7 мм вместо 5,4.\n- **24 В идут по порядку:** D104, C107, C112, вывод VIN. C112 стоит у самой микросхемы, C107 перенесён к нему.\n- **Делитель R118/R119 под выводом FB:** линия FB 2,3 мм на одной стороне; раньше она дважды переходила через плату.\n- Линии EFUSE_FLT_N, EFUSE_SHDN_N и земля C115 проведены руководителем проекта, изломы скруглены.\n- Переходные земли у C107 и C101 переставлены под новую раскладку. Заливка пересчитана.\n",
+ "images": {
+  "pcb_before": "2027-01-02-power-0.8.11-before.svg",
+  "pcb_after": "2027-01-02-power-0.8.11-after.svg"
+ },
+ "board": {
+  "tracks_added": 46,
+  "tracks_removed": 61,
+  "vias": {
+   "+via:through": 10,
+   "-via:through": 13
+  },
+  "len_added_mm": 56.6,
+  "len_removed_mm": 67.7,
+  "layers": {
+   "B.Cu": 107,
+   "F.Cu": 46,
+   "In1.Cu": 23,
+   "In2.Cu": 23
+  },
+  "new_track_widths_mm": {
+   "0.2": 23,
+   "0.48": 14,
+   "0.3": 9
+  },
+  "nets": [
+   [
+    "GND",
+    36
+   ],
+   [
+    "EFUSE_FLT_N",
+    26
+   ],
+   [
+    "+3V3_AON",
+    16
+   ],
+   [
+    "Net-(D104-K)",
+    16
+   ],
+   [
+    "Net-(U103-SW)",
+    15
+   ],
+   [
+    "Net-(U103-FB)",
+    13
+   ],
+   [
+    "EFUSE_SHDN_N",
+    6
+   ],
+   [
+    "Net-(U103-CB)",
+    2
+   ]
+  ],
+  "n_nets": 8,
+  "fp_moved_count": 6,
+  "fp_moved": [
+   {
+    "ref": "C107",
+    "val": "2.2u 100V",
+    "d": [
+     -5.525,
+     -1.55
+    ],
+    "rot": [
+     180.0,
+     180.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C108",
+    "val": "100n",
+    "d": [
+     -1.625,
+     1.162
+    ],
+    "rot": [
+     0.0,
+     90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C112",
+    "val": "100n 100V",
+    "d": [
+     0.03,
+     -0.862
+    ],
+    "rot": [
+     90.0,
+     -90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R118",
+    "val": "63.4k 0.1%",
+    "d": [
+     4.625,
+     4.05
+    ],
+    "rot": [
+     180.0,
+     180.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R119",
+    "val": "20k 0.1%",
+    "d": [
+     4.625,
+     3.4
+    ],
+    "rot": [
+     180.0,
+     0.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "U103",
+    "val": "LMR51610X",
+    "d": [
+     -0.35,
+     -0.1
+    ],
+    "rot": [
+     180.0,
+     90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   }
+  ],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [],
+  "zones_removed": [],
+  "zone_layers": {},
+  "board_before": {
+   "edges": [
+    20.125,
+    50.025,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 4,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 324,
+   "track_items": 4919
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    50.025,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 4,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 324,
+   "track_items": 4901
+  },
+  "svg_layers": [
+   "F.Cu",
+   "In1.Cu",
+   "B.Cu"
+  ],
+  "crop_mm": [
+   34.7,
+   60.55,
+   54.58,
+   80.89
+  ],
+  "crop_full_board": false
+ }
+}
