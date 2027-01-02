@@ -21,21 +21,34 @@ bad = [U[i]['name'] for i, r in res.items() if not r['ok'] or r['clash']]; print
 # exact pad centres: the run that starts at a pad moves sideways onto its centre line (0.04 mm at most)
 def snap(u, r):
     C = [(PAD[q].GetPosition() if isinstance(q, str) else None, q) for q in u['pins']]; C = [((P(c)[0], 85.45) if c and q.startswith('J101.') else P(c) if c else tuple(q[:2]), min(mm(PAD[q].GetSizeX()), mm(PAD[q].GetSizeY())) if c else 9) for c, q in C]
-    mv = {}
-    for p in r['path']:
-        for e, n in ((0, 1), (-1, -2)):
+    Q = [[list(a) for a in p] for p in r['path']]; held = set()                 # the whole straight line moves, with its vias and with every branch that ends on it
+    def chain(pi, i, k):                                                     # points of the net on the same straight line through this point
+        o = 3 - k; c = Q[pi][i][k]; seen = {(pi, i)}; todo = [(pi, i)]
+        while todo:
+            a, n = todo.pop(); q = Q[a][n]
+            for m in (n - 1, n + 1):
+                if not (0 <= m < len(Q[a]) and abs(Q[a][m][k] - c) < 1e-6): continue
+                z = Q[a][m]; lo, hi = sorted((q[o], z[o]))
+                if (a, m) not in seen: seen.add((a, m)); todo.append((a, m))
+                for d, w in enumerate(Q):
+                    for g, v in enumerate(w):
+                        if (d, g) not in seen and abs(v[k] - c) < 1e-6 and lo - 1e-6 <= v[o] <= hi + 1e-6 and (v[0] in (q[0], z[0])): seen.add((d, g)); todo.append((d, g))
+            for d, w in enumerate(Q):
+                for g, v in enumerate(w):
+                    if (d, g) not in seen and v[0] == q[0] and abs(v[1] - q[1]) + abs(v[2] - q[2]) < 1e-6: seen.add((d, g)); todo.append((d, g))
+        return seen
+    for pi, p in enumerate(Q):
+        for e in (0, len(p) - 1):
             if len(p) < 2: continue
             for c, s in sorted(C, key=lambda c: c[1]):
-                if abs(c[0] - p[e][1]) < .04 and abs(c[1] - p[e][2]) < .04:
-                    a, q = p[e], p[n]
-                    if a[0] != q[0]: mv[(1, a[1])] = c[0]; mv[(2, a[2])] = c[1]; continue
-                    k = 1 if abs(a[1] - q[1]) < 1e-6 else 2; key = (k, a[0], a[k], len(mv))
-                    p[e] = (a[0], c[0], c[1]); old = a[k]
-                    j = n
-                    while -len(p) <= j < len(p) and p[j][0] == a[0] and abs(p[j][k] - old) < 1e-6: t = list(p[j]); t[k] = c[k - 1]; p[j] = tuple(t); j += 1 if e == 0 else -1
-                    if -len(p) <= j < len(p) and p[j][0] != a[0] and abs(p[j][k] - old) < 1e-6:          # through a via: the via goes along
-                        pass
-                    break
+                if abs(c[0] - p[e][1]) >= .04 or abs(c[1] - p[e][2]) >= .04: continue
+                for k in (1, 2):
+                    S = {(a, n, k) for a, n in chain(pi, e, k)}
+                    if S & held: continue
+                    for a, n, _ in S: Q[a][n][k] = c[k - 1]
+                    held |= S
+                break
+    r['path'] = [[tuple(a) for a in p] for p in Q]
     # vias sit where the layers change
     via = set()
     for p in r['path']:
@@ -91,7 +104,7 @@ for i, u in enumerate(U):
                 e = 0 if math.dist(z[1][0][1:], (c[0], 85.45)) < .05 else -1; k = 1 if e == 0 else -2; z[1][e] = (l, c[0], 87.0)
                 if abs(z[1][k][2] - 85.45) < .05: z[1].insert(1 if e == 0 else len(z[1]) - 1, (l, c[0], z[1][k][2]))
     if u.get('tail'):
-        x, y, r = u['tail'][:3]; c = P(PAD[r].GetPosition()) if len(u['tail']) < 4 else tuple(u['tail'][3]); runs.append((net, [(0, x, y), (0, *((c[0], y) if abs(c[0] - x) > abs(c[1] - y) and abs(c[1] - y) > .05 else c))], i))
+        x, y, r = u['tail'][:3]; c = P(PAD[r].GetPosition()) if len(u['tail']) < 4 else tuple(u['tail'][3]); tl = 0 if PAD[r].IsOnLayer(L[0]) else 1; runs.append((net, [(tl, x, y), (tl, *((c[0], y) if abs(c[0] - x) > abs(c[1] - y) and abs(c[1] - y) > .05 else c))], i))
 runs = [(n, [q for k, q in enumerate(r) if k == 0 or math.dist(q[1:], r[k - 1][1:]) > 1e-4], i) for n, r, i in runs]; runs = [r for r in runs if len(r[1]) > 1]
 # all copper of a net on one layer as one web of lines: lines almost on top of each other become one, then corners and joints are rounded node by node
 WEB = collections.defaultdict(lambda: [[], [], []])               # (net, layer): lying (y, x0, x1), standing (x, y0, y1), slanting (a, c)
@@ -125,8 +138,8 @@ def tidy(net, l, w):
                 for B in w[d]:
                     if A is B or not .0015 <= abs(A[0] - B[0]) <= .32 or min(A[2], B[2]) - max(A[1], B[1]) < -.05 or hold(B): continue
                     q = [(A[0], B[1]), (A[0], B[2])]; q = [(y, x) for x, y in q] if d == 0 else q
-                    if not free(net, L[l], q, cl=.205): continue
-                    if any(not free(net, L[l], [(A[0], C[0]), (B[0], C[0])] if d else [(C[0], A[0]), (C[0], B[0])], cl=.205) for C in w[1 - d] if B[1] - .003 <= C[0] <= B[2] + .003 and min(abs(C[1] - B[0]), abs(C[2] - B[0])) < .003): continue
+                    if not free(net, L[l], q, cl=.222): continue
+                    if any(not free(net, L[l], [(A[0], C[0]), (B[0], C[0])] if d else [(C[0], A[0]), (C[0], B[0])], cl=.222) for C in w[1 - d] if B[1] - .003 <= C[0] <= B[2] + .003 and min(abs(C[1] - B[0]), abs(C[2] - B[0])) < .003): continue
                     for C in w[1 - d]:                                       # the lines across follow
                         if B[1] - .003 <= C[0] <= B[2] + .003:
                             for e in (1, 2):

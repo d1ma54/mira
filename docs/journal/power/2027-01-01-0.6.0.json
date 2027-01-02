@@ -1,0 +1,3682 @@
+{
+ "hash": "25b61e3",
+ "full": "25b61e3ae53da244ee8a2ca565cce05cb248adf5",
+ "date": "2027-01-01",
+ "subject": "Power 0.6.0: исправлено по замечаниям пяти инженеров, плата разведена заново",
+ "body": "- Второй контур STOP через свои корпуса (U407, U409, U408), пропуск сторожа запоминает U406.\n- Вентиляторы на электронном предохранителе U104, тахометры и линии индикации с ограничителями.\n- −18 В: U303 TPS54360B, диод на 175 °C, U304 смотрит на само напряжение.\n- Датчики U102, U202, U204, U302, U304 сами снимают шины, когда прошивка записала пределы.\n- Питание каждой микросхемы проходит через её конденсатор (проверка capfirst.py).\n- 18 контрольных точек, шесть реперов, данные для завода в ЗАКАЗ.md.\n- 276 деталей вместо 223. ERC 0, DRC 0 ошибок, обрывов и расхождений со схемой нет.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+ "theme": "power-0.6.0",
+ "files": [
+  [
+   138,
+   0,
+   "docs/worklog/power-redo.md"
+  ],
+  [
+   31,
+   27,
+   "docs/worklog/power-todo.md"
+  ],
+  [
+   11,
+   11,
+   "\"docs/\\320\\241\\320\\273\\320\\276\\321\\202_\\320\\277\\320\\270\\321\\202\\320\\260\\320\\275\\320\\270\\321\\217.md\""
+  ],
+  [
+   37,
+   0,
+   "hardware/Power/CHANGELOG.md"
+  ],
+  [
+   15,
+   0,
+   "hardware/Power/MIRA_Power.kicad_dru"
+  ],
+  [
+   93024,
+   66839,
+   "hardware/Power/MIRA_Power.kicad_pcb"
+  ],
+  [
+   1,
+   1,
+   "hardware/Power/MIRA_Power.kicad_pro"
+  ],
+  [
+   17,
+   8,
+   "hardware/Power/MIRA_Power.kicad_sch"
+  ],
+  [
+   87,
+   57,
+   "hardware/Power/analog.kicad_sch"
+  ],
+  [
+   75,
+   47,
+   "hardware/Power/digital.kicad_sch"
+  ],
+  [
+   209,
+   91,
+   "hardware/Power/slot.kicad_sch"
+  ],
+  [
+   220,
+   113,
+   "hardware/Power/supervisor.kicad_sch"
+  ],
+  [
+   48,
+   0,
+   "\"hardware/Power/\\320\\227\\320\\220\\320\\232\\320\\220\\320\\227.md\""
+  ],
+  [
+   131,
+   2,
+   "hardware/libraries/MIRA.kicad_sym"
+  ],
+  [
+   1940,
+   0,
+   "hardware/libraries/MIRA.pretty/DIMM288_CardEdge_OpenMask.kicad_mod"
+  ],
+  [
+   79,
+   0,
+   "hardware/libraries/MIRA.pretty/Fiducial_1mm_Mask2mm.kicad_mod"
+  ],
+  [
+   331,
+   0,
+   "hardware/libraries/MIRA.pretty/HVSSOP-8-1EP_3x3mm_P0.65mm_EP1.57x1.89mm.kicad_mod"
+  ],
+  [
+   229,
+   0,
+   "hardware/libraries/MIRA.pretty/R_Array_Convex_4x0402_Pad0.3mm.kicad_mod"
+  ],
+  [
+   98,
+   0,
+   "hardware/libraries/MIRA.pretty/TestPoint_Pad_D1.0mm.kicad_mod"
+  ],
+  [
+   98,
+   0,
+   "hardware/libraries/MIRA.pretty/TestPoint_Pad_D1.5mm.kicad_mod"
+  ],
+  [
+   100,
+   0,
+   "hardware/libraries/MIRA.pretty/TestPoint_THTPad_D2.0mm_Drill1.0mm.kicad_mod"
+  ],
+  [
+   0,
+   43,
+   "hardware/libraries/MIRA.pretty/Texas_DRB0008A.kicad_mod"
+  ],
+  [
+   517,
+   0,
+   "hardware/libraries/MIRA.pretty/Texas_RGE0024H_VQFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm.kicad_mod"
+  ],
+  [
+   47,
+   0,
+   "tools/power/capfirst.py"
+  ],
+  [
+   124,
+   0,
+   "tools/power/copper_060.py"
+  ],
+  [
+   36,
+   0,
+   "tools/power/fab_060.py"
+  ],
+  [
+   3,
+   3,
+   "tools/power/irdrop_power.py"
+  ],
+  [
+   65,
+   0,
+   "tools/power/lib_060.py"
+  ],
+  [
+   37,
+   0,
+   "tools/power/ortho/bridge.py"
+  ],
+  [
+   17,
+   0,
+   "tools/power/ortho/cfg_060.json"
+  ],
+  [
+   29,
+   16,
+   "tools/power/ortho/emit.py"
+  ],
+  [
+   20,
+   10,
+   "tools/power/ortho/lay.cpp"
+  ],
+  [
+   872,
+   0,
+   "tools/power/ortho/lines_060.txt"
+  ],
+  [
+   129,
+   0,
+   "tools/power/ortho/prep_060.py"
+  ],
+  [
+   145,
+   0,
+   "tools/power/pcb_060.py"
+  ],
+  [
+   50,
+   0,
+   "tools/power/round_060.py"
+  ],
+  [
+   265,
+   0,
+   "tools/power/sch_060.py"
+  ],
+  [
+   70,
+   0,
+   "tools/power/silk_060.py"
+  ]
+ ],
+ "changelog_added": "## 0.6.0 — 2027-01-01\n\nКарту проверили пять независимых инженеров. Критических ошибок не нашли, замечаний было 66. Исправлено то, что можно исправить на самой карте. Остальное касается прошивки и соседних плат, оно записано в `docs/worklog/power-todo.md`. Деталей стало 276 вместо 223, плата разведена заново.\n\n**Защита**\n\n- **Отказ одной микросхемы больше не отменяет STOP.** Второй контур STOP идёт через свои корпуса: U407, U409 и U408. Разрешение ±18 В гасится на самой последней микросхеме, сразу обеими кнопками.\n- **Зависший Zynq.** Раньше сторож U403 то запрещал, то снова разрешал каждые 0,2 с. Теперь пропуск запоминает U406, и запрет держится, пока Zynq не подаст следующий сигнал.\n- **Превышение напряжения.** Датчики U102, U202 и U204 сами снимают шину 24 В, если +5 В или +3,3 В уходят вверх. Датчики U302 и U304 сами снимают ±18 В. Пределы в датчики пишет прошивка после каждого включения. Пока она их не записала, эта защита молчит. На выходах дежурных 3,3 В, +5 В и +3,3 В стоят ограничители D107, D108, D106.\n- **Вентиляторы на электронном предохранителе** U104, 1 А. Раньше замыкание в кабеле сжигало ключ и гасило весь прибор.\n- **Линии наружу защищены.** TACH1–4 — через 10 кОм и ограничители U105. Линии индикации — через 100 Ом и ограничители U106.\n- **Контроллер не может перебить защиту.** Между ним и узлами защиты стоят резисторы 10 кОм, при сбросе входы притянуты к «нельзя». Запрос ±18 В перенесён на вывод, который заводской загрузчик не трогает.\n\n**Питание**\n\n- **−18 В:** преобразователь U303 теперь TPS54360B, диод D302 — VSSAF5M10 на 175 °C. Раньше при перегрузке диод перегревался, а карта всё ещё сообщала «−18 В в норме». Теперь U304 смотрит на само напряжение.\n- **Вход:** Q101 с сопротивлением 6,8 мОм, греется меньше. Его затвор разряжает Q102 с расстояния 2,3 мм вместо 13.\n- **Выходы +5 В и +3,3 В** измеряют своё напряжение после датчика тока: просадка 46 мВ ушла. Делители точные, 0,1 %.\n- **Питание каждой микросхемы проходит через её конденсатор.** Это проверяет программа `capfirst.py`: площадки конденсаторов вырезаются из меди, и до вывода не должно оставаться другого пути. C228 теперь 0402 и стоит вплотную к U204.\n- **Потери при полном токе:** +24 В 43 мВ, +5 В 18 мВ на 5 А, +3,3 В 9 мВ, +18 В 25 мВ, −18 В 20 мВ, вентиляторы 17 мВ.\n- **Конденсаторы** C208–C213 и C307 на большую температуру.\n- **Второй термометр** TH402 стоит под диодом D302, у зоны ±18 В.\n\n**Сборка и наладка**\n\n- 16 контрольных точек на лицевой стороне, шесть реперов, лампы для 24 В и −18 В, все лампы в ряд у верхнего края.\n- Перемычка JP401 убрана: её замкнутое состояние прошивка не видела. Сторож отключается только программатором.\n- Номера деталей 1,0 мм, где хватает места. Название, версия и предупреждение на обеих сторонах.\n- Данные для завода в `ЗАКАЗ.md`: толщина, стек, золото на пальцах, заполнение отверстий под микросхемами.\n\n**Известные слабые места**\n\n- Четыре преобразователя работают около 400 кГц, каждый сам по себе. Биения измерить на прототипе.\n- При входе ниже 20 В карта отдаёт не больше 75 Вт.\n- У C337 один переход на землю, второму нет места.\n- Нагрев U301 посчитан (+46…80 К), его нужно измерить на прототипе.\n",
+ "images": {
+  "pcb_before": "2027-01-01-power-0.6.0-before.svg",
+  "pcb_after": "2027-01-01-power-0.6.0-after.svg",
+  "sch_before": "2027-01-01-power-0.6.0-sch-before.svg",
+  "sch_after": "2027-01-01-power-0.6.0-sch-after.svg"
+ },
+ "board": {
+  "tracks_added": 2941,
+  "tracks_removed": 1915,
+  "vias": {
+   "+via:through": 454,
+   "-via:through": 344
+  },
+  "len_added_mm": 3682.2,
+  "len_removed_mm": 2970.6,
+  "layers": {
+   "B.Cu": 3519,
+   "F.Cu": 2623,
+   "In2.Cu": 1108,
+   "In1.Cu": 798
+  },
+  "new_track_widths_mm": {
+   "0.2": 2863,
+   "0.6": 28,
+   "0.3": 20,
+   "0.5": 18,
+   "0.4": 8,
+   "0.25": 2
+  },
+  "nets": [
+   [
+    "+3V3_AON",
+    485
+   ],
+   [
+    "GND",
+    406
+   ],
+   [
+    "MON_SCL",
+    263
+   ],
+   [
+    "MON_SDA",
+    227
+   ],
+   [
+    "PG_5V",
+    143
+   ],
+   [
+    "PG_IN",
+    143
+   ],
+   [
+    "EFUSE_FLT_N",
+    139
+   ],
+   [
+    "EFUSE_SHDN_N",
+    135
+   ],
+   [
+    "PG_P18",
+    134
+   ],
+   [
+    "PG_3V3",
+    127
+   ],
+   [
+    "EN_18",
+    123
+   ],
+   [
+    "VMON_N18",
+    123
+   ],
+   [
+    "WDOG",
+    111
+   ],
+   [
+    "PG_N18",
+    97
+   ],
+   [
+    "EN_3V3",
+    92
+   ],
+   [
+    "Net-(U401-PA1{slash}ADC1)",
+    80
+   ],
+   [
+    "Net-(U201-BIAS)",
+    79
+   ],
+   [
+    "Net-(J401-SWDIO)",
+    79
+   ],
+   [
+    "FAULT_N",
+    76
+   ],
+   [
+    "EN_5V",
+    71
+   ],
+   [
+    "Net-(U203-BIAS)",
+    66
+   ],
+   [
+    "ARM_OK",
+    59
+   ],
+   [
+    "Net-(U401-PD5)",
+    59
+   ],
+   [
+    "Net-(U401-PC3)",
+    55
+   ],
+   [
+    "-18V",
+    53
+   ],
+   [
+    "Net-(J401-SWCLK)",
+    51
+   ],
+   [
+    "ALERT_18_N",
+    50
+   ],
+   [
+    "Net-(U403-~{RESET})",
+    50
+   ],
+   [
+    "Net-(J401-NRST)",
+    49
+   ],
+   [
+    "Net-(U401-PC0)",
+    49
+   ],
+   [
+    "PWR_EN",
+    48
+   ],
+   [
+    "Net-(U401-PB8)",
+    47
+   ],
+   [
+    "Net-(U404B-B)",
+    46
+   ],
+   [
+    "TACH2",
+    44
+   ],
+   [
+    "TACH3",
+    44
+   ],
+   [
+    "Net-(U401-PC12)",
+    43
+   ],
+   [
+    "Net-(U401-PC2)",
+    43
+   ],
+   [
+    "Net-(J401-WD_OFF)",
+    42
+   ],
+   [
+    "IND_SDA",
+    42
+   ],
+   [
+    "Net-(U401-PB4)",
+    41
+   ]
+  ],
+  "n_nets": 131,
+  "fp_moved_count": 55,
+  "fp_moved": [
+   {
+    "ref": "C101",
+    "val": "2.2u 100V",
+    "d": [
+     -1.2,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C106",
+    "val": "100n",
+    "d": [
+     -0.25,
+     -5.15
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C214",
+    "val": "100n",
+    "d": [
+     0.4,
+     0.005
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C228",
+    "val": "100n",
+    "d": [
+     -3.0,
+     1.5
+    ],
+    "rot": [
+     90.0,
+     180.0
+    ],
+    "side": [
+     "B.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C302",
+    "val": "100n",
+    "d": [
+     -2.95,
+     -2.15
+    ],
+    "rot": [
+     180.0,
+     180.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C307",
+    "val": "10u 10V X7R",
+    "d": [
+     -1.25,
+     -1.95
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C308",
+    "val": "33n",
+    "d": [
+     0.15,
+     1.55
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C309",
+    "val": "220p",
+    "d": [
+     0.15,
+     -1.55
+    ],
+    "rot": [
+     180.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C332",
+    "val": "100n",
+    "d": [
+     -1.03,
+     6.5
+    ],
+    "rot": [
+     180.0,
+     180.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C404",
+    "val": "100n",
+    "d": [
+     0.0,
+     0.0
+    ],
+    "rot": [
+     180.0,
+     0.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C406",
+    "val": "100n",
+    "d": [
+     0.03,
+     0.0
+    ],
+    "rot": [
+     90.0,
+     90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C407",
+    "val": "100n",
+    "d": [
+     -0.35,
+     0.6
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C408",
+    "val": "100n",
+    "d": [
+     -0.015,
+     1.45
+    ],
+    "rot": [
+     180.0,
+     180.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C409",
+    "val": "100n",
+    "d": [
+     6.4,
+     -1.5
+    ],
+    "rot": [
+     -90.0,
+     -90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C410",
+    "val": "100n",
+    "d": [
+     1.2,
+     0.305
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C412",
+    "val": "100n",
+    "d": [
+     0.0,
+     0.2
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "D105",
+    "val": "green",
+    "d": [
+     2.25,
+     -5.4
+    ],
+    "rot": [
+     180.0,
+     0.0
+    ],
+    "side": [
+     "B.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "D301",
+    "val": "green",
+    "d": [
+     36.7,
+     -29.0
+    ],
+    "rot": [
+     180.0,
+     180.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "D401",
+    "val": "green",
+    "d": [
+     12.4,
+     -2.6
+    ],
+    "rot": [
+     180.0,
+     180.0
+    ],
+    "side": [
+     "B.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "D402",
+    "val": "red",
+    "d": [
+     8.8,
+     -0.7
+    ],
+    "rot": [
+     180.0,
+     180.0
+    ],
+    "side": [
+     "B.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "J401",
+    "val": "SWD",
+    "d": [
+     0.0,
+     1.75
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "Q102",
+    "val": "BSS138",
+    "d": [
+     3.15,
+     5.8
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R112",
+    "val": "100k",
+    "d": [
+     -9.75,
+     7.9
+    ],
+    "rot": [
+     180.0,
+     0.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R113",
+    "val": "100k",
+    "d": [
+     3.45,
+     1.6
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R114",
+    "val": "10k",
+    "d": [
+     0.0,
+     0.0
+    ],
+    "rot": [
+     -90.0,
+     90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R115",
+    "val": "10k",
+    "d": [
+     0.0,
+     0.0
+    ],
+    "rot": [
+     -90.0,
+     90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R116",
+    "val": "10k",
+    "d": [
+     0.0,
+     0.0
+    ],
+    "rot": [
+     -90.0,
+     90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R117",
+    "val": "10k",
+    "d": [
+     0.0,
+     0.0
+    ],
+    "rot": [
+     -90.0,
+     90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R120",
+    "val": "1k",
+    "d": [
+     6.24,
+     -2.95
+    ],
+    "rot": [
+     180.0,
+     90.0
+    ],
+    "side": [
+     "B.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R201",
+    "val": "100k",
+    "d": [
+     1.65,
+     -1.62
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R206",
+    "val": "1k",
+    "d": [
+     0.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     180.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R207",
+    "val": "100k",
+    "d": [
+     1.65,
+     -1.62
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R212",
+    "val": "1k",
+    "d": [
+     0.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     180.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R301",
+    "val": "100k",
+    "d": [
+     -5.5,
+     14.7
+    ],
+    "rot": [
+     180.0,
+     180.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R306",
+    "val": "27k",
+    "d": [
+     -3.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R309",
+    "val": "4.7k",
+    "d": [
+     39.9,
+     -27.5
+    ],
+    "rot": [
+     0.0,
+     180.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R317",
+    "val": "62k 1%",
+    "d": [
+     3.95,
+     -0.56
+    ],
+    "rot": [
+     180.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R318",
+    "val": "10k 0.1%",
+    "d": [
+     -0.93,
+     5.4
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R319",
+    "val": "75k 0.1%",
+    "d": [
+     -1.81,
+     5.4
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R320",
+    "val": "13k 1%",
+    "d": [
+     3.95,
+     3.74
+    ],
+    "rot": [
+     0.0,
+     180.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R321",
+    "val": "16k 1%",
+    "d": [
+     -0.05,
+     5.24
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R322",
+    "val": "10k",
+    "d": [
+     -4.05,
+     -3.1
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R402",
+    "val": "10k",
+    "d": [
+     0.25,
+     -0.35
+    ],
+    "rot": [
+     180.0,
+     180.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R403",
+    "val": "10k 1%",
+    "d": [
+     1.25,
+     -0.85
+    ],
+    "rot": [
+     180.0,
+     180.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R406",
+    "val": "4.7k",
+    "d": [
+     0.05,
+     -5.45
+    ],
+    "rot": [
+     -90.0,
+     -90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R407",
+    "val": "4.7k",
+    "d": [
+     0.05,
+     -5.45
+    ],
+    "rot": [
+     -90.0,
+     -90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R408",
+    "val": "4.7k",
+    "d": [
+     0.05,
+     -5.45
+    ],
+    "rot": [
+     -90.0,
+     -90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R409",
+    "val": "1k",
+    "d": [
+     8.8,
+     1.5
+    ],
+    "rot": [
+     180.0,
+     0.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R410",
+    "val": "1k",
+    "d": [
+     5.2,
+     3.3
+    ],
+    "rot": [
+     180.0,
+     0.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R420",
+    "val": "1k",
+    "d": [
+     0.0,
+     0.0
+    ],
+    "rot": [
+     180.0,
+     0.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R421",
+    "val": "1k",
+    "d": [
+     0.0,
+     0.0
+    ],
+    "rot": [
+     180.0,
+     0.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R422",
+    "val": "10k",
+    "d": [
+     -8.55,
+     5.05
+    ],
+    "rot": [
+     0.0,
+     90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R423",
+    "val": "100k",
+    "d": [
+     -38.4,
+     -3.95
+    ],
+    "rot": [
+     0.0,
+     180.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "U305",
+    "val": "LM2903B",
+    "d": [
+     -2.05,
+     7.1
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "U404",
+    "val": "74HC21",
+    "d": [
+     -0.5,
+     0.0
+    ],
+    "rot": [
+     180.0,
+     180.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   }
+  ],
+  "fp_added": [
+   {
+    "ref": "C113",
+    "val": "100n",
+    "fp": "MIRA:C_0603_1608Metric",
+    "at": [
+     127.07,
+     67.9,
+     180.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C114",
+    "val": "470n",
+    "fp": "MIRA:C_0603_1608Metric",
+    "at": [
+     126.25,
+     62.0,
+     90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C115",
+    "val": "1n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     40.9,
+     65.45,
+     180.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C338",
+    "val": "100p 100V DNP",
+    "fp": "MIRA:C_0603_1608Metric",
+    "at": [
+     99.76,
+     62.15,
+     -90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C339",
+    "val": "10n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     114.95,
+     63.35,
+     0.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C413",
+    "val": "10n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     114.95,
+     64.4,
+     0.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C414",
+    "val": "10n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     114.95,
+     65.45,
+     0.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C415",
+    "val": "100n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     73.4,
+     77.96,
+     -90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "C416",
+    "val": "100n",
+    "fp": "MIRA:C_0402_1005Metric",
+    "at": [
+     96.0,
+     76.55,
+     -90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "D106",
+    "val": "SMBJ5.0A",
+    "fp": "MIRA:D_SMB",
+    "at": [
+     136.6,
+     81.25,
+     0.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "D107",
+    "val": "SMBJ3.3A",
+    "fp": "MIRA:D_SMB",
+    "at": [
+     145.6,
+     81.25,
+     0.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "D108",
+    "val": "SMBJ3.3A",
+    "fp": "MIRA:D_SMB",
+    "at": [
+     47.5,
+     55.7,
+     0.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "D109",
+    "val": "green",
+    "fp": "MIRA:LED_0603_1608Metric",
+    "at": [
+     47.95,
+     51.65,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "D305",
+    "val": "green",
+    "fp": "MIRA:LED_0603_1608Metric",
+    "at": [
+     99.45,
+     51.65,
+     180.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "FID1",
+    "val": "Fiducial",
+    "fp": "MIRA:Fiducial_1mm_Mask2mm",
+    "at": [
+     23.0,
+     69.05,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "FID2",
+    "val": "Fiducial",
+    "fp": "MIRA:Fiducial_1mm_Mask2mm",
+    "at": [
+     150.5,
+     53.05,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "FID3",
+    "val": "Fiducial",
+    "fp": "MIRA:Fiducial_1mm_Mask2mm",
+    "at": [
+     150.75,
+     69.05,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "FID4",
+    "val": "Fiducial",
+    "fp": "MIRA:Fiducial_1mm_Mask2mm",
+    "at": [
+     23.5,
+     52.55,
+     180.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "FID5",
+    "val": "Fiducial",
+    "fp": "MIRA:Fiducial_1mm_Mask2mm",
+    "at": [
+     24.5,
+     81.3,
+     180.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "FID6",
+    "val": "Fiducial",
+    "fp": "MIRA:Fiducial_1mm_Mask2mm",
+    "at": [
+     150.5,
+     67.05,
+     180.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R121",
+    "val": "2k 1%",
+    "fp": "MIRA:R_0402_1005Metric",
+    "at": [
+     121.95,
+     62.55,
+     90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R122",
+    "val": "10k",
+    "fp": "MIRA:R_0603_1608Metric",
+    "at": [
+     117.4,
+     68.15,
+     180.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R123",
+    "val": "10k",
+    "fp": "MIRA:R_0603_1608Metric",
+    "at": [
+     120.0,
+     64.15,
+     -90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R124",
+    "val": "10k",
+    "fp": "MIRA:R_0603_1608Metric",
+    "at": [
+     103.55,
+     75.25,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R125",
+    "val": "10k",
+    "fp": "MIRA:R_0603_1608Metric",
+    "at": [
+     41.6,
+     64.05,
+     0.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R126",
+    "val": "15k",
+    "fp": "MIRA:R_0603_1608Metric",
+    "at": [
+     48.74,
+     54.1,
+     90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R213",
+    "val": "10k",
+    "fp": "MIRA:R_0603_1608Metric",
+    "at": [
+     128.35,
+     55.87,
+     180.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R214",
+    "val": "10k",
+    "fp": "MIRA:R_0603_1608Metric",
+    "at": [
+     144.1,
+     55.87,
+     180.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R215",
+    "val": "2.2",
+    "fp": "MIRA:R_0402_1005Metric",
+    "at": [
+     131.4,
+     61.47,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R216",
+    "val": "2.2",
+    "fp": "MIRA:R_0402_1005Metric",
+    "at": [
+     147.15,
+     61.47,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R328",
+    "val": "10 DNP",
+    "fp": "MIRA:R_0805_2012Metric",
+    "at": [
+     99.76,
+     58.8,
+     -90.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R329",
+    "val": "4.7k",
+    "fp": "MIRA:R_0603_1608Metric",
+    "at": [
+     99.45,
+     53.15,
+     180.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R330",
+    "val": "10k",
+    "fp": "MIRA:R_0603_1608Metric",
+    "at": [
+     78.0,
+     65.95,
+     180.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R424",
+    "val": "10k",
+    "fp": "MIRA:R_0603_1608Metric",
+    "at": [
+     98.0,
+     65.3,
+     180.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R425",
+    "val": "10k",
+    "fp": "MIRA:R_0603_1608Metric",
+    "at": [
+     97.5,
+     72.65,
+     180.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R426",
+    "val": "10k 1%",
+    "fp": "MIRA:R_0603_1608Metric",
+    "at": [
+     117.6,
+     66.3,
+     180.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R427",
+    "val": "100k",
+    "fp": "MIRA:R_0603_1608Metric",
+    "at": [
+     113.75,
+     55.8,
+     0.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R428",
+    "val": "100k",
+    "fp": "MIRA:R_0603_1608Metric",
+    "at": [
+     108.5,
+     81.35,
+     90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "RN101",
+    "val": "4x 10k",
+    "fp": "MIRA:R_Array_Convex_4x0402_Pad0.3mm",
+    "at": [
+     100.0,
+     78.75,
+     -90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "RN102",
+    "val": "4x 100",
+    "fp": "MIRA:R_Array_Convex_4x0402_Pad0.3mm",
+    "at": [
+     114.5,
+     78.95,
+     -90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "RN401",
+    "val": "4x 10k",
+    "fp": "MIRA:R_Array_Convex_4x0402_Pad0.3mm",
+    "at": [
+     99.2,
+     67.55,
+     180.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "RN402",
+    "val": "4x 10k",
+    "fp": "MIRA:R_Array_Convex_4x0402_Pad0.3mm",
+    "at": [
+     99.2,
+     70.05,
+     180.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "TH402",
+    "val": "10k NTC",
+    "fp": "MIRA:R_0402_1005Metric",
+    "at": [
+     96.6,
+     58.45,
+     90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "TP101",
+    "val": "24V IN",
+    "fp": "MIRA:TestPoint_THTPad_D2.0mm_Drill1.0mm",
+    "at": [
+     52.0,
+     80.75,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "TP102",
+    "val": "GND",
+    "fp": "MIRA:TestPoint_THTPad_D2.0mm_Drill1.0mm",
+    "at": [
+     52.0,
+     77.5,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "TP103",
+    "val": "+24V",
+    "fp": "MIRA:TestPoint_Pad_D1.5mm",
+    "at": [
+     59.0,
+     60.05,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "TP104",
+    "val": "+5V",
+    "fp": "MIRA:TestPoint_Pad_D1.0mm",
+    "at": [
+     134.85,
+     82.47,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "TP105",
+    "val": "+3V3",
+    "fp": "MIRA:TestPoint_Pad_D1.5mm",
+    "at": [
+     140.79,
+     82.25,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "TP106",
+    "val": "+18V",
+    "fp": "MIRA:TestPoint_Pad_D1.5mm",
+    "at": [
+     86.5,
+     81.95,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "TP107",
+    "val": "-18V",
+    "fp": "MIRA:TestPoint_Pad_D1.5mm",
+    "at": [
+     106.0,
+     82.05,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "TP108",
+    "val": "AON",
+    "fp": "MIRA:TestPoint_Pad_D1.5mm",
+    "at": [
+     47.25,
+     57.8,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "TP109",
+    "val": "GND",
+    "fp": "MIRA:TestPoint_Pad_D1.5mm",
+    "at": [
+     51.75,
+     57.8,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "TP110",
+    "val": "GND",
+    "fp": "MIRA:TestPoint_Pad_D1.5mm",
+    "at": [
+     116.25,
+     82.05,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "TP111",
+    "val": "PG_IN",
+    "fp": "MIRA:TestPoint_Pad_D1.0mm",
+    "at": [
+     47.0,
+     72.25,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "TP201",
+    "val": "PG_5V",
+    "fp": "MIRA:TestPoint_Pad_D1.0mm",
+    "at": [
+     134.12,
+     56.05,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "TP202",
+    "val": "PG_3V3",
+    "fp": "MIRA:TestPoint_Pad_D1.0mm",
+    "at": [
+     149.87,
+     56.05,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "TP301",
+    "val": "PG_P18",
+    "fp": "MIRA:TestPoint_Pad_D1.0mm",
+    "at": [
+     62.5,
+     72.1,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "TP302",
+    "val": "PG_N18",
+    "fp": "MIRA:TestPoint_Pad_D1.0mm",
+    "at": [
+     95.2,
+     74.25,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "TP401",
+    "val": "ARM_OK",
+    "fp": "MIRA:TestPoint_Pad_D1.0mm",
+    "at": [
+     82.25,
+     82.45,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "TP402",
+    "val": "EN_18",
+    "fp": "MIRA:TestPoint_Pad_D1.0mm",
+    "at": [
+     84.9,
+     68.25,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "TP403",
+    "val": "PERMIT",
+    "fp": "MIRA:TestPoint_Pad_D1.0mm",
+    "at": [
+     76.5,
+     71.55,
+     0.0,
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "U104",
+    "val": "TPS1H200A",
+    "fp": "MIRA:HVSSOP-8-1EP_3x3mm_P0.65mm_EP1.57x1.89mm",
+    "at": [
+     124.1,
+     65.35,
+     0.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "U105",
+    "val": "USBLC6-4SC6",
+    "fp": "MIRA:SOT-23-6",
+    "at": [
+     100.9,
+     75.45,
+     -90.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "U106",
+    "val": "USBLC6-4SC6",
+    "fp": "MIRA:SOT-23-6",
+    "at": [
+     114.5,
+     81.8,
+     180.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "U408",
+    "val": "74LVC1G11",
+    "fp": "MIRA:SOT-23-6",
+    "at": [
+     75.9,
+     77.45,
+     180.0,
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "U409",
+    "val": "74LVC1G17",
+    "fp": "MIRA:SOT-23-5",
+    "at": [
+     93.2,
+     78.05,
+     90.0,
+     "B.Cu"
+    ]
+   }
+  ],
+  "fp_removed": [
+   {
+    "ref": "C110",
+    "val": "22n 50V",
+    "fp": "MIRA:C_0603_1608Metric"
+   },
+   {
+    "ref": "D103",
+    "val": "12V",
+    "fp": "MIRA:D_SOD-123"
+   },
+   {
+    "ref": "JP401",
+    "val": "WD off",
+    "fp": "MIRA:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm"
+   },
+   {
+    "ref": "Q103",
+    "val": "SI2309CDS",
+    "fp": "MIRA:SOT-23"
+   },
+   {
+    "ref": "Q104",
+    "val": "BSS138",
+    "fp": "MIRA:SOT-23"
+   },
+   {
+    "ref": "R110",
+    "val": "22k",
+    "fp": "MIRA:R_0603_1608Metric"
+   },
+   {
+    "ref": "R111",
+    "val": "47k",
+    "fp": "MIRA:R_0603_1608Metric"
+   }
+  ],
+  "fp_value_or_footprint_changed": [
+   {
+    "ref": "C228",
+    "before": [
+     "100n",
+     "MIRA:C_0603_1608Metric"
+    ],
+    "after": [
+     "100n",
+     "MIRA:C_0402_1005Metric"
+    ]
+   },
+   {
+    "ref": "C307",
+    "before": [
+     "10u",
+     "MIRA:C_0603_1608Metric"
+    ],
+    "after": [
+     "10u 10V X7R",
+     "MIRA:C_0805_2012Metric"
+    ]
+   },
+   {
+    "ref": "C324",
+    "before": [
+     "33n",
+     "MIRA:C_0603_1608Metric"
+    ],
+    "after": [
+     "22n",
+     "MIRA:C_0603_1608Metric"
+    ]
+   },
+   {
+    "ref": "C325",
+    "before": [
+     "220p",
+     "MIRA:C_0603_1608Metric"
+    ],
+    "after": [
+     "150p",
+     "MIRA:C_0603_1608Metric"
+    ]
+   },
+   {
+    "ref": "C334",
+    "before": [
+     "470p DNP",
+     "MIRA:C_0603_1608Metric"
+    ],
+    "after": [
+     "220p DNP",
+     "MIRA:C_0603_1608Metric"
+    ]
+   },
+   {
+    "ref": "D302",
+    "before": [
+     "SSL310",
+     "MIRA:D_SMA"
+    ],
+    "after": [
+     "VSSAF5M10",
+     "MIRA:D_SMA"
+    ]
+   },
+   {
+    "ref": "J101",
+    "before": [
+     "DIMM-288 card edge",
+     "MIRA:DIMM288_CardEdge"
+    ],
+    "after": [
+     "DIMM-288 card edge",
+     "MIRA:DIMM288_CardEdge_OpenMask"
+    ]
+   },
+   {
+    "ref": "Q101",
+    "before": [
+     "IRFR3410",
+     "MIRA:TO-252-2"
+    ],
+    "after": [
+     "IPD068N10N3G",
+     "MIRA:TO-252-2"
+    ]
+   },
+   {
+    "ref": "R118",
+    "before": [
+     "63.4k 1%",
+     "MIRA:R_0603_1608Metric"
+    ],
+    "after": [
+     "63.4k 0.1%",
+     "MIRA:R_0603_1608Metric"
+    ]
+   },
+   {
+    "ref": "R119",
+    "before": [
+     "20k 1%",
+     "MIRA:R_0603_1608Metric"
+    ],
+    "after": [
+     "20k 0.1%",
+     "MIRA:R_0603_1608Metric"
+    ]
+   },
+   {
+    "ref": "R316",
+    "before": [
+     "27k",
+     "MIRA:R_0603_1608Metric"
+    ],
+    "after": [
+     "39k",
+     "MIRA:R_0603_1608Metric"
+    ]
+   },
+   {
+    "ref": "R318",
+    "before": [
+     "10k 1%",
+     "MIRA:R_0603_1608Metric"
+    ],
+    "after": [
+     "10k 0.1%",
+     "MIRA:R_0603_1608Metric"
+    ]
+   },
+   {
+    "ref": "R319",
+    "before": [
+     "75k 1%",
+     "MIRA:R_0603_1608Metric"
+    ],
+    "after": [
+     "75k 0.1%",
+     "MIRA:R_0603_1608Metric"
+    ]
+   },
+   {
+    "ref": "R422",
+    "before": [
+     "100k",
+     "MIRA:R_0603_1608Metric"
+    ],
+    "after": [
+     "10k",
+     "MIRA:R_0603_1608Metric"
+    ]
+   },
+   {
+    "ref": "U101",
+    "before": [
+     "TPS26631",
+     "MIRA:VQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm"
+    ],
+    "after": [
+     "TPS26631",
+     "MIRA:Texas_RGE0024H_VQFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm"
+    ]
+   },
+   {
+    "ref": "U303",
+    "before": [
+     "TPS54560",
+     "MIRA:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm"
+    ],
+    "after": [
+     "TPS54360B",
+     "MIRA:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm"
+    ]
+   },
+   {
+    "ref": "U305",
+    "before": [
+     "LM393",
+     "MIRA:SOIC-8_3.9x4.9mm_P1.27mm"
+    ],
+    "after": [
+     "LM2903B",
+     "MIRA:SOIC-8_3.9x4.9mm_P1.27mm"
+    ]
+   },
+   {
+    "ref": "U407",
+    "before": [
+     "74LVC2G17",
+     "MIRA:SOT-23-6"
+    ],
+    "after": [
+     "74LVC1G17",
+     "MIRA:SOT-23-5"
+    ]
+   }
+  ],
+  "zones_added": [
+   {
+    "net": "",
+    "layers": [
+     "In2.Cu"
+    ],
+    "area_mm2": 1.1,
+    "rule_area": true
+   },
+   {
+    "net": "+18V",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 11.7,
+    "rule_area": false
+   },
+   {
+    "net": "+24V",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 3.84,
+    "rule_area": false
+   },
+   {
+    "net": "+24V",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 50.27,
+    "rule_area": false
+   },
+   {
+    "net": "+24V",
+    "layers": [
+     "In2.Cu"
+    ],
+    "area_mm2": 980.12,
+    "rule_area": false
+   },
+   {
+    "net": "+3V3",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 18.49,
+    "rule_area": false
+   },
+   {
+    "net": "+5V",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 15.75,
+    "rule_area": false
+   },
+   {
+    "net": "-18V",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 11.48,
+    "rule_area": false
+   },
+   {
+    "net": "-18V",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 19.74,
+    "rule_area": false
+   },
+   {
+    "net": "-18V",
+    "layers": [
+     "In2.Cu"
+    ],
+    "area_mm2": 169.93,
+    "rule_area": false
+   },
+   {
+    "net": "GND",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 5115.53,
+    "rule_area": false
+   },
+   {
+    "net": "GND",
+    "layers": [
+     "In2.Cu"
+    ],
+    "area_mm2": 193.23,
+    "rule_area": false
+   },
+   {
+    "net": "GND",
+    "layers": [
+     "In2.Cu"
+    ],
+    "area_mm2": 238.59,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(C302-Pad1)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 32.92,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(D101-A1)",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 56.18,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(D101-A1)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 112.29,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(D302-A)",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 92.53,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(D302-A)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 56.53,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U104-OUT)",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 3.56,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U202-IN+)",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 79.2,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U202-IN+)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 9.68,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U202-IN+)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 26.09,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U202-IN+)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 28.8,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U204-IN+)",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 79.2,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U204-IN+)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 9.68,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U204-IN+)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 26.09,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U204-IN+)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 28.8,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U303-VIN)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 42.47,
+    "rule_area": false
+   }
+  ],
+  "zones_removed": [
+   {
+    "net": "",
+    "layers": [
+     "In2.Cu"
+    ],
+    "area_mm2": 1.21,
+    "rule_area": true
+   },
+   {
+    "net": "",
+    "layers": [
+     "In2.Cu"
+    ],
+    "area_mm2": 1.32,
+    "rule_area": true
+   },
+   {
+    "net": "+18V",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 10.81,
+    "rule_area": false
+   },
+   {
+    "net": "+24V",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 17.04,
+    "rule_area": false
+   },
+   {
+    "net": "+24V",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 48.62,
+    "rule_area": false
+   },
+   {
+    "net": "+24V",
+    "layers": [
+     "In2.Cu"
+    ],
+    "area_mm2": 1048.97,
+    "rule_area": false
+   },
+   {
+    "net": "-18V",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 10.93,
+    "rule_area": false
+   },
+   {
+    "net": "-18V",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 15.61,
+    "rule_area": false
+   },
+   {
+    "net": "-18V",
+    "layers": [
+     "In2.Cu"
+    ],
+    "area_mm2": 169.2,
+    "rule_area": false
+   },
+   {
+    "net": "GND",
+    "layers": [
+     "In1.Cu"
+    ],
+    "area_mm2": 4639.61,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(C302-Pad1)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 42.61,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(D101-A1)",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 9.66,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(D101-A1)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 111.04,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(D302-A)",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 89.79,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(D302-A)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 57.32,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U201-BIAS)",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 79.2,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U201-BIAS)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 9.68,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U201-BIAS)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 26.09,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U201-BIAS)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 28.8,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U203-BIAS)",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 79.2,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U203-BIAS)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 9.68,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U203-BIAS)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 26.09,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U203-BIAS)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 28.8,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U303-VIN)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 43.08,
+    "rule_area": false
+   }
+  ],
+  "zone_layers": {
+   "F.Cu": 28,
+   "In2.Cu": 9,
+   "B.Cu": 13,
+   "In1.Cu": 2
+  },
+  "board_before": {
+   "edges": [
+    20.125,
+    50.025,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 4,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 223,
+   "track_items": 3508
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    50.025,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 4,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 282,
+   "track_items": 4644
+  },
+  "svg_layers": [
+   "F.Cu",
+   "In1.Cu",
+   "B.Cu"
+  ],
+  "crop_mm": [
+   19.62,
+   49.52,
+   154.03,
+   90.58
+  ],
+  "crop_full_board": true
+ },
+ "schematic": {
+  "components_added": [
+   [
+    "C113",
+    "100n",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C114",
+    "470n",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C115",
+    "1n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C338",
+    "100p 100V DNP",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "C339",
+    "10n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C413",
+    "10n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C414",
+    "10n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C415",
+    "100n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "C416",
+    "100n",
+    "MIRA:C_0402_1005Metric"
+   ],
+   [
+    "D106",
+    "SMBJ5.0A",
+    "MIRA:D_SMB"
+   ],
+   [
+    "D107",
+    "SMBJ3.3A",
+    "MIRA:D_SMB"
+   ],
+   [
+    "D108",
+    "SMBJ3.3A",
+    "MIRA:D_SMB"
+   ],
+   [
+    "D109",
+    "green",
+    "MIRA:LED_0603_1608Metric"
+   ],
+   [
+    "D305",
+    "green",
+    "MIRA:LED_0603_1608Metric"
+   ],
+   [
+    "R121",
+    "2k 1%",
+    "MIRA:R_0402_1005Metric"
+   ],
+   [
+    "R122",
+    "10k",
+    "MIRA:R_0603_1608Metric"
+   ],
+   [
+    "R123",
+    "10k",
+    "MIRA:R_0603_1608Metric"
+   ],
+   [
+    "R124",
+    "10k",
+    "MIRA:R_0603_1608Metric"
+   ],
+   [
+    "R125",
+    "10k",
+    "MIRA:R_0603_1608Metric"
+   ],
+   [
+    "R126",
+    "15k",
+    "MIRA:R_0603_1608Metric"
+   ],
+   [
+    "R213",
+    "10k",
+    "MIRA:R_0603_1608Metric"
+   ],
+   [
+    "R214",
+    "10k",
+    "MIRA:R_0603_1608Metric"
+   ],
+   [
+    "R215",
+    "2.2",
+    "MIRA:R_0402_1005Metric"
+   ],
+   [
+    "R216",
+    "2.2",
+    "MIRA:R_0402_1005Metric"
+   ],
+   [
+    "R328",
+    "10 DNP",
+    "MIRA:R_0805_2012Metric"
+   ],
+   [
+    "R329",
+    "4.7k",
+    "MIRA:R_0603_1608Metric"
+   ],
+   [
+    "R330",
+    "10k",
+    "MIRA:R_0603_1608Metric"
+   ],
+   [
+    "R424",
+    "10k",
+    "MIRA:R_0603_1608Metric"
+   ],
+   [
+    "R425",
+    "10k",
+    "MIRA:R_0603_1608Metric"
+   ],
+   [
+    "R426",
+    "10k 1%",
+    "MIRA:R_0603_1608Metric"
+   ],
+   [
+    "R427",
+    "100k",
+    "MIRA:R_0603_1608Metric"
+   ],
+   [
+    "R428",
+    "100k",
+    "MIRA:R_0603_1608Metric"
+   ],
+   [
+    "RN101",
+    "4x 10k",
+    "MIRA:R_Array_Convex_4x0402_Pad0.3mm"
+   ],
+   [
+    "RN102",
+    "4x 100",
+    "MIRA:R_Array_Convex_4x0402_Pad0.3mm"
+   ],
+   [
+    "RN401",
+    "4x 10k",
+    "MIRA:R_Array_Convex_4x0402_Pad0.3mm"
+   ],
+   [
+    "RN402",
+    "4x 10k",
+    "MIRA:R_Array_Convex_4x0402_Pad0.3mm"
+   ],
+   [
+    "TH402",
+    "10k NTC",
+    "MIRA:R_0402_1005Metric"
+   ],
+   [
+    "TP101",
+    "24V IN",
+    "MIRA:TestPoint_THTPad_D2.0mm_Drill1.0mm"
+   ],
+   [
+    "TP102",
+    "GND",
+    "MIRA:TestPoint_THTPad_D2.0mm_Drill1.0mm"
+   ],
+   [
+    "TP103",
+    "+24V",
+    "MIRA:TestPoint_Pad_D1.5mm"
+   ],
+   [
+    "TP104",
+    "+5V",
+    "MIRA:TestPoint_Pad_D1.0mm"
+   ],
+   [
+    "TP105",
+    "+3V3",
+    "MIRA:TestPoint_Pad_D1.5mm"
+   ],
+   [
+    "TP106",
+    "+18V",
+    "MIRA:TestPoint_Pad_D1.5mm"
+   ],
+   [
+    "TP107",
+    "-18V",
+    "MIRA:TestPoint_Pad_D1.5mm"
+   ],
+   [
+    "TP108",
+    "AON",
+    "MIRA:TestPoint_Pad_D1.5mm"
+   ],
+   [
+    "TP109",
+    "GND",
+    "MIRA:TestPoint_Pad_D1.5mm"
+   ],
+   [
+    "TP110",
+    "GND",
+    "MIRA:TestPoint_Pad_D1.5mm"
+   ],
+   [
+    "TP111",
+    "PG_IN",
+    "MIRA:TestPoint_Pad_D1.0mm"
+   ],
+   [
+    "TP201",
+    "PG_5V",
+    "MIRA:TestPoint_Pad_D1.0mm"
+   ],
+   [
+    "TP202",
+    "PG_3V3",
+    "MIRA:TestPoint_Pad_D1.0mm"
+   ],
+   [
+    "TP301",
+    "PG_P18",
+    "MIRA:TestPoint_Pad_D1.0mm"
+   ],
+   [
+    "TP302",
+    "PG_N18",
+    "MIRA:TestPoint_Pad_D1.0mm"
+   ],
+   [
+    "TP401",
+    "ARM_OK",
+    "MIRA:TestPoint_Pad_D1.0mm"
+   ],
+   [
+    "TP402",
+    "EN_18",
+    "MIRA:TestPoint_Pad_D1.0mm"
+   ],
+   [
+    "TP403",
+    "PERMIT",
+    "MIRA:TestPoint_Pad_D1.0mm"
+   ],
+   [
+    "U104",
+    "TPS1H200A",
+    "MIRA:HVSSOP-8-1EP_3x3mm_P0.65mm_EP1.57x1.89mm"
+   ],
+   [
+    "U105",
+    "USBLC6-4SC6",
+    "MIRA:SOT-23-6"
+   ],
+   [
+    "U106",
+    "USBLC6-4SC6",
+    "MIRA:SOT-23-6"
+   ],
+   [
+    "U408",
+    "74LVC1G11",
+    "MIRA:SOT-23-6"
+   ],
+   [
+    "U409",
+    "74LVC1G17",
+    "MIRA:SOT-23-5"
+   ]
+  ],
+  "n_added": 60,
+  "components_removed": [
+   [
+    "C110",
+    "22n 50V",
+    "MIRA:C_0603_1608Metric"
+   ],
+   [
+    "D103",
+    "12V",
+    "MIRA:D_SOD-123"
+   ],
+   [
+    "JP401",
+    "WD off",
+    "MIRA:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm"
+   ],
+   [
+    "Q103",
+    "SI2309CDS",
+    "MIRA:SOT-23"
+   ],
+   [
+    "Q104",
+    "BSS138",
+    "MIRA:SOT-23"
+   ],
+   [
+    "R110",
+    "22k",
+    "MIRA:R_0603_1608Metric"
+   ],
+   [
+    "R111",
+    "47k",
+    "MIRA:R_0603_1608Metric"
+   ]
+  ],
+  "n_removed": 7,
+  "value_or_footprint_changed": [
+   {
+    "ref": "C228",
+    "before": [
+     "100n",
+     "MIRA:C_0603_1608Metric"
+    ],
+    "after": [
+     "100n",
+     "MIRA:C_0402_1005Metric"
+    ]
+   },
+   {
+    "ref": "C307",
+    "before": [
+     "10u",
+     "MIRA:C_0603_1608Metric"
+    ],
+    "after": [
+     "10u 10V X7R",
+     "MIRA:C_0805_2012Metric"
+    ]
+   },
+   {
+    "ref": "C324",
+    "before": [
+     "33n",
+     "MIRA:C_0603_1608Metric"
+    ],
+    "after": [
+     "22n",
+     "MIRA:C_0603_1608Metric"
+    ]
+   },
+   {
+    "ref": "C325",
+    "before": [
+     "220p",
+     "MIRA:C_0603_1608Metric"
+    ],
+    "after": [
+     "150p",
+     "MIRA:C_0603_1608Metric"
+    ]
+   },
+   {
+    "ref": "C334",
+    "before": [
+     "470p DNP",
+     "MIRA:C_0603_1608Metric"
+    ],
+    "after": [
+     "220p DNP",
+     "MIRA:C_0603_1608Metric"
+    ]
+   },
+   {
+    "ref": "D302",
+    "before": [
+     "SSL310",
+     "MIRA:D_SMA"
+    ],
+    "after": [
+     "VSSAF5M10",
+     "MIRA:D_SMA"
+    ]
+   },
+   {
+    "ref": "J101",
+    "before": [
+     "DIMM-288 card edge",
+     "MIRA:DIMM288_CardEdge"
+    ],
+    "after": [
+     "DIMM-288 card edge",
+     "MIRA:DIMM288_CardEdge_OpenMask"
+    ]
+   },
+   {
+    "ref": "Q101",
+    "before": [
+     "IRFR3410",
+     "MIRA:TO-252-2"
+    ],
+    "after": [
+     "IPD068N10N3G",
+     "MIRA:TO-252-2"
+    ]
+   },
+   {
+    "ref": "R118",
+    "before": [
+     "63.4k 1%",
+     "MIRA:R_0603_1608Metric"
+    ],
+    "after": [
+     "63.4k 0.1%",
+     "MIRA:R_0603_1608Metric"
+    ]
+   },
+   {
+    "ref": "R119",
+    "before": [
+     "20k 1%",
+     "MIRA:R_0603_1608Metric"
+    ],
+    "after": [
+     "20k 0.1%",
+     "MIRA:R_0603_1608Metric"
+    ]
+   },
+   {
+    "ref": "R316",
+    "before": [
+     "27k",
+     "MIRA:R_0603_1608Metric"
+    ],
+    "after": [
+     "39k",
+     "MIRA:R_0603_1608Metric"
+    ]
+   },
+   {
+    "ref": "R318",
+    "before": [
+     "10k 1%",
+     "MIRA:R_0603_1608Metric"
+    ],
+    "after": [
+     "10k 0.1%",
+     "MIRA:R_0603_1608Metric"
+    ]
+   },
+   {
+    "ref": "R319",
+    "before": [
+     "75k 1%",
+     "MIRA:R_0603_1608Metric"
+    ],
+    "after": [
+     "75k 0.1%",
+     "MIRA:R_0603_1608Metric"
+    ]
+   },
+   {
+    "ref": "R422",
+    "before": [
+     "100k",
+     "MIRA:R_0603_1608Metric"
+    ],
+    "after": [
+     "10k",
+     "MIRA:R_0603_1608Metric"
+    ]
+   },
+   {
+    "ref": "U101",
+    "before": [
+     "TPS26631",
+     "MIRA:VQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm"
+    ],
+    "after": [
+     "TPS26631",
+     "MIRA:Texas_RGE0024H_VQFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm"
+    ]
+   },
+   {
+    "ref": "U303",
+    "before": [
+     "TPS54560",
+     "MIRA:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm"
+    ],
+    "after": [
+     "TPS54360B",
+     "MIRA:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm"
+    ]
+   },
+   {
+    "ref": "U305",
+    "before": [
+     "LM393",
+     "MIRA:SOIC-8_3.9x4.9mm_P1.27mm"
+    ],
+    "after": [
+     "LM2903B",
+     "MIRA:SOIC-8_3.9x4.9mm_P1.27mm"
+    ]
+   },
+   {
+    "ref": "U407",
+    "before": [
+     "74LVC2G17",
+     "MIRA:SOT-23-6"
+    ],
+    "after": [
+     "74LVC1G17",
+     "MIRA:SOT-23-5"
+    ]
+   }
+  ],
+  "n_changed": 18,
+  "pin_net_changes": 107,
+  "pin_net_changes_by_ref": [
+   [
+    "U401",
+    30
+   ],
+   [
+    "J101",
+    9
+   ],
+   [
+    "U405",
+    7
+   ],
+   [
+    "U406",
+    6
+   ],
+   [
+    "U407",
+    5
+   ],
+   [
+    "U202",
+    2
+   ],
+   [
+    "U204",
+    2
+   ],
+   [
+    "U304",
+    2
+   ],
+   [
+    "U403",
+    2
+   ],
+   [
+    "U404",
+    2
+   ],
+   [
+    "C207",
+    1
+   ],
+   [
+    "C208",
+    1
+   ],
+   [
+    "C209",
+    1
+   ],
+   [
+    "C210",
+    1
+   ],
+   [
+    "C211",
+    1
+   ],
+   [
+    "C212",
+    1
+   ],
+   [
+    "C221",
+    1
+   ],
+   [
+    "C222",
+    1
+   ],
+   [
+    "C223",
+    1
+   ],
+   [
+    "C224",
+    1
+   ]
+  ],
+  "pin_net_examples": [
+   [
+    "C207",
+    "1",
+    "Net-(U201-BIAS)",
+    "+5V"
+   ],
+   [
+    "C208",
+    "1",
+    "Net-(U201-BIAS)",
+    "Net-(U202-IN+)"
+   ],
+   [
+    "C209",
+    "1",
+    "Net-(U201-BIAS)",
+    "Net-(U202-IN+)"
+   ],
+   [
+    "C210",
+    "1",
+    "Net-(U201-BIAS)",
+    "Net-(U202-IN+)"
+   ],
+   [
+    "C211",
+    "1",
+    "Net-(U201-BIAS)",
+    "Net-(U202-IN+)"
+   ],
+   [
+    "C212",
+    "1",
+    "Net-(U201-BIAS)",
+    "Net-(U202-IN+)"
+   ],
+   [
+    "C221",
+    "1",
+    "Net-(U203-BIAS)",
+    "+3V3"
+   ],
+   [
+    "C222",
+    "1",
+    "Net-(U203-BIAS)",
+    "Net-(U204-IN+)"
+   ],
+   [
+    "C223",
+    "1",
+    "Net-(U203-BIAS)",
+    "Net-(U204-IN+)"
+   ],
+   [
+    "C224",
+    "1",
+    "Net-(U203-BIAS)",
+    "Net-(U204-IN+)"
+   ],
+   [
+    "C225",
+    "1",
+    "Net-(U203-BIAS)",
+    "Net-(U204-IN+)"
+   ],
+   [
+    "C226",
+    "1",
+    "Net-(U203-BIAS)",
+    "Net-(U204-IN+)"
+   ],
+   [
+    "C405",
+    "1",
+    "Net-(U407B-A)",
+    "Net-(U409A-A)"
+   ],
+   [
+    "J101",
+    "110",
+    "Net-(Q103-D)",
+    "Net-(U104-OUT)"
+   ],
+   [
+    "J101",
+    "226",
+    "/Slot, input, standby supply, fans/TACH1",
+    "Net-(J101-FAN_TACH1)"
+   ],
+   [
+    "J101",
+    "228",
+    "/Slot, input, standby supply, fans/TACH2",
+    "Net-(J101-FAN_TACH2)"
+   ],
+   [
+    "J101",
+    "230",
+    "/Slot, input, standby supply, fans/TACH3",
+    "Net-(J101-FAN_TACH3)"
+   ],
+   [
+    "J101",
+    "232",
+    "/Slot, input, standby supply, fans/TACH4",
+    "Net-(J101-FAN_TACH4)"
+   ],
+   [
+    "J101",
+    "244",
+    "/Slot, input, standby supply, fans/IND_SDA",
+    "Net-(J101-IND_SDA)"
+   ],
+   [
+    "J101",
+    "246",
+    "/Slot, input, standby supply, fans/IND_SCL",
+    "Net-(J101-IND_SCL)"
+   ],
+   [
+    "J101",
+    "248",
+    "/Slot, input, standby supply, fans/IND_INT_N",
+    "Net-(J101-IND_INT_N)"
+   ],
+   [
+    "J101",
+    "254",
+    "Net-(Q103-D)",
+    "Net-(U104-OUT)"
+   ],
+   [
+    "J401",
+    "6",
+    "unconnected-(J401-NC-Pad6)",
+    "Net-(J401-WD_OFF)"
+   ],
+   [
+    "L201",
+    "2",
+    "Net-(U201-BIAS)",
+    "Net-(U202-IN+)"
+   ],
+   [
+    "L202",
+    "2",
+    "Net-(U203-BIAS)",
+    "Net-(U204-IN+)"
+   ],
+   [
+    "Q105",
+    "1",
+    "/Slot, input, standby supply, fans/FAN_PWM_DRV",
+    "Net-(Q105-G)"
+   ],
+   [
+    "R114",
+    "2",
+    "/Slot, input, standby supply, fans/TACH1",
+    "Net-(J101-FAN_TACH1)"
+   ],
+   [
+    "R115",
+    "2",
+    "/Slot, input, standby supply, fans/TACH2",
+    "Net-(J101-FAN_TACH2)"
+   ],
+   [
+    "R116",
+    "2",
+    "/Slot, input, standby supply, fans/TACH3",
+    "Net-(J101-FAN_TACH3)"
+   ],
+   [
+    "R117",
+    "2",
+    "/Slot, input, standby supply, fans/TACH4",
+    "Net-(J101-FAN_TACH4)"
+   ],
+   [
+    "R202",
+    "1",
+    "Net-(U201-BIAS)",
+    "+5V"
+   ],
+   [
+    "R205",
+    "1",
+    "Net-(U201-BIAS)",
+    "Net-(U202-IN+)"
+   ],
+   [
+    "R208",
+    "1",
+    "Net-(U203-BIAS)",
+    "+3V3"
+   ],
+   [
+    "R211",
+    "1",
+    "Net-(U203-BIAS)",
+    "Net-(U204-IN+)"
+   ],
+   [
+    "R402",
+    "2",
+    "Net-(JP401-A)",
+    "Net-(J401-WD_OFF)"
+   ],
+   [
+    "R409",
+    "1",
+    "Net-(U401-PD4)",
+    "Net-(U401-PC1)"
+   ],
+   [
+    "R410",
+    "1",
+    "Net-(U401-PD5)",
+    "Net-(U401-PC3)"
+   ],
+   [
+    "R412",
+    "2",
+    "Net-(U401-PB8)",
+    "Net-(U403-~{RESET})"
+   ],
+   [
+    "R414",
+    "1",
+    "Net-(U401-PC0)",
+    "Net-(U401-PD5)"
+   ],
+   [
+    "R415",
+    "1",
+    "Net-(U401-PC1)",
+    "Net-(U401-PB9)"
+   ]
+  ],
+  "nets_added": [
+   "/+18 V and -18 V rails/ALERT_18_N",
+   "/+5 V and +3.3 V rails/EFUSE_SHDN_N",
+   "/Slot, input, standby supply, fans/FAN_FLT_N",
+   "Net-(C338-Pad1)",
+   "Net-(D109-A)",
+   "Net-(D305-K)",
+   "Net-(J101-FAN_TACH1)",
+   "Net-(J101-FAN_TACH2)",
+   "Net-(J101-FAN_TACH3)",
+   "Net-(J101-FAN_TACH4)",
+   "Net-(J101-IND_INT_N)",
+   "Net-(J101-IND_SCL)",
+   "Net-(J101-IND_SDA)",
+   "Net-(J401-WD_OFF)",
+   "Net-(Q105-G)",
+   "Net-(RN401A-R1.1)",
+   "Net-(RN401B-R2.1)",
+   "Net-(RN401C-R3.1)",
+   "Net-(RN401D-R4.1)",
+   "Net-(RN402A-R1.1)",
+   "Net-(RN402B-R2.1)",
+   "Net-(RN402C-R3.1)",
+   "Net-(RN402C-R3.2)",
+   "Net-(RN402D-R4.1)",
+   "Net-(RN402D-R4.2)",
+   "Net-(U104-CL)",
+   "Net-(U104-DELAY)",
+   "Net-(U104-DIAG_EN)",
+   "Net-(U104-OUT)",
+   "Net-(U201-EN)",
+   "Net-(U202-IN+)",
+   "Net-(U203-EN)",
+   "Net-(U204-IN+)",
+   "Net-(U401-PA2/ADC2)",
+   "Net-(U401-PB9)",
+   "Net-(U401-PC12)",
+   "Net-(U401-PD0)",
+   "Net-(U403-~{RESET})",
+   "Net-(U404B-B)",
+   "Net-(U405B-Y)",
+   "Net-(U406A-Q)",
+   "Net-(U409A-A)",
+   "unconnected-(RN102D-R4.1-Pad4)",
+   "unconnected-(RN102D-R4.2-Pad5)",
+   "unconnected-(U106-IO1-Pad1)",
+   "unconnected-(U401-PA6-Pad23)",
+   "unconnected-(U401-PB12-Pad32)",
+   "unconnected-(U401-PB13-Pad33)",
+   "unconnected-(U401-PB14-Pad34)",
+   "unconnected-(U401-PB15-Pad35)",
+   "unconnected-(U401-PC0-Pad13)",
+   "unconnected-(U407B-NC-Pad1)",
+   "unconnected-(U409B-NC-Pad1)"
+  ],
+  "nets_removed": [
+   "/Slot, input, standby supply, fans/EFUSE_SHDN_N",
+   "Net-(D103-A)",
+   "Net-(JP401-A)",
+   "Net-(Q103-D)",
+   "Net-(Q104-D)",
+   "Net-(U401-PA6)",
+   "Net-(U401-PB3)",
+   "Net-(U401-PB4)",
+   "Net-(U401-PC0)",
+   "Net-(U401-PD4)",
+   "Net-(U407B-A)",
+   "unconnected-(J401-NC-Pad6)",
+   "unconnected-(U102-~{ALERT}-Pad3)",
+   "unconnected-(U202-~{ALERT}-Pad3)",
+   "unconnected-(U204-~{ALERT}-Pad3)",
+   "unconnected-(U302-~{ALERT}-Pad3)",
+   "unconnected-(U304-~{ALERT}-Pad3)",
+   "unconnected-(U401-PA2-Pad19)",
+   "unconnected-(U401-PA7-Pad24)",
+   "unconnected-(U401-PB9-Pad63)",
+   "unconnected-(U401-PC11-Pad1)",
+   "unconnected-(U401-PC12-Pad2)",
+   "unconnected-(U401-PC14-Pad4)",
+   "unconnected-(U401-PD6-Pad56)",
+   "unconnected-(U401-PD8-Pad40)",
+   "unconnected-(U401-PF1-Pad11)",
+   "unconnected-(U406B-Q-Pad9)"
+  ]
+ },
+ "schematic_files": [
+  [
+   25,
+   "MIRA_Power.kicad_sch"
+  ],
+  [
+   144,
+   "analog.kicad_sch"
+  ],
+  [
+   122,
+   "digital.kicad_sch"
+  ],
+  [
+   300,
+   "slot.kicad_sch"
+  ],
+  [
+   333,
+   "supervisor.kicad_sch"
+  ]
+ ],
+ "sch_image_sheet": "supervisor.kicad_sch"
+}
