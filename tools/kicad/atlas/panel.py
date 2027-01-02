@@ -354,6 +354,9 @@ class Atlas(wx.Panel):
         key = tuple(sorted(i.m_Uuid.AsString() for i in lot)); refs = [i.GetReference() for i in lot if isinstance(i, pcbnew.FOOTPRINT)]
         if len(refs) == len(lot):                                           # одни детали или ничего
             return key, dict(refs=refs) if len(lot) <= 200 else None
+        if len(lot) == 1 and not hasattr(lot[0], "GetNetname"):             # a name, a frame: of the atlas (a group) or of the part itself; anything else: what was lit must come back
+            g = lot[0] if isinstance(lot[0], pcbnew.PCB_GROUP) else lot[0].GetParentGroup(); f = lot[0].GetParentFootprint()
+            return key, dict(mark=True, refs=[g.GetName()[6:]]) if g and g.GetName().startswith("atlas ") else dict(mark=True, refs=[f.GetReference()]) if f else dict(mark=True, same=True)
         if len(lot) == 1 and isinstance(lot[0], pcbnew.PAD):
             q = lot[0]; return key, dict(refs=[q.GetParentFootprint().GetReference()], pad=q.GetNumber(), net=net(q))
         nets = {net(i) for i in lot if hasattr(i, "GetNetname") and net(i)}
@@ -383,7 +386,7 @@ class Atlas(wx.Panel):
             return
         self.last = key
         if what:
-            self.js(f"window.kc&&kc.pick({json.dumps(what)})")
+            self.js(f"window.kc&&kc.{'touch' if what.get('mark') else 'pick'}?.({json.dumps(what)})")    # touch: only a page that knows what to do with a name or a frame
 
     # ---- the end
     def pane(self):
