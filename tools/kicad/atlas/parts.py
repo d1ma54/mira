@@ -2,7 +2,7 @@
 Сборочный слой (F.Fab, B.Fab), шелкография, медь, посадочные места и библиотека не меняются, в файлы для производства эти слои не идут.
 Рисунок каждой детали — группа на самой плате с именем «atlas U201»: внутри посадочного места KiCad считал бы его отличием от библиотеки.
 Запуск: python3 parts.py плата.kicad_pcb [куда.kicad_pcb]. Старые рисунки снимаются и ставятся заново. Рисунок не двигается вместе с деталью:
-после перестановки деталей или замены корпуса запустить ещё раз. До этого панель берёт контур такой детали со сборочного слоя.
+после перестановки деталей или замены корпуса запустить ещё раз. Проверка: python3 parts.py --check плата.kicad_pcb. До этого панель берёт контур такой детали со сборочного слоя.
 """
 import sys
 
@@ -72,7 +72,7 @@ def draw(board, f):
     return d, f.GetReference(), own, (x0, y0, x1, y1), P
 
 
-def name(board, d, ref, own, case, pads, busy):
+def name(board, d, ref, own, case, pads, busy, holes=()):
     """имя там, где оно не пересекает ни площадок, ни рамки: внутри на свободном месте, если встаёт крупно; иначе снаружи вплотную к рамке; иначе мелко внутри"""
     t = pcbnew.PCB_TEXT(board); t.SetText(ref); t.SetLayer(own); t.SetMirrored(own == BOTTOM); t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER); t.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER); t.SetKeepUpright(False)
     x0, y0, x1, y1 = case; mx, my = (x0 + x1) / 2, (y0 + y1) / 2; e = CASE / 2; t.SetPosition(V(int(mx), int(my)))
@@ -91,20 +91,24 @@ def name(board, d, ref, own, case, pads, busy):
                         x, y = mx + dx * MM(.05), my + dy * MM(.05)
                         if abs(x - mx) <= L[0] and abs(y - my) <= L[1] and not any(hit((x - w / 2, y - h / 2, x + w / 2, y + h / 2), p) for p in inside):
                             return x, y
-    def outside(size):
-        for up in (False, True):
-            w, h = box(size, up); g = MM(.04) + e
-            for x, y in ((mx, y0 - g - h / 2), (mx, y1 + g + h / 2), (x0 - g - w / 2, my), (x1 + g + w / 2, my)):
-                r = (x - w / 2, y - h / 2, x + w / 2, y + h / 2)
-                if not any(hit(r, q) for q in near):
-                    return x, y
+    def outside(size, away=()):                                                # away: зажжённое переходное поверх имени его закрывает
+        for k in range(int(max(x1 - x0, y1 - y0) / 2 / MM(.1)) + 1 if away else 1):    # если у середины стороны занято, вдоль стороны
+            for up in (False, True):
+                w, h = box(size, up); g = MM(.04) + e
+                for s in ((1, -1) if k else (1,)):
+                    for x, y in ((mx + s * k * MM(.1), y0 - g - h / 2), (mx + s * k * MM(.1), y1 + g + h / 2), (x0 - g - w / 2, my + s * k * MM(.1)), (x1 + g + w / 2, my + s * k * MM(.1))):
+                        r = (x - w / 2, y - h / 2, x + w / 2, y + h / 2)
+                        if x0 <= x <= x1 or y0 <= y <= y1:
+                            if not any(hit(r, q) for q in (*near, *away)):
+                                return x, y
+    here = [q for q in holes if ref[0] == "U" and hit(q, (x0 - MM(3), y0 - MM(3), x1 + MM(3), y1 + MM(3)))]; clear = lambda size: outside(size, here) if here else None    # у микросхем; имена мелких деталей стоят как стояли
     top = min(.5 * min(x1 - x0, y1 - y0), MM(1.5)); S = [top * .9 ** k for k in range(40)]
-    for find, sizes in ((within, [s for s in S if s > MM(.3)]), (outside, (MM(.4), MM(.35), MM(.3))), (within, [s for s in S if MM(.04) < s <= MM(.3)])):
+    for find, sizes in ((within, [s for s in S if s > MM(.3)]), (clear, (MM(.4), MM(.35), MM(.3))), (outside, (MM(.4), MM(.35), MM(.3))), (within, [s for s in S if MM(.04) < s <= MM(.3)])):
         for size in sizes:
             at = find(size)
             if at:
                 w, h = t.GetBoundingBox().GetWidth(), t.GetBoundingBox().GetHeight(); t.SetPosition(V(int(at[0]), int(at[1])))
-                b = t.GetBoundingBox(); busy[own].append((b.GetLeft(), b.GetTop(), b.GetRight(), b.GetBottom())); put(d, t); return find is outside, size / 1e6
+                b = t.GetBoundingBox(); busy[own].append((b.GetLeft(), b.GetTop(), b.GetRight(), b.GetBottom())); put(d, t); return find in (outside, clear), size / 1e6
     return None
 
 
@@ -122,11 +126,28 @@ def main(src, out):
         b.Delete(g)
     F = sorted(b.GetFootprints(), key=lambda f: f.GetReference())
     D = [q for q in (draw(b, f) for f in F) if q]; busy = {l: [q[3] for q in D if q[2] == l] for l in NAMES}; lost = []; N = []
+    holes = [(c.x - q, c.y - q, c.x + q, c.y + q) for v in b.GetTracks() if v.GetClass() == "PCB_VIA" for c, q in [(v.GetPosition(), v.GetWidth(pcbnew.F_Cu) / 2)]]
     for d, ref, own, case, pads in sorted(D, key=lambda q: -len(q[4])):
-        r = name(b, d, ref, own, case, pads, busy); N.append(r); lost += [ref] if r is None else []
+        r = name(b, d, ref, own, case, pads, busy, holes); N.append(r); lost += [ref] if r is None else []
     print("имён снаружи", sum(bool(r and r[0]) for r in N), "мелких внутри", sum(bool(r and not r[0] and r[1] < .3) for r in N), "без имени", lost)
     b.Save(out); print("деталей", len(F), "рисунков", sum(g.GetLayer() in NAMES for g in b.GetDrawings()))
 
 
+def stale(src):
+    """детали, у которых рисунка нет или он от прежнего места или корпуса: у такой на плате горят одни площадки"""
+    import contextlib, io, os, tempfile
+    def sig(path):
+        R = {}
+        for g in pcbnew.LoadBoard(path).Groups():
+            if g.GetName().startswith(GROUP):
+                R[g.GetName()[len(GROUP):]] = sorted((i.GetClass(), i.GetLayer(), *(round(v / 2e4) for b in [i.GetBoundingBox()] for v in (b.GetCenter().x, b.GetCenter().y, b.GetWidth(), b.GetHeight()))) for i in g.GetItems())
+        return R
+    with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()):
+        main(src, os.path.join(d, "a.kicad_pcb")); new = sig(os.path.join(d, "a.kicad_pcb"))
+    old = sig(src); return sorted(r for r in {*new, *old} if old.get(r) != new.get(r))
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "--check":
+        bad = stale(sys.argv[2]); print("рисунки деталей: нет или устарели " + " ".join(bad) if bad else "рисунки деталей: все на месте"); sys.exit(bool(bad))
     main(sys.argv[1], sys.argv[-1])

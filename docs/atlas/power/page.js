@@ -51,16 +51,18 @@ function paint(cls, h) {
 function hover(h, from) {
   if (keyOf(h) === keyOf(S.hov)) return;
   S.hov = h; paint('hot', h); card(h || S.mark);
-  if (from !== 'board') send({t: 'hover', parts: h?.r ? [h.r] : [], nets: h?.n ? [h.n] : [], pins: []});
+  if (from !== 'board') send({t: 'hover', parts: h?.r ? [h.r] : [], nets: h?.n ? [h.n] : [], with: h?.n ? partsOn([h.n]) : [], pins: []});
 }
 function mark(h, quiet) {
   if (!quiet && keyOf(h) === keyOf(S.mark)) h = null;
   S.mark = h; const pg = now(); paint('sel', h); pg.classList.toggle('chosen', !!h && !!$('.sel', pg));
+  for (const e of $$('.near')) e.classList.remove('near');
   if (h?.r) for (const n of pinsOf(h.r)) for (const e of $$(`.net[data-n="${CSS.escape(n)}"]`, pg)) e.classList.add('near');
-  else for (const e of $$('.near')) e.classList.remove('near');
-  if (!h) for (const e of $$('.near')) e.classList.remove('near');
+  if (h?.n) { const i = D.names.indexOf(h.n); for (const e of $$('[data-r]', pg)) if (e.dataset.r.split(' ').some(r => D.pins[r]?.includes(i))) e.classList.add('near') }   // a wire is seen with its parts
   card(h); if (!quiet) board('');
 }
+/* every part of the card that hangs on these wires. Ground goes to all of them: lit, they would hide it; the slot is the edge of the card itself, its contacts are seen */
+const partsOn = nets => { const I = new Set(nets.filter(n => n !== 'GND').map(n => D.names.indexOf(n))); return Object.keys(D.pins).filter(r => r !== 'J101' && D.parts[r] && D.pins[r].some(i => I.has(i))) };
 const pinsOf = r => (D.pins[r] || []).map(i => D.names[i]).filter(n => n !== 'GND');
 
 /* ---- words under the picture: of the page, or of what is lit ---- */
@@ -202,22 +204,22 @@ Q.addEventListener('keydown', e => { if (e.key === 'Enter') $('button', L)?.clic
 let held, wait;
 const send = m => { if (!KC) return; clearTimeout(wait); const go = () => { held = null; const t = JSON.stringify(m); window.kicad ? window.kicad.postMessage(t) : (window.kclog ||= []).push(m) }; if (m.t === 'show') { held = m; wait = setTimeout(go, 50) } else if (held) { const h = held; held = null; const t = JSON.stringify(h); window.kicad ? window.kicad.postMessage(t) : (window.kclog ||= []).push(h); go() } else go() };
 const FEED = ['+3V3_AON', '+24V'];                                             // they go to half the card: a part with wires of its own is shown without them
-/* chosen: the part alone with its wires and their vias, or the wire alone; nothing chosen: the whole page */
+/* chosen: the part with its wires and their vias, or the wire; where a pad is lit its part is seen whole, on whatever page it is. Nothing chosen: the whole page */
 function only(h) {
   const p = D.pages[S.page]; if (!h) return [p.nets.filter(n => n !== 'GND'), p.refs];
-  if (h.n) return [[h.n], h.n === 'GND' ? [] : p.refs.filter(r => pinsOf(r).includes(h.n))];
-  const own = pinsOf(h.r), less = own.filter(n => !FEED.includes(n)); return [less.length ? less : own.length ? own : (D.pins[h.r] || []).map(i => D.names[i]), [h.r]];
+  if (h.n) return [[h.n], partsOn([h.n])];
+  const own = pinsOf(h.r), less = own.filter(n => !FEED.includes(n)), nets = less.length ? less : own.length ? own : (D.pins[h.r] || []).map(i => D.names[i]); return [nets, [...new Set([h.r, ...partsOn(nets)])]];
 }
 function board(go) {
   if (!KC || S.page < 0) return;
   const h = S.mark, [nets, refs] = only(h), main = nets.length ? D.nets[nets[0]]?.[5] : null, flat = nets.some(n => D.nets[n]?.[6]);
   const at = (h?.r ? [h.r] : refs).filter(r => r !== 'J101').map(r => [r, '', D.parts[r][5], D.parts[r][6]]), big = refs.filter(r => /^[UJLQ]/.test(r));
-  send({t: 'show', only: false, thin: nets.length > 0, names: refs.length > 40 ? big : refs, body: refs, pins: [], nets, parts: h?.r ? [h.r] : [], layers: main ? D.layers : null, bare: false, top: main || 'F.Cu', clean: false, flat, go, at: go === 'look' ? at : [], goal: null, least: 16});
+  send({t: 'show', only: false, thin: nets.length > 0, names: refs.length > 40 && !h ? big : refs, body: refs, whole: !!h, pins: [], nets, parts: h?.r ? [h.r] : [], layers: main ? D.layers : null, bare: false, top: main || 'F.Cu', clean: false, flat, go, at: go === 'look' ? at : [], goal: null, least: 16});
 }
 window.kc = {
   say(t) { const e = $('.msg'); e.textContent = t; e.hidden = !t; clearTimeout(this.w); if (t) this.w = setTimeout(() => e.hidden = true, 6000) },
   again() { board('') },
-  pick(o) { const r = o.refs?.[0]; if (r && D.parts[r]) { if (!D.pages[S.page].refs.includes(r)) find(r); else mark({r}, 1) } else if (o.net && D.nets[o.net]) mark({n: o.net}, 1); else if (!o.refs?.length && !o.net) mark(null, 1) },
+  pick(o) { const r = o.refs?.[0]; if (r && D.parts[r]) { if (!D.pages[S.page].refs.includes(r)) find(r); else mark({r}, 1) } else if (o.net && D.names.includes(o.net)) { if (S.mark?.n !== o.net) mark({n: o.net}) } else if (!o.refs?.length && !o.net) mark(null, 1) },
   over(x, y, r) {
     if (x === undefined) { if (S.from === 'board') { S.from = ''; hover(null, 'board') } return }
     let best = null, a = 1e9; for (const q of D.pages[S.page].refs) { const b = D.box[q]; if (x >= b[0] - r && x <= b[2] + r && y >= b[1] - r && y <= b[3] + r) { const s = (b[2] - b[0]) * (b[3] - b[1]); if (s < a) { a = s; best = q } } }
@@ -225,7 +227,7 @@ window.kc = {
   }};
 
 view(KC ? 'sch' : mem.get('view') || 'sch'); open(Math.max(0, D.pages.findIndex(p => p.k === (location.hash.slice(1) || mem.get('page')))));
-window.X = {D, S, open, mark, hover, view};
+window.X = {D, S, open, mark, hover, view, board};
 if (KC) setTimeout(() => send({t: 'ready'}), 0);
 /* ---- the list: at first it ends with a whole line, and a note tells what stands below ---- */
 const LIST = $('.all'), BELOW = $('.below');

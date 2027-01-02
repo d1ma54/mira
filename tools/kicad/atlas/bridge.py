@@ -130,7 +130,7 @@ class Board:
     def do(self, m):
         self.b = self.k.get_board()
         if m["t"] == "hover":
-            self.hover(m.get("pins") or (self.items(m["nets"], False) if m["nets"] and not m["parts"] else []), m["parts"]); return
+            self.hover([*(m.get("pins") or (self.items(m["nets"], False) if m["nets"] and not m["parts"] else [])), *m.get("with", ())], m["parts"]); return
         self.leave(); self.over = []; now = self.chosen()
         if m["t"] == "restore":
             self.select([], now); self.k.run_action(CLEAR); self.lit = None
