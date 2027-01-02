@@ -258,18 +258,19 @@ class Atlas(wx.Panel):
         return bool(back or off)
 
     @staticmethod
-    def names(refs, body, nets, chosen=()):
+    def names(refs, body, nets, chosen=(), whole=False):
         """parts seen as a whole when all else is dark or hidden: the case, the outline of every pad and the name from the atlas
         layers of the board (parts.py) and the pads themselves.
         A small part shows all its pads, also those of the lit nets: selected they are above the pads of the other side and no paler than their neighbours.
         A chip shows only the pads of the lit nets: KiCad has one brightness for all that is selected, and nine pads are lost among 256. The same for all
         when very many parts are open, and then only the cases are drawn: the outlines of all pads would run together into white spots.
-        `chosen`: the part that was clicked has all its pads lit, and the others then only those of the lit nets"""
-        r = []; b = pcbnew.GetBoard(); own = drawings(b)
+        `chosen`: the part that was clicked has all its pads lit, and the others then only those of the lit nets.
+        `whole`: one wire is chosen: its parts are seen whole however many they are"""
+        many = len(body) > MANY and not whole; r = []; b = pcbnew.GetBoard(); own = drawings(b)
         for f in filter(None, map(b.FindFootprintByReference, dict.fromkeys([*chosen, *refs, *body]))):
             one = f.GetReference() in chosen; Q = [p for p in f.Pads() if p.IsOnCopperLayer()]; D = drawing(f, own)
-            r += D if one or len(body) <= MANY else [g for g in D if (g.GetWidth() >= CASE if isinstance(g, pcbnew.PCB_SHAPE) else f.GetReference() in refs)]
-            few = not one and (chosen or len(Q) > CHIP or len(body) > MANY)
+            r += D if one or not many else [g for g in D if (g.GetWidth() >= CASE if isinstance(g, pcbnew.PCB_SHAPE) else f.GetReference() in refs)]
+            few = not one and (chosen or len(Q) > CHIP or many)
             r += [p for p in Q if not few or net(p) in nets]
         if nets:                                                            # выделенные площадки KiCad рисует поверх переходных: переходные открытой цепи тоже выделяем
             r += [v for v in b.GetTracks() if v.GetClass() == "PCB_VIA" and net(v) in nets and net(v) != "GND"]
@@ -310,7 +311,7 @@ class Atlas(wx.Panel):
         board = pcbnew.GetBoard()
         self.paint(m["parts"] if m["t"] == "hover" else ())
         if m["t"] == "hover":
-            m["parts"] = self.pieces(m["parts"])
+            m["parts"] = self.pieces(m["parts"]); m["with"] = self.names(m["with"], m["with"], set(m["nets"]), whole=True) if m.get("with") else []    # a wire under the mouse: its parts whole
         chosen = m["parts"] if m["t"] == "show" else ()
         for q in (m, m.get("goal")) if m["t"] != "hover" else ():
             if q:
@@ -322,7 +323,7 @@ class Atlas(wx.Panel):
             if w and w.get("pins"):
                 w["pins"] = [p.m_Uuid.AsString() for q in w["pins"] for f in [board.FindFootprintByReference(q.rsplit(".", 1)[0])] if f for p in f.Pads() if p.GetNumber() == q.rsplit(".", 1)[1]]
         if m["t"] == "show":
-            self.nets = set(m["nets"]); m["sync"] = self.clean(m["clean"], m["flat"], m.get("bare", False), m.get("only") or m.get("thin")); m["names"] = self.names(m.get("names", []), m.get("body", []), set(m["nets"]), chosen)
+            self.nets = set(m["nets"]); m["sync"] = self.clean(m["clean"], m["flat"], m.get("bare", False), m.get("only") or m.get("thin")); m["names"] = self.names(m.get("names", []), m.get("body", []), set(m["nets"]), chosen, m.get("whole", False))
             if self.zones is None:
                 self.zones = self.drawn = zone_mode(self.frame)
             m["zones"] = self.areas("Disable" if m.get("thin") else self.zones)

@@ -59,6 +59,9 @@ def main():
     xml = Path(sys.argv[1]) if len(sys.argv) > 1 else TMP / "mira_power.xml"
     if len(sys.argv) < 2:
         subprocess.run(["kicad-cli", "sch", "export", "netlist", "--format", "kicadxml", "-o", str(xml), str(CARD / "MIRA_Power.kicad_sch")], check=True, capture_output=True)
+    see = subprocess.run(["/usr/bin/python3", str(ROOT / "tools/kicad/atlas/parts.py"), "--check", str(CARD / "MIRA_Power.kicad_pcb")], capture_output=True, text=True)    # a part without its drawing is only pads on the board
+    if see.returncode:
+        sys.exit((see.stdout.strip() or see.stderr[-400:]) + "\nrun tools/kicad/atlas/parts.py on the board")
     draw.Sheet.lib = kicad.Lib(CARD); draw.Sheet.pins_of, draw.Sheet.nets_of = kicad.netlist(xml); draw.Sheet.tone = staticmethod(tones.tone)
     c = face.load(Path(os.environ.get("BOARD", CARD / "MIRA_Power.kicad_pcb")), TMP / "mira_power_copper.json"); brd = face.Board(c); ver = json.loads((CARD / "MIRA_Power.kicad_pro").read_text())["text_variables"]["VERSION"]
     feet = {x.get("ref"): (x.findtext("footprint") or "").split(":")[-1] for x in kicad.ElementTree.parse(xml).getroot().iter("comp")}
