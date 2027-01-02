@@ -1,0 +1,165 @@
+{
+ "hash": "cb7fe6e",
+ "full": "cb7fe6efc646f46a1e5dd4745228a37dbba91602",
+ "date": "2027-01-02",
+ "subject": "Power 0.8.7: R105 развёрнут, медный хвост к нему заменён дорожкой, ILIM и PGTH короче",
+ "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+ "theme": "power-0.8.7",
+ "files": [
+  [
+   9,
+   0,
+   "hardware/Power/CHANGELOG.md"
+  ],
+  [
+   6186,
+   6273,
+   "hardware/Power/MIRA_Power.kicad_pcb"
+  ],
+  [
+   1,
+   1,
+   "hardware/Power/MIRA_Power.kicad_pro"
+  ],
+  [
+   1,
+   1,
+   "\"hardware/Power/\\320\\227\\320\\220\\320\\232\\320\\220\\320\\227.md\""
+  ],
+  [
+   1,
+   1,
+   "\"hardware/Power/\\320\\235\\320\\220\\320\\233\\320\\220\\320\\224\\320\\232\\320\\220.md\""
+  ],
+  [
+   47,
+   0,
+   "tools/power/tap_087.py"
+  ]
+ ],
+ "changelog_added": "## 0.8.7 — 2027-01-02\n\nПитание R105 и R126 и выводы ILIM и PGTH у U101 — по правкам руководителя проекта.\n\n- **R105 развёрнут:** PGTH соединяет R105 и R106 прямо, два переходных и дорожка на обороте убраны.\n- **Медный хвост от R109 к R105 убран.** К R105 и светодиоду D109 (через R126) идёт дорожка 0,2 мм: там меньше 2 мА. Углы — дуги R 1,2, стык у R105 скруглён.\n- **ILIM** идёт от U101 к R104 с одним плавным поворотом.\n- Заливка пересчитана.\n",
+ "images": {
+  "pcb_before": "2027-01-02-power-0.8.7-before.svg",
+  "pcb_after": "2027-01-02-power-0.8.7-after.svg"
+ },
+ "board": {
+  "tracks_added": 14,
+  "tracks_removed": 21,
+  "vias": {
+   "-via:through": 2
+  },
+  "len_added_mm": 27.1,
+  "len_removed_mm": 26.9,
+  "layers": {
+   "F.Cu": 34,
+   "B.Cu": 5,
+   "In1.Cu": 2,
+   "In2.Cu": 2
+  },
+  "new_track_widths_mm": {
+   "0.2": 14
+  },
+  "nets": [
+   [
+    "Net-(D102-K)",
+    13
+   ],
+   [
+    "Net-(U101-PGTH)",
+    12
+   ],
+   [
+    "Net-(U101-ILIM)",
+    8
+   ],
+   [
+    "EFUSE_SHDN_N",
+    4
+   ]
+  ],
+  "n_nets": 4,
+  "fp_moved_count": 1,
+  "fp_moved": [
+   {
+    "ref": "R105",
+    "val": "300k 1%",
+    "d": [
+     0.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     180.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   }
+  ],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [
+   {
+    "net": "Net-(D102-K)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 44.25,
+    "rule_area": false
+   }
+  ],
+  "zones_removed": [
+   {
+    "net": "Net-(D102-K)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 59.36,
+    "rule_area": false
+   }
+  ],
+  "zone_layers": {
+   "F.Cu": 2
+  },
+  "board_before": {
+   "edges": [
+    20.125,
+    50.025,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 4,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 324,
+   "track_items": 4949
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    50.025,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 4,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 324,
+   "track_items": 4940
+  },
+  "svg_layers": [
+   "F.Cu",
+   "In1.Cu",
+   "B.Cu"
+  ],
+  "crop_mm": [
+   25.85,
+   52.77,
+   50.55,
+   69.2
+  ],
+  "crop_full_board": false
+ }
+}
