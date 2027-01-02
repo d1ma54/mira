@@ -1,0 +1,149 @@
+{
+ "hash": "0344d29",
+ "full": "0344d293378fb6f438382bbed1de7f8ce210d437",
+ "date": "2027-01-02",
+ "subject": "Power 0.8.10: дорожки выходят из переходных по диагонали, изломы — дуги",
+ "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+ "theme": "power-0.8.10",
+ "files": [
+  [
+   8,
+   0,
+   "hardware/Power/CHANGELOG.md"
+  ],
+  [
+   4851,
+   4741,
+   "hardware/Power/MIRA_Power.kicad_pcb"
+  ],
+  [
+   1,
+   1,
+   "hardware/Power/MIRA_Power.kicad_pro"
+  ],
+  [
+   1,
+   1,
+   "\"hardware/Power/\\320\\227\\320\\220\\320\\232\\320\\220\\320\\227.md\""
+  ],
+  [
+   1,
+   1,
+   "\"hardware/Power/\\320\\235\\320\\220\\320\\233\\320\\220\\320\\224\\320\\232\\320\\220.md\""
+  ],
+  [
+   60,
+   0,
+   "tools/power/diag_0810.py"
+  ]
+ ],
+ "changelog_added": "## 0.8.10 — 2027-01-02\n\n- **Дорожки выходят из переходных по диагонали**, как их провёл руководитель проекта: EFUSE_FLT_N, +3V3_AON, PG_IN, UVLO и земля U102. В прежних версиях эти выходы были заменены прямыми.\n- **Изломы после диагонали — дуги**, направление прежнее. Так же скруглены выводы 3, 5, 10, 12 и 16 U101 и дорожка к TP111.\n- Переходное PG_IN у R108 вернулось на место, где его поставил руководитель проекта.\n- Надпись версии на обеих сторонах сдвинута влево: она стала на знак длиннее и задевала площадки R102 и R418.\n- Заливка пересчитана.\n",
+ "images": {
+  "pcb_before": "2027-01-02-power-0.8.10-before.svg",
+  "pcb_after": "2027-01-02-power-0.8.10-after.svg"
+ },
+ "board": {
+  "tracks_added": 42,
+  "tracks_removed": 31,
+  "vias": {
+   "+via:through": 1,
+   "-via:through": 1
+  },
+  "len_added_mm": 44.1,
+  "len_removed_mm": 45.6,
+  "layers": {
+   "F.Cu": 59,
+   "B.Cu": 18,
+   "In1.Cu": 2,
+   "In2.Cu": 2
+  },
+  "new_track_widths_mm": {
+   "0.2": 24,
+   "0.3": 18
+  },
+  "nets": [
+   [
+    "PG_IN",
+    28
+   ],
+   [
+    "Net-(U101-UVLO)",
+    11
+   ],
+   [
+    "+3V3_AON",
+    6
+   ],
+   [
+    "EFUSE_SHDN_N",
+    5
+   ],
+   [
+    "EFUSE_FLT_N",
+    5
+   ],
+   [
+    "GND",
+    5
+   ],
+   [
+    "Net-(U101-ILIM)",
+    5
+   ],
+   [
+    "Net-(D101-A1)",
+    5
+   ],
+   [
+    "Net-(Q101-G)",
+    5
+   ]
+  ],
+  "n_nets": 9,
+  "fp_moved_count": 0,
+  "fp_moved": [],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [],
+  "zones_removed": [],
+  "zone_layers": {},
+  "board_before": {
+   "edges": [
+    20.125,
+    50.025,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 4,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 324,
+   "track_items": 4908
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    50.025,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 4,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 324,
+   "track_items": 4919
+  },
+  "svg_layers": [
+   "F.Cu",
+   "B.Cu"
+  ],
+  "crop_mm": [
+   33.55,
+   51.24,
+   53.75,
+   75.0
+  ],
+  "crop_full_board": false
+ }
+}
