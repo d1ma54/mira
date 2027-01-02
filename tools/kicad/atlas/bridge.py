@@ -32,7 +32,7 @@ def out(**m):
 
 class Board:
     def __init__(self, path):
-        self.k = KiCad(socket_path="ipc://" + path, client_name="mira-atlas", timeout_ms=8000); self.saved = self.lit = None; self.over = []; self.feet = set(); self.whole = None
+        self.k = KiCad(socket_path="ipc://" + path, client_name="mira-atlas", timeout_ms=8000); self.saved = self.lit = None; self.over = []; self.feet = set(); self.whole = self.idle = None
 
     def change(self, c, ids):
         if ids:
@@ -81,6 +81,18 @@ class Board:
         for n in [n for n in self.b.get_nets() if n.name.replace("{slash}", "/") in names]:            # KiCad hides the stroke in a name
             g = list(self.b.get_items_by_net(n)); r += g[:1] if one else g
         return [i.id.value for i in (r if one or len(r) <= 40 else self.outer(r))]
+
+    def spare(self, nets):
+        """a pad of a net that is not lit and joins nothing; the board is asked once"""
+        if self.idle is None:
+            self.idle = {}
+            for p in self.b.get_pads():
+                n = p.net.name.replace("{slash}", "/")
+                if n.startswith("unconnected-"):
+                    self.idle[n] = p.id.value
+                    if len(self.idle) > 2:
+                        break
+        return next(([i] for n, i in self.idle.items() if n not in nets and n not in (self.lit or ())), [])
 
     @staticmethod
     def outer(items):
@@ -132,6 +144,8 @@ class Board:
         kept = set(m.get("pins", ())); names = set(m.get("names", ())); one = self.items(nets, True) if anew and nets else []
         # everything is read: from here on only commands, one right after another, so that the board changes as if at once
         # the light goes on before the other layers go away and goes out after they are back: no bright picture in between
+        if one and self.lit and self.lit & set(nets) and (rest := self.spare(nets)):         # KiCad passes over the command when a chosen net is lit already, and the others stay lit:
+            now = self.select(rest, now); self.k.run_action(HIGHLIGHT)                    # first a pin that goes nowhere, so that the board only gets darker, never bright
         if one:
             now = self.select(kept | set(one), now, bool(m.get("pins")))     # без контуров: у них «цепь 0», и загорелось бы всё неподключённое
             self.k.run_action(HIGHLIGHT)
