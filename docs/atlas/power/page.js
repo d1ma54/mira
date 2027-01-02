@@ -220,7 +220,14 @@ function board(go) {
 window.kc = {
   say(t) { const e = $('.msg'); e.textContent = t; e.hidden = !t; clearTimeout(this.w); if (t) this.w = setTimeout(() => e.hidden = true, 6000) },
   again() { board('') },
-  pick(o) { const r = o.refs?.[0]; if (r && D.parts[r]) { if (!D.pages[S.page].refs.includes(r)) find(r); else mark({r}, 1) } else if (o.net && D.names.includes(o.net)) { if (S.mark?.n !== o.net) mark({n: o.net}) } else if (!o.refs?.length && !o.net) mark(null, 1) },
+  /* a click on the board itself. KiCad has dropped all that was lit, so whatever was clicked the board is told again what to show. A part: that part; a track, a via,
+     a contact of the slot: its wire; an empty place: the whole page; ground (it joins everything), a foreign thing: what was open stays */
+  pick(o) {
+    const r = o.refs?.[0], h = r && r !== 'J101' && D.parts[r] ? {r} : o.net && o.net !== 'GND' && D.names.includes(o.net) ? {n: o.net} : null;
+    if (h?.r && !D.pages[S.page].refs.includes(r)) return find(r);
+    if (h ? keyOf(h) !== keyOf(S.mark) : !r && !o.net && !o.same) mark(h); else board('');
+  },
+  touch(o) { this.pick(o) },
   over(x, y, r) {
     if (x === undefined) { if (S.from === 'board') { S.from = ''; hover(null, 'board') } return }
     let best = null, a = 1e9; for (const q of D.pages[S.page].refs) { const b = D.box[q]; if (x >= b[0] - r && x <= b[2] + r && y >= b[1] - r && y <= b[3] + r) { const s = (b[2] - b[0]) * (b[3] - b[1]); if (s < a) { a = s; best = q } } }
