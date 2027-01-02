@@ -1,0 +1,120 @@
+{
+ "hash": "d6bdc7b",
+ "full": "d6bdc7bb4b89c5fe07730e100181731f9c8a6212",
+ "date": "2027-01-02",
+ "subject": "Power 0.8.6: линии OVP и UVLO к делителю проведены прямо, R101 – D101 0,3 мм",
+ "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+ "theme": "power-0.8.6",
+ "files": [
+  [
+   9,
+   0,
+   "hardware/Power/CHANGELOG.md"
+  ],
+  [
+   991,
+   1064,
+   "hardware/Power/MIRA_Power.kicad_pcb"
+  ],
+  [
+   1,
+   1,
+   "hardware/Power/MIRA_Power.kicad_pro"
+  ],
+  [
+   1,
+   1,
+   "\"hardware/Power/\\320\\227\\320\\220\\320\\232\\320\\220\\320\\227.md\""
+  ],
+  [
+   1,
+   1,
+   "\"hardware/Power/\\320\\235\\320\\220\\320\\233\\320\\220\\320\\224\\320\\232\\320\\220.md\""
+  ],
+  [
+   26,
+   0,
+   "tools/power/window_086.py"
+  ]
+ ],
+ "changelog_added": "## 0.8.6 — 2027-01-02\n\nДорожки от U101 к делителю R101–R103 — по правкам руководителя проекта.\n\n- **OVP** идёт от вывода 7 U101 к R103 с двумя поворотами вместо четырёх; R103 и R102 соединены прямо.\n- **UVLO** 0,3 мм вместо 0,2, на обороте прямая с двумя дугами R 0,5.\n- **R101 – D101** 0,3 мм вместо 0,6: там меньше 0,1 мА.\n- Заливка пересчитана.\n",
+ "images": {
+  "pcb_before": "2027-01-02-power-0.8.6-before.svg",
+  "pcb_after": "2027-01-02-power-0.8.6-after.svg"
+ },
+ "board": {
+  "tracks_added": 20,
+  "tracks_removed": 30,
+  "vias": {},
+  "len_added_mm": 27.2,
+  "len_removed_mm": 29.1,
+  "layers": {
+   "F.Cu": 40,
+   "B.Cu": 10
+  },
+  "new_track_widths_mm": {
+   "0.3": 14,
+   "0.2": 6
+  },
+  "nets": [
+   [
+    "Net-(U101-OVP)",
+    22
+   ],
+   [
+    "Net-(U101-UVLO)",
+    18
+   ],
+   [
+    "Net-(D101-A1)",
+    10
+   ]
+  ],
+  "n_nets": 3,
+  "fp_moved_count": 0,
+  "fp_moved": [],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [],
+  "zones_removed": [],
+  "zone_layers": {},
+  "board_before": {
+   "edges": [
+    20.125,
+    50.025,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 4,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 324,
+   "track_items": 4959
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    50.025,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 4,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 324,
+   "track_items": 4949
+  },
+  "svg_layers": [
+   "F.Cu",
+   "B.Cu"
+  ],
+  "crop_mm": [
+   35.65,
+   64.85,
+   48.9,
+   82.15
+  ],
+  "crop_full_board": false
+ }
+}
