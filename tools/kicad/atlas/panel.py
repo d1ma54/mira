@@ -12,6 +12,8 @@ import pcbnew
 import wx
 import wx.aui
 
+from . import copper
+
 GTK = ctypes.CDLL("libgtk-3.so.0"); GTK.gtk_grab_get_current.restype = ctypes.c_void_p
 
 HERE = Path(__file__).resolve().parent
@@ -120,7 +122,7 @@ class Atlas(wx.Panel):
         import wx.html2 as web
         super().__init__(parent)
         self.nets = set(); self.frame, self.busy, self.last, self.shown, self.ready, self.proc, self.closing = parent, 0, None, True, False, None, 0
-        self.spot = self.corner = self.mid = self.width = None; self.tick = 0; self.painted = []
+        self.spot = self.corner = self.mid = self.width = None; self.tick = 0; self.painted = []; self.part = False
         self.view = web.WebView.New(self)
         box = wx.BoxSizer(wx.VERTICAL); box.Add(self.view, 1, wx.EXPAND); self.SetSizer(box)
         self.view.AddScriptMessageHandler("kicad")
@@ -326,11 +328,18 @@ class Atlas(wx.Panel):
             self.nets = set(m["nets"]); m["sync"] = self.clean(m["clean"], m["flat"], m.get("bare", False), m.get("only") or m.get("thin")); m["names"] = self.names(m.get("names", []), m.get("body", []), set(m["nets"]), chosen, m.get("whole", False))
             if self.zones is None:
                 self.zones = self.drawn = zone_mode(self.frame)
-            m["zones"] = self.areas("Disable" if m.get("thin") else self.zones)
+            m["zones"] = self.areas("Enable" if self.own(m["fill"] if m.get("fill") is not None and m["nets"] else None) else "Disable" if m.get("thin") else self.zones)
         self.busy = 1; self.tell(m)
 
+    def own(self, nets):
+        """the copper of these nets alone is seen, filled: the areas of all others would cover the tracks, and a bare frame goes over foreign pads like a short.
+        None: all areas as they were. False if nothing is hidden: then only the borders are drawn, as before"""
+        if nets is None and not self.part:
+            return False
+        done = copper.only(None if nets is None else set(nets), net); self.part = nets is not None and done; return self.part
+
     def areas(self, want):
-        """the command that draws the copper areas so, '' if they are drawn so already. Only the borders while a way is shown over the whole board: the fill would cover it"""
+        """the command that draws the copper areas so, '' if they are drawn so already. The page asks for the real copper (fill); without that only the borders while a way is shown over the whole board"""
         if not want or want == self.drawn:
             return ""
         self.drawn = want; return "pcbnew.Control.zoneDisplay" + want
@@ -357,7 +366,7 @@ class Atlas(wx.Panel):
             return
         if not self.IsShownOnScreen():
             if self.shown and not self.frame.IsIconized() and not self.pane().IsShown():
-                self.shown = False; self.busy = 1; self.paint(); self.clean(False, False); self.tell({"t": "restore", "zones": self.areas(self.zones)}); self.zones = None
+                self.shown = False; self.busy = 1; self.paint(); self.own(None); self.clean(False, False); self.tell({"t": "restore", "zones": self.areas(self.zones)}); self.zones = None
             return
         self.shown = True; self.tick += 1
         if self.tick % 20 == 0 and self.GetSize().width != self.width:

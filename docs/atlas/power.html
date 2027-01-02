@@ -336,7 +336,8 @@ function board(go) {
   if (!KC || S.page < 0) return;
   const h = S.mark, [nets, refs] = only(h), main = nets.length ? D.nets[nets[0]]?.[5] : null, flat = nets.some(n => D.nets[n]?.[6]);
   const at = (h?.r ? [h.r] : refs).filter(r => r !== 'J101').map(r => [r, '', D.parts[r][5], D.parts[r][6]]), big = refs.filter(r => /^[UJLQ]/.test(r));
-  send({t: 'show', only: false, thin: nets.length > 0, names: refs.length > 40 && !h ? big : refs, body: refs, whole: !!h, pins: [], nets, parts: h?.r ? [h.r] : [], layers: main ? D.layers : null, bare: false, top: main || 'F.Cu', clean: false, flat, go, at: go === 'look' ? at : [], goal: null, least: 16});
+  send({t: 'show', only: false, thin: nets.length > 0, names: refs.length > 40 && !h ? big : refs, body: refs, whole: !!h, fill: h ? nets : nets.filter(n => n !== '+3V3_AON' || nets.length < 2 || D.pages[S.page].tab === 'aon'),   /* whose copper is filled, nobody else's is seen. The standby supply lies under the whole card: its copper only where it is the matter */
+         pins: [], nets, parts: h?.r ? [h.r] : [], layers: main ? D.layers : null, bare: false, top: main || 'F.Cu', clean: false, flat, go, at: go === 'look' ? at : [], goal: null, least: 16});
 }
 window.kc = {
   say(t) { const e = $('.msg'); e.textContent = t; e.hidden = !t; clearTimeout(this.w); if (t) this.w = setTimeout(() => e.hidden = true, 6000) },

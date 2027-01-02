@@ -50,9 +50,10 @@ let pw; try { pw = require('playwright-core') } catch { pw = require(require('os
     await p.evaluate(() => X.view('sch'));
     // what is chosen stands alone on the board
     if (mode === 'kicad') for (const [k, h, nets, refs] of [['tp', {r: 'TP108'}, ['+3V3_AON']], ['tp', {r: 'TP109'}, ['GND']], ['arm2', {r: 'R413'}, ['/Slot, input, standby supply, fans/FAULT_N']], ['v5a', {n: '+24V'}, ['+24V']], ['v5a', {n: '+5V'}, ['+5V'], null], ['tp', null, null, null]]) {
-      const r = await p.evaluate(async ([k, h]) => { X.open(k); await new Promise(q => setTimeout(q, 120)); window.kclog = []; if (h) X.mark(h); else { X.mark({r: 'TP108'}); X.mark({r: 'TP108'}) } await new Promise(q => setTimeout(q, 120)); const m = kclog.filter(m => m.t === 'show').at(-1); return {nets: m.nets, body: m.body, page: X.D.pages[X.S.page].nets.filter(n => n !== 'GND')} }, [k, h]);
+      const r = await p.evaluate(async ([k, h]) => { X.open(k); await new Promise(q => setTimeout(q, 120)); window.kclog = []; if (h) X.mark(h); else { X.mark({r: 'TP108'}); X.mark({r: 'TP108'}) } await new Promise(q => setTimeout(q, 120)); const m = kclog.filter(m => m.t === 'show').at(-1); return {nets: m.nets, body: m.body, fill: m.fill, page: X.D.pages[X.S.page].nets.filter(n => n !== 'GND')} }, [k, h]);
       // where a pad is lit its part is seen whole, whatever page it is on (the user, twice): the parts come from the netlist in the page, not from the page that is open
       const miss = await p.evaluate(([n, b, h]) => { const I = new Set(n.filter(n => n !== 'GND').map(n => X.D.names.indexOf(n))); return [...!h ? [] : Object.keys(X.D.pins).filter(r => r !== 'J101' && X.D.parts[r] && X.D.pins[r].some(i => I.has(i))), ...(h?.r ? [h.r] : [])].filter(r => !b.includes(r)) }, [r.nets, r.body, h]); if (miss.length) say(`${k} ${JSON.stringify(h)}: only the pads are lit of ${miss}`);
+      if (!r.fill || (h && r.fill + '' !== r.nets + '') || r.fill.some(n => !r.nets.includes(n))) say(`${k} ${JSON.stringify(h)}: the copper seen is not that of what is open: ${r.fill}`);
       if (JSON.stringify(r.nets) !== JSON.stringify(nets || r.page)) say(`${k} ${JSON.stringify(h)}: the board is told to light ${r.nets}`); if (refs && JSON.stringify(r.body) !== JSON.stringify(refs)) say(`${k} ${JSON.stringify(h)}: the board keeps the parts ${r.body}`);
     }
     // search and the list
