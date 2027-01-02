@@ -1,0 +1,109 @@
+{
+ "hash": "c295012",
+ "full": "c295012e787aad9860397e6ea29ee5b880b24f83",
+ "date": "2027-01-02",
+ "subject": "Power 0.8.16: перемычка +3V3_AON на внутреннем слое 0,4 мм",
+ "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+ "theme": "power-0.8.16",
+ "files": [
+  [
+   5,
+   0,
+   "hardware/Power/CHANGELOG.md"
+  ],
+  [
+   4977,
+   4961,
+   "hardware/Power/MIRA_Power.kicad_pcb"
+  ],
+  [
+   1,
+   1,
+   "hardware/Power/MIRA_Power.kicad_pro"
+  ],
+  [
+   1,
+   1,
+   "\"hardware/Power/\\320\\227\\320\\220\\320\\232\\320\\220\\320\\227.md\""
+  ],
+  [
+   1,
+   1,
+   "\"hardware/Power/\\320\\235\\320\\220\\320\\233\\320\\220\\320\\224\\320\\232\\320\\220.md\""
+  ],
+  [
+   40,
+   0,
+   "tools/power/link_0816.py"
+  ]
+ ],
+ "changelog_added": "## 0.8.16 — 2027-01-02\n\n- **Перемычка +3V3_AON на внутреннем слое к U407, U409 и U305 шириной 0,4 мм вместо 0,2** — по правке руководителя проекта. Она сдвинута на 0,1 мм: до трёх чужих переходных было 0,15 мм при норме 0,22.\n- Тонкий конец перемычки внутри сплошного слоя 3,3 В снят. Заливка пересчитана.\n",
+ "images": {
+  "pcb_before": "2027-01-02-power-0.8.16-before.svg",
+  "pcb_after": "2027-01-02-power-0.8.16-after.svg"
+ },
+ "board": {
+  "tracks_added": 11,
+  "tracks_removed": 14,
+  "vias": {},
+  "len_added_mm": 15.6,
+  "len_removed_mm": 20.2,
+  "layers": {
+   "In2.Cu": 25
+  },
+  "new_track_widths_mm": {
+   "0.4": 11
+  },
+  "nets": [
+   [
+    "+3V3_AON",
+    25
+   ]
+  ],
+  "n_nets": 1,
+  "fp_moved_count": 0,
+  "fp_moved": [],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [],
+  "zones_removed": [],
+  "zone_layers": {},
+  "board_before": {
+   "edges": [
+    20.125,
+    50.025,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 4,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 324,
+   "track_items": 4803
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    50.025,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 4,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 324,
+   "track_items": 4800
+  },
+  "svg_layers": [
+   "In2.Cu"
+  ],
+  "crop_mm": [
+   67.45,
+   73.65,
+   86.56,
+   81.95
+  ],
+  "crop_full_board": false
+ }
+}
