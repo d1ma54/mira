@@ -486,7 +486,10 @@ class Window(Where):
                 b = s = self.boxes[r][0]
             if self.lay and r in self.ends and b[2] - b[0] > b[3] - b[1]:            # between its metal caps
                 w = max(.15 * (b[2] - b[0]), min(.28 * (b[2] - b[0]), .75 * k, (b[2] - b[0] - width(r, 11, 600) - 4) / 2)); b = s = [b[0] + w - 1, b[1], b[2] - w + 1, b[3]]
-            for up in (0, 1) if self.old or not any(r in it["refs"] and len(it["refs"]) > 2 for it in items) else (0,):
+            row = not self.old and any(r in it["refs"] and len(it["refs"]) > 2 for it in items)
+            for up in (0, 1):
+                if up and row and (r[0] != "R" or best and best[0] < 200):      # in a row the numbers stand level; a lone upright resistor may stand on end, a bank of capacitors has its words
+                    break
                 for z in (13, 12, 11, 10, 9) if self.old or r not in told else (13, 12, 11):
                     n = width(r, z, 600); w, h = (n, z) if not up else (z, n); a = s if min(s[2] - s[0], s[3] - s[1]) < 26 else b
                     if w + 3 > a[2] - a[0] or h * (1 if up else .86) + (3 if up else 0) > a[3] - a[1]:
