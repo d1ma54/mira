@@ -1,0 +1,213 @@
+{
+ "hash": "e033e63",
+ "full": "e033e632d4491b3209ea128d2b0f7bab5d14ff0f",
+ "date": "2027-01-02",
+ "subject": "Power 0.8.2: запас на входе 24 В там, где линия расходится — C101 у D101, новый C118 у Q101 и F101",
+ "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+ "theme": "power-0.8.2",
+ "files": [
+  [
+   9,
+   0,
+   "hardware/Power/CHANGELOG.md"
+  ],
+  [
+   6760,
+   6476,
+   "hardware/Power/MIRA_Power.kicad_pcb"
+  ],
+  [
+   1,
+   1,
+   "hardware/Power/MIRA_Power.kicad_pro"
+  ],
+  [
+   3,
+   0,
+   "hardware/Power/slot.kicad_sch"
+  ],
+  [
+   1,
+   1,
+   "\"hardware/Power/\\320\\227\\320\\220\\320\\232\\320\\220\\320\\227.md\""
+  ],
+  [
+   1,
+   1,
+   "\"hardware/Power/\\320\\235\\320\\220\\320\\233\\320\\220\\320\\224\\320\\232\\320\\220.md\""
+  ],
+  [
+   84,
+   0,
+   "tools/power/vin_082.py"
+  ]
+ ],
+ "changelog_added": "## 0.8.2 — 2027-01-02\n\nЗапас на входе 24 В стоит там, где линия расходится. Деталей стало 318, паяются 291.\n\n- **C101 переехал из левого тупика полосы к диоду D101.** На старом месте, в 14 мм от Q101, ток мимо него не шёл и гасить ему было нечего.\n- **Добавлен C118, такой же: 2,2 мкФ 100 В, 1206.** Он на обороте, между Q101 и предохранителем F101, откуда ток уходит в карту и в дежурные 3,3 В.\n- У каждого своя короткая медь к полосе и по два своих переходных в землю. Левый отвод полосы убран.\n- Потери от контактов до Q101 прежние, 17 мВ при 4,1 А.\n",
+ "images": {
+  "pcb_before": "2027-01-02-power-0.8.2-before.svg",
+  "pcb_after": "2027-01-02-power-0.8.2-after.svg"
+ },
+ "board": {
+  "tracks_added": 4,
+  "tracks_removed": 3,
+  "vias": {
+   "+via:through": 5,
+   "-via:through": 6
+  },
+  "len_added_mm": 3.7,
+  "len_removed_mm": 4.2,
+  "layers": {
+   "F.Cu": 16,
+   "B.Cu": 13,
+   "In1.Cu": 11,
+   "In2.Cu": 11
+  },
+  "new_track_widths_mm": {
+   "0.48": 4
+  },
+  "nets": [
+   [
+    "GND",
+    18
+   ]
+  ],
+  "n_nets": 1,
+  "fp_moved_count": 1,
+  "fp_moved": [
+   {
+    "ref": "C101",
+    "val": "2.2u 100V",
+    "d": [
+     22.9,
+     -0.3
+    ],
+    "rot": [
+     0.0,
+     90.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   }
+  ],
+  "fp_added": [
+   {
+    "ref": "C118",
+    "val": "2.2u 100V",
+    "fp": "MIRA:C_1206_3216Metric",
+    "at": [
+     36.4,
+     79.62,
+     90.0,
+     "B.Cu"
+    ]
+   }
+  ],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [
+   {
+    "net": "Net-(D101-A1)",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 48.71,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(D101-A1)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 84.6,
+    "rule_area": false
+   }
+  ],
+  "zones_removed": [
+   {
+    "net": "Net-(D101-A1)",
+    "layers": [
+     "B.Cu"
+    ],
+    "area_mm2": 45.1,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(D101-A1)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 81.09,
+    "rule_area": false
+   }
+  ],
+  "zone_layers": {
+   "B.Cu": 2,
+   "F.Cu": 2
+  },
+  "board_before": {
+   "edges": [
+    20.125,
+    50.025,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 4,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 323,
+   "track_items": 4969
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    50.025,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 4,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 324,
+   "track_items": 4969
+  },
+  "svg_layers": [
+   "F.Cu",
+   "In1.Cu",
+   "B.Cu"
+  ],
+  "crop_mm": [
+   21.93,
+   74.78,
+   55.3,
+   86.2
+  ],
+  "crop_full_board": false
+ },
+ "schematic": {
+  "components_added": [
+   [
+    "C118",
+    "2.2u 100V",
+    "MIRA:C_1206_3216Metric"
+   ]
+  ],
+  "n_added": 1,
+  "components_removed": [],
+  "n_removed": 0,
+  "value_or_footprint_changed": [],
+  "n_changed": 0,
+  "pin_net_changes": 0,
+  "pin_net_changes_by_ref": [],
+  "pin_net_examples": [],
+  "nets_added": [],
+  "nets_removed": []
+ },
+ "schematic_files": [
+  [
+   3,
+   "slot.kicad_sch"
+  ]
+ ]
+}
