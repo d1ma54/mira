@@ -1,0 +1,122 @@
+{
+ "hash": "3eaf3c7",
+ "full": "3eaf3c7ff2a97a6e34b2757a318a4f331bcc181c",
+ "date": "2027-01-02",
+ "subject": "Power 0.8.3: дорожки у входа 24 В проведены заново, углы скруглены, заливка по правилам проекта",
+ "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+ "theme": "power-0.8.3",
+ "files": [
+  [
+   9,
+   0,
+   "hardware/Power/CHANGELOG.md"
+  ],
+  [
+   6431,
+   6272,
+   "hardware/Power/MIRA_Power.kicad_pcb"
+  ],
+  [
+   1,
+   1,
+   "hardware/Power/MIRA_Power.kicad_pro"
+  ],
+  [
+   1,
+   1,
+   "\"hardware/Power/\\320\\227\\320\\220\\320\\232\\320\\220\\320\\227.md\""
+  ],
+  [
+   1,
+   1,
+   "\"hardware/Power/\\320\\235\\320\\220\\320\\233\\320\\220\\320\\224\\320\\232\\320\\220.md\""
+  ],
+  [
+   32,
+   0,
+   "tools/power/round_083.py"
+  ]
+ ],
+ "changelog_added": "## 0.8.3 — 2027-01-02\n\nДорожки у входа 24 В проведены руководителем проекта, углы скруглены, заливка пересчитана.\n\n- **R101 – D101** идёт на 0,9 мм выше, углы — дуги R 0,8.\n- **Затвор Q101:** дорожка 0,4 мм вместо 0,2, между Q102 и Q101 прямая 0,5 мм вместо ступеньки.\n- **Выводы 3, 4 и 5 U101** выходят прямо из середины площадок.\n- **Вся заливка пересчитана по правилам проекта.** В 0.8.0–0.8.2 земля у края платы отступала на 0,5 мм вместо заданных 0,3.\n",
+ "images": {
+  "pcb_before": "2027-01-02-power-0.8.3-before.svg",
+  "pcb_after": "2027-01-02-power-0.8.3-after.svg"
+ },
+ "board": {
+  "tracks_added": 18,
+  "tracks_removed": 28,
+  "vias": {},
+  "len_added_mm": 35.2,
+  "len_removed_mm": 36.2,
+  "layers": {
+   "F.Cu": 40,
+   "B.Cu": 6
+  },
+  "new_track_widths_mm": {
+   "0.2": 7,
+   "0.6": 5,
+   "0.4": 4,
+   "0.5": 2
+  },
+  "nets": [
+   [
+    "Net-(Q101-G)",
+    24
+   ],
+   [
+    "Net-(D101-A1)",
+    15
+   ],
+   [
+    "Net-(Q102-G)",
+    7
+   ]
+  ],
+  "n_nets": 3,
+  "fp_moved_count": 0,
+  "fp_moved": [],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [],
+  "zones_removed": [],
+  "zone_layers": {},
+  "board_before": {
+   "edges": [
+    20.125,
+    50.025,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 4,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 324,
+   "track_items": 4969
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    50.025,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 4,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 324,
+   "track_items": 4959
+  },
+  "svg_layers": [
+   "F.Cu",
+   "B.Cu"
+  ],
+  "crop_mm": [
+   29.29,
+   65.66,
+   48.9,
+   82.54
+  ],
+  "crop_full_board": false
+ }
+}
