@@ -1,0 +1,1 @@
+JSON.stringify([innerWidth, innerHeight, devicePixelRatio, [...document.querySelectorAll(".tabs button")].map(b=>Math.round(b.getBoundingClientRect().right)).slice(-2)])
