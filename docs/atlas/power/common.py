@@ -15,15 +15,15 @@ def row(s, x, y, step, *refs, d="v"):
         flip = s.net(r, "1") == "GND"; s.part(r, x + step * i, y + 3, "v-" if flip else "v", "", ""); s.gnd(f"{r}.{1 if flip else 2}")
 
 
-def meter(s, m, cap, x, y, line, top, w=22, off=(8, 14, 18.5), to=28, role=None, alert=0):
+def meter(s, m, cap, x, y, line, top, w=22, off=(8, 14, 18.5), to=28, role=None, alert=0, far=0):
     """the chip that reads the shunt above it: three wires up to the line, its supply on the left, its words on the right"""
     a0, a1 = s.net(m, "2"), s.net(m, "1"); aon = s.full("+3V3_AON"); left = "VS@6.5" + "".join(f" {n}@{6.5 + 4 * (i + 1)}" for i, n in enumerate([n for n, q in (("A0", a0), ("A1", a1)) if q == aon])); low = [n for n, q in (("A0", a0), ("A1", a1)) if q == "GND"] + ["GND"]
     data = a0 not in (aon, "GND"); right = "SDA@6 SCL@12 ALERT@18.5" if not data else "SDA@5.5 A0@9 SCL@13.2 ALERT@20.2"; b = " ".join(f"{n}@{w / 2 + (i - (len(low) - 1) / 2) * 6.5:g}" for i, n in enumerate(low)); h = 23 if not data else 24
     if alert:
         right = re.sub(r"ALERT@[\d.]+", f"ALERT@{alert}", right); h = alert + 4.5
-    own = s.net(m, "8") != s.net(m, "9")                                          # the voltage is read at another place than the current
+    own = s.net(m, "8") != s.net(m, "9") and not far                                          # the voltage is read at another place than the current
     s.chip(m, x, y, w, h, t=f"IN+@{off[0]} IN-@{off[1]}" + ("" if own else f" VBUS@{off[2]}"), l=left + (" VBUS@19" if own else ""), r=right, b=b, title=9.5, role=role)
-    s.wire(f"{m}.IN+", (None, line)); s.wire(f"{m}.IN-", (None, line)); own or s.wire(f"{m}.VBUS", (None, top), (x + off[1], None))
+    s.wire(f"{m}.IN+", (None, line)); s.wire(f"{m}.IN-", (None, line)); own or s.wire(f"{m}.VBUS", (None, top), (far or x + off[1], None), *([(None, line)] if far else []))
     cx = x - 7; s.part(cap, cx, y + 9.5, "v", "l", "Запас"); s.wire(f"{m}.VS", (cx, None)); s.vcc((cx, y + 6.5)); s.gnd(f"{cap}.2", *[f"{m}.{n}" for n in low])
     for i, n in enumerate([n for n in ("A0", "A1") if f"{n}@" in left]):
         s.wire(f"{m}.{n}", (x - 3.5, None), (None, y + 6.5))

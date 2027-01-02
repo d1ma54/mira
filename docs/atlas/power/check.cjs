@@ -14,6 +14,8 @@ let pw; try { pw = require('playwright-core') } catch { pw = require(require('os
       if (r.wide > 0) say(`${mode} ${q.k}: wider than the window by ${r.wide}`); if (r.foot > 1) say(`${mode} ${q.k}: the foot is cut off by ${Math.round(r.foot)}`); if (r.lines > 2) say(`${mode} ${q.k}: the title takes ${r.lines} lines`); if (r.tab !== 1) say(`${mode} ${q.k}: no open tab`); if (r.tabs > 1) say(`${mode}: tabs cut off by ${Math.round(r.tabs)}`); if (r.over) say(`${mode} ${q.k}: words run out of their place`);
       if (!q.list && (!r.pics.length || Math.min(...r.pics) < (mode === 'kicad' ? 330 : 380))) say(`${mode} ${q.k}: small picture ${r.pics}`);
     }
+    // the words on the board are dark and clean: no style of another picture may reach them
+    { const bad = await p.evaluate(() => { const o = []; for (const q of X.D.pages) { X.open(q.k); const v = document.querySelector('.pg:not([hidden]) svg.brd'); if (!v) continue; const s = getComputedStyle(v); if (+s.fillOpacity !== 1 || s.stroke !== 'none') o.push(q.k) } return o }); if (bad.length) say(`${mode}: words on the board are pale or outlined: ${bad.join(' ')}`) }
     // one page in detail: the mouse, the click, the double click
     for (const [k, part] of [['in1', 'Q101'], ['aon1', 'U103'], ['sup2', 'RN401'], ['arm2', 'U406'], ['tp', 'TP103']]) {
       await p.evaluate(k => { X.open(k); window.kclog = [] }, k); const views = mode === 'kicad' ? ['sch', 'brd'] : ['sch'];
