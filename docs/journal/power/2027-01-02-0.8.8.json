@@ -1,0 +1,146 @@
+{
+ "hash": "03d06ef",
+ "full": "03d06ef9c838fbf0f4b4bcb1318b85942d79f744",
+ "date": "2027-01-02",
+ "subject": "Power 0.8.8: датчик тока U102 меряет прямо на площадках шунта R109",
+ "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+ "theme": "power-0.8.8",
+ "files": [
+  [
+   9,
+   0,
+   "hardware/Power/CHANGELOG.md"
+  ],
+  [
+   2665,
+   2781,
+   "hardware/Power/MIRA_Power.kicad_pcb"
+  ],
+  [
+   1,
+   1,
+   "hardware/Power/MIRA_Power.kicad_pro"
+  ],
+  [
+   1,
+   1,
+   "\"hardware/Power/\\320\\227\\320\\220\\320\\232\\320\\220\\320\\227.md\""
+  ],
+  [
+   1,
+   1,
+   "\"hardware/Power/\\320\\235\\320\\220\\320\\233\\320\\220\\320\\224\\320\\232\\320\\220.md\""
+  ],
+  [
+   55,
+   0,
+   "tools/power/sense_088.py"
+  ]
+ ],
+ "changelog_added": "## 0.8.8 — 2027-01-02\n\nДатчик тока U102 подключён прямо к площадкам шунта R109 — по правкам руководителя проекта.\n\n- **Две измерительные дорожки 0,2 мм** идут от середины площадок R109 к U102. Раньше IN+ брался с широкой меди, а дорожка к +24 В обходила кругом.\n- **С переходных +24 В сигнал больше не снимается:** по ним идёт ток нагрузки. Два переходных раздвинуты на 0,3 и 0,1 мм, дорожка выходит между ними.\n- **Убраны** медь от R109 к U102, дорожка на обороте с двумя переходными и лишний изгиб к R126.\n- Заливка пересчитана.\n",
+ "images": {
+  "pcb_before": "2027-01-02-power-0.8.8-before.svg",
+  "pcb_after": "2027-01-02-power-0.8.8-after.svg"
+ },
+ "board": {
+  "tracks_added": 22,
+  "tracks_removed": 27,
+  "vias": {
+   "+via:through": 3,
+   "-via:through": 5
+  },
+  "len_added_mm": 33.1,
+  "len_removed_mm": 33.1,
+  "layers": {
+   "F.Cu": 54,
+   "B.Cu": 11,
+   "In1.Cu": 8,
+   "In2.Cu": 8
+  },
+  "new_track_widths_mm": {
+   "0.2": 20,
+   "0.48": 2
+  },
+  "nets": [
+   [
+    "+24V",
+    28
+   ],
+   [
+    "Net-(D102-K)",
+    24
+   ],
+   [
+    "GND",
+    5
+   ]
+  ],
+  "n_nets": 3,
+  "fp_moved_count": 0,
+  "fp_moved": [],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [
+   {
+    "net": "Net-(D102-K)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 35.72,
+    "rule_area": false
+   }
+  ],
+  "zones_removed": [
+   {
+    "net": "Net-(D102-K)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 44.25,
+    "rule_area": false
+   }
+  ],
+  "zone_layers": {
+   "F.Cu": 2
+  },
+  "board_before": {
+   "edges": [
+    20.125,
+    50.025,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 4,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 324,
+   "track_items": 4940
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    50.025,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 4,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 324,
+   "track_items": 4933
+  },
+  "svg_layers": [
+   "F.Cu",
+   "In1.Cu",
+   "B.Cu"
+  ],
+  "crop_mm": [
+   25.85,
+   49.52,
+   51.75,
+   66.65
+  ],
+  "crop_full_board": false
+ }
+}
