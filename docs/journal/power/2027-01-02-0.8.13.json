@@ -1,0 +1,166 @@
+{
+ "hash": "c7411d2",
+ "full": "c7411d2851605a17fd9f6cbd4691331f09ae11ef",
+ "date": "2027-01-02",
+ "subject": "Power 0.8.13: C403 у выводов питания U401, 3,3 В через площадки C401–C403, линия FB 0,3 мм",
+ "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+ "theme": "power-0.8.13",
+ "files": [
+  [
+   11,
+   0,
+   "hardware/Power/CHANGELOG.md"
+  ],
+  [
+   5259,
+   5309,
+   "hardware/Power/MIRA_Power.kicad_pcb"
+  ],
+  [
+   1,
+   1,
+   "hardware/Power/MIRA_Power.kicad_pro"
+  ],
+  [
+   1,
+   1,
+   "\"hardware/Power/\\320\\227\\320\\220\\320\\232\\320\\220\\320\\227.md\""
+  ],
+  [
+   1,
+   1,
+   "\"hardware/Power/\\320\\235\\320\\220\\320\\233\\320\\220\\320\\224\\320\\232\\320\\220.md\""
+  ],
+  [
+   58,
+   0,
+   "tools/power/mcu_0813.py"
+  ]
+ ],
+ "changelog_added": "## 0.8.13 — 2027-01-02\n\nПитание контроллера U401 — по черновику руководителя проекта.\n\n- **C403 стоит над C402 у выводов питания U401.** Раньше он был в стороне, на своей ветке.\n- **3,3 В обходят площадки C401, C402 и C403 и уходят в U401 от C402**, ближайшего к выводам. Дорожки между конденсаторами 0,3 мм.\n- Питание R411 и R412 соединено с переходным у R411 напрямую. Три лишних переходных сняты.\n- R429 сдвинут на 0,15 мм: между ним и C403 было 0,195 мм при норме 0,25.\n- **Линия FB у U103** 0,3 мм вместо 0,2.\n- Заливка пересчитана.\n",
+ "images": {
+  "pcb_before": "2027-01-02-power-0.8.13-before.svg",
+  "pcb_after": "2027-01-02-power-0.8.13-after.svg"
+ },
+ "board": {
+  "tracks_added": 19,
+  "tracks_removed": 20,
+  "vias": {
+   "-via:through": 3
+  },
+  "len_added_mm": 25.5,
+  "len_removed_mm": 24.5,
+  "layers": {
+   "B.Cu": 42,
+   "F.Cu": 3,
+   "In1.Cu": 3,
+   "In2.Cu": 3
+  },
+  "new_track_widths_mm": {
+   "0.3": 13,
+   "0.2": 6
+  },
+  "nets": [
+   [
+    "+3V3_AON",
+    21
+   ],
+   [
+    "GND",
+    7
+   ],
+   [
+    "EFUSE_SHDN_N",
+    6
+   ],
+   [
+    "Net-(U401-PC14)",
+    6
+   ],
+   [
+    "Net-(U103-FB)",
+    2
+   ]
+  ],
+  "n_nets": 5,
+  "fp_moved_count": 2,
+  "fp_moved": [
+   {
+    "ref": "C403",
+    "val": "100n",
+    "d": [
+     -3.1,
+     -1.45
+    ],
+    "rot": [
+     180.0,
+     0.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   },
+   {
+    "ref": "R429",
+    "val": "470",
+    "d": [
+     0.0,
+     -0.15
+    ],
+    "rot": [
+     90.0,
+     90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   }
+  ],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [],
+  "zones_removed": [],
+  "zone_layers": {},
+  "board_before": {
+   "edges": [
+    20.125,
+    50.025,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 4,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 324,
+   "track_items": 4902
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    50.025,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 4,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 324,
+   "track_items": 4898
+  },
+  "svg_layers": [
+   "F.Cu",
+   "In1.Cu",
+   "B.Cu"
+  ],
+  "crop_mm": [
+   43.7,
+   50.4,
+   113.0,
+   77.9
+  ],
+  "crop_full_board": false
+ }
+}
