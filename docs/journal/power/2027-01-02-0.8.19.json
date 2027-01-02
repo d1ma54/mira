@@ -1,0 +1,489 @@
+{
+ "hash": "730bf50",
+ "full": "730bf50068296680711a3bb3813cb1cb24f77b97",
+ "date": "2027-01-02",
+ "subject": "Power 0.8.19: раздел +3,3 В переложен так же, как +5 В",
+ "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+ "theme": "power-0.8.19",
+ "files": [
+  [
+   12,
+   0,
+   "hardware/Power/CHANGELOG.md"
+  ],
+  [
+   12288,
+   13022,
+   "hardware/Power/MIRA_Power.kicad_pcb"
+  ],
+  [
+   1,
+   1,
+   "hardware/Power/MIRA_Power.kicad_pro"
+  ],
+  [
+   1,
+   1,
+   "\"hardware/Power/\\320\\227\\320\\220\\320\\232\\320\\220\\320\\227.md\""
+  ],
+  [
+   1,
+   1,
+   "\"hardware/Power/\\320\\235\\320\\220\\320\\233\\320\\220\\320\\224\\320\\232\\320\\220.md\""
+  ],
+  [
+   121,
+   0,
+   "tools/power/v33_0819.py"
+  ]
+ ],
+ "changelog_added": "## 0.8.19 — 2027-01-02\n\nПо просьбе руководителя проекта раздел +3,3 В переложен так же, как +5 В.\n\n- **U203:** резисторы и конденсаторы справа стоят ровными рядами, обратная связь целиком на лицевой стороне. Ток 24 В входит через площадку C217.\n- **Измерительная дорожка от C227** идёт прямо по лицевой стороне, два перехода на обратную сторону и обратно убраны.\n- **U208:** R224 повёрнут, R225 сдвинут, каждая ножка соединена прямо со своей деталью.\n- **U204:** петля `MON_SDA` заменена одной скруглённой дорожкой. TP105 подключён дорожкой вместо выступа заливки.\n- Убрано шесть лишних переходных. Метка FID3 сдвинута на 0,1 мм.\n- Диагональ `PG_5V` у TP201, нарисованная руководителем проекта, сохранена, её изгиб скруглён.\n- При 2,5 А по меди: до шунта 6 мВ, от шунта до U208 7 мВ, до слота 10 мВ.\n",
+ "images": {
+  "pcb_before": "2027-01-02-power-0.8.19-before.svg",
+  "pcb_after": "2027-01-02-power-0.8.19-after.svg"
+ },
+ "board": {
+  "tracks_added": 93,
+  "tracks_removed": 144,
+  "vias": {
+   "+via:through": 16,
+   "-via:through": 22
+  },
+  "len_added_mm": 118.2,
+  "len_removed_mm": 131.8,
+  "layers": {
+   "F.Cu": 224,
+   "B.Cu": 85,
+   "In2.Cu": 42,
+   "In1.Cu": 38
+  },
+  "new_track_widths_mm": {
+   "0.2": 77,
+   "0.3": 12,
+   "0.4": 3,
+   "0.48": 1
+  },
+  "nets": [
+   [
+    "Net-(U204-IN-)",
+    40
+   ],
+   [
+    "PG_3V3",
+    32
+   ],
+   [
+    "Net-(U203-SYNC{slash}MODE)",
+    27
+   ],
+   [
+    "Net-(U203-BIAS)",
+    25
+   ],
+   [
+    "MON_SDA",
+    25
+   ],
+   [
+    "Net-(U203-FB)",
+    25
+   ],
+   [
+    "GND",
+    20
+   ],
+   [
+    "EN_3V3",
+    18
+   ],
+   [
+    "+3V3",
+    13
+   ],
+   [
+    "Net-(D206-K)",
+    9
+   ],
+   [
+    "Net-(D204-A)",
+    8
+   ],
+   [
+    "Net-(U208-OVLO)",
+    8
+   ],
+   [
+    "Net-(U208-EN{slash}UVLO)",
+    7
+   ],
+   [
+    "PG_5V",
+    7
+   ],
+   [
+    "Net-(U203-SS{slash}TRK)",
+    5
+   ],
+   [
+    "+3V3_AON",
+    2
+   ],
+   [
+    "Net-(U206-SENSE)",
+    2
+   ],
+   [
+    "EFUSE_SHDN_N",
+    2
+   ]
+  ],
+  "n_nets": 18,
+  "fp_moved_count": 13,
+  "fp_moved": [
+   {
+    "ref": "C218",
+    "val": "2.2u",
+    "d": [
+     0.075,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C219",
+    "val": "22n",
+    "d": [
+     0.0,
+     0.08
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C221",
+    "val": "47p",
+    "d": [
+     0.0,
+     -0.02
+    ],
+    "rot": [
+     0.0,
+     180.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "C230",
+    "val": "1u",
+    "d": [
+     0.0,
+     0.08
+    ],
+    "rot": [
+     180.0,
+     180.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "FID3",
+    "val": "Fiducial",
+    "d": [
+     0.1,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R208",
+    "val": "100k 0.1%",
+    "d": [
+     0.0,
+     -0.15
+    ],
+    "rot": [
+     180.0,
+     180.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R209",
+    "val": "41.2k 0.1%",
+    "d": [
+     0.0,
+     0.08
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R210",
+    "val": "10k",
+    "d": [
+     0.0,
+     -0.15
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R214",
+    "val": "10k",
+    "d": [
+     0.0,
+     -0.15
+    ],
+    "rot": [
+     180.0,
+     180.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R216",
+    "val": "2.2",
+    "d": [
+     0.0,
+     0.08
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R224",
+    "val": "17.4k 0.1%",
+    "d": [
+     0.585,
+     0.41
+    ],
+    "rot": [
+     180.0,
+     90.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "R225",
+    "val": "2.49k 0.1%",
+    "d": [
+     0.42,
+     0.0
+    ],
+    "rot": [
+     180.0,
+     180.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "ref": "TP105",
+    "val": "+3V3",
+    "d": [
+     0.0,
+     -0.04
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "side": [
+     "F.Cu",
+     "F.Cu"
+    ]
+   }
+  ],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [
+   {
+    "net": "+3V3",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 4.69,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(C220-Pad2)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 38.51,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(D206-K)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 4.94,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(D206-K)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 25.92,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U204-IN-)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 8.78,
+    "rule_area": false
+   }
+  ],
+  "zones_removed": [
+   {
+    "net": "+24V",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 22.95,
+    "rule_area": false
+   },
+   {
+    "net": "+3V3",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 9.31,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(C220-Pad2)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 39.99,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(D206-K)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 4.67,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(D206-K)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 26.09,
+    "rule_area": false
+   },
+   {
+    "net": "Net-(U204-IN-)",
+    "layers": [
+     "F.Cu"
+    ],
+    "area_mm2": 10.13,
+    "rule_area": false
+   }
+  ],
+  "zone_layers": {
+   "F.Cu": 11
+  },
+  "board_before": {
+   "edges": [
+    20.125,
+    50.025,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 4,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 324,
+   "track_items": 4685
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    50.025,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 4,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 324,
+   "track_items": 4628
+  },
+  "svg_layers": [
+   "F.Cu",
+   "In1.Cu",
+   "B.Cu"
+  ],
+  "crop_mm": [
+   131.92,
+   49.52,
+   154.03,
+   85.47
+  ],
+  "crop_full_board": false
+ }
+}
