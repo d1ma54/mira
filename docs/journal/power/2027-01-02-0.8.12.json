@@ -1,0 +1,130 @@
+{
+ "hash": "7967522",
+ "full": "796752248fcb3b5d3a6c63dc06912de12900d27e",
+ "date": "2027-01-02",
+ "subject": "Power 0.8.12: C108 вровень с выводом SW U103, дорожки SW и CB 0,6 мм",
+ "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+ "theme": "power-0.8.12",
+ "files": [
+  [
+   6,
+   0,
+   "hardware/Power/CHANGELOG.md"
+  ],
+  [
+   3974,
+   3973,
+   "hardware/Power/MIRA_Power.kicad_pcb"
+  ],
+  [
+   1,
+   1,
+   "hardware/Power/MIRA_Power.kicad_pro"
+  ],
+  [
+   1,
+   1,
+   "\"hardware/Power/\\320\\227\\320\\220\\320\\232\\320\\220\\320\\227.md\""
+  ],
+  [
+   1,
+   1,
+   "\"hardware/Power/\\320\\235\\320\\220\\320\\233\\320\\220\\320\\224\\320\\232\\320\\220.md\""
+  ],
+  [
+   39,
+   0,
+   "tools/power/boost_0812.py"
+  ]
+ ],
+ "changelog_added": "## 0.8.12 — 2027-01-02\n\n- **C108 стоит вровень с выводом SW микросхемы U103**, по правке руководителя проекта: SW идёт прямо через его площадку к дросселю L101, без ответвления.\n- **Дорожки SW и CB 0,6 мм** вместо 0,48 и 0,3.\n- Заливка пересчитана.\n",
+ "images": {
+  "pcb_before": "2027-01-02-power-0.8.12-before.svg",
+  "pcb_after": "2027-01-02-power-0.8.12-after.svg"
+ },
+ "board": {
+  "tracks_added": 6,
+  "tracks_removed": 5,
+  "vias": {},
+  "len_added_mm": 9.3,
+  "len_removed_mm": 10.5,
+  "layers": {
+   "B.Cu": 11
+  },
+  "new_track_widths_mm": {
+   "0.6": 6
+  },
+  "nets": [
+   [
+    "Net-(U103-SW)",
+    7
+   ],
+   [
+    "Net-(U103-CB)",
+    4
+   ]
+  ],
+  "n_nets": 2,
+  "fp_moved_count": 1,
+  "fp_moved": [
+   {
+    "ref": "C108",
+    "val": "100n",
+    "d": [
+     0.0,
+     -0.624
+    ],
+    "rot": [
+     90.0,
+     90.0
+    ],
+    "side": [
+     "B.Cu",
+     "B.Cu"
+    ]
+   }
+  ],
+  "fp_added": [],
+  "fp_removed": [],
+  "fp_value_or_footprint_changed": [],
+  "zones_added": [],
+  "zones_removed": [],
+  "zone_layers": {},
+  "board_before": {
+   "edges": [
+    20.125,
+    50.025,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 4,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 324,
+   "track_items": 4901
+  },
+  "board_after": {
+   "edges": [
+    20.125,
+    50.025,
+    153.525,
+    90.075
+   ],
+   "copper_layers": 4,
+   "thickness": 1.4,
+   "unrouted": 0,
+   "footprints": 324,
+   "track_items": 4902
+  },
+  "svg_layers": [
+   "B.Cu"
+  ],
+  "crop_mm": [
+   45.45,
+   62.35,
+   52.13,
+   74.62
+  ],
+  "crop_full_board": false
+ }
+}
